@@ -23,6 +23,15 @@
    "from_hash": "0545677ed6595fed5079e55850c233f2664fb04da7305cdead90e6027c8f3ef3",
    "kind": "content_changed",
    "to_hash": "92eaf24ecd1efe921009d06902662f16a9924acdc9053f2ae217422959990ef4"
+  },
+  {
+   "changed_at": "2026-12-02T09:22:08.353329+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "92eaf24ecd1efe921009d06902662f16a9924acdc9053f2ae217422959990ef4",
+   "kind": "content_changed",
+   "to_hash": "fe0bfd99deaee3d59e8ecdd04203e0f089d54e353ec48388e5f3a28740bdc0ee"
   }
  ],
  "content": {
@@ -32,14 +41,18 @@
    {
     "source": "location.name",
     "text": "Remote, United States"
+   },
+   {
+    "source": "offices.name",
+    "text": "United States of America"
    }
   ],
   "published": "2026-09-18T13:32:42-04:00",
   "title": "Senior Backend Engineer, Platform Enablement",
   "workplace_type": null
  },
- "content_changed_at": "2026-11-05T22:13:41.942088+00:00",
- "content_hash": "92eaf24ecd1efe921009d06902662f16a9924acdc9053f2ae217422959990ef4",
+ "content_changed_at": "2026-12-02T09:22:08.353329+00:00",
+ "content_hash": "fe0bfd99deaee3d59e8ecdd04203e0f089d54e353ec48388e5f3a28740bdc0ee",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -68,7 +81,7 @@
       },
       "method": "ats_field:pay_input_ranges",
       "quote": "{\"min_cents\": 15680000, \"max_cents\": 23520000, \"currency_type\": \"USD\", \"title\": \"United States Salary Range\", \"blurb\": \"<p><em>The base salary range for this role’s listed level is currently for residents of the&nbsp;United States only. This range is intended to reflect the role's base salary rate in locations throughout the US.&nbsp;Grade level and salary ranges are determined through interviews and a review of education, experience, knowledge, skills, abilities of the applicant, equity with other team members, alignment with market data,&nbsp;and geographic location.&nbsp;The base salary range does not include any bonuses, equity, or benefits. See more information on our <a class=\\\"waffle-rich-text-link\\\" href=\\\"https://about.gitlab.com/handbook/total-rewards/benefits/general-and-entity-benefits/\\\" data-sheets-formula-bar-text-link=\\\"https://bit.ly/GLBeneUS\\\" data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#1155cc;font-weight:normal;text-decoration:underline;font-family:''Arial'';font-style:normal;text-decoration-skip-ink:none;\\\">benefits</a><span data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#000000;font-weight:normal;text-decoration:none;font-family:'Arial';font-style:normal;text-decoration-skip-ink:none;\\\"> and </span><a class=\\\"waffle-rich-text-link\\\" href=\\\"https://about.gitlab.com/handbook/stock-options/\\\" data-sheets-formula-bar-text-link=\\\"https://bit.ly/GLequity\\\" data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#1155cc;font-weight:normal;text-decoration:underline;font-family:''Arial'';font-style:normal;text-decoration-skip-ink:none;\\\">equity</a>. Sales roles are also eligible for incentive pay targeted at up to 100% of the offered base salary.</em></p>\"}",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8750842002"
      },
@@ -93,7 +106,7 @@
       },
       "method": "description_section:United States Salary Range",
       "quote": "$156,800—$235,200 USD",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8750842002"
      }
@@ -110,7 +123,15 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, United States",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8750842002"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:offices.name",
+      "quote": "United States of America",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8750842002"
      }
@@ -123,7 +144,7 @@
       "interpretation": null,
       "method": "description_section:What you’ll bring",
       "quote": "Experience building backend or platform software.\nExperience building internal platforms or developer-facing tooling.\nExperience partnering with development teams to improve their day-to-day workflows.\nExperience using development practices that apply artificial intelligence across the software lifecycle.\nExperience with software performance, such as performance analysis, optimization, benchmarking, or leading performance-related improvements.\nPractical experience with Kubernetes, k6, and Amazon Web Services, Google Cloud Platform, or similar cloud infrastructure.\nExperience building durable solutions that support broad adoption using systems thinking.\nCommunicate clearly in writing and influence teams without direct authority.",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8750842002"
      }
@@ -140,7 +161,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, United States",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8750842002"
      }

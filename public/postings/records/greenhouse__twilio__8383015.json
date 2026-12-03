@@ -14,6 +14,15 @@
    "from_hash": "fef69de92bc17c25ed87543a2fff3943eece0a15e4e9a3d323d2dec4bac4e2ff",
    "kind": "content_changed",
    "to_hash": "4c3f6f18cc072761868316147942e0a4e5fc8593ad22bdd279443b483039185f"
+  },
+  {
+   "changed_at": "2026-12-03T13:47:42.786794+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "4c3f6f18cc072761868316147942e0a4e5fc8593ad22bdd279443b483039185f",
+   "kind": "content_changed",
+   "to_hash": "4fe757e245244e84c979364c069abdb3b45a271f37ab3576be4d67e719c43b9e"
   }
  ],
  "content": {
@@ -26,15 +35,15 @@
    },
    {
     "source": "offices.name",
-    "text": "Remote - United Kingdom"
+    "text": "Remote - Ireland"
    }
   ],
   "published": "2026-11-12T13:58:07-05:00",
   "title": "New Business Account Executive",
   "workplace_type": null
  },
- "content_changed_at": "2026-11-18T19:32:43.174288+00:00",
- "content_hash": "4c3f6f18cc072761868316147942e0a4e5fc8593ad22bdd279443b483039185f",
+ "content_changed_at": "2026-12-03T13:47:42.786794+00:00",
+ "content_hash": "4fe757e245244e84c979364c069abdb3b45a271f37ab3576be4d67e719c43b9e",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -53,7 +62,15 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote - United Kingdom",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8383015"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:offices.name",
+      "quote": "Remote - Ireland",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8383015"
      },
@@ -61,7 +78,7 @@
       "interpretation": null,
       "method": "description_section:Location",
       "quote": "This role will be remote and based in UK or Ireland.",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8383015"
      }
@@ -74,7 +91,7 @@
       "interpretation": null,
       "method": "description_section:Qualifications",
       "quote": "Twilio values diverse experiences from all kinds of industries, and we encourage everyone who meets the required qualifications to apply. If your career is just starting or hasn't followed a traditional path, don't let that stop you from considering Twilio. We are always looking for people who will bring something new to the table!",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8383015"
      },
@@ -82,7 +99,7 @@
       "interpretation": null,
       "method": "description_section:Required:",
       "quote": "4+ years of Sales experience and a track record of personally selling and closing complex solutions to ISVs, high tech, AI Native, enterprise and software companies.\nStrong experience identifying, mapping and prospecting accounts\nProven success in selling complex, technical solutions such as cloud communications platforms, APIs, Conversational AI and/or enterprise software\nExperience in account management, developing large enterprise clients, and a history of meeting or exceeding sales targets\nBackground in working within a quota-driven environment with proven ability to close high-value deals (e.g., six to seven figures)\nExpertise in solution-based selling or consultative selling\nStrong negotiation and contract management skills, including handling complex deals with long sales cycles.\nProspecting and lead generation skills—ability to develop a pipeline through multiple channels, including direct sales, partnerships, and networking.\nAbility to build and nurture relationships with C-level executives, decision-makers, cross-functional partners and key stakeholders in large enterprises\nStrong presentation and negotiation skills\nComfortable working in a dynamic / environment.\nFamiliar working with MEDDPICC sales qualification methodology and other Sales methodologies",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8383015"
      }
@@ -95,7 +112,7 @@
       "interpretation": null,
       "method": "description_section:Desired:",
       "quote": "Ideally, you also have experience selling both to a business and technical audience\nUnderstanding of the CPaaS & Customer Engagement ecosystem and familiarity with:\nCloud communications (voice, SMS, chat, video, etc.).\nContact centre agent productivity and Conversational AI\nAPIs and integrations for communication services.\nTelecommunications industry dynamics.\nKnowledge of enterprise technology architecture and the technical needs of large organizations, including how CPaaS solutions integrate with existing systems.",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8383015"
      }
@@ -108,7 +125,15 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote - United Kingdom",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8383015"
+     },
+     {
+      "interpretation": "remote",
+      "method": "location_text",
+      "quote": "Remote - Ireland",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8383015"
      }

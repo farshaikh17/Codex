@@ -15,6 +15,15 @@
    "from_hash": "86be6bcc9b9aac5e30ca53d66b0cefa5259417712858eed1bf8a114164167dff",
    "kind": "content_changed",
    "to_hash": "a0c35b5185bd59996cf7b4a2f0ff1f7c30cf9728e513ce805c44697bffa949a5"
+  },
+  {
+   "changed_at": "2026-12-02T09:22:08.353329+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "a0c35b5185bd59996cf7b4a2f0ff1f7c30cf9728e513ce805c44697bffa949a5",
+   "kind": "content_changed",
+   "to_hash": "1776028766fdd03104125c10504accabd9183debec51ccc9434013af6acf3c6a"
   }
  ],
  "content": {
@@ -32,14 +41,18 @@
    {
     "source": "location.name",
     "text": "Remote, United Kingdom"
+   },
+   {
+    "source": "offices.name",
+    "text": "Ireland"
    }
   ],
   "published": "2026-05-01T11:28:37-04:00",
   "title": "Business Development Representative",
   "workplace_type": null
  },
- "content_changed_at": "2026-10-29T17:31:35.200593+00:00",
- "content_hash": "a0c35b5185bd59996cf7b4a2f0ff1f7c30cf9728e513ce805c44697bffa949a5",
+ "content_changed_at": "2026-12-02T09:22:08.353329+00:00",
+ "content_hash": "1776028766fdd03104125c10504accabd9183debec51ccc9434013af6acf3c6a",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -58,7 +71,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, Ireland",
-      "retrieved_at": "2026-10-29T17:31:35.200593+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8532274002"
      },
@@ -66,7 +79,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, Spain",
-      "retrieved_at": "2026-10-29T17:31:35.200593+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8532274002"
      },
@@ -74,7 +87,15 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, United Kingdom",
-      "retrieved_at": "2026-10-29T17:31:35.200593+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8532274002"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:offices.name",
+      "quote": "Ireland",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8532274002"
      },
@@ -82,7 +103,7 @@
       "interpretation": null,
       "method": "description_text",
       "quote": "As part of GitLab's growing Sales team, you will work closely with the Field and Digital Marketing teams, as well as the Sales and Customer Success teams. Our BDRs come from diverse backgrounds, and we provide extensive onboarding and training so you have the DevOps and GitLab knowledge you need to succeed. You'll partner with Account Executives, working fully remote and distributed across multiple U.S. time zones, collaborating asynchronously through GitLab, video calls, and shared playbooks. This role provides a clear path for advancing to an Account Executive position within GitLab.",
-      "retrieved_at": "2026-10-29T17:31:35.200593+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8532274002"
      }
@@ -95,7 +116,7 @@
       "interpretation": null,
       "method": "description_section:What you’ll bring",
       "quote": "Positive and energetic phone skills, excellent listening skills, strong writing skills.\nAbility to prioritize tasks, manage a high volume of outreach, and consistently follow through on prospecting activities.\nProven experience taking initiative, persisting through setbacks, and independently driving projects or activities through to successful outcomes.\nAlignment with our values and working in accordance with those values.\nKnowledge of business process, roles, and organizational structure.\nProficiency in using Salesforce, Sales Navigator, and Outreach or similar prospecting and sequencing tools.\nProficiency in English, our company language, is required for effective communication.",
-      "retrieved_at": "2026-10-29T17:31:35.200593+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8532274002"
      }
@@ -108,7 +129,7 @@
       "interpretation": null,
       "method": "inline_marker_in:What you’ll bring",
       "quote": "Previous tech industry experience or experience in sales development, marketing, or sales is a plus.",
-      "retrieved_at": "2026-10-29T17:31:35.200593+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8532274002"
      }
@@ -121,7 +142,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, Ireland",
-      "retrieved_at": "2026-10-29T17:31:35.200593+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8532274002"
      },
@@ -129,7 +150,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, Spain",
-      "retrieved_at": "2026-10-29T17:31:35.200593+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8532274002"
      },
@@ -137,7 +158,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, United Kingdom",
-      "retrieved_at": "2026-10-29T17:31:35.200593+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8532274002"
      },
@@ -145,7 +166,7 @@
       "interpretation": "remote",
       "method": "description_text",
       "quote": "This position is 100% remote and will be based in the UK, Ireland, and Spain.",
-      "retrieved_at": "2026-10-29T17:31:35.200593+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8532274002"
      },
@@ -153,7 +174,7 @@
       "interpretation": "remote",
       "method": "description_text",
       "quote": "As part of GitLab's growing Sales team, you will work closely with the Field and Digital Marketing teams, as well as the Sales and Customer Success teams. Our BDRs come from diverse backgrounds, and we provide extensive onboarding and training so you have the DevOps and GitLab knowledge you need to succeed. You'll partner with Account Executives, working fully remote and distributed across multiple U.S. time zones, collaborating asynchronously through GitLab, video calls, and shared playbooks. This role provides a clear path for advancing to an Account Executive position within GitLab.",
-      "retrieved_at": "2026-10-29T17:31:35.200593+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8532274002"
      }

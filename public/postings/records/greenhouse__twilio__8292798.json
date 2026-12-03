@@ -23,6 +23,15 @@
    "from_hash": "fa7e5b8e62bca732745b22dd8d8d206b58d31b5d450d59fd4f2be34de9fa5e26",
    "kind": "content_changed",
    "to_hash": "998b0534d3db6e2233849325e7263210528f626996eb4ba61d33763ba8a50372"
+  },
+  {
+   "changed_at": "2026-12-03T13:47:42.786794+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "998b0534d3db6e2233849325e7263210528f626996eb4ba61d33763ba8a50372",
+   "kind": "content_changed",
+   "to_hash": "96cb2bc6f62d8d7f38c49e37a6c03b45656e1cdc8a1896a849f7d00f1574c063"
   }
  ],
  "content": {
@@ -35,15 +44,15 @@
    },
    {
     "source": "offices.name",
-    "text": "Remote - US"
+    "text": "Remote - Ontario, Canada"
    }
   ],
   "published": "2026-10-19T13:41:58-04:00",
   "title": "Fraud Specialist, Supplier Operations & Governance",
   "workplace_type": null
  },
- "content_changed_at": "2026-11-18T19:32:43.174288+00:00",
- "content_hash": "998b0534d3db6e2233849325e7263210528f626996eb4ba61d33763ba8a50372",
+ "content_changed_at": "2026-12-03T13:47:42.786794+00:00",
+ "content_hash": "96cb2bc6f62d8d7f38c49e37a6c03b45656e1cdc8a1896a849f7d00f1574c063",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -62,15 +71,15 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote - Canada",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8292798"
      },
      {
       "interpretation": null,
       "method": "ats_field:offices.name",
-      "quote": "Remote - US",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "quote": "Remote - Ontario, Canada",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8292798"
      },
@@ -78,7 +87,7 @@
       "interpretation": null,
       "method": "description_section:Location",
       "quote": "This role will be remote and based in Ontario, British Columbia or Alberta, Canada.",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8292798"
      }
@@ -91,7 +100,7 @@
       "interpretation": null,
       "method": "description_section:Qualifications",
       "quote": "Twilio values diverse experiences from all kinds of industries, and we encourage everyone who meets the required qualifications to apply. If your career is just starting or hasn't followed a traditional path, don't let that stop you from considering Twilio. We are always looking for people who will bring something new to the table!",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8292798"
      },
@@ -99,7 +108,7 @@
       "interpretation": null,
       "method": "description_section:*Required:",
       "quote": "8+ years of professional experience in telecom operations, fraud operations, customer success, vendor management, procurement, collections, or consulting.\nSharp written and verbal communication skills.\nExperience negotiating disputes constructively with customers or vendors.\nExperience in collections, dispute resolution, or billing analysis.\nExperience in project management.\nExperience wrangling data with Excel / Google Sheets, Looker or SQL.",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8292798"
      }
@@ -112,7 +121,7 @@
       "interpretation": null,
       "method": "description_section:Desired:",
       "quote": "Understanding of the A2P SMS ecosystem, international traffic routing, international revenue share fraud (IRSF), artificially inflated traffic (AIT) and the ecosystem profit chains.\nUnderstanding of industry standards with respect to AIT and fraud handling such as frameworks from i3forum, GSMA, MEF or ITW Global Leaders’ Forum.\nUnderstanding of Call Detail Records (CDRs) and ability to build strong dispute case files.\nExperience working with workflow platforms like Airtable or building dashboards.\nExperience in telecom, technology, or consulting industries.\nExperience with advanced data analysis like Python or scripting\nExperience with AI and automation tools to accelerate productivity.",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8292798"
      }
@@ -125,15 +134,15 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote - Canada",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8292798"
      },
      {
       "interpretation": "remote",
       "method": "location_text",
-      "quote": "Remote - US",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "quote": "Remote - Ontario, Canada",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8292798"
      }

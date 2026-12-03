@@ -23,6 +23,15 @@
    "from_hash": "4c3048cd31a3039fcd63cdf7badbe67827d135bb7cd6fe8eccfa1726e6fb0be1",
    "kind": "content_changed",
    "to_hash": "d02a87f51a9da1022f1e3460eaa3159d1196b2552633aae567f4f126aeb0ce8e"
+  },
+  {
+   "changed_at": "2026-12-02T09:22:08.353329+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "d02a87f51a9da1022f1e3460eaa3159d1196b2552633aae567f4f126aeb0ce8e",
+   "kind": "content_changed",
+   "to_hash": "8babf501271e7588657da5ee9bae28183492fb7c12acae5df0235591b8a4fecd"
   }
  ],
  "content": {
@@ -47,18 +56,6 @@
    },
    {
     "source": "offices.name",
-    "text": "Canada"
-   },
-   {
-    "source": "offices.name",
-    "text": "Israel"
-   },
-   {
-    "source": "offices.name",
-    "text": "United Kingdom"
-   },
-   {
-    "source": "offices.name",
     "text": "United States of America"
    }
   ],
@@ -66,8 +63,8 @@
   "title": "Staff Software Engineer, Security Factory: Static Analysis",
   "workplace_type": null
  },
- "content_changed_at": "2026-11-05T22:13:41.942088+00:00",
- "content_hash": "d02a87f51a9da1022f1e3460eaa3159d1196b2552633aae567f4f126aeb0ce8e",
+ "content_changed_at": "2026-12-02T09:22:08.353329+00:00",
+ "content_hash": "8babf501271e7588657da5ee9bae28183492fb7c12acae5df0235591b8a4fecd",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -96,7 +93,7 @@
       },
       "method": "ats_field:pay_input_ranges",
       "quote": "{\"min_cents\": 15280000, \"max_cents\": 25920000, \"currency_type\": \"USD\", \"title\": \"United States Salary Range\", \"blurb\": \"<p><em>The base salary range for this role’s listed level is currently for residents of the&nbsp;United States only. This range is intended to reflect the role's base salary rate in locations throughout the US.&nbsp;Grade level and salary ranges are determined through interviews and a review of education, experience, knowledge, skills, abilities of the applicant, equity with other team members, alignment with market data,&nbsp;and geographic location.&nbsp;The base salary range does not include any bonuses, equity, or benefits. See more information on our <a class=\\\"waffle-rich-text-link\\\" href=\\\"https://about.gitlab.com/handbook/total-rewards/benefits/general-and-entity-benefits/\\\" data-sheets-formula-bar-text-link=\\\"https://bit.ly/GLBeneUS\\\" data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#1155cc;font-weight:normal;text-decoration:underline;font-family:''Arial'';font-style:normal;text-decoration-skip-ink:none;\\\">benefits</a><span data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#000000;font-weight:normal;text-decoration:none;font-family:'Arial';font-style:normal;text-decoration-skip-ink:none;\\\"> and </span><a class=\\\"waffle-rich-text-link\\\" href=\\\"https://about.gitlab.com/handbook/stock-options/\\\" data-sheets-formula-bar-text-link=\\\"https://bit.ly/GLequity\\\" data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#1155cc;font-weight:normal;text-decoration:underline;font-family:''Arial'';font-style:normal;text-decoration-skip-ink:none;\\\">equity</a>. Sales roles are also eligible for incentive pay targeted at up to 100% of the offered base salary.</em></p>\"}",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693563002"
      },
@@ -121,7 +118,7 @@
       },
       "method": "description_section:United States Salary Range",
       "quote": "$152,800—$259,200 USD",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693563002"
      }
@@ -138,7 +135,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, Canada",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693563002"
      },
@@ -146,7 +143,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, Israel",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693563002"
      },
@@ -154,7 +151,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, United Kingdom",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693563002"
      },
@@ -162,31 +159,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, United States",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
-      "schema_version": "evidence-1",
-      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693563002"
-     },
-     {
-      "interpretation": null,
-      "method": "ats_field:offices.name",
-      "quote": "Canada",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
-      "schema_version": "evidence-1",
-      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693563002"
-     },
-     {
-      "interpretation": null,
-      "method": "ats_field:offices.name",
-      "quote": "Israel",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
-      "schema_version": "evidence-1",
-      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693563002"
-     },
-     {
-      "interpretation": null,
-      "method": "ats_field:offices.name",
-      "quote": "United Kingdom",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693563002"
      },
@@ -194,7 +167,7 @@
       "interpretation": null,
       "method": "ats_field:offices.name",
       "quote": "United States of America",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693563002"
      },
@@ -202,7 +175,7 @@
       "interpretation": null,
       "method": "description_text",
       "quote": "We work closely with the Code Security team on scanning rules & flows, with Composition Analysis on the broader software supply chain, and with other groups across the Sec Section. We rely heavily on asynchronous work across time zones.",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693563002"
      }
@@ -215,7 +188,7 @@
       "interpretation": null,
       "method": "description_section:What you bring",
       "quote": "Experience building your own LLM tooling, such as a harness, an agent pipeline, or evaluations, with the judgment to know when output is trustworthy and when it isn't\nExtensive professional experience writing, testing, and reviewing production code in Rust, Go, or a comparable systems language, with depth in at least one. The engine is Rust, the analyzer wrapper is Go, and the monolith integration is Ruby, and we value willingness to work across them.\nExperience with performance optimization and with containerized workflows and CI/CD (we use Docker heavily)\nA deep program analysis and static analysis background, such as parsing and ASTs, intermediate representations (SSA, control-flow and call graphs), taint and data-flow analysis, type inference, incremental and fixpoint computation, or writing detection rules, with the ability to read, evaluate, and apply the research literature\nDeep application security experience, such as vulnerability research, secure code review, or writing detection rules, and fluency with vulnerability classes (OWASP Top 10, CWE)\nDemonstrated capacity to communicate clearly and concisely about complex technical, architectural, and organizational problems, and to write architecture and design specifications that bring a team to a decision\nA track record of taking ownership of ambiguous, team-wide problems and shipping them from concept to production with minimal guidance, with specific, regular async updates on progress, blockers, risks, and next steps\nExperience defining a system's overarching architecture, delegating component specifications to engineers and AI agents, and getting them implemented reliably\nA track record of mentoring engineers, raising a team's technical bar, and influencing technical direction by achieving consensus with peers and leadership",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693563002"
      }
@@ -228,7 +201,7 @@
       "interpretation": null,
       "method": "description_section:Helpful experience",
       "quote": "Familiarity with popular web or mobile application frameworks and how they handle input, data, and configuration\nExperience designing guardrails for agent-written code, such as mutation testing, fuzzing, and CI gates the coding agent cannot modify\nA record of engaging with the research community, such as publications, tool papers, or upstream open source contributions in program analysis or security",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693563002"
      }
@@ -241,7 +214,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, Canada",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693563002"
      },
@@ -249,7 +222,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, Israel",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693563002"
      },
@@ -257,7 +230,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, United Kingdom",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693563002"
      },
@@ -265,7 +238,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, United States",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693563002"
      }

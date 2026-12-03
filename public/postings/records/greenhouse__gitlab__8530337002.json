@@ -14,6 +14,15 @@
    "from_hash": "4fa980bad6fc540835529bffa13fcf254aa7cac4a0890651d85d96742e61b454",
    "kind": "compensation_source_added",
    "to_hash": "f843f4b14d9edc97f2b6694ab9783c3b1afb5017a21d18bbb0a41c13bda4804f"
+  },
+  {
+   "changed_at": "2026-12-02T09:22:08.353329+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "f843f4b14d9edc97f2b6694ab9783c3b1afb5017a21d18bbb0a41c13bda4804f",
+   "kind": "content_changed",
+   "to_hash": "f8d48450d24150d0d743dada675a3fb839e488a9f2bbd6bffea11acf2341531d"
   }
  ],
  "content": {
@@ -26,15 +35,15 @@
    },
    {
     "source": "offices.name",
-    "text": "North America"
+    "text": "United States of America"
    }
   ],
   "published": "2026-05-01T11:16:59-04:00",
   "title": "Sales Development Representative",
   "workplace_type": null
  },
- "content_changed_at": "2026-10-26T23:58:52.793071+00:00",
- "content_hash": "f843f4b14d9edc97f2b6694ab9783c3b1afb5017a21d18bbb0a41c13bda4804f",
+ "content_changed_at": "2026-12-02T09:22:08.353329+00:00",
+ "content_hash": "f8d48450d24150d0d743dada675a3fb839e488a9f2bbd6bffea11acf2341531d",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -63,7 +72,7 @@
       },
       "method": "ats_field:pay_input_ranges",
       "quote": "{\"min_cents\": 5300000, \"max_cents\": 7500000, \"currency_type\": \"USD\", \"title\": \"United States Salary Range\", \"blurb\": \"<p><em>The base salary range for this role’s listed level is currently for residents of the&nbsp;United States only. This range is intended to reflect the role's base salary rate in locations throughout the US.&nbsp;Grade level and salary ranges are determined through interviews and a review of education, experience, knowledge, skills, abilities of the applicant, equity with other team members, alignment with market data,&nbsp;and geographic location.&nbsp;The base salary range does not include any bonuses, equity, or benefits. See more information on our <a class=\\\"waffle-rich-text-link\\\" href=\\\"https://about.gitlab.com/handbook/total-rewards/benefits/general-and-entity-benefits/\\\" data-sheets-formula-bar-text-link=\\\"https://bit.ly/GLBeneUS\\\" data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#1155cc;font-weight:normal;text-decoration:underline;font-family:''Arial'';font-style:normal;text-decoration-skip-ink:none;\\\">benefits</a><span data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#000000;font-weight:normal;text-decoration:none;font-family:'Arial';font-style:normal;text-decoration-skip-ink:none;\\\"> and </span><a class=\\\"waffle-rich-text-link\\\" href=\\\"https://about.gitlab.com/handbook/stock-options/\\\" data-sheets-formula-bar-text-link=\\\"https://bit.ly/GLequity\\\" data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#1155cc;font-weight:normal;text-decoration:underline;font-family:''Arial'';font-style:normal;text-decoration-skip-ink:none;\\\">equity</a>. Sales roles are also eligible for incentive pay targeted at up to 100% of the offered base salary.</em></p>\"}",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8530337002"
      },
@@ -88,7 +97,7 @@
       },
       "method": "description_section:United States Salary Range",
       "quote": "$53,000—$75,000 USD",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8530337002"
      }
@@ -105,15 +114,15 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, North America",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8530337002"
      },
      {
       "interpretation": null,
       "method": "ats_field:offices.name",
-      "quote": "North America",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "quote": "United States of America",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8530337002"
      }
@@ -126,7 +135,7 @@
       "interpretation": null,
       "method": "description_section:What you'll bring:",
       "quote": "Positive and energetic phone skills, excellent listening skills, strong writing skills\nA self-starter with a track record of successful, credible achievements\nYou share our values, and work in accordance with those values\nKnowledge of business process, roles, and organizational structure\nDetermined personality with a desire to grow and win\nPassionate about being a part of GitLab’s journey\nProficient in using Salesforce",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8530337002"
      },
@@ -134,7 +143,7 @@
       "interpretation": null,
       "method": "description_section:What you'll bring:",
       "quote": "Eagerness to grow professionally with best-in-class onboarding program, support across the business and eligibility for promotion into an outbound role after 12 months as a successful SDR\nGlobally we require excellent written and spoken English which is our company language\nRemote-Global\nThe base salary range for this role’s listed level is currently for residents of the United States only. This range is intended to reflect the role's base salary rate in locations throughout the US. Grade level and salary ranges are determined through interviews and a review of education, experience, knowledge, skills, abilities of the applicant, equity with other team members, alignment with market data, and geographic location. The base salary range does not include any bonuses, equity, or benefits. See more information on our benefits and equity. Sales roles are also eligible for incentive pay targeted at up to 100% of the offered base salary.",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8530337002"
      }
@@ -147,7 +156,7 @@
       "interpretation": null,
       "method": "inline_marker_in:What you'll bring:",
       "quote": "Previous tech industry experience or experience in sales development, marketing and/or sales is a plus",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8530337002"
      }
@@ -160,7 +169,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, North America",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8530337002"
      },
@@ -168,7 +177,7 @@
       "interpretation": "remote",
       "method": "description_text",
       "quote": "This position is 100% remote and will be based in the United States and/or Canada",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8530337002"
      }

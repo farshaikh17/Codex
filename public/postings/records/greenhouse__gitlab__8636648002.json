@@ -14,6 +14,15 @@
    "from_hash": "6069a267d0a31a6b0938bb0288ff87fd6330e0c86d2dc0a278f2c509d87cccff",
    "kind": "content_changed",
    "to_hash": "104b94e40c2a1d2d13440939afdfa50a3c7df014d0f38d62e0c38db5ddc1ab6b"
+  },
+  {
+   "changed_at": "2026-12-02T09:22:08.353329+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "104b94e40c2a1d2d13440939afdfa50a3c7df014d0f38d62e0c38db5ddc1ab6b",
+   "kind": "content_changed",
+   "to_hash": "f4ae0098c28b24262d7959668a18e65da5dfe4e0ac2dddbb55552fac90e3d1af"
   }
  ],
  "content": {
@@ -23,14 +32,18 @@
    {
     "source": "location.name",
     "text": "Remote, United Kingdom"
+   },
+   {
+    "source": "offices.name",
+    "text": "United Kingdom"
    }
   ],
   "published": "2026-08-10T05:08:25-04:00",
   "title": "Engineering Manager, Dedicated Integrations",
   "workplace_type": null
  },
- "content_changed_at": "2026-11-05T22:13:41.942088+00:00",
- "content_hash": "104b94e40c2a1d2d13440939afdfa50a3c7df014d0f38d62e0c38db5ddc1ab6b",
+ "content_changed_at": "2026-12-02T09:22:08.353329+00:00",
+ "content_hash": "f4ae0098c28b24262d7959668a18e65da5dfe4e0ac2dddbb55552fac90e3d1af",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -49,7 +62,15 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, United Kingdom",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8636648002"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:offices.name",
+      "quote": "United Kingdom",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8636648002"
      }
@@ -62,7 +83,7 @@
       "interpretation": null,
       "method": "description_section:What you'll bring:",
       "quote": "Proven track record building and owning large-scale distributed services, with the technical depth to dive into architecture and guide the team on technical strategy\nExperience with fleet management products, including Terraform, AWS and automated provisioning at scale (20+ clusters)\nExperience in driving operational excellence and you've owned services running at four-nines (99.99%) SLOs and know what it takes to keep them there\nExperience leveraging AI tooling to boost team productivity, with real lessons learned from both wins and missteps\nA history of building and managing high-performing, accountable team cultures, including managing out when necessary\nComfort driving complex projects to completion without relying on a dedicated TPM\nExperience leading distributed and remote teams effectively",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8636648002"
      }
@@ -79,7 +100,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, United Kingdom",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8636648002"
      }

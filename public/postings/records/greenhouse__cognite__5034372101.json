@@ -5,10 +5,30 @@
   "state": "listed"
  },
  "board": "cognite",
- "changes": [],
+ "changes": [
+  {
+   "changed_at": "2026-12-02T09:22:08.353329+00:00",
+   "fields": [
+    "description"
+   ],
+   "from_hash": "7896aaa26abc855fe6fd004e5ee2e0bec8e9d7a9d43620ea05638cee72f51636",
+   "kind": "content_changed",
+   "to_hash": "627b240e5f66be5f938dc2bff02d1af30abd2f2cfd30f19c77ab08f787523e72"
+  },
+  {
+   "changed_at": "2026-12-03T13:47:42.786794+00:00",
+   "fields": [
+    "description",
+    "title"
+   ],
+   "from_hash": "627b240e5f66be5f938dc2bff02d1af30abd2f2cfd30f19c77ab08f787523e72",
+   "kind": "content_changed",
+   "to_hash": "50557c7089a92f59245bbf9bc224ec4b6a5c901a084bee0f5dbfde8c6b7cc48d"
+  }
+ ],
  "content": {
   "compensation_raw": null,
-  "description": "What Cognite is Relentless to Achieve\n\nCognite operates at the forefront of industrial digitalization, building AI and data solutions that solve the world’s hardest, highest-impact problems. Our Moonshot is bold: unlock $100B in customer value by 2035, and redefine how global industry works.\n\nHow you’ll demonstrate Ownership\n\nAs an AI Solutions Engineer, you will bridge the gap between industrial challenges and AI capabilities. You will lead the rapid prototyping of GenAI-powered solutions, design user-facing interfaces, and orchestrate intelligent agent workflows in real customer contexts. You’ll work closely with customer teams, internal stakeholders, and product/engineering to craft lighthouse solutions that demonstrate what’s possible with ATLAS AI.\n\nThis role requires hands-on technical depth, creativity in solution design, and the ability to operate fluidly across domains, tools, and stakeholders.\n\nResponsibilities\n\nEnd-to-End Prototyping Build cross-stack prototypes using ATLAS AI, CDF, and open-source AI frameworks to solve real customer challenges.\n\nAgent Workflow Design Design and implement multi-agent workflows that combine LLMs, tool use, and reasoning over industrial data.\n\nCustomer-Facing Execution Collaborate directly with technical teams at customer sites to refine use cases and integrate solutions in real environments.\n\nInteractive UI Development Build lightweight but powerful UIs that showcase value to executives and operators alike.\n\nSystem Integration Orchestrate integration between GenAI components, CDF data models, and existing customer systems using scalable software practices.\n\nEvangelism & Enablement Translate technical solutions into compelling narratives that inspire stakeholders across both internal and external audiences.\n\nThe Impact you bring to Cognite\n\n[INSERT JOB DESCRIPTION HERE]\n\nRequired Qualifications\n\nMust-Have Skills\n\n3+ years of experience in software engineering, AI solution architecture, or similar roles.\n\nProven hands-on experience with GenAI systems (LLMs, embeddings, prompt chaining, etc.).\n\nExperience building LLM-driven or agent-based applications (e.g., LangChain).\n\nSolid full-stack development skills, including:\n\nFrontend: React (or similar frameworks) for building interactive UIs.\n\nBackend: Python (or similar) for data orchestration and API integration.\n\nAbility to work across the stack and own the delivery of functional, user-facing solutions.\n\nStrong communication and storytelling skills for both technical and executive audiences.\n\nProven ability to write clean, maintainable, and scalable code, following engineering best practices for testing, version control, and review.\n\nA maker mindset with bias toward rapid iteration, showing rather than telling, and learning by doing.\n\nNice to Have Skills\n\nUI/UX sensibilities for building demo interfaces and apps quickly.\n\nUnderstanding of industrial data types (e.g., time series, industrial knowledge graphs).\n\nExperience with Cognite Data Fusion.\n\nFamiliarity with vector databases and RAG pipelines.\n\nCloud-native development experience (AWS, Azure, etc.).\n\nExposure to industrial use cases or previous work in industrial analytics or engineering domains.\n\nA snapshot of our many perks and benefits as a Cogniter\n\nCompetitive compensation\n\n401(k) with employer matching\n\nCompetitive health, dental, vision & disability coverages for employees and all dependents\n\nUnlimited PTO\n\nPaid Parental Leave Program\n\nEmployee Referral Program\n\nWhy Cognite\n\nYou will work at the forefront of Industrial AI, partnering with some of the world's leading industrial organisations to solve problems that actually matter at scale — not hypothetical ones. You'll join a collaborative, fast-moving environment where curiosity and ownership are the norm, not the exception. If you want delivery work you can point to and be proud of, we'd love to hear from you.\n\nEqual Opportunity\n\nCognite is committed to creating a diverse and inclusive environment at work and is proud to be an equal opportunity employer. All qualified applicants will receive the same level of consideration for employment.",
+  "description": "What Cognite is Relentless to Achieve\n\nCognite operates at the forefront of industrial digitalization, building AI and data solutions that solve the world’s hardest, highest-impact problems. Our Moonshot is bold: unlock $100B in customer value by 2035, and redefine how global industry works.\n\nHow you’ll demonstrate Ownership\n\nAs a Forward Deployed AI Engineer, you will work directly with leading energy, refining, chemicals, manufacturing and utility companies to find where AI creates real value, then build it, deploy it and prove it. You are not handed a spec. You sit with operators, engineers and executives, scope the problem, and build agents and applications on ATLAS AI and Cognite Data Fusion (CDF). You stay with each one until people use it in production and the value is measured.\n\nYou will join a small team that sits between customers, Product and Engineering. You see what works in the field first, and what you learn shapes the product.\n\nThis role requires hands-on technical depth, sound customer judgment, and the initiative to find and own problems rather than wait for them.\n\nResponsibilities\n\nCustomer Ownership Own engagements end to end: discovery, scoping, build, deployment, adoption and value measurement.\n\nOn-Site Execution Spend significant time with customer teams on site, turning operational workflows into well-scoped AI use cases.\n\nEnd-to-End Prototyping Rapidly build cross-stack prototypes with ATLAS AI, CDF and open-source AI frameworks, and take the ones that prove out into production in real customer environments.\n\nAgent Workflow Design Design and build multi-agent workflows that combine LLMs, tool use and reasoning over time series, documents and knowledge graphs.\n\nInteractive UI Development Build lightweight but powerful interfaces in React that show value to operators and executives alike and drive daily use.\n\nRepeatable Solutions Turn one-off wins into reusable applications, QuickStarts and reference patterns that can be deployed to new customers quickly.\n\nWorkshops and Executive Engagement Run workshops, hackathons and executive demos that move customers from idea to decision.\n\nProduct Feedback Loop Bring clear, specific field learnings back to Product and Engineering.\n\nThe Impact you bring to Cognite\n\nWhat you’ll work on in your first year\n\nAgents that diagnose equipment problems, draft work orders and summarize operations for plant teams\n\nAgentic workflows that connect and contextualize industrial data in days instead of weeks\n\nCustomer hackathons where teams go from idea to a working agent in a few days\n\nRepeatable applications deployable to a new customer in under 48 hours\n\nYour first 90 days\n\nDays 1-30: Learn ATLAS AI, CDF and how we deliver. Shadow live engagements.\n\nDays 31-60: Lead part of a customer workshop or build sprint.\n\nDays 61-90: Own a use case end to end, from scoping to a working deployment.\n\nRequired Qualifications\n\nMust-Have Skills\n\n3+ years in a customer-facing technical role: forward deployed engineering, solutions engineering, technical consulting, or engineering inside an industrial company.\n\nExperience building software that real users adopted, not just demos.\n\nStrong Python and working React skills, with code you would be comfortable having reviewed.\n\nHands-on experience with LLM and agent-based systems (tool use, retrieval, evaluation).\n\nInitiative: you find the problem and start solving it before someone assigns it.\n\nStrong communication skills for both operators and executives.\n\nWillingness to travel to customer sites regularly (roughly 40-50%).\n\nBased in Houston or Phoenix, or willing to relocate.\n\nNice to Have Skills\n\nExperience in oil and gas, refining, chemicals, power, manufacturing or another asset-heavy industry.\n\nBackground in maintenance, reliability, operations or process engineering.\n\nFamiliarity with industrial data (time series, P&IDs, knowledge graphs) or Cognite Data Fusion.\n\nExperience running workshops, hackathons or customer demos.\n\nFamiliarity with vector databases and RAG pipelines.\n\nCloud-native development experience (AWS, Azure, etc.).\n\nThis role may not be for you if\n\nYou prefer a well-defined backlog and limited customer contact.\n\nYou want a fully remote role.\n\nYou see yourself as a pure software engineer and would rather not present to customers.\n\nA snapshot of our many perks and benefits as a Cogniter\n\nCompetitive compensation\n\n401(k) with employer matching\n\nCompetitive health, dental, vision & disability coverages for employees and all dependents\n\nUnlimited PTO\n\nPaid Parental Leave Program\n\nEmployee Referral Program\n\nWhy Cognite\n\nYou will work at the forefront of Industrial AI, partnering with some of the world's leading industrial organisations to solve problems that actually matter at scale — not hypothetical ones. You'll join a collaborative, fast-moving environment where curiosity and ownership are the norm, not the exception. If you want delivery work you can point to and be proud of, we'd love to hear from you.\n\nEqual Opportunity\n\nCognite is committed to creating a diverse and inclusive environment at work and is proud to be an equal opportunity employer. All qualified applicants will receive the same level of consideration for employment.",
   "locations": [
    {
     "source": "location.name",
@@ -20,11 +40,11 @@
    }
   ],
   "published": "2026-11-18T12:35:24-05:00",
-  "title": "AI Solutions Engineer",
+  "title": "Forward Deployed AI Engineer",
   "workplace_type": null
  },
- "content_changed_at": "2026-11-19T00:16:26.514970+00:00",
- "content_hash": "7896aaa26abc855fe6fd004e5ee2e0bec8e9d7a9d43620ea05638cee72f51636",
+ "content_changed_at": "2026-12-03T13:47:42.786794+00:00",
+ "content_hash": "50557c7089a92f59245bbf9bc224ec4b6a5c901a084bee0f5dbfde8c6b7cc48d",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -43,7 +63,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "USA (Phoenix)",
-      "retrieved_at": "2026-11-19T00:16:26.514970+00:00",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.eu.greenhouse.io/cognite/jobs/5034372101"
      }
@@ -55,16 +75,16 @@
      {
       "interpretation": null,
       "method": "description_section:Required Qualifications",
-      "quote": "Must-Have Skills\n3+ years of experience in software engineering, AI solution architecture, or similar roles.\nProven hands-on experience with GenAI systems (LLMs, embeddings, prompt chaining, etc.).\nExperience building LLM-driven or agent-based applications (e.g., LangChain).\nSolid full-stack development skills, including:\nFrontend: React (or similar frameworks) for building interactive UIs.\nBackend: Python (or similar) for data orchestration and API integration.\nAbility to work across the stack and own the delivery of functional, user-facing solutions.\nStrong communication and storytelling skills for both technical and executive audiences.\nProven ability to write clean, maintainable, and scalable code, following engineering best practices for testing, version control, and review.\nA maker mindset with bias toward rapid iteration, showing rather than telling, and learning by doing.",
-      "retrieved_at": "2026-11-19T00:16:26.514970+00:00",
+      "quote": "Must-Have Skills\n3+ years in a customer-facing technical role: forward deployed engineering, solutions engineering, technical consulting, or engineering inside an industrial company.\nExperience building software that real users adopted, not just demos.\nStrong Python and working React skills, with code you would be comfortable having reviewed.\nHands-on experience with LLM and agent-based systems (tool use, retrieval, evaluation).\nInitiative: you find the problem and start solving it before someone assigns it.\nStrong communication skills for both operators and executives.\nWillingness to travel to customer sites regularly (roughly 40-50%).\nBased in Houston or Phoenix, or willing to relocate.",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.eu.greenhouse.io/cognite/jobs/5034372101"
      },
      {
       "interpretation": null,
       "method": "description_section:Required Qualifications",
-      "quote": "UI/UX sensibilities for building demo interfaces and apps quickly.\nUnderstanding of industrial data types (e.g., time series, industrial knowledge graphs).\nExperience with Cognite Data Fusion.\nFamiliarity with vector databases and RAG pipelines.\nCloud-native development experience (AWS, Azure, etc.).\nExposure to industrial use cases or previous work in industrial analytics or engineering domains.\nA snapshot of our many perks and benefits as a Cogniter\nCompetitive compensation\n401(k) with employer matching\nCompetitive health, dental, vision & disability coverages for employees and all dependents\nUnlimited PTO\nPaid Parental Leave Program\nEmployee Referral Program\nWhy Cognite\nYou will work at the forefront of Industrial AI, partnering with some of the world's leading industrial organisations to solve problems that actually matter at scale — not hypothetical ones. You'll join a collaborative, fast-moving environment where curiosity and ownership are the norm, not the exception. If you want delivery work you can point to and be proud of, we'd love to hear from you.",
-      "retrieved_at": "2026-11-19T00:16:26.514970+00:00",
+      "quote": "Experience in oil and gas, refining, chemicals, power, manufacturing or another asset-heavy industry.\nBackground in maintenance, reliability, operations or process engineering.\nFamiliarity with industrial data (time series, P&IDs, knowledge graphs) or Cognite Data Fusion.\nExperience running workshops, hackathons or customer demos.\nFamiliarity with vector databases and RAG pipelines.\nCloud-native development experience (AWS, Azure, etc.).\nThis role may not be for you if\nYou prefer a well-defined backlog and limited customer contact.\nYou want a fully remote role.\nYou see yourself as a pure software engineer and would rather not present to customers.\nA snapshot of our many perks and benefits as a Cogniter\nCompetitive compensation\n401(k) with employer matching\nCompetitive health, dental, vision & disability coverages for employees and all dependents\nUnlimited PTO\nPaid Parental Leave Program\nEmployee Referral Program\nWhy Cognite\nYou will work at the forefront of Industrial AI, partnering with some of the world's leading industrial organisations to solve problems that actually matter at scale — not hypothetical ones. You'll join a collaborative, fast-moving environment where curiosity and ownership are the norm, not the exception. If you want delivery work you can point to and be proud of, we'd love to hear from you.",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.eu.greenhouse.io/cognite/jobs/5034372101"
      }
@@ -77,7 +97,7 @@
       "interpretation": null,
       "method": "inline_marker_in:Required Qualifications",
       "quote": "Nice to Have Skills",
-      "retrieved_at": "2026-11-19T00:16:26.514970+00:00",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.eu.greenhouse.io/cognite/jobs/5034372101"
      }
@@ -85,8 +105,17 @@
     "state": "stated"
    },
    "workplace": {
-    "items": [],
-    "state": "not_stated"
+    "items": [
+     {
+      "interpretation": "remote",
+      "method": "description_text",
+      "quote": "You want a fully remote role.",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.eu.greenhouse.io/cognite/jobs/5034372101"
+     }
+    ],
+    "state": "stated"
    }
   },
   "state": "ok",

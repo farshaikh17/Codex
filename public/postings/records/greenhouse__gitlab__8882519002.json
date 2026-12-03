@@ -14,6 +14,15 @@
    "from_hash": "2ac356fafe11c49b5d5a9712ff882583ff504681b2927d8fbf767777238bdf79",
    "kind": "compensation_source_added",
    "to_hash": "fd96a8905799822e2fe79ce0d060f95760338bb8c3f1dc1c37526fbd35d365e7"
+  },
+  {
+   "changed_at": "2026-12-01T10:08:47.784520+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "fd96a8905799822e2fe79ce0d060f95760338bb8c3f1dc1c37526fbd35d365e7",
+   "kind": "content_changed",
+   "to_hash": "35b6130422b159f65b43dd07d5be0c7fc6d34f380ab3e4b1a6c982563a21cce1"
   }
  ],
  "content": {
@@ -22,19 +31,19 @@
   "locations": [
    {
     "source": "location.name",
-    "text": "Remote, Canada"
+    "text": "Remote, United States"
    },
    {
-    "source": "location.name",
-    "text": "Remote, United States"
+    "source": "offices.name",
+    "text": "United States of America"
    }
   ],
   "published": "2026-10-16T17:28:12-04:00",
   "title": "Senior People Business Partner, Engineering",
   "workplace_type": null
  },
- "content_changed_at": "2026-10-26T23:58:52.793071+00:00",
- "content_hash": "fd96a8905799822e2fe79ce0d060f95760338bb8c3f1dc1c37526fbd35d365e7",
+ "content_changed_at": "2026-12-01T10:08:47.784520+00:00",
+ "content_hash": "35b6130422b159f65b43dd07d5be0c7fc6d34f380ab3e4b1a6c982563a21cce1",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -63,7 +72,7 @@
       },
       "method": "ats_field:pay_input_ranges",
       "quote": "{\"min_cents\": 11520000, \"max_cents\": 19440000, \"currency_type\": \"USD\", \"title\": \"United States Salary Range\", \"blurb\": \"<p><em>The base salary range for this role’s listed level is currently for residents of the&nbsp;United States only. This range is intended to reflect the role's base salary rate in locations throughout the US.&nbsp;Grade level and salary ranges are determined through interviews and a review of education, experience, knowledge, skills, abilities of the applicant, equity with other team members, alignment with market data,&nbsp;and geographic location.&nbsp;The base salary range does not include any bonuses, equity, or benefits. See more information on our <a class=\\\"waffle-rich-text-link\\\" href=\\\"https://about.gitlab.com/handbook/total-rewards/benefits/general-and-entity-benefits/\\\" data-sheets-formula-bar-text-link=\\\"https://bit.ly/GLBeneUS\\\" data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#1155cc;font-weight:normal;text-decoration:underline;font-family:''Arial'';font-style:normal;text-decoration-skip-ink:none;\\\">benefits</a><span data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#000000;font-weight:normal;text-decoration:none;font-family:'Arial';font-style:normal;text-decoration-skip-ink:none;\\\"> and </span><a class=\\\"waffle-rich-text-link\\\" href=\\\"https://about.gitlab.com/handbook/stock-options/\\\" data-sheets-formula-bar-text-link=\\\"https://bit.ly/GLequity\\\" data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#1155cc;font-weight:normal;text-decoration:underline;font-family:''Arial'';font-style:normal;text-decoration-skip-ink:none;\\\">equity</a>. Sales roles are also eligible for incentive pay targeted at up to 100% of the offered base salary.</em></p>\"}",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8882519002"
      },
@@ -88,7 +97,7 @@
       },
       "method": "description_section:United States Salary Range",
       "quote": "$115,200—$194,400 USD",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8882519002"
      }
@@ -104,16 +113,16 @@
      {
       "interpretation": null,
       "method": "ats_field:location.name",
-      "quote": "Remote, Canada",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "quote": "Remote, United States",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8882519002"
      },
      {
       "interpretation": null,
-      "method": "ats_field:location.name",
-      "quote": "Remote, United States",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "method": "ats_field:offices.name",
+      "quote": "United States of America",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8882519002"
      },
@@ -121,7 +130,7 @@
       "interpretation": null,
       "method": "description_text",
       "quote": "Experience supporting globally distributed teams, including working across multiple regions and time zones and navigating regional differences such as those in EMEA.",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8882519002"
      },
@@ -129,7 +138,7 @@
       "interpretation": null,
       "method": "description_text",
       "quote": "You can expect quarterly travel for Engineering and PBP offsites and collaborative forums. This role also requires significant working-hours overlap with US Central or East Coast time zones to support the team's global operations. Candidates based in other locations who can accommodate these hours are welcome to apply.",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8882519002"
      }
@@ -142,7 +151,7 @@
       "interpretation": null,
       "method": "description_section:What You’ll Bring",
       "quote": "A track record of partnering with senior leaders, including Senior Directors and VPs, building trusted relationships, influencing decisions, and providing clear, data-informed guidance.\nExperience supporting globally distributed teams, including working across multiple regions and time zones and navigating regional differences such as those in EMEA.\nDemonstrated ability to help organizations navigate through change or transformation, such as job architecture updates, leadership transitions, or shifts in team structure and culture, while balancing strategic work such as organizational design, leadership effectiveness, and culture initiatives with hands-on execution of core People processes.\nStrong coaching, communication and collaboration skills, including working asynchronously and partnering cross-functionally with Talent Acquisition, Total Rewards, and other People teams.\nOpenness to learning GitLab's ways of working and applying transferable experience from related domains, such as Product or IT, while developing a deeper understanding of Engineering needs.\nStrong business acumen.",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8882519002"
      }
@@ -155,7 +164,7 @@
       "interpretation": null,
       "method": "inline_marker_in:What You’ll Bring",
       "quote": "Experience as a People Business Partner or in a similar role supporting Engineering or technical organizations, ideally in a fast-paced tech environment of comparable size and complexity.",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8882519002"
      }
@@ -167,16 +176,8 @@
      {
       "interpretation": "remote",
       "method": "location_text",
-      "quote": "Remote, Canada",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
-      "schema_version": "evidence-1",
-      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8882519002"
-     },
-     {
-      "interpretation": "remote",
-      "method": "location_text",
       "quote": "Remote, United States",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8882519002"
      }

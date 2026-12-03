@@ -16,6 +16,15 @@
    "from_hash": "5adfb60ef72996480a940cad5037cd060e0dc151a7c68951480f297c90360cda",
    "kind": "content_changed",
    "to_hash": "9f8bcdbc22ee648c9a10f78802ad27d9bdfc52e2eb7b774acd8a89fb38d5995e"
+  },
+  {
+   "changed_at": "2026-12-01T10:08:47.784520+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "9f8bcdbc22ee648c9a10f78802ad27d9bdfc52e2eb7b774acd8a89fb38d5995e",
+   "kind": "content_changed",
+   "to_hash": "869094dba4114302902cb6e42fa0a4abc4c6092de6de421645fa16fe1f0c8ed1"
   }
  ],
  "content": {
@@ -32,15 +41,15 @@
    },
    {
     "source": "offices.name",
-    "text": "North America"
+    "text": "United States of America"
    }
   ],
   "published": "2026-11-16T09:52:29-05:00",
   "title": "Executive Assistant, Marketing",
   "workplace_type": null
  },
- "content_changed_at": "2026-11-18T19:32:43.174288+00:00",
- "content_hash": "9f8bcdbc22ee648c9a10f78802ad27d9bdfc52e2eb7b774acd8a89fb38d5995e",
+ "content_changed_at": "2026-12-01T10:08:47.784520+00:00",
+ "content_hash": "869094dba4114302902cb6e42fa0a4abc4c6092de6de421645fa16fe1f0c8ed1",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -69,7 +78,7 @@
       },
       "method": "ats_field:pay_input_ranges",
       "quote": "{\"min_cents\": 7840000, \"max_cents\": 13320000, \"currency_type\": \"USD\", \"title\": \"United States Salary Range\", \"blurb\": \"<p><em>The base salary range for this role’s listed level is currently for residents of the&nbsp;United States only. This range is intended to reflect the role's base salary rate in locations throughout the US.&nbsp;Grade level and salary ranges are determined through interviews and a review of education, experience, knowledge, skills, abilities of the applicant, equity with other team members, alignment with market data,&nbsp;and geographic location.&nbsp;The base salary range does not include any bonuses, equity, or benefits. See more information on our <a class=\\\"waffle-rich-text-link\\\" href=\\\"https://about.gitlab.com/handbook/total-rewards/benefits/general-and-entity-benefits/\\\" data-sheets-formula-bar-text-link=\\\"https://bit.ly/GLBeneUS\\\" data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#1155cc;font-weight:normal;text-decoration:underline;font-family:''Arial'';font-style:normal;text-decoration-skip-ink:none;\\\">benefits</a><span data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#000000;font-weight:normal;text-decoration:none;font-family:'Arial';font-style:normal;text-decoration-skip-ink:none;\\\"> and </span><a class=\\\"waffle-rich-text-link\\\" href=\\\"https://about.gitlab.com/handbook/stock-options/\\\" data-sheets-formula-bar-text-link=\\\"https://bit.ly/GLequity\\\" data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#1155cc;font-weight:normal;text-decoration:underline;font-family:''Arial'';font-style:normal;text-decoration-skip-ink:none;\\\">equity</a>. Sales roles are also eligible for incentive pay targeted at up to 100% of the offered base salary.</em></p>\"}",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8937764002"
      },
@@ -94,7 +103,7 @@
       },
       "method": "description_section:United States Salary Range",
       "quote": "$78,400—$133,200 USD",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8937764002"
      }
@@ -111,7 +120,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, Canada",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8937764002"
      },
@@ -119,15 +128,15 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, United States",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8937764002"
      },
      {
       "interpretation": null,
       "method": "ats_field:offices.name",
-      "quote": "North America",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "quote": "United States of America",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8937764002"
      },
@@ -135,7 +144,7 @@
       "interpretation": null,
       "method": "description_text",
       "quote": "Own high-volume calendars across time zones for both leaders, connecting meeting priorities to quarterly goals and business rhythms. Protect focus time, recommend how to prioritize or delegate requests, and provide inbox triage when requested.",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8937764002"
      },
@@ -143,7 +152,7 @@
       "interpretation": null,
       "method": "description_text",
       "quote": "Experience managing complex calendars across time zones, using judgment to balance competing requests and checking scheduling details and attendees.",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8937764002"
      },
@@ -151,7 +160,7 @@
       "interpretation": null,
       "method": "description_text",
       "quote": "Flexibility to support meetings across time zones outside standard hours on occasion, with up to quarterly travel for team meetings and all-hands (about four trips a year, three to four days each).",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8937764002"
      },
@@ -159,7 +168,7 @@
       "interpretation": null,
       "method": "description_text",
       "quote": "Located in the US or Canada, with strong overlap with Pacific time.",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8937764002"
      }
@@ -172,7 +181,7 @@
       "interpretation": null,
       "method": "description_section:What you’ll bring",
       "quote": "A bias for action and ownership: you move from ask to done quickly, act independently within agreed priorities, and communicate progress proactively, with an organized, reliable approach to balancing priorities.\nComfort figuring things out on your own in a fast-changing environment with limited resources.\nExperience managing complex calendars across time zones, using judgment to balance competing requests and checking scheduling details and attendees.\nProject management skills, including building work-back plans, following up with owners, and keeping multiple workstreams moving with minimal oversight.\nExperience coordinating international travel and team events from start to finish, anticipating dependencies, responding to disruptions, and confirming arrangements through completion.\nProficiency with Google Workspace, Slack, Zoom, Okta, Navan, Claude, and GitLab, alongside experience with expense reporting, recruiting coordination, and onboarding logistics.\nClear, approachable communication across functions and levels, and a track record of building trust with executives, peers, and other executive support partners.\nSound judgment and discretion with confidential information.\nExperience in a remote, asynchronous environment where documentation and written communication are central.\nFlexibility to support meetings across time zones outside standard hours on occasion, with up to quarterly travel for team meetings and all-hands (about four trips a year, three to four days each).\nLocated in the US or Canada, with strong overlap with Pacific time.",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8937764002"
      }
@@ -185,7 +194,7 @@
       "interpretation": null,
       "method": "inline_marker_in:What you’ll bring",
       "quote": "Experience supporting two or more VP-level leaders simultaneously at a fast-growing company, ideally SaaS or AI-forward, adapting to distinct working styles and business priorities.",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8937764002"
      }
@@ -198,7 +207,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, Canada",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8937764002"
      },
@@ -206,7 +215,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, United States",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8937764002"
      }

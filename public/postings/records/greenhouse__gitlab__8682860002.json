@@ -14,6 +14,15 @@
    "from_hash": "7afad8a11b34b93f6bb1466880bdef186ec7464cbb904b3394363a48a922e687",
    "kind": "content_changed",
    "to_hash": "aa8f6b9c5804ba5716d348702efc7432e848a460c8db3dbcdd396d50fa1acb2f"
+  },
+  {
+   "changed_at": "2026-11-30T19:40:28.993557+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "aa8f6b9c5804ba5716d348702efc7432e848a460c8db3dbcdd396d50fa1acb2f",
+   "kind": "content_changed",
+   "to_hash": "3352be46ce6bd566800f2eaeb7b4111008f8e4c95d1996ceb71b0729620286ce"
   }
  ],
  "content": {
@@ -23,14 +32,18 @@
    {
     "source": "location.name",
     "text": "Remote, United Kingdom"
+   },
+   {
+    "source": "offices.name",
+    "text": "United Kingdom"
    }
   ],
   "published": "2026-08-12T04:18:04-04:00",
   "title": "Backend Engineer (Ruby), Plan: Spec-Driven Development",
   "workplace_type": null
  },
- "content_changed_at": "2026-11-06T08:28:12.366993+00:00",
- "content_hash": "aa8f6b9c5804ba5716d348702efc7432e848a460c8db3dbcdd396d50fa1acb2f",
+ "content_changed_at": "2026-11-30T19:40:28.993557+00:00",
+ "content_hash": "3352be46ce6bd566800f2eaeb7b4111008f8e4c95d1996ceb71b0729620286ce",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -49,7 +62,15 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, United Kingdom",
-      "retrieved_at": "2026-11-06T08:28:12.366993+00:00",
+      "retrieved_at": "2026-11-30T19:40:28.993557+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8682860002"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:offices.name",
+      "quote": "United Kingdom",
+      "retrieved_at": "2026-11-30T19:40:28.993557+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8682860002"
      }
@@ -62,7 +83,7 @@
       "interpretation": null,
       "method": "description_section:What you’ll bring",
       "quote": "Strong Ruby on Rails experience in a large production codebase and production experience with Python.\nExperience driving substantial projects with several engineers over multiple months, with clear user or business outcomes.\nA product mindset and experience owning features end to end, including shaping scope, making trade-offs, engaging with users, and learning from adoption after launch.\nA full stack background with a current focus on backend engineering, plus the ability to read modern frontend code and design effective APIs.\nStrong application programming interface design and structured query language fundamentals.\nExperience exploring artificial intelligence-assisted development.",
-      "retrieved_at": "2026-11-06T08:28:12.366993+00:00",
+      "retrieved_at": "2026-11-30T19:40:28.993557+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8682860002"
      },
@@ -70,7 +91,7 @@
       "interpretation": null,
       "method": "description_section:What you’ll bring",
       "quote": "We welcome candidates with different backgrounds and transferable experience. If you're excited about the role but don't meet every qualification, we encourage you to apply.",
-      "retrieved_at": "2026-11-06T08:28:12.366993+00:00",
+      "retrieved_at": "2026-11-30T19:40:28.993557+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8682860002"
      }
@@ -83,7 +104,7 @@
       "interpretation": null,
       "method": "inline_marker_in:What you’ll bring",
       "quote": "The ability to work independently, collaborate across functions and regions, and support others through technical leadership and mentoring. Experience with GraphQL, PostgreSQL performance at scale, or building and evaluating large language model or agent systems is helpful but not required.",
-      "retrieved_at": "2026-11-06T08:28:12.366993+00:00",
+      "retrieved_at": "2026-11-30T19:40:28.993557+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8682860002"
      }
@@ -96,7 +117,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, United Kingdom",
-      "retrieved_at": "2026-11-06T08:28:12.366993+00:00",
+      "retrieved_at": "2026-11-30T19:40:28.993557+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8682860002"
      }

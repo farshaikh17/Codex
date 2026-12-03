@@ -5,7 +5,17 @@
   "state": "listed"
  },
  "board": "avathon",
- "changes": [],
+ "changes": [
+  {
+   "changed_at": "2026-11-26T17:15:50.300989+00:00",
+   "fields": [
+    "title"
+   ],
+   "from_hash": "dc137e1274ae081dff04be5204d3335a84e58613bd3a7405a6cb4d55b563bfef",
+   "kind": "content_changed",
+   "to_hash": "2f130cff24a6b017f525001612872f39d1cd4270b6ecb0b4f0bc363850d31969"
+  }
+ ],
  "content": {
   "compensation_raw": null,
   "description": "Who We Are & Why Join Us\n\nAvathon is the leading Industrial AI autonomy platform, helping customers across heavy industries -- energy, mining, manufacturing, aerospace, defense, and logistics -- accelerate the journey toward autonomous operations. Our platform is built on a Computational Knowledge Graph foundation that contextualizes and connects operational data across siloed systems, bringing together time series, structured, unstructured, and machine vision data to power AI-driven applications in asset performance management, supply chain intelligence, visual AI, and global trade management. With capabilities spanning digital twins, normal behavior modeling, natural language processing, and computer vision, Avathon delivers real-time predictive intelligence and agentic decision-making at industrial scale.\n\nCutting-Edge AI Innovation -- Join a team at the forefront of AI, developing groundbreaking solutions that shape the future. High-Growth Environment -- Thrive in a fast-scaling startup where agility, collaboration, and rapid professional growth are the norm. Meaningful Impact -- Work on AI-driven projects that drive real change across industries and improve lives.\n\nLearn more at: avathon.com\n\nThe primary objective for this role is to qualify leads based on established parameters, resulting in new sales opportunities. The SDR performs outbound prospecting efforts as well as serves as the main point of contact to build relationships with inbound inquiries. This role is an integral member of the marketing and sales organizations, playing a critical role as the voice of the company, providing feedback on campaign effectiveness and messaging and helping ensure the organization achieve its revenue targets.\n\nYou Will Be:\n\nCultivating relationships with prospective clients through phone calls, emails, online chat, and social media (e.g. LinkedIn)\n\nEngaging in a discovery conversations with prospects to understand business needs and determine if Avathon solutions are a match\n\nBuilding rapport with contacts by offering resources (webinar invitations, white papers, relevant blogs, articles, etc) and understanding where the prospect is in the buying process\n\nQualifying prospects based on established criteria, schedule appointments and create opportunities for the Sales team\n\nFollowing up on Marketing Qualified Accounts to identify appropriate contacts for follow-up from various marketing tools (Intent Data, Website Data, ZoomInfo, etc)\n\nTracking, maintaining and accurately updating customer contact records in Salesforce\n\nStaying up-to-date with new products/solutions and industry insights via our Knowledge Base platform and continued learning training sessions\n\nYou may be a fit for our team if you have:\n\nCollege degree\n\nStrong verbal and written communication skills. Proficiency in English.\n\nA strong self starter attitude with the ability to work independently as well as collaboratively\n\nInterest and aptitude to understand technology and its practical application and value\n\nConfidence in communicating with professionals at all levels of an organization\n\nPay Range: $80k-$100k OTE annually. Pay for this position is based on a number of factors including geographic location and may vary depending on job-related knowledge, skills, and experience.\n\nLocation: This role is not remote. Candidates must be based in the Bay Area, CA and are expected to report to our Pleasanton office 5 days a week.\n\nAvathon is an Equal Opportunity Employer. All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, age, pregnancy, genetic information, disability, status as a protected veteran, or any other protected category under applicable federal, state, and local laws.\n\nAvathon is committed to providing reasonable accommodations throughout the recruiting process. If you need a reasonable accommodation, please contact us to discuss how we can assist you.",
@@ -24,11 +34,11 @@
    }
   ],
   "published": "2026-08-25T12:23:03-04:00",
-  "title": "Sales Development Representative",
+  "title": "Sales Development Representative (SDR)",
   "workplace_type": null
  },
- "content_changed_at": "2026-10-31T00:48:39.757986+00:00",
- "content_hash": "dc137e1274ae081dff04be5204d3335a84e58613bd3a7405a6cb4d55b563bfef",
+ "content_changed_at": "2026-11-26T17:15:50.300989+00:00",
+ "content_hash": "2f130cff24a6b017f525001612872f39d1cd4270b6ecb0b4f0bc363850d31969",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -56,7 +66,7 @@
       },
       "method": "description_text",
       "quote": "Pay Range: $80k-$100k OTE annually. Pay for this position is based on a number of factors including geographic location and may vary depending on job-related knowledge, skills, and experience.",
-      "retrieved_at": "2026-10-31T00:48:39.757986+00:00",
+      "retrieved_at": "2026-11-26T17:15:50.300989+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://avathon.com/company/careers-job-listing/?gh_jid=4726728005"
      }
@@ -73,7 +83,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Pleasanton, California, United States",
-      "retrieved_at": "2026-10-31T00:48:39.757986+00:00",
+      "retrieved_at": "2026-11-26T17:15:50.300989+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://avathon.com/company/careers-job-listing/?gh_jid=4726728005"
      },
@@ -81,7 +91,7 @@
       "interpretation": null,
       "method": "ats_field:offices.name",
       "quote": "Pleasanton, CA (HQ)",
-      "retrieved_at": "2026-10-31T00:48:39.757986+00:00",
+      "retrieved_at": "2026-11-26T17:15:50.300989+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://avathon.com/company/careers-job-listing/?gh_jid=4726728005"
      },
@@ -89,7 +99,7 @@
       "interpretation": null,
       "method": "description_text",
       "quote": "Location: This role is not remote. Candidates must be based in the Bay Area, CA and are expected to report to our Pleasanton office 5 days a week.",
-      "retrieved_at": "2026-10-31T00:48:39.757986+00:00",
+      "retrieved_at": "2026-11-26T17:15:50.300989+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://avathon.com/company/careers-job-listing/?gh_jid=4726728005"
      }

@@ -23,6 +23,15 @@
    "from_hash": "027664f61674f0f96a8b5fc7dd3d51f2be217476ef9a9ff0d9cf4f1475d105a7",
    "kind": "content_changed",
    "to_hash": "cd41997435f06a453ac69c827009c3b341e12afb086ce5f6827ebefcce5f43a0"
+  },
+  {
+   "changed_at": "2026-12-03T13:47:42.786794+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "cd41997435f06a453ac69c827009c3b341e12afb086ce5f6827ebefcce5f43a0",
+   "kind": "content_changed",
+   "to_hash": "598301b1e2dc0237f8407b3895255f867b90a12d5d97e921e2e3f61a2e62bc46"
   }
  ],
  "content": {
@@ -36,14 +45,18 @@
    {
     "source": "location.name",
     "text": "Remote, United Kingdom"
+   },
+   {
+    "source": "offices.name",
+    "text": "United Kingdom"
    }
   ],
   "published": "2026-10-28T12:07:42-04:00",
   "title": "Engineering Manager, Architecture Engineering: Async",
   "workplace_type": null
  },
- "content_changed_at": "2026-11-20T18:27:48.802263+00:00",
- "content_hash": "cd41997435f06a453ac69c827009c3b341e12afb086ce5f6827ebefcce5f43a0",
+ "content_changed_at": "2026-12-03T13:47:42.786794+00:00",
+ "content_hash": "598301b1e2dc0237f8407b3895255f867b90a12d5d97e921e2e3f61a2e62bc46",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -71,7 +84,7 @@
       },
       "method": "description_text",
       "quote": "Poland base salary range: 296,000 - 444,000 PLN",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8921380002"
      }
@@ -88,7 +101,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, Poland",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8921380002"
      },
@@ -96,7 +109,15 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, United Kingdom",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8921380002"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:offices.name",
+      "quote": "United Kingdom",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8921380002"
      },
@@ -104,7 +125,7 @@
       "interpretation": null,
       "method": "description_text",
       "quote": "Experience leading a fully remote team across time zones in the Americas, Europe, the Middle East, Africa, and Asia-Pacific.",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8921380002"
      }
@@ -117,7 +138,7 @@
       "interpretation": null,
       "method": "description_section:What you'll bring",
       "quote": "Technical depth in background job processing and caching technologies such as Redis and Sidekiq, sufficient to guide decisions about upgrades, capacity, and failure modes.\nExperience managing reliability against service-level objectives, including defining service-level indicators, setting up burn-rate alerting, and planning capacity.\nExperience running a 24/7 on-call rotation and coordinating high-severity incidents.\nA track record of balancing operational work and incident follow-ups with roadmap projects, and pushing back on scope when deadlines can't be met.\nExperience leading a fully remote team across time zones in the Americas, Europe, the Middle East, Africa, and Asia-Pacific.",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8921380002"
      }
@@ -130,7 +151,7 @@
       "interpretation": null,
       "method": "inline_marker_in:What you'll bring",
       "quote": "Experience managing an engineering team delivering high-performance services at scale, ideally site reliability engineers or infrastructure engineers running production software as a service systems.",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8921380002"
      }
@@ -143,7 +164,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, Poland",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8921380002"
      },
@@ -151,7 +172,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, United Kingdom",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8921380002"
      },
@@ -159,7 +180,7 @@
       "interpretation": "remote",
       "method": "description_text",
       "quote": "Experience leading a fully remote team across time zones in the Americas, Europe, the Middle East, Africa, and Asia-Pacific.",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8921380002"
      }

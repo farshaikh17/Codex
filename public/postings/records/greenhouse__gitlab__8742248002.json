@@ -14,6 +14,15 @@
    "from_hash": "bae9466082f21828616d507772dad2077fe88bf66fe47dbfbdfa7cc6fe30a060",
    "kind": "compensation_source_added",
    "to_hash": "53881cece46b9a22748ad4135a716b7ad88c44f858099c15db94c852ca336ffe"
+  },
+  {
+   "changed_at": "2026-12-02T09:22:08.353329+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "53881cece46b9a22748ad4135a716b7ad88c44f858099c15db94c852ca336ffe",
+   "kind": "content_changed",
+   "to_hash": "039520485203af9a1af15387b178924887f83cbcb25b67b3ce6e696559e563f6"
   }
  ],
  "content": {
@@ -23,14 +32,18 @@
    {
     "source": "location.name",
     "text": "Remote, United States"
+   },
+   {
+    "source": "offices.name",
+    "text": "United States of America"
    }
   ],
   "published": "2026-08-26T14:40:24-04:00",
   "title": "Senior Strategic Account Executive - California",
   "workplace_type": null
  },
- "content_changed_at": "2026-10-26T23:58:52.793071+00:00",
- "content_hash": "53881cece46b9a22748ad4135a716b7ad88c44f858099c15db94c852ca336ffe",
+ "content_changed_at": "2026-12-02T09:22:08.353329+00:00",
+ "content_hash": "039520485203af9a1af15387b178924887f83cbcb25b67b3ce6e696559e563f6",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -59,7 +72,7 @@
       },
       "method": "ats_field:pay_input_ranges",
       "quote": "{\"min_cents\": 11480000, \"max_cents\": 17220000, \"currency_type\": \"USD\", \"title\": \"United States Salary Range\", \"blurb\": \"<p><em>The base salary range for this role’s listed level is currently for residents of the&nbsp;United States only. This range is intended to reflect the role's base salary rate in locations throughout the US.&nbsp;Grade level and salary ranges are determined through interviews and a review of education, experience, knowledge, skills, abilities of the applicant, equity with other team members, alignment with market data,&nbsp;and geographic location.&nbsp;The base salary range does not include any bonuses, equity, or benefits. See more information on our <a class=\\\"waffle-rich-text-link\\\" href=\\\"https://about.gitlab.com/handbook/total-rewards/benefits/general-and-entity-benefits/\\\" data-sheets-formula-bar-text-link=\\\"https://bit.ly/GLBeneUS\\\" data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#1155cc;font-weight:normal;text-decoration:underline;font-family:''Arial'';font-style:normal;text-decoration-skip-ink:none;\\\">benefits</a><span data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#000000;font-weight:normal;text-decoration:none;font-family:'Arial';font-style:normal;text-decoration-skip-ink:none;\\\"> and </span><a class=\\\"waffle-rich-text-link\\\" href=\\\"https://about.gitlab.com/handbook/stock-options/\\\" data-sheets-formula-bar-text-link=\\\"https://bit.ly/GLequity\\\" data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#1155cc;font-weight:normal;text-decoration:underline;font-family:''Arial'';font-style:normal;text-decoration-skip-ink:none;\\\">equity</a>. Sales roles are also eligible for incentive pay targeted at up to 100% of the offered base salary.</em></p>\"}",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8742248002"
      },
@@ -84,7 +97,7 @@
       },
       "method": "description_section:United States Salary Range",
       "quote": "$114,800—$172,200 USD",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8742248002"
      }
@@ -101,7 +114,15 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, United States",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8742248002"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:offices.name",
+      "quote": "United States of America",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8742248002"
      }
@@ -114,7 +135,7 @@
       "interpretation": null,
       "method": "description_section:What you'll bring",
       "quote": "Background selling into large, enterprise accounts in California, United States, with the ability to build trusted C-level and senior stakeholder relationships across business and technical teams.\nKnowledge of California enterprise market, including key industries, buying centers, and decision-making dynamics, with the ability to build and nurture a relevant professional network.\nAbility to drive new business acquisition and expansion within enterprise accounts through consultative, multi-stakeholder sales motions that lead to sustainable, long-term customer partnerships.\nExperience collaborating with channel and strategic partners to generate pipeline, co-sell, and support successful customer adoption.\nEffective communication and interpersonal skills, with the ability to lead account strategy, influence internal and external stakeholders, and remain calm under pressure.\nAbility to work in line with GitLab's values, use GitLab and Salesforce in your daily work, and travel as needed while following company travel policies.",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8742248002"
      }
@@ -127,7 +148,7 @@
       "interpretation": null,
       "method": "inline_marker_in:What you'll bring",
       "quote": "Experience driving complex B2B software sales cycles with enterprise customers, ideally in DevSecOps, software development tools, or adjacent SaaS solutions.",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8742248002"
      }
@@ -140,7 +161,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, United States",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8742248002"
      }

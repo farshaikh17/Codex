@@ -23,6 +23,15 @@
    "from_hash": "d2b135a072b96c7a6e2939468b13195ff13930b675c05218a4cc66e791d48813",
    "kind": "content_changed",
    "to_hash": "e4ec26ad5dc6e96a03db795170e8ba5ba68ca9e440c15932fe696f15e0fab34b"
+  },
+  {
+   "changed_at": "2026-12-02T09:22:08.353329+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "e4ec26ad5dc6e96a03db795170e8ba5ba68ca9e440c15932fe696f15e0fab34b",
+   "kind": "content_changed",
+   "to_hash": "243a6f5c4c3ee8267537a819f9b486bc3d7117883a2bde38f838f1133216cea9"
   }
  ],
  "content": {
@@ -39,10 +48,6 @@
    },
    {
     "source": "offices.name",
-    "text": "Israel"
-   },
-   {
-    "source": "offices.name",
     "text": "United Kingdom"
    }
   ],
@@ -50,8 +55,8 @@
   "title": "Intermediate Software Engineer, Security Factory: Vulnerability Management",
   "workplace_type": null
  },
- "content_changed_at": "2026-11-05T22:13:41.942088+00:00",
- "content_hash": "e4ec26ad5dc6e96a03db795170e8ba5ba68ca9e440c15932fe696f15e0fab34b",
+ "content_changed_at": "2026-12-02T09:22:08.353329+00:00",
+ "content_hash": "243a6f5c4c3ee8267537a819f9b486bc3d7117883a2bde38f838f1133216cea9",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -70,7 +75,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, Israel",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8688078002"
      },
@@ -78,15 +83,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, United Kingdom",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
-      "schema_version": "evidence-1",
-      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8688078002"
-     },
-     {
-      "interpretation": null,
-      "method": "ats_field:offices.name",
-      "quote": "Israel",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8688078002"
      },
@@ -94,7 +91,7 @@
       "interpretation": null,
       "method": "ats_field:offices.name",
       "quote": "United Kingdom",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8688078002"
      }
@@ -107,7 +104,7 @@
       "interpretation": null,
       "method": "description_section:What you’ll bring",
       "quote": "Experience building and maintaining backend applications with Ruby on Rails.\nExperience delivering and maintaining software systems as part of a larger engineering team.\nThe ability to investigate technical problems, ask for context when needed, and work toward a practical resolution.\nExperience working with relational databases such as PostgreSQL.\nClear communication and collaboration skills in a distributed team.\nAn interest in learning from others, sharing knowledge, and growing your technical skills.\nFrontend development experience, including JavaScript or Vue.js, is helpful.\nExperience with Elasticsearch, graph databases, vulnerability management, application security, or related transferable skills is helpful.",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8688078002"
      }
@@ -124,7 +121,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, Israel",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8688078002"
      },
@@ -132,7 +129,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, United Kingdom",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8688078002"
      }

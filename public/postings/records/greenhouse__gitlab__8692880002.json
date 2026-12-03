@@ -1,8 +1,8 @@
 {
  "availability": {
-  "at": "2026-11-19T16:00:23.452573+00:00",
-  "reason": "absent from successful retrieval",
-  "state": "missing"
+  "at": "2026-11-26T03:45:03.745020+00:00",
+  "reason": "listed again after missing",
+  "state": "listed"
  },
  "board": "gitlab",
  "changes": [],

@@ -50,6 +50,24 @@
    "from_hash": "af88198ab593a8b731fe94b494b0d696dffb9af29ba1bfca1c69bce64dd5ccdc",
    "kind": "content_changed",
    "to_hash": "b953597f27113dd1c594375089eddc3a76862437f2e65b9060714cc320233ecb"
+  },
+  {
+   "changed_at": "2026-11-30T19:40:28.993557+00:00",
+   "fields": [
+    "compensation_raw"
+   ],
+   "from_hash": "b953597f27113dd1c594375089eddc3a76862437f2e65b9060714cc320233ecb",
+   "kind": "content_changed",
+   "to_hash": "df141933f62d23bd639b1d9a1bc66e6d25d9f76d5006e242df67afb3b5af87e2"
+  },
+  {
+   "changed_at": "2026-12-01T10:08:47.784520+00:00",
+   "fields": [
+    "compensation_raw"
+   ],
+   "from_hash": "df141933f62d23bd639b1d9a1bc66e6d25d9f76d5006e242df67afb3b5af87e2",
+   "kind": "content_changed",
+   "to_hash": "b953597f27113dd1c594375089eddc3a76862437f2e65b9060714cc320233ecb"
   }
  ],
  "content": {
@@ -69,7 +87,7 @@
   "title": "Account Executive, Mid Market",
   "workplace_type": "Remote"
  },
- "content_changed_at": "2026-11-20T18:27:48.802263+00:00",
+ "content_changed_at": "2026-12-01T10:08:47.784520+00:00",
  "content_hash": "b953597f27113dd1c594375089eddc3a76862437f2e65b9060714cc320233ecb",
  "content_hash_version": 1,
  "extraction": {

@@ -14,6 +14,15 @@
    "from_hash": "ca016547394d0552abbf84e0b9c6cbdad4750604135839d21017e461d022c96e",
    "kind": "content_changed",
    "to_hash": "6ad2828348e98d88b13e4a067371c65263f844e2e0f66d946b1b29ef9e4f72f4"
+  },
+  {
+   "changed_at": "2026-12-02T09:22:08.353329+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "6ad2828348e98d88b13e4a067371c65263f844e2e0f66d946b1b29ef9e4f72f4",
+   "kind": "content_changed",
+   "to_hash": "084f463f59ff8b8977814ac6eff2ae35f61ad95b611319635a98dbde407440dc"
   }
  ],
  "content": {
@@ -30,10 +39,6 @@
    },
    {
     "source": "offices.name",
-    "text": "Canada"
-   },
-   {
-    "source": "offices.name",
     "text": "United States of America"
    }
   ],
@@ -41,8 +46,8 @@
   "title": "Director of Engineering, Database Excellence",
   "workplace_type": null
  },
- "content_changed_at": "2026-11-05T22:13:41.942088+00:00",
- "content_hash": "6ad2828348e98d88b13e4a067371c65263f844e2e0f66d946b1b29ef9e4f72f4",
+ "content_changed_at": "2026-12-02T09:22:08.353329+00:00",
+ "content_hash": "084f463f59ff8b8977814ac6eff2ae35f61ad95b611319635a98dbde407440dc",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -71,7 +76,7 @@
       },
       "method": "ats_field:pay_input_ranges",
       "quote": "{\"min_cents\": 23040000, \"max_cents\": 34560000, \"currency_type\": \"USD\", \"title\": \"United States Salary Range\", \"blurb\": \"<p><em>The base salary range for this role’s listed level is currently for residents of the&nbsp;United States only. This range is intended to reflect the role's base salary rate in locations throughout the US.&nbsp;Grade level and salary ranges are determined through interviews and a review of education, experience, knowledge, skills, abilities of the applicant, equity with other team members, alignment with market data,&nbsp;and geographic location.&nbsp;The base salary range does not include any bonuses, equity, or benefits. See more information on our <a class=\\\"waffle-rich-text-link\\\" href=\\\"https://about.gitlab.com/handbook/total-rewards/benefits/general-and-entity-benefits/\\\" data-sheets-formula-bar-text-link=\\\"https://bit.ly/GLBeneUS\\\" data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#1155cc;font-weight:normal;text-decoration:underline;font-family:''Arial'';font-style:normal;text-decoration-skip-ink:none;\\\">benefits</a><span data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#000000;font-weight:normal;text-decoration:none;font-family:'Arial';font-style:normal;text-decoration-skip-ink:none;\\\"> and </span><a class=\\\"waffle-rich-text-link\\\" href=\\\"https://about.gitlab.com/handbook/stock-options/\\\" data-sheets-formula-bar-text-link=\\\"https://bit.ly/GLequity\\\" data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#1155cc;font-weight:normal;text-decoration:underline;font-family:''Arial'';font-style:normal;text-decoration-skip-ink:none;\\\">equity</a>. Sales roles are also eligible for incentive pay targeted at up to 100% of the offered base salary.</em></p>\"}",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8853843002"
      },
@@ -96,7 +101,7 @@
       },
       "method": "description_section:United States Salary Range",
       "quote": "$230,400—$345,600 USD",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8853843002"
      }
@@ -113,7 +118,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, Canada",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8853843002"
      },
@@ -121,15 +126,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, United States",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
-      "schema_version": "evidence-1",
-      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8853843002"
-     },
-     {
-      "interpretation": null,
-      "method": "ats_field:offices.name",
-      "quote": "Canada",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8853843002"
      },
@@ -137,7 +134,7 @@
       "interpretation": null,
       "method": "ats_field:offices.name",
       "quote": "United States of America",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8853843002"
      }
@@ -150,7 +147,7 @@
       "interpretation": null,
       "method": "description_section:What you’ll bring",
       "quote": "Experience leading managers of managers, including coaching newer managers.\nExperience working hands-on with PostgreSQL at scale, including capacity planning, upgrades, replication, performance, and large production clusters.\nExperience using data to make strategic technical decisions and connect database platform investments and tradeoffs with product outcomes.\nExperience supporting software that customers run themselves, or working through the self-managed upgrade challenge.\nExperience leading backend engineering teams that own production infrastructure, applying site reliability engineering practices including service level objectives, on-call operations, incident management, cost management, and automation.\nExperience communicating clearly in writing in an asynchronous, handbook-first company.\nExperience leading globally distributed remote teams.",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8853843002"
      }
@@ -163,7 +160,7 @@
       "interpretation": null,
       "method": "inline_marker_in:What you’ll bring",
       "quote": "Experience with Redis, ClickHouse, OpenSearch, object storage, Google Cloud Platform, Kubernetes, Terraform, Chef, managed database services, FinOps, AI-assisted engineering workflows, or platform and infrastructure organizations is a plus.",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8853843002"
      }
@@ -176,7 +173,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, Canada",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8853843002"
      },
@@ -184,7 +181,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, United States",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8853843002"
      }

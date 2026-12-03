@@ -50,6 +50,24 @@
    "from_hash": "36859fc074405563c3e7b997075cc154b7775bbd9c060a179b0d38226cfd6bbd",
    "kind": "content_changed",
    "to_hash": "5e4ef67fb51914be97c3c872442f5365525c261d83e321f2b62e67b78e8648e7"
+  },
+  {
+   "changed_at": "2026-11-30T19:40:28.993557+00:00",
+   "fields": [
+    "compensation_raw"
+   ],
+   "from_hash": "5e4ef67fb51914be97c3c872442f5365525c261d83e321f2b62e67b78e8648e7",
+   "kind": "content_changed",
+   "to_hash": "b75b255d1065d36d41c613eec505092a22d7a4aca95b1067d925ef24f6240eb0"
+  },
+  {
+   "changed_at": "2026-12-01T10:08:47.784520+00:00",
+   "fields": [
+    "compensation_raw"
+   ],
+   "from_hash": "b75b255d1065d36d41c613eec505092a22d7a4aca95b1067d925ef24f6240eb0",
+   "kind": "content_changed",
+   "to_hash": "5e4ef67fb51914be97c3c872442f5365525c261d83e321f2b62e67b78e8648e7"
   }
  ],
  "content": {
@@ -73,7 +91,7 @@
   "title": "Sr. Engineer, Infrastructure Security",
   "workplace_type": "Remote"
  },
- "content_changed_at": "2026-11-19T00:16:26.514970+00:00",
+ "content_changed_at": "2026-12-01T10:08:47.784520+00:00",
  "content_hash": "5e4ef67fb51914be97c3c872442f5365525c261d83e321f2b62e67b78e8648e7",
  "content_hash_version": 1,
  "extraction": {

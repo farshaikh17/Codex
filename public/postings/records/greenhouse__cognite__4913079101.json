@@ -14,6 +14,15 @@
    "from_hash": "54e2c258f936575fa1bc813443d158737d627ec775376106c3197f6141d5bc38",
    "kind": "content_changed",
    "to_hash": "affbf363798b60c48da9677fd858a4623dce46e776c7bb2c9f38461ab2a137b9"
+  },
+  {
+   "changed_at": "2026-11-26T17:15:50.300989+00:00",
+   "fields": [
+    "title"
+   ],
+   "from_hash": "affbf363798b60c48da9677fd858a4623dce46e776c7bb2c9f38461ab2a137b9",
+   "kind": "content_changed",
+   "to_hash": "c37ecd1b30b2f984a36b0d8b0bd09004c7a1b73e4af3ed652a91375484ca90c4"
   }
  ],
  "content": {
@@ -30,11 +39,11 @@
    }
   ],
   "published": "2026-08-18T08:09:56-04:00",
-  "title": "Program Manager, Co-Innovation",
+  "title": "Co Innovation (AI Engagement Lead)",
   "workplace_type": null
  },
- "content_changed_at": "2026-11-18T09:03:12.504185+00:00",
- "content_hash": "affbf363798b60c48da9677fd858a4623dce46e776c7bb2c9f38461ab2a137b9",
+ "content_changed_at": "2026-11-26T17:15:50.300989+00:00",
+ "content_hash": "c37ecd1b30b2f984a36b0d8b0bd09004c7a1b73e4af3ed652a91375484ca90c4",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -53,7 +62,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Norway (Oslo)",
-      "retrieved_at": "2026-11-18T09:03:12.504185+00:00",
+      "retrieved_at": "2026-11-26T17:15:50.300989+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.eu.greenhouse.io/cognite/jobs/4913079101"
      }
@@ -66,7 +75,7 @@
       "interpretation": null,
       "method": "description_section:Required Qualifications",
       "quote": "You have 3-5 years in tech consulting, TPM, or delivery: You know how to untangle complex client problems, build alignment, and keep high-stakes technical projects moving smoothly\nYou love systems thinking: You easily connect the dots between raw software architecture, user feedback, and overarching business objectives.\nYou're curious about AI & Industrial Tech: You don't need to be a deep data scientist on day one, but you are eager to learn how time-series data, LLMs, and enterprise platform architectures come together\nYou communicate with clarity: You effortlessly translate dense technical challenges into clear, actionable paths forward for both clients and internal engineering teams.",
-      "retrieved_at": "2026-11-18T09:03:12.504185+00:00",
+      "retrieved_at": "2026-11-26T17:15:50.300989+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.eu.greenhouse.io/cognite/jobs/4913079101"
      },
@@ -74,7 +83,7 @@
       "interpretation": null,
       "method": "description_section:Required Qualifications",
       "quote": "Exposure to AI/ML systems, LLM applications, or agentic workflows.\nExperience with industrial data (time series, sensor data, knowledge graphs) or platforms like Cognite Data Fusion (CDF).\nBackground in fast-paced product environments with rapid iteration cycles.",
-      "retrieved_at": "2026-11-18T09:03:12.504185+00:00",
+      "retrieved_at": "2026-11-26T17:15:50.300989+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.eu.greenhouse.io/cognite/jobs/4913079101"
      },
@@ -82,7 +91,7 @@
       "interpretation": null,
       "method": "description_section:Required Qualifications",
       "quote": "A snapshot of our many perks and benefits as a Cogniter\n* Join an organization of 60 different nationalities 🌐 with Diversity, Equality and Inclusion (DEI) in focus 🤝\n* A highly modern and fun working environment with sublime culture across the organization, follow us on Instagram @cognitedata 📷 to know more\n* Flat structure with direct access to decision-makers\n* Opportunity to work with and learn from some of the best people on some of the most ambitious projects found anywhere, across industries, with cutting edge technology\n* Join our HUB 🗣️ to be part of the conversation directly with Cogniters and our partners.\n* Get access to private health services with Cognite Care.\n* Hungry? We’ve got your back. A subsidized lunch at the canteen is delivered by the chefs at Fornebuporten (Aker Tech House)\n* Our own Cognite exclusive coffee bar ☕ with the friendliest baristas is here to brew coffee for coffee lovers, tea for tea lovers, smoothie for smoothie lovers, and the baristas creative concoctions when the mood strikes.\n* We take your mental- and physical health seriously by having a broad health offering and a free membership to our fully-staffed gym on-site.\n* A pet lover? Get the chance to meet Spot at the Robot Garden!\nWhy Cognite\nYou will work at the forefront of Industrial AI, partnering with some of the world's leading industrial organisations to solve problems that actually matter at scale — not hypothetical ones. You'll join a collaborative, fast-moving environment where curiosity and ownership are the norm, not the exception. If you want delivery work you can point to and be proud of, we'd love to hear from you.",
-      "retrieved_at": "2026-11-18T09:03:12.504185+00:00",
+      "retrieved_at": "2026-11-26T17:15:50.300989+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.eu.greenhouse.io/cognite/jobs/4913079101"
      }
@@ -95,7 +104,7 @@
       "interpretation": null,
       "method": "inline_marker_in:Required Qualifications",
       "quote": "Bonus points (nice to have, not required!)",
-      "retrieved_at": "2026-11-18T09:03:12.504185+00:00",
+      "retrieved_at": "2026-11-26T17:15:50.300989+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.eu.greenhouse.io/cognite/jobs/4913079101"
      },
@@ -103,7 +112,7 @@
       "interpretation": null,
       "method": "inline_marker_in:Required Qualifications",
       "quote": "Don't meet 100% of the preferred qualifications? We still encourage you to apply! We value adaptability, curiosity, and strong fundamentals.",
-      "retrieved_at": "2026-11-18T09:03:12.504185+00:00",
+      "retrieved_at": "2026-11-26T17:15:50.300989+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.eu.greenhouse.io/cognite/jobs/4913079101"
      }

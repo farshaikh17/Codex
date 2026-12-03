@@ -14,6 +14,15 @@
    "from_hash": "08cb67a8315bfeb62847fe7474c4c5129996eae4d595c443bca69318c562ba2f",
    "kind": "compensation_source_added",
    "to_hash": "3b71cb17be44448ba177a4ee6de8b3f2d6217418a48d784618982f4de0ffab62"
+  },
+  {
+   "changed_at": "2026-12-01T10:08:47.784520+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "3b71cb17be44448ba177a4ee6de8b3f2d6217418a48d784618982f4de0ffab62",
+   "kind": "content_changed",
+   "to_hash": "c1479bdb5aeec972ca36e4e6bd604e06f2dfc66fdba00bafba9bac08429ce445"
   }
  ],
  "content": {
@@ -26,11 +35,11 @@
    },
    {
     "source": "location.name",
-    "text": "Remote, United States"
+    "text": "Remote, India"
    },
    {
-    "source": "offices.name",
-    "text": "Canada"
+    "source": "location.name",
+    "text": "Remote, United States"
    },
    {
     "source": "offices.name",
@@ -41,8 +50,8 @@
   "title": "Senior Partner Solutions Manager, Strategic Partnerships",
   "workplace_type": null
  },
- "content_changed_at": "2026-10-26T23:58:52.793071+00:00",
- "content_hash": "3b71cb17be44448ba177a4ee6de8b3f2d6217418a48d784618982f4de0ffab62",
+ "content_changed_at": "2026-12-01T10:08:47.784520+00:00",
+ "content_hash": "c1479bdb5aeec972ca36e4e6bd604e06f2dfc66fdba00bafba9bac08429ce445",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -71,7 +80,7 @@
       },
       "method": "ats_field:pay_input_ranges",
       "quote": "{\"min_cents\": 11520000, \"max_cents\": 19440000, \"currency_type\": \"USD\", \"title\": \"United States Salary Range\", \"blurb\": \"<p><em>The base salary range for this role’s listed level is currently for residents of the&nbsp;United States only. This range is intended to reflect the role's base salary rate in locations throughout the US.&nbsp;Grade level and salary ranges are determined through interviews and a review of education, experience, knowledge, skills, abilities of the applicant, equity with other team members, alignment with market data,&nbsp;and geographic location.&nbsp;The base salary range does not include any bonuses, equity, or benefits. See more information on our <a class=\\\"waffle-rich-text-link\\\" href=\\\"https://about.gitlab.com/handbook/total-rewards/benefits/general-and-entity-benefits/\\\" data-sheets-formula-bar-text-link=\\\"https://bit.ly/GLBeneUS\\\" data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#1155cc;font-weight:normal;text-decoration:underline;font-family:''Arial'';font-style:normal;text-decoration-skip-ink:none;\\\">benefits</a><span data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#000000;font-weight:normal;text-decoration:none;font-family:'Arial';font-style:normal;text-decoration-skip-ink:none;\\\"> and </span><a class=\\\"waffle-rich-text-link\\\" href=\\\"https://about.gitlab.com/handbook/stock-options/\\\" data-sheets-formula-bar-text-link=\\\"https://bit.ly/GLequity\\\" data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#1155cc;font-weight:normal;text-decoration:underline;font-family:''Arial'';font-style:normal;text-decoration-skip-ink:none;\\\">equity</a>. Sales roles are also eligible for incentive pay targeted at up to 100% of the offered base salary.</em></p>\"}",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8863314002"
      },
@@ -96,7 +105,7 @@
       },
       "method": "description_section:United States Salary Range",
       "quote": "$115,200—$194,400 USD",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8863314002"
      }
@@ -113,7 +122,15 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, Canada",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8863314002"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:location.name",
+      "quote": "Remote, India",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8863314002"
      },
@@ -121,15 +138,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, United States",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
-      "schema_version": "evidence-1",
-      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8863314002"
-     },
-     {
-      "interpretation": null,
-      "method": "ats_field:offices.name",
-      "quote": "Canada",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8863314002"
      },
@@ -137,7 +146,7 @@
       "interpretation": null,
       "method": "ats_field:offices.name",
       "quote": "United States of America",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8863314002"
      },
@@ -145,7 +154,7 @@
       "interpretation": null,
       "method": "description_text",
       "quote": "Ability to travel about once a quarter and work hours that overlap with Europe, the Middle East, and Africa (EMEA). If you're on the US West Coast, expect to start around 7 a.m. Pacific Time; when the day ends is flexible.",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8863314002"
      },
@@ -153,7 +162,7 @@
       "interpretation": null,
       "method": "description_text",
       "quote": "You'll join Strategic Partnerships and report to the VP, Corporate Development and Strategic Partnerships. The team manages GitLab's relationships with hyperscalers, AI companies, and select DevSecOps companies, acting as the business owner and coordinating work across hosting contracts, product integrations, go-to-market activities, purchasing, and partner-specific marketing. Partner managers and directors lead each relationship; you'll own the technical side across partner types and collaborate with R&D, Engineering, FinOps, Finance, Sales, and Marketing. The role is remote, with Eastern Time preferred and other US time zones possible.",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8863314002"
      }
@@ -166,7 +175,7 @@
       "interpretation": null,
       "method": "description_section:What You’ll Bring",
       "quote": "An end-to-end understanding of the software development lifecycle, continuous integration and continuous delivery (CI/CD), and DevSecOps, with the ability to use GitLab in depth.",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8863314002"
      },
@@ -174,7 +183,7 @@
       "interpretation": null,
       "method": "description_section:What You’ll Bring",
       "quote": "Working knowledge of AI model evaluation frameworks and agent technology, including large language model (LLM) application programming interfaces (APIs), agent frameworks, and Model Context Protocol (MCP), and how they fit into developer workflows.\nExperience designing and facilitating technical workshops with senior technical and business stakeholders, and building business cases that scope work, estimate gains and costs, and size resources.\nAn autonomous, ownership-driven approach: you identify work and move it forward without waiting for a project backlog.\nClear, concise written and spoken communication, adapting technical and commercial trade-offs for audiences from engineers to executives.\nAbility to travel about once a quarter and work hours that overlap with Europe, the Middle East, and Africa (EMEA). If you're on the US West Coast, expect to start around 7 a.m. Pacific Time; when the day ends is flexible.",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8863314002"
      }
@@ -187,7 +196,7 @@
       "interpretation": null,
       "method": "inline_marker_in:What You’ll Bring",
       "quote": "Experience as a Senior Solutions Architect, Partner Solutions Architect, Partner Engineer, or in a similar senior technical role. Experience with technology partners or alliances is strongly preferred.",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8863314002"
      },
@@ -195,7 +204,7 @@
       "interpretation": null,
       "method": "inline_marker_in:What You’ll Bring",
       "quote": "Hands-on cloud architecture experience with at least one hyperscaler: Google Cloud, Amazon Web Services (AWS), or Microsoft Azure. Cloud cost or FinOps experience is a plus.",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8863314002"
      }
@@ -208,7 +217,15 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, Canada",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8863314002"
+     },
+     {
+      "interpretation": "remote",
+      "method": "location_text",
+      "quote": "Remote, India",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8863314002"
      },
@@ -216,7 +233,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, United States",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8863314002"
      }

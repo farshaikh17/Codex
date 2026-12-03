@@ -23,6 +23,15 @@
    "from_hash": "4960fd7f72363ba2cf55db9ca88695ca64509471f7e1d79d39048b2799ed19a6",
    "kind": "content_changed",
    "to_hash": "6e355d1b291cd6de0a5955890aa237b40e62ecf4268f2f600f709048d013f28a"
+  },
+  {
+   "changed_at": "2026-12-01T10:08:47.784520+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "6e355d1b291cd6de0a5955890aa237b40e62ecf4268f2f600f709048d013f28a",
+   "kind": "content_changed",
+   "to_hash": "b2a7e096f11aa8f68721214cc1040aaa2ab6416fb06f61ca72c4fe8a9016806b"
   }
  ],
  "content": {
@@ -36,14 +45,18 @@
    {
     "source": "location.name",
     "text": "Remote, United States"
+   },
+   {
+    "source": "offices.name",
+    "text": "United States of America"
    }
   ],
   "published": "2026-08-25T17:56:15-04:00",
   "title": "Principal Technical Program Manager",
   "workplace_type": null
  },
- "content_changed_at": "2026-11-05T22:13:41.942088+00:00",
- "content_hash": "6e355d1b291cd6de0a5955890aa237b40e62ecf4268f2f600f709048d013f28a",
+ "content_changed_at": "2026-12-01T10:08:47.784520+00:00",
+ "content_hash": "b2a7e096f11aa8f68721214cc1040aaa2ab6416fb06f61ca72c4fe8a9016806b",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -72,7 +85,7 @@
       },
       "method": "ats_field:pay_input_ranges",
       "quote": "{\"min_cents\": 20320000, \"max_cents\": 34560000, \"currency_type\": \"USD\", \"title\": \"United States Salary Range\", \"blurb\": \"<p><em>The base salary range for this role’s listed level is currently for residents of the&nbsp;United States only. This range is intended to reflect the role's base salary rate in locations throughout the US.&nbsp;Grade level and salary ranges are determined through interviews and a review of education, experience, knowledge, skills, abilities of the applicant, equity with other team members, alignment with market data,&nbsp;and geographic location.&nbsp;The base salary range does not include any bonuses, equity, or benefits. See more information on our <a class=\\\"waffle-rich-text-link\\\" href=\\\"https://about.gitlab.com/handbook/total-rewards/benefits/general-and-entity-benefits/\\\" data-sheets-formula-bar-text-link=\\\"https://bit.ly/GLBeneUS\\\" data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#1155cc;font-weight:normal;text-decoration:underline;font-family:''Arial'';font-style:normal;text-decoration-skip-ink:none;\\\">benefits</a><span data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#000000;font-weight:normal;text-decoration:none;font-family:'Arial';font-style:normal;text-decoration-skip-ink:none;\\\"> and </span><a class=\\\"waffle-rich-text-link\\\" href=\\\"https://about.gitlab.com/handbook/stock-options/\\\" data-sheets-formula-bar-text-link=\\\"https://bit.ly/GLequity\\\" data-sheets-formula-bar-text-style=\\\"font-size:12px;color:#1155cc;font-weight:normal;text-decoration:underline;font-family:''Arial'';font-style:normal;text-decoration-skip-ink:none;\\\">equity</a>. Sales roles are also eligible for incentive pay targeted at up to 100% of the offered base salary.</em></p>\"}",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693068002"
      },
@@ -97,7 +110,7 @@
       },
       "method": "description_section:United States Salary Range",
       "quote": "$203,200—$345,600 USD",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693068002"
      }
@@ -114,7 +127,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, Canada",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693068002"
      },
@@ -122,7 +135,15 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, United States",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693068002"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:offices.name",
+      "quote": "United States of America",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693068002"
      },
@@ -130,7 +151,7 @@
       "interpretation": null,
       "method": "description_text",
       "quote": "Coordinate distributed teams across time zones using strong asynchronous communication, providing structure, clarity, and consistent status updates",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693068002"
      },
@@ -138,7 +159,7 @@
       "interpretation": null,
       "method": "description_text",
       "quote": "About the team: The Technical Program Management team sits within GitLab's R&D Program Management Office and drives product, engineering, data, and security initiatives across our AI-powered DevSecOps platform. You will join our growing, distributed team of Technical Program Managers currently spanning North America and Europe. We own the end-to-end delivery of complex, cross-functional programs including AI platform capabilities, enterprise customer initiatives, and strategic technology transformations. As an all-remote team, we excel at asynchronous communication to coordinate across time zones while partnering closely with executive leaders and stakeholders to deliver business-critical outcomes.",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693068002"
      }
@@ -151,7 +172,7 @@
       "interpretation": null,
       "method": "description_section:What you will bring",
       "quote": "Proven experience leading technical program initiatives in product, engineering, data, or security environments, with demonstrated success delivering complex programs from inception through scaled adoption\nDemonstrated ability to define strategy and create clarity within extreme ambiguity\nStrong background in SaaS, cloud infrastructure, or DevOps technology companies, with ability to quickly master the GitLab platform and AI/ML initiatives\nProven experience influencing and driving impact at a division and company-wide scale, affecting market position and revenue\nExcellence in cross-functional leadership, with experience partnering with engineering, product, security teams and engaging effectively with senior and C-level stakeholders\nOutstanding communication skills, including asynchronous collaboration, executive reporting, and the ability to translate technical complexity into clear business impact\nTrack record of success in fast-paced, dynamic environments with evolving technical requirements and market opportunities\nStrong facilitation and influence skills, with ability to drive consensus across diverse stakeholder groups while building trust through transparency and delivery excellence\nExpertise in high-level stakeholder management, including masterful communication with Executive Boards and enterprise Customers\nCollaborative leadership style aligned with GitLab's values, including respect, openness to feedback, and commitment to team success\nProven track record of redefining organizational operations and serving as an escalation point to resolve highly complex, enterprise-level challenges\nProven experience leading complex reliability programs across multiple engineering organizations\nWelcome candidates from diverse backgrounds, including those with consulting, enterprise technology, or technical leadership experience who have owned outcomes and delivered transformational initiatives\nAbility to act as a visionary leader, shaping R&D direction and fostering technical excellence across the organization\nAbout the team: The Technical Program Management team sits within GitLab's R&D Program Management Office and drives product, engineering, data, and security initiatives across our AI-powered DevSecOps platform. You will join our growing, distributed team of Technical Program Managers currently spanning North America and Europe. We own the end-to-end delivery of complex, cross-functional programs including AI platform capabilities, enterprise customer initiatives, and strategic technology transformations. As an all-remote team, we excel at asynchronous communication to coordinate across time zones while partnering closely with executive leaders and stakeholders to deliver business-critical outcomes.\nThe base salary range for this role’s listed level is currently for residents of the United States only. This range is intended to reflect the role's base salary rate in locations throughout the US. Grade level and salary ranges are determined through interviews and a review of education, experience, knowledge, skills, abilities of the applicant, equity with other team members, alignment with market data, and geographic location. The base salary range does not include any bonuses, equity, or benefits. See more information on our benefits and equity. Sales roles are also eligible for incentive pay targeted at up to 100% of the offered base salary.",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693068002"
      }
@@ -168,7 +189,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, Canada",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693068002"
      },
@@ -176,7 +197,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, United States",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-01T10:08:47.784520+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8693068002"
      }

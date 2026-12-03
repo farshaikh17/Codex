@@ -23,6 +23,15 @@
    "from_hash": "dd99eb659bf4cc741f8a4a9a381bfc9a1c127234700d05dfc58d3e7595fb7edd",
    "kind": "content_changed",
    "to_hash": "09a15b72024884921de22a70d8a909863b8740f1d3c5bc2e4306f43253f099d5"
+  },
+  {
+   "changed_at": "2026-11-25T17:34:09.304591+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "09a15b72024884921de22a70d8a909863b8740f1d3c5bc2e4306f43253f099d5",
+   "kind": "content_changed",
+   "to_hash": "32b28b0f0f16842536d051219ec6c70bc688f563ae30026195b4501397e1d3ef"
   }
  ],
  "content": {
@@ -31,7 +40,7 @@
   "locations": [
    {
     "source": "location",
-    "text": "Remote (Canada)"
+    "text": "Remote (EU)"
    },
    {
     "source": "secondaryLocations",
@@ -39,23 +48,19 @@
    },
    {
     "source": "secondaryLocations",
-    "text": "Remote (EU)"
-   },
-   {
-    "source": "secondaryLocations",
     "text": "Remote (Ireland)"
    },
    {
     "source": "address.addressCountry",
-    "text": "Canada"
+    "text": "Germany"
    }
   ],
   "published": "2026-09-29T15:01:16.117000+00:00",
   "title": "Strategy & Ops Lead, Applied AI",
   "workplace_type": "Remote"
  },
- "content_changed_at": "2026-11-04T18:50:19.577531+00:00",
- "content_hash": "09a15b72024884921de22a70d8a909863b8740f1d3c5bc2e4306f43253f099d5",
+ "content_changed_at": "2026-11-25T17:34:09.304591+00:00",
+ "content_hash": "32b28b0f0f16842536d051219ec6c70bc688f563ae30026195b4501397e1d3ef",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -86,7 +91,7 @@
       },
       "method": "ats_field:compensationTiers",
       "quote": "{\"compensationType\":\"Salary\",\"currencyCode\":\"USD\",\"interval\":\"1 YEAR\",\"minValue\":120000,\"maxValue\":140000,\"summary\":\"$120K – $140K\"}",
-      "retrieved_at": "2026-11-04T18:50:19.577531+00:00",
+      "retrieved_at": "2026-11-25T17:34:09.304591+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/clipboard/d37670c6-55e1-4633-87a4-2ef60302bd8d"
      }
@@ -102,8 +107,8 @@
      {
       "interpretation": null,
       "method": "ats_field:location",
-      "quote": "Remote (Canada)",
-      "retrieved_at": "2026-11-04T18:50:19.577531+00:00",
+      "quote": "Remote (EU)",
+      "retrieved_at": "2026-11-25T17:34:09.304591+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/clipboard/d37670c6-55e1-4633-87a4-2ef60302bd8d"
      },
@@ -111,15 +116,7 @@
       "interpretation": null,
       "method": "ats_field:secondaryLocations",
       "quote": "Remote (UK)",
-      "retrieved_at": "2026-11-04T18:50:19.577531+00:00",
-      "schema_version": "evidence-1",
-      "source_url": "https://jobs.ashbyhq.com/clipboard/d37670c6-55e1-4633-87a4-2ef60302bd8d"
-     },
-     {
-      "interpretation": null,
-      "method": "ats_field:secondaryLocations",
-      "quote": "Remote (EU)",
-      "retrieved_at": "2026-11-04T18:50:19.577531+00:00",
+      "retrieved_at": "2026-11-25T17:34:09.304591+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/clipboard/d37670c6-55e1-4633-87a4-2ef60302bd8d"
      },
@@ -127,15 +124,15 @@
       "interpretation": null,
       "method": "ats_field:secondaryLocations",
       "quote": "Remote (Ireland)",
-      "retrieved_at": "2026-11-04T18:50:19.577531+00:00",
+      "retrieved_at": "2026-11-25T17:34:09.304591+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/clipboard/d37670c6-55e1-4633-87a4-2ef60302bd8d"
      },
      {
       "interpretation": null,
       "method": "ats_field:address.addressCountry",
-      "quote": "Canada",
-      "retrieved_at": "2026-11-04T18:50:19.577531+00:00",
+      "quote": "Germany",
+      "retrieved_at": "2026-11-25T17:34:09.304591+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/clipboard/d37670c6-55e1-4633-87a4-2ef60302bd8d"
      }
@@ -148,7 +145,7 @@
       "interpretation": null,
       "method": "description_section:WHAT WE’RE LOOKING FOR",
       "quote": "- Technical Fluency - You’re comfortable working with APIs, integrations, and automation tooling. You can build and debug independently and hold your own in technical conversations with engineers.\n- Execution Discipline - You take defined problems and drive them through to completion. You manage multiple priorities effectively and maintain a high bar for quality and reliability.\n- Systems Thinking - You understand how tools, workflows, and dependencies connect. You look for ways to improve how systems operate together, not just individual components.\n- Problem Solving - You can take loosely defined or scoped problems and translate them into practical, well-structured solutions.\n- Ownership Mindset - You take responsibility for delivering high-quality work and improving the team’s day-to-day operations through better tooling and processes.",
-      "retrieved_at": "2026-11-04T18:50:19.577531+00:00",
+      "retrieved_at": "2026-11-25T17:34:09.304591+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/clipboard/d37670c6-55e1-4633-87a4-2ef60302bd8d"
      }
@@ -161,7 +158,7 @@
       "interpretation": null,
       "method": "description_section:NICE TO HAVE",
       "quote": "- Experience working with support platforms such as Zendesk\n- Familiarity with AI-driven tools and automation workflows\n- Background in Ops, Support, or CX environments\n- Experience working with evolving or fragmented tooling stacks",
-      "retrieved_at": "2026-11-04T18:50:19.577531+00:00",
+      "retrieved_at": "2026-11-25T17:34:09.304591+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/clipboard/d37670c6-55e1-4633-87a4-2ef60302bd8d"
      }
@@ -173,8 +170,8 @@
      {
       "interpretation": "remote",
       "method": "location_text",
-      "quote": "Remote (Canada)",
-      "retrieved_at": "2026-11-04T18:50:19.577531+00:00",
+      "quote": "Remote (EU)",
+      "retrieved_at": "2026-11-25T17:34:09.304591+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/clipboard/d37670c6-55e1-4633-87a4-2ef60302bd8d"
      },
@@ -182,15 +179,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote (UK)",
-      "retrieved_at": "2026-11-04T18:50:19.577531+00:00",
-      "schema_version": "evidence-1",
-      "source_url": "https://jobs.ashbyhq.com/clipboard/d37670c6-55e1-4633-87a4-2ef60302bd8d"
-     },
-     {
-      "interpretation": "remote",
-      "method": "location_text",
-      "quote": "Remote (EU)",
-      "retrieved_at": "2026-11-04T18:50:19.577531+00:00",
+      "retrieved_at": "2026-11-25T17:34:09.304591+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/clipboard/d37670c6-55e1-4633-87a4-2ef60302bd8d"
      },
@@ -198,7 +187,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote (Ireland)",
-      "retrieved_at": "2026-11-04T18:50:19.577531+00:00",
+      "retrieved_at": "2026-11-25T17:34:09.304591+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/clipboard/d37670c6-55e1-4633-87a4-2ef60302bd8d"
      },
@@ -206,7 +195,7 @@
       "interpretation": "remote",
       "method": "ats_field:workplace_type",
       "quote": "Remote",
-      "retrieved_at": "2026-11-04T18:50:19.577531+00:00",
+      "retrieved_at": "2026-11-25T17:34:09.304591+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/clipboard/d37670c6-55e1-4633-87a4-2ef60302bd8d"
      }

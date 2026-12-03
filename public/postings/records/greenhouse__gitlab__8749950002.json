@@ -14,6 +14,15 @@
    "from_hash": "5f3c29d4da4b90ba0cc6e2ccf8403225335611bcd964bd1c222042ab86460f14",
    "kind": "content_changed",
    "to_hash": "4cf913f6bc0aad36f2fa0ff4e09fbe93a69429fe84cdb0ac1542af98fc0fd87e"
+  },
+  {
+   "changed_at": "2026-11-30T19:40:28.993557+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "4cf913f6bc0aad36f2fa0ff4e09fbe93a69429fe84cdb0ac1542af98fc0fd87e",
+   "kind": "content_changed",
+   "to_hash": "b54dd8b406543786a535d5e48fd97b352d648da854402e15052e5a1bd2ab35ea"
   }
  ],
  "content": {
@@ -23,14 +32,18 @@
    {
     "source": "location.name",
     "text": "Remote, Poland"
+   },
+   {
+    "source": "offices.name",
+    "text": "United Kingdom"
    }
   ],
   "published": "2026-08-26T07:08:19-04:00",
   "title": "Backend Engineer (Ruby), Plan: Spec-Driven Development",
   "workplace_type": null
  },
- "content_changed_at": "2026-11-06T08:28:12.366993+00:00",
- "content_hash": "4cf913f6bc0aad36f2fa0ff4e09fbe93a69429fe84cdb0ac1542af98fc0fd87e",
+ "content_changed_at": "2026-11-30T19:40:28.993557+00:00",
+ "content_hash": "b54dd8b406543786a535d5e48fd97b352d648da854402e15052e5a1bd2ab35ea",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -58,7 +71,7 @@
       },
       "method": "description_text",
       "quote": "Poland base salary range: 272,000 - 408,000 PLN",
-      "retrieved_at": "2026-11-06T08:28:12.366993+00:00",
+      "retrieved_at": "2026-11-30T19:40:28.993557+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8749950002"
      }
@@ -75,7 +88,15 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, Poland",
-      "retrieved_at": "2026-11-06T08:28:12.366993+00:00",
+      "retrieved_at": "2026-11-30T19:40:28.993557+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8749950002"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:offices.name",
+      "quote": "United Kingdom",
+      "retrieved_at": "2026-11-30T19:40:28.993557+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8749950002"
      }
@@ -88,7 +109,7 @@
       "interpretation": null,
       "method": "description_section:What you’ll bring",
       "quote": "Strong Ruby on Rails experience in a large production codebase and production experience with Python.\nExperience driving substantial projects with several engineers over multiple months, with clear user or business outcomes.\nA product mindset and experience owning features end to end, including shaping scope, making trade-offs, engaging with users, and learning from adoption after launch.\nA full stack background with a current focus on backend engineering, plus the ability to read modern frontend code and design effective APIs.\nStrong application programming interface design and structured query language fundamentals.\nExperience exploring artificial intelligence-assisted development.",
-      "retrieved_at": "2026-11-06T08:28:12.366993+00:00",
+      "retrieved_at": "2026-11-30T19:40:28.993557+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8749950002"
      },
@@ -96,7 +117,7 @@
       "interpretation": null,
       "method": "description_section:What you’ll bring",
       "quote": "We welcome candidates with different backgrounds and transferable experience. If you're excited about the role but don't meet every qualification, we encourage you to apply.",
-      "retrieved_at": "2026-11-06T08:28:12.366993+00:00",
+      "retrieved_at": "2026-11-30T19:40:28.993557+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8749950002"
      }
@@ -109,7 +130,7 @@
       "interpretation": null,
       "method": "inline_marker_in:What you’ll bring",
       "quote": "The ability to work independently, collaborate across functions and regions, and support others through technical leadership and mentoring. Experience with GraphQL, PostgreSQL performance at scale, or building and evaluating large language model or agent systems is helpful but not required.",
-      "retrieved_at": "2026-11-06T08:28:12.366993+00:00",
+      "retrieved_at": "2026-11-30T19:40:28.993557+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8749950002"
      }
@@ -122,7 +143,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, Poland",
-      "retrieved_at": "2026-11-06T08:28:12.366993+00:00",
+      "retrieved_at": "2026-11-30T19:40:28.993557+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8749950002"
      }
