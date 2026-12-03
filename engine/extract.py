@@ -111,8 +111,11 @@ def parse_pay(text):
         if not (cur or m.group('k1') or m.group('k2')) or (not m.group('b') and not cur): continue
         sentence=_sentence_at(text,m.start())
         if COMPANY_FIGURE.search(sentence) and not PAY_CONTEXT.search(sentence): continue  # revenue, funding, valuation: not pay
-        a=_amount(m.group('a'),m.group('k1') or m.group('k2'))
-        b=_amount(m.group('b'),m.group('k2') or m.group('k1')) if m.group('b') else a
+        try:
+            a=_amount(m.group('a'),m.group('k1') or m.group('k2'))
+            b=_amount(m.group('b'),m.group('k2') or m.group('k1')) if m.group('b') else a
+        except ValueError:
+            continue  # malformed figure such as '117.000.00' in a posting: not readable as pay, skip it instead of crashing the run
         found=[c for c in (m.group('c3'),m.group('c2'),m.group('s1'),m.group('c1')) if c]
         code=next((c for c in found if re.fullmatch(CURRENCY_CODES,c)),None) or next((CODED_DOLLARS[c] for c in found if c in CODED_DOLLARS),None)
         ranges.append({'min':min(a,b),'max':max(a,b),'currency':code,
