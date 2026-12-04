@@ -14,6 +14,15 @@
    "from_hash": "d03d18691a7fd8161725dc4d40c464a5c8d7469f246926acc0b3d036072a9461",
    "kind": "content_changed",
    "to_hash": "e49c51e376c5b713a9088ce72d17ffd77c52d3acbf9312cd666d1fe77cff22ee"
+  },
+  {
+   "changed_at": "2026-12-04T19:52:20.299509+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "e49c51e376c5b713a9088ce72d17ffd77c52d3acbf9312cd666d1fe77cff22ee",
+   "kind": "content_changed",
+   "to_hash": "e42b071b8f96ac011f422058a35d013ccfe5c45d2ccdd917f83b3e1ea6aeb6b7"
   }
  ],
  "content": {
@@ -25,20 +34,16 @@
     "text": "Remote, Poland"
    },
    {
-    "source": "offices.location",
-    "text": "Turkey"
-   },
-   {
     "source": "offices.name",
-    "text": "EMEA"
+    "text": "Poland"
    }
   ],
   "published": "2026-09-09T10:16:04-04:00",
   "title": "Intermediate Backend Engineer, Pipeline Authoring",
   "workplace_type": null
  },
- "content_changed_at": "2026-11-09T21:36:41.943769+00:00",
- "content_hash": "e49c51e376c5b713a9088ce72d17ffd77c52d3acbf9312cd666d1fe77cff22ee",
+ "content_changed_at": "2026-12-04T19:52:20.299509+00:00",
+ "content_hash": "e42b071b8f96ac011f422058a35d013ccfe5c45d2ccdd917f83b3e1ea6aeb6b7",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -66,7 +71,7 @@
       },
       "method": "description_text",
       "quote": "Poland base salary range: 248,000zł- 372,000zł",
-      "retrieved_at": "2026-11-09T21:36:41.943769+00:00",
+      "retrieved_at": "2026-12-04T19:52:20.299509+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8773028002"
      }
@@ -83,23 +88,15 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, Poland",
-      "retrieved_at": "2026-11-09T21:36:41.943769+00:00",
-      "schema_version": "evidence-1",
-      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8773028002"
-     },
-     {
-      "interpretation": null,
-      "method": "ats_field:offices.location",
-      "quote": "Turkey",
-      "retrieved_at": "2026-11-09T21:36:41.943769+00:00",
+      "retrieved_at": "2026-12-04T19:52:20.299509+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8773028002"
      },
      {
       "interpretation": null,
       "method": "ats_field:offices.name",
-      "quote": "EMEA",
-      "retrieved_at": "2026-11-09T21:36:41.943769+00:00",
+      "quote": "Poland",
+      "retrieved_at": "2026-12-04T19:52:20.299509+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8773028002"
      },
@@ -107,7 +104,7 @@
       "interpretation": null,
       "method": "description_text",
       "quote": "The Pipeline Authoring team is made up of experienced Engineers, some having worked in this area for many years and some having joined more recently. The team shares a passion for finding solutions to complex challenges that scale and are maintainable. Located across five countries and several time zones, async communication is key to our success. The team lives by GitLab’s core values and is always eager to improve. Many things in GitLab begin with a pipeline, so our team regularly interacts with other GitLab teams, community contributors and customers as we strive to create the best possible Pipeline Authoring experience.",
-      "retrieved_at": "2026-11-09T21:36:41.943769+00:00",
+      "retrieved_at": "2026-12-04T19:52:20.299509+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8773028002"
      }
@@ -120,7 +117,7 @@
       "interpretation": null,
       "method": "description_section:What you’ll bring",
       "quote": "Proficiency with Ruby and Ruby on Rails\nProven experience writing testable code in Ruby on Rails",
-      "retrieved_at": "2026-11-09T21:36:41.943769+00:00",
+      "retrieved_at": "2026-12-04T19:52:20.299509+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8773028002"
      },
@@ -128,7 +125,7 @@
       "interpretation": null,
       "method": "description_section:What you’ll bring",
       "quote": "An ability to self manage and organize in an asynchronous and collaborative work environment\nDemonstrated capacity to clearly and concisely communicate about complex technical, architectural, and/or organizational problems and propose thorough iterative solutions",
-      "retrieved_at": "2026-11-09T21:36:41.943769+00:00",
+      "retrieved_at": "2026-12-04T19:52:20.299509+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8773028002"
      },
@@ -136,7 +133,7 @@
       "interpretation": null,
       "method": "description_section:What you’ll bring",
       "quote": "Proven ability to work effectively in a team including product managers, designers, and other engineers\nA commitment to continuous learning and openness to giving and receiving feedback as a part of fostering individual and team development\nThe base salary range for this role’s listed level is currently for residents of the EU, applicable in the specified country or countries only. Sales roles are also eligible for incentive pay targeted at up to 100% of the offered base salary. Grade level and salary ranges are determined through interviews and a review of education, experience, knowledge, skills, abilities of the applicant, equity with other team members, alignment with market data, and geographic location and having regard to any applicable collective agreements. The base salary range does not include bonuses, equity, or benefits.\nPoland base salary range: 248,000zł- 372,000zł",
-      "retrieved_at": "2026-11-09T21:36:41.943769+00:00",
+      "retrieved_at": "2026-12-04T19:52:20.299509+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8773028002"
      }
@@ -149,7 +146,7 @@
       "interpretation": null,
       "method": "inline_marker_in:What you’ll bring",
       "quote": "Experience with Relational Database Management Systems (PostgreSQL is a plus)",
-      "retrieved_at": "2026-11-09T21:36:41.943769+00:00",
+      "retrieved_at": "2026-12-04T19:52:20.299509+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8773028002"
      },
@@ -157,7 +154,7 @@
       "interpretation": null,
       "method": "inline_marker_in:What you’ll bring",
       "quote": "Experience with GraphQL is a plus",
-      "retrieved_at": "2026-11-09T21:36:41.943769+00:00",
+      "retrieved_at": "2026-12-04T19:52:20.299509+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8773028002"
      },
@@ -165,7 +162,7 @@
       "interpretation": null,
       "method": "inline_marker_in:What you’ll bring",
       "quote": "Familiarity with various stages of software development end-to-end (Agile methodologies is a plus)",
-      "retrieved_at": "2026-11-09T21:36:41.943769+00:00",
+      "retrieved_at": "2026-12-04T19:52:20.299509+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8773028002"
      }
@@ -178,7 +175,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, Poland",
-      "retrieved_at": "2026-11-09T21:36:41.943769+00:00",
+      "retrieved_at": "2026-12-04T19:52:20.299509+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8773028002"
      }

@@ -14,6 +14,15 @@
    "from_hash": "3b90dd582e1016a7adc00fb323abe460a50b87918fb01fd4b0f994b33b3af29a",
    "kind": "content_changed",
    "to_hash": "4bf55f3fa6a01f3c8d9e3bdc470c9536e17970cf3589f7bd77c85ef98be689a4"
+  },
+  {
+   "changed_at": "2026-12-04T19:52:20.299509+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "4bf55f3fa6a01f3c8d9e3bdc470c9536e17970cf3589f7bd77c85ef98be689a4",
+   "kind": "content_changed",
+   "to_hash": "c3f150c3986a5e676c894e015449c3b999b020d388f392993c8ab339f3d973a9"
   }
  ],
  "content": {
@@ -23,10 +32,6 @@
    {
     "source": "location.name",
     "text": "Remote, Singapore"
-   },
-   {
-    "source": "offices.name",
-    "text": "Australia"
    },
    {
     "source": "offices.location",
@@ -41,8 +46,8 @@
   "title": "Contract Talent Acquisition Sourcer, Sales (APJ)",
   "workplace_type": null
  },
- "content_changed_at": "2026-12-04T08:59:28.101739+00:00",
- "content_hash": "4bf55f3fa6a01f3c8d9e3bdc470c9536e17970cf3589f7bd77c85ef98be689a4",
+ "content_changed_at": "2026-12-04T19:52:20.299509+00:00",
+ "content_hash": "c3f150c3986a5e676c894e015449c3b999b020d388f392993c8ab339f3d973a9",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -57,7 +62,7 @@
       "interpretation": "contract",
       "method": "title",
       "quote": "Contract Talent Acquisition Sourcer, Sales (APJ)",
-      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
+      "retrieved_at": "2026-12-04T19:52:20.299509+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8904961002"
      }
@@ -70,15 +75,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, Singapore",
-      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
-      "schema_version": "evidence-1",
-      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8904961002"
-     },
-     {
-      "interpretation": null,
-      "method": "ats_field:offices.name",
-      "quote": "Australia",
-      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
+      "retrieved_at": "2026-12-04T19:52:20.299509+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8904961002"
      },
@@ -86,7 +83,7 @@
       "interpretation": null,
       "method": "ats_field:offices.location",
       "quote": "Singapore",
-      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
+      "retrieved_at": "2026-12-04T19:52:20.299509+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8904961002"
      },
@@ -94,7 +91,7 @@
       "interpretation": null,
       "method": "description_text",
       "quote": "Clear written and verbal communication skills, with the ability to build trust across teams, candidates, and time zones.",
-      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
+      "retrieved_at": "2026-12-04T19:52:20.299509+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8904961002"
      },
@@ -102,7 +99,7 @@
       "interpretation": null,
       "method": "description_text",
       "quote": "The Talent Acquisition team at GitLab helps the company grow by finding people who can contribute to our mission and thrive in our all-remote environment. Within that group, sourcing plays a key role in reaching talent that may not be actively applying, especially in competitive markets and business-critical functions. You'll work with teammates who care deeply about candidate experience, thoughtful partnership, and inclusive hiring practices. The team values clear communication, strong market insight, and steady iteration in how we work. This role is especially important as GitLab continues to grow go-to-market teams in APJ, where strong regional knowledge and effective collaboration across time zones can help teams hire with more focus and confidence.",
-      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
+      "retrieved_at": "2026-12-04T19:52:20.299509+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8904961002"
      }
@@ -115,7 +112,7 @@
       "interpretation": null,
       "method": "description_section:What you'll bring",
       "quote": "Relevant experience in recruiting and/or sourcing, including direct experience sourcing passive candidates in a fully outbound environment.",
-      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
+      "retrieved_at": "2026-12-04T19:52:20.299509+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8904961002"
      },
@@ -123,7 +120,7 @@
       "interpretation": null,
       "method": "description_section:What you'll bring",
       "quote": "Strong research skills and the ability to identify, map, and engage talent across competitive regional and global markets.\nExperience working directly with recruiters and hiring managers to align on hiring needs and adjust sourcing strategies as priorities change.\nClear written and verbal communication skills, with the ability to build trust across teams, candidates, and time zones.\nStrong organization skills and comfort managing multiple searches, deadlines, and competing priorities.\nFamiliarity with applicant tracking systems and recruiting tools. Experience with Greenhouse or LinkedIn Recruiter is ideal.\nComfort working remotely in an asynchronous environment, along with willingness to learn and use tools such as GitLab.",
-      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
+      "retrieved_at": "2026-12-04T19:52:20.299509+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8904961002"
      }
@@ -136,7 +133,7 @@
       "interpretation": null,
       "method": "inline_marker_in:What you'll bring",
       "quote": "Experience sourcing for Account Executive and other sales roles, ideally within the software industry.",
-      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
+      "retrieved_at": "2026-12-04T19:52:20.299509+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8904961002"
      }
@@ -149,7 +146,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, Singapore",
-      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
+      "retrieved_at": "2026-12-04T19:52:20.299509+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8904961002"
      },
@@ -157,7 +154,7 @@
       "interpretation": "remote",
       "method": "description_text",
       "quote": "As a Contract Talent Acquisition Sourcer at GitLab, you'll help build strong candidate pipelines for our sales team in the APJ region in a fully remote, distributed company. You'll focus on finding and engaging passive talent for sales roles, while partnering closely with recruiters, hiring managers, and business leaders to understand hiring needs and local market dynamics.",
-      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
+      "retrieved_at": "2026-12-04T19:52:20.299509+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8904961002"
      }
