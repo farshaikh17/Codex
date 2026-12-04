@@ -1,8 +1,8 @@
 {
  "availability": {
-  "at": "2026-12-01T10:08:47.784520+00:00",
-  "reason": "listed again after missing",
-  "state": "listed"
+  "at": "2026-12-04T08:59:28.101739+00:00",
+  "reason": "absent from successful retrieval",
+  "state": "missing"
  },
  "board": "zapier",
  "changes": [

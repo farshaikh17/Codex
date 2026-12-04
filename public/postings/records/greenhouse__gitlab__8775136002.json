@@ -14,6 +14,15 @@
    "from_hash": "856d2d3da5d31cc838e6534575831014433b9dcf18e3293c2affe064bfdb046b",
    "kind": "content_changed",
    "to_hash": "d9cb70dd20743f5f80b1d467684be488a4120c849f72c6b1584eff3a79ea4af6"
+  },
+  {
+   "changed_at": "2026-12-04T08:59:28.101739+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "d9cb70dd20743f5f80b1d467684be488a4120c849f72c6b1584eff3a79ea4af6",
+   "kind": "content_changed",
+   "to_hash": "49edc7579e501689cb59c5e1f78316cebde3b70ae0e53d8f58639fc96cda4a8b"
   }
  ],
  "content": {
@@ -23,14 +32,18 @@
    {
     "source": "location.name",
     "text": "Bangalore, India"
+   },
+   {
+    "source": "offices.name",
+    "text": "India"
    }
   ],
   "published": "2026-09-02T14:50:19-04:00",
   "title": "Staff Backend Engineer, India",
   "workplace_type": null
  },
- "content_changed_at": "2026-11-05T22:13:41.942088+00:00",
- "content_hash": "d9cb70dd20743f5f80b1d467684be488a4120c849f72c6b1584eff3a79ea4af6",
+ "content_changed_at": "2026-12-04T08:59:28.101739+00:00",
+ "content_hash": "49edc7579e501689cb59c5e1f78316cebde3b70ae0e53d8f58639fc96cda4a8b",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -49,7 +62,15 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Bangalore, India",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8775136002"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:offices.name",
+      "quote": "India",
+      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8775136002"
      }
@@ -62,7 +83,7 @@
       "interpretation": null,
       "method": "description_section:What you’ll bring",
       "quote": "Cross-Team Technical Leadership: A sustained record of technical leadership across more than one team or a broad product area.\nDeep Architecture Experience: Deep backend architecture and production experience in complex applications, services, or platforms, including scaling or governing APIs, service platforms, data systems, modular monoliths, or shared backend components.\nModularization in Production: Experience modernizing a monolith or legacy backend architecture in production, and with modular architecture such as bounded contexts, package encapsulation, ports and adapters, service extraction, event-driven boundaries, or an equivalent approach.\nInfluence Without Authority: A strong ability to create alignment through clear written proposals and decision records, so decisions are documented, understood, and adopted without constant escalation.\nProduct Judgment: The ability to balance customer outcomes, delivery speed, technical health, reliability, and long-term platform investment.\nMentorship: Experience mentoring engineers and shaping standards through code review, documentation, and example.\nAgentic AI Leadership: Production experience with AI-assisted or agentic engineering workflows, including the ability to evaluate and improve how a team adopts them.",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8775136002"
      }
@@ -75,7 +96,7 @@
       "interpretation": null,
       "method": "description_section:Helpful experience",
       "quote": "Go services and APIs at scale.\nKubernetes and cloud-native operations, including deployment, scaling, observability, rollback, and production readiness.\nRust adoption or production ownership for systems, security, performance, or platform components.\nRuby/Rails modularization and large-monolith modernization.\nPostgreSQL scaling, data partitioning, queues, messaging, or distributed systems.\nSecurity-sensitive product or software supply chain engineering.\nExperience across SaaS, single-tenant, self-managed, or air-gapped deployment constraints.",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8775136002"
      }

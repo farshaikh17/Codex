@@ -14,6 +14,15 @@
    "from_hash": "359fa7899e2098d3f3516152dafea5468081fe713bbab2429af04bd0645bd3ef",
    "kind": "content_changed",
    "to_hash": "ca7ad6b590fe83dc1c5e7dd5ab8250d22975117eb08b09b5693c561d6fdb37a1"
+  },
+  {
+   "changed_at": "2026-12-04T08:59:28.101739+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "ca7ad6b590fe83dc1c5e7dd5ab8250d22975117eb08b09b5693c561d6fdb37a1",
+   "kind": "content_changed",
+   "to_hash": "fd993c904460bcecc3dc335a67278f5b3bf2cdd2ba522d6bb5c7d8a23170f6b1"
   }
  ],
  "content": {
@@ -23,14 +32,18 @@
    {
     "source": "location.name",
     "text": "Bangalore, India"
+   },
+   {
+    "source": "offices.name",
+    "text": "India"
    }
   ],
   "published": "2026-08-14T14:14:15-04:00",
   "title": "Senior Backend Engineer, India",
   "workplace_type": null
  },
- "content_changed_at": "2026-11-05T22:13:41.942088+00:00",
- "content_hash": "ca7ad6b590fe83dc1c5e7dd5ab8250d22975117eb08b09b5693c561d6fdb37a1",
+ "content_changed_at": "2026-12-04T08:59:28.101739+00:00",
+ "content_hash": "fd993c904460bcecc3dc335a67278f5b3bf2cdd2ba522d6bb5c7d8a23170f6b1",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -49,7 +62,15 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Bangalore, India",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8716143002"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:offices.name",
+      "quote": "India",
+      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8716143002"
      }
@@ -62,7 +83,7 @@
       "interpretation": null,
       "method": "description_section:What you’ll bring",
       "quote": "Deep Backend Expertise: A strong command of backend architecture, APIs, data systems, and performance tuning in a complex product or service environment.\nAdaptability: Proficiency in modern backend languages and a deep understanding of systems programming. We value the ability to learn and adapt over mastery of a single language.\nArchitectural Judgment: Experience designing or evolving modular backend boundaries, bounded contexts, and migration-safe architectures.\nInfluence: Ability to lead through influence, technical judgment, and clear written communication, effectively bridging the gap between product needs and technical reality.\nAgentic AI Expertise: Proven experience building or operating agentic systems in production—moving beyond prompt engineering to architecting loops, tool-use, and error-handling strategies that ensure reliability at scale.",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8716143002"
      }
@@ -75,7 +96,7 @@
       "interpretation": null,
       "method": "description_section:Helpful experience",
       "quote": "Experience with high-throughput distributed systems, concurrency, or profiling.\nHands-on experience with containerized production operations (e.g., Kubernetes).\nDeep database performance knowledge (e.g., PostgreSQL, ClickHouse, schema evolution, partitioning).\nBackground in large-scale modular monoliths or event-driven systems.\nPublic technical communication, open-source maintenance, or experience in developer-focused SaaS.",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8716143002"
      }

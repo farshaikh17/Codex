@@ -14,6 +14,15 @@
    "from_hash": "df7ea396b2117418cf6ed9201b2b9dd18d9947d6e6d6044a983c5fece3d6db4b",
    "kind": "content_changed",
    "to_hash": "0bd07ed2a8d00082b45be5e52a3fb4f312d03b94fe4b13d7f9f50373c20ea406"
+  },
+  {
+   "changed_at": "2026-12-04T08:59:28.101739+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "0bd07ed2a8d00082b45be5e52a3fb4f312d03b94fe4b13d7f9f50373c20ea406",
+   "kind": "content_changed",
+   "to_hash": "861a2024d758e84f4f0b9a3b1496c8dcb5fc4c46e2f92645fc369897f739af15"
   }
  ],
  "content": {
@@ -23,14 +32,18 @@
    {
     "source": "location.name",
     "text": "Bangalore, India"
+   },
+   {
+    "source": "offices.name",
+    "text": "India"
    }
   ],
   "published": "2026-09-02T14:50:52-04:00",
   "title": "Intermediate Backend Engineer, India",
   "workplace_type": null
  },
- "content_changed_at": "2026-11-05T22:13:41.942088+00:00",
- "content_hash": "0bd07ed2a8d00082b45be5e52a3fb4f312d03b94fe4b13d7f9f50373c20ea406",
+ "content_changed_at": "2026-12-04T08:59:28.101739+00:00",
+ "content_hash": "861a2024d758e84f4f0b9a3b1496c8dcb5fc4c46e2f92645fc369897f739af15",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -49,7 +62,15 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Bangalore, India",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8775507002"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:offices.name",
+      "quote": "India",
+      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8775507002"
      }
@@ -62,7 +83,7 @@
       "interpretation": null,
       "method": "description_section:What you’ll bring",
       "quote": "Backend Fundamentals: Professional experience building and shipping production backend applications, with strong programming, API, database, testing, debugging, and performance fundamentals.\nAdaptability: Experience with Ruby/Rails, Go, or any other modern backend language. We value the ability to learn and adapt over mastery of a single language.\nFeature Ownership: The ability to take a feature from clarification through delivery and follow-up, working independently while seeking input at the right time.\nPractical Judgment: Sound instincts about security, reliability, performance, maintainability, and operational risk, plus an understanding of modular backend boundaries and the consequences of coupling.\nClear Communication: Strong written communication and effective collaboration in a remote, asynchronous environment.\nAI Fluency: Practical experience with AI coding tools, including the ability to review and correct what they generate.",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8775507002"
      }
@@ -75,7 +96,7 @@
       "interpretation": null,
       "method": "description_section:Helpful experience",
       "quote": "Production Go services, APIs, concurrency, profiling, or gRPC.\nDocker, Kubernetes, Helm, CI/CD, or cloud deployment.\nRust, particularly for systems, security, performance, or platform work.\nPostgreSQL, schema evolution, caching, queues, messaging, or event-driven workflows.\nObservability using metrics, logs, traces, dashboards, and alerts.\nContributing to a modular monolith, bounded context, shared component, or independently operated service.",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8775507002"
      }

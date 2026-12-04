@@ -15,6 +15,15 @@
    "from_hash": "9374947661f36d4035e4a5a568b989d233db241140cab36de035feab58e1922e",
    "kind": "content_changed",
    "to_hash": "c5bf5abc15f58c8c44291376851758d63c754b68f82aa43f988e31fa07f193f5"
+  },
+  {
+   "changed_at": "2026-12-04T08:59:28.101739+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "c5bf5abc15f58c8c44291376851758d63c754b68f82aa43f988e31fa07f193f5",
+   "kind": "content_changed",
+   "to_hash": "80c1d8f1418841354e73f384ee29736a70df12a76ce69a6caec2dfa6da77dd60"
   }
  ],
  "content": {
@@ -23,7 +32,7 @@
   "locations": [
    {
     "source": "location.name",
-    "text": "Remote - United Kingdom"
+    "text": "Remote - Ireland"
    },
    {
     "source": "offices.name",
@@ -34,8 +43,8 @@
   "title": "New Business Account Executive (French speaker)",
   "workplace_type": null
  },
- "content_changed_at": "2026-11-20T18:27:48.802263+00:00",
- "content_hash": "c5bf5abc15f58c8c44291376851758d63c754b68f82aa43f988e31fa07f193f5",
+ "content_changed_at": "2026-12-04T08:59:28.101739+00:00",
+ "content_hash": "80c1d8f1418841354e73f384ee29736a70df12a76ce69a6caec2dfa6da77dd60",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -53,8 +62,16 @@
      {
       "interpretation": null,
       "method": "ats_field:location.name",
+      "quote": "Remote - Ireland",
+      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8394774"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:offices.name",
       "quote": "Remote - United Kingdom",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8394774"
      },
@@ -62,7 +79,7 @@
       "interpretation": null,
       "method": "description_section:Location",
       "quote": "This role will be remote, and based in UK, Ireland or Spain.",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8394774"
      }
@@ -75,7 +92,7 @@
       "interpretation": null,
       "method": "description_section:Qualifications",
       "quote": "Twilio values diverse experiences from all kinds of industries, and we encourage everyone who meets the required qualifications to apply. If your career is just starting or hasn't followed a traditional path, don't let that stop you from considering Twilio. We are always looking for people who will bring something new to the table!",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8394774"
      },
@@ -83,7 +100,7 @@
       "interpretation": null,
       "method": "description_section:*Required:",
       "quote": "8+ years of Enterprise Sales experience and a track record of personally selling and closing complex solutions to enterprise and software companies.\nStrong experience identifying, mapping and prospecting enterprise accounts\nProven success in selling complex, technical solutions such as cloud communications platforms, APIs, and/or enterprise software\nExperience in account management, developing and managing large enterprise clients, and a history of meeting or exceeding sales targets\nExperience working with ISVs.\nBackground in working within a quota-driven environment with proven ability to close high-value deals (e.g., six to seven figures)\nExpertise in solution-based selling or consultative selling\nStrong negotiation and contract management skills, including handling complex deals with long sales cycles.\nProspecting and lead generation skills—ability to develop a pipeline through multiple channels, including direct sales, partnerships, and networking.\nAbility to build and nurture relationships with C-level executives, decision-makers, cross-functional partners and key stakeholders in large enterprises\nStrong presentation and negotiation skills\nComfortable working in a dynamic / environment.\nFluent in French",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8394774"
      }
@@ -96,7 +113,7 @@
       "interpretation": null,
       "method": "description_section:Desired:",
       "quote": "Ideally, you also have experience selling both to a business and technical audience\nUnderstanding of the CPaaS ecosystem and familiarity with:\nCloud communications (voice, SMS, chat, video, etc.).\nAPIs and integrations for communication services.\nTelecommunications industry dynamics.\nKnowledge of enterprise technology architecture and the technical needs of large organizations, including how CPaaS solutions integrate with existing systems.",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8394774"
      }
@@ -108,8 +125,16 @@
      {
       "interpretation": "remote",
       "method": "location_text",
+      "quote": "Remote - Ireland",
+      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8394774"
+     },
+     {
+      "interpretation": "remote",
+      "method": "location_text",
       "quote": "Remote - United Kingdom",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-04T08:59:28.101739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8394774"
      }
