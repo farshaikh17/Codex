@@ -1,6 +1,6 @@
 {
  "cursor_from": null,
- "cursor_to": "pc1|2026-10-30T07:41:51.441512+00:00|ashby:zapier:b14ac81b-d94c-4a46-89a3-017f3d113517",
+ "cursor_to": "pc1|2026-10-30T07:41:51.441512+00:00|greenhouse:gitlab:8755524002",
  "entries": [
   {
    "availability": "listed",
@@ -1452,14 +1452,6 @@
   },
   {
    "availability": "listed",
-   "content_hash": "81c3c14b24ce6ce1177aa69654fc781334c674af5c2a1346a6ac69e987b80bc0",
-   "last_change": "2026-10-30T01:19:44.291401+00:00",
-   "posting_id": "greenhouse:celigo:8051557",
-   "record": "records/greenhouse__celigo__8051557.json",
-   "record_sha256": "0d83b47a059c8dcbeee3c88f29a8622c641ff7d8206978dbf09db9a86e39db26"
-  },
-  {
-   "availability": "listed",
    "content_hash": "302ce7e76b9b06c43d718be57831cefb55f11f1a9fc9635c3e0344670c96f7d7",
    "last_change": "2026-10-30T01:19:44.291401+00:00",
    "posting_id": "greenhouse:celigo:8060217",
@@ -1601,6 +1593,14 @@
    "posting_id": "ashby:zapier:b14ac81b-d94c-4a46-89a3-017f3d113517",
    "record": "records/ashby__zapier__b14ac81b-d94c-4a46-89a3-017f3d113517.json",
    "record_sha256": "0430ef941ad2345c6e0648c0736e6701760d5f2a39daa6ef638631f25210ebf4"
+  },
+  {
+   "availability": "missing",
+   "content_hash": "3efd47fa952b597e76ddae99d6cc3136e75df7512665c9cc64b3d3e35b5ad067",
+   "last_change": "2026-10-30T07:41:51.441512+00:00",
+   "posting_id": "greenhouse:gitlab:8755524002",
+   "record": "records/greenhouse__gitlab__8755524002.json",
+   "record_sha256": "4de687cff55c524a289f77b7e0714f94edcf9e5f1dd597e65405085c2a04d244"
   }
  ],
  "has_more": true,
