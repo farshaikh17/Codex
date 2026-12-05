@@ -14,6 +14,15 @@
    "from_hash": "e71882cc17c509708def8eada2db25a8fc186f87ed409188480b37bacc49386a",
    "kind": "content_changed",
    "to_hash": "c77da298e36e8f46cdbe7af94610a91ea3bfbabe85e7372a8656979e8bc51aa9"
+  },
+  {
+   "changed_at": "2026-12-05T15:54:26.409739+00:00",
+   "fields": [
+    "title"
+   ],
+   "from_hash": "c77da298e36e8f46cdbe7af94610a91ea3bfbabe85e7372a8656979e8bc51aa9",
+   "kind": "content_changed",
+   "to_hash": "564758761db5f3d342be0e709e1eac44ddd0589e9faf68f0b3edbf3d674ee7d3"
   }
  ],
  "content": {
@@ -30,11 +39,11 @@
    }
   ],
   "published": "2026-12-04T10:32:40.100000+00:00",
-  "title": "Talent Partner - U.S.",
+  "title": "Talent Partner - North America",
   "workplace_type": "Remote"
  },
- "content_changed_at": "2026-12-05T03:01:28.367700+00:00",
- "content_hash": "c77da298e36e8f46cdbe7af94610a91ea3bfbabe85e7372a8656979e8bc51aa9",
+ "content_changed_at": "2026-12-05T15:54:26.409739+00:00",
+ "content_hash": "564758761db5f3d342be0e709e1eac44ddd0589e9faf68f0b3edbf3d674ee7d3",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -53,7 +62,7 @@
       "interpretation": null,
       "method": "ats_field:location",
       "quote": "Remote",
-      "retrieved_at": "2026-12-05T03:01:28.367700+00:00",
+      "retrieved_at": "2026-12-05T15:54:26.409739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/PostHog/a1639467-d34d-4817-835a-b4b5be320129"
      },
@@ -61,7 +70,7 @@
       "interpretation": null,
       "method": "ats_field:address.addressCountry",
       "quote": "USA",
-      "retrieved_at": "2026-12-05T03:01:28.367700+00:00",
+      "retrieved_at": "2026-12-05T15:54:26.409739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/PostHog/a1639467-d34d-4817-835a-b4b5be320129"
      },
@@ -69,7 +78,7 @@
       "interpretation": null,
       "method": "description_text",
       "quote": "- You've recruited for remote-first companies and have experience hiring across different countries and time zones.",
-      "retrieved_at": "2026-12-05T03:01:28.367700+00:00",
+      "retrieved_at": "2026-12-05T15:54:26.409739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/PostHog/a1639467-d34d-4817-835a-b4b5be320129"
      }
@@ -82,7 +91,7 @@
       "interpretation": null,
       "method": "description_section:WHO WE’RE LOOKING FOR",
       "quote": "You're a recruiter at heart. You love finding great people, building relationships, getting hiring teams excited about candidates and making things happen. You're organised enough to keep lots of plates spinning, but pragmatic enough to know when to just get things done.",
-      "retrieved_at": "2026-12-05T03:01:28.367700+00:00",
+      "retrieved_at": "2026-12-05T15:54:26.409739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/PostHog/a1639467-d34d-4817-835a-b4b5be320129"
      },
@@ -90,7 +99,7 @@
       "interpretation": null,
       "method": "description_section:REQUIREMENTS",
       "quote": "- Experience as an in-house generalist recruiter within a fast-growing tech company.\n- Experience managing multiple, high-volume recruitment processes at once with continuous motivation to work the same evergreen roles.\n- Confidence and creativity when it comes to outbound sourcing. You know how to find people, not just wait for applications.\n- Strong organizational skills and the ability to keep hiring managers, candidates and interviewers moving in the same direction.\n- Good judgement when assessing candidates, including their motivations, experience and potential fit.\n- You're comfortable working autonomously, making decisions and moving quickly without needing someone to hold your hand.",
-      "retrieved_at": "2026-12-05T03:01:28.367700+00:00",
+      "retrieved_at": "2026-12-05T15:54:26.409739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/PostHog/a1639467-d34d-4817-835a-b4b5be320129"
      }
@@ -103,7 +112,7 @@
       "interpretation": null,
       "method": "inline_marker_in:WHO WE’RE LOOKING FOR",
       "quote": "We're looking for Talent Partners who get that great hiring is about a lot more than moving candidates through a process. We are continuing to grow our go-to-market teams, so you must be comfortable and excited about hiring for the same evergreen role in the next 12-18 months! Our GTM teams are highly technical - we mostly hire engineers into these teams - so ideally, we're looking for a Talent Partner with at least some technical hiring experience.",
-      "retrieved_at": "2026-12-05T03:01:28.367700+00:00",
+      "retrieved_at": "2026-12-05T15:54:26.409739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/PostHog/a1639467-d34d-4817-835a-b4b5be320129"
      },
@@ -111,7 +120,7 @@
       "interpretation": null,
       "method": "description_section:Nice to have",
       "quote": "- You've recruited for remote-first companies and have experience hiring across different countries and time zones.\n- You've been part of a small Talent team that helped a company scale from 100 to 500+ people.\n- You've seen what good hiring looks like in a fast-moving tech environment, and have opinions on how to make it even better.\nIf you have a disability, please let us know if there's any way we can make the interview process better for you - we're happy to accommodate!\n#LI-DNI",
-      "retrieved_at": "2026-12-05T03:01:28.367700+00:00",
+      "retrieved_at": "2026-12-05T15:54:26.409739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/PostHog/a1639467-d34d-4817-835a-b4b5be320129"
      }
@@ -124,7 +133,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote",
-      "retrieved_at": "2026-12-05T03:01:28.367700+00:00",
+      "retrieved_at": "2026-12-05T15:54:26.409739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/PostHog/a1639467-d34d-4817-835a-b4b5be320129"
      }
