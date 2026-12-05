@@ -1,6 +1,6 @@
 {
  "cursor_from": null,
- "cursor_to": "pc1|2026-10-30T01:19:44.291401+00:00|lever:voltus:9ba19cdd-827f-45fb-809e-5f1203885494",
+ "cursor_to": "pc1|2026-10-30T07:41:51.441512+00:00|ashby:zapier:b14ac81b-d94c-4a46-89a3-017f3d113517",
  "entries": [
   {
    "availability": "listed",
@@ -105,14 +105,6 @@
    "posting_id": "ashby:weave:95a1b763-d4b6-4af2-acdb-192a35c8c16a",
    "record": "records/ashby__weave__95a1b763-d4b6-4af2-acdb-192a35c8c16a.json",
    "record_sha256": "90f7333d9e39760f1ca6b2eaa7375552a807dae3cb7d2c81a89c0c3e577bce33"
-  },
-  {
-   "availability": "listed",
-   "content_hash": "443fd0e8b2ff5b2983e8cb8c3cc3a89e6ce93ffc2da6e381c1e2c68b7b3a74d9",
-   "last_change": "2026-10-25T21:53:38.150524+00:00",
-   "posting_id": "ashby:weave:ce79425d-20fc-4c15-841f-3445b86b05b5",
-   "record": "records/ashby__weave__ce79425d-20fc-4c15-841f-3445b86b05b5.json",
-   "record_sha256": "13decec9c711119ee7682324efa8aa0acc95ba165e089068be2c25bdfd810571"
   },
   {
    "availability": "listed",
@@ -1601,6 +1593,14 @@
    "posting_id": "lever:voltus:9ba19cdd-827f-45fb-809e-5f1203885494",
    "record": "records/lever__voltus__9ba19cdd-827f-45fb-809e-5f1203885494.json",
    "record_sha256": "33e662fa719153d8f01870f0561ac946ce0d3e0e34d6ad0932294c929c5433c1"
+  },
+  {
+   "availability": "missing",
+   "content_hash": "74d3b658e9448203dd4acb414bf719675f68aae57bfa2a648d923b6d55c569b4",
+   "last_change": "2026-10-30T07:41:51.441512+00:00",
+   "posting_id": "ashby:zapier:b14ac81b-d94c-4a46-89a3-017f3d113517",
+   "record": "records/ashby__zapier__b14ac81b-d94c-4a46-89a3-017f3d113517.json",
+   "record_sha256": "0430ef941ad2345c6e0648c0736e6701760d5f2a39daa6ef638631f25210ebf4"
   }
  ],
  "has_more": true,
