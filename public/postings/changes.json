@@ -1,6 +1,6 @@
 {
  "cursor_from": null,
- "cursor_to": "pc1|2026-10-30T07:41:51.441512+00:00|greenhouse:gitlab:8755524002",
+ "cursor_to": "pc1|2026-10-30T07:41:51.441512+00:00|lever:drivetrain:01cd2a2f-cc4a-471e-9fc7-b812d503f9bc",
  "entries": [
   {
    "availability": "listed",
@@ -161,14 +161,6 @@
    "posting_id": "greenhouse:gitlab:8783485002",
    "record": "records/greenhouse__gitlab__8783485002.json",
    "record_sha256": "7021044a9a2eab2f25d9656d65258b1cb3d5e844081855383d67d29a306e601b"
-  },
-  {
-   "availability": "listed",
-   "content_hash": "f4ce86d1ece66820a69d49c9134e2116a84a8270fbb87d58468e9ca7a407b810",
-   "last_change": "2026-10-25T21:53:38.150524+00:00",
-   "posting_id": "greenhouse:gitlab:8808549002",
-   "record": "records/greenhouse__gitlab__8808549002.json",
-   "record_sha256": "7ed25878efb6dacd460d75306e7bb4156d6c240bfe218c781ca6c59659022be6"
   },
   {
    "availability": "listed",
@@ -1601,6 +1593,14 @@
    "posting_id": "greenhouse:gitlab:8755524002",
    "record": "records/greenhouse__gitlab__8755524002.json",
    "record_sha256": "4de687cff55c524a289f77b7e0714f94edcf9e5f1dd597e65405085c2a04d244"
+  },
+  {
+   "availability": "listed",
+   "content_hash": "466e752e9df393480d87d5b6e3b8193594fd43df715f4455e8b65ea092347c2f",
+   "last_change": "2026-10-30T07:41:51.441512+00:00",
+   "posting_id": "lever:drivetrain:01cd2a2f-cc4a-471e-9fc7-b812d503f9bc",
+   "record": "records/lever__drivetrain__01cd2a2f-cc4a-471e-9fc7-b812d503f9bc.json",
+   "record_sha256": "45d1c2e2f76c82768ec97aa03679ab066b6d7d35a0a77f5ca4c8ea3c59b19f3f"
   }
  ],
  "has_more": true,
