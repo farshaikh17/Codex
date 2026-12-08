@@ -1,8 +1,8 @@
 {
  "availability": {
-  "at": "2026-11-18T09:03:12.504185+00:00",
-  "reason": "absent from successful retrieval",
-  "state": "missing"
+  "at": "2026-12-08T07:16:17.408245+00:00",
+  "reason": "listed again after missing",
+  "state": "listed"
  },
  "board": "gohighlevel",
  "changes": [],
