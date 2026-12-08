@@ -1,8 +1,8 @@
 {
  "availability": {
-  "at": "2026-11-12T20:24:03.675870+00:00",
-  "reason": "listed again after missing",
-  "state": "listed"
+  "at": "2026-12-08T22:36:47.145923+00:00",
+  "reason": "absent from successful retrieval",
+  "state": "missing"
  },
  "board": "twilio",
  "changes": [

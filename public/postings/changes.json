@@ -1,6 +1,6 @@
 {
  "cursor_from": null,
- "cursor_to": "pc1|2026-10-30T07:41:51.441512+00:00|lever:drivetrain:253d1b83-95fe-4d49-9114-4b9180cec220",
+ "cursor_to": "pc1|2026-10-30T07:41:51.441512+00:00|lever:drivetrain:29f8892c-e0fe-4bb0-a1c1-5c19be4698e9",
  "entries": [
   {
    "availability": "listed",
@@ -33,14 +33,6 @@
    "posting_id": "ashby:oyster:9069b5af-0e3e-412c-b665-41c0fc4aef44",
    "record": "records/ashby__oyster__9069b5af-0e3e-412c-b665-41c0fc4aef44.json",
    "record_sha256": "6d0ddb7a14a124fd03932c9915319a18c06c2018817ce8fcd6c3200f800afc7b"
-  },
-  {
-   "availability": "listed",
-   "content_hash": "36cc8f0d7df9431de8635ac7c2ed8ff9981e6581f6a3ebffa4431458561e7834",
-   "last_change": "2026-10-25T21:53:38.150524+00:00",
-   "posting_id": "ashby:posthog:2a78f2f8-4fd3-413b-9c7d-55db568e68c1",
-   "record": "records/ashby__posthog__2a78f2f8-4fd3-413b-9c7d-55db568e68c1.json",
-   "record_sha256": "ca8a326b1b59a111d8b872c1c229436a225160f8cd4992a7e08552aa5b5765c8"
   },
   {
    "availability": "listed",
@@ -1601,6 +1593,14 @@
    "posting_id": "lever:drivetrain:253d1b83-95fe-4d49-9114-4b9180cec220",
    "record": "records/lever__drivetrain__253d1b83-95fe-4d49-9114-4b9180cec220.json",
    "record_sha256": "c561cb5a95df680b73a718c728a3ec1b1e790a668572597d556dc4e09b05425b"
+  },
+  {
+   "availability": "listed",
+   "content_hash": "ec4646f84423d4d2ce9d800654c2bbd400ac37b0e351610d1e71785fee1be350",
+   "last_change": "2026-10-30T07:41:51.441512+00:00",
+   "posting_id": "lever:drivetrain:29f8892c-e0fe-4bb0-a1c1-5c19be4698e9",
+   "record": "records/lever__drivetrain__29f8892c-e0fe-4bb0-a1c1-5c19be4698e9.json",
+   "record_sha256": "1c7b353f879b837d743e04a112293825c6ea6de5d9602d6b9d221fb3070c36d8"
   }
  ],
  "has_more": true,

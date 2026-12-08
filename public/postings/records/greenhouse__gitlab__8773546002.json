@@ -14,6 +14,15 @@
    "from_hash": "8f4010a50497341eac8b006c8d6445b6ba6511eb14b0ac7d46d521c85c8705e9",
    "kind": "content_changed",
    "to_hash": "1eb56b6c2133b1fb9a9523f7ae79dd23c06906572d9dd4db9173cfc9c3ac1803"
+  },
+  {
+   "changed_at": "2026-12-08T22:36:47.145923+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "1eb56b6c2133b1fb9a9523f7ae79dd23c06906572d9dd4db9173cfc9c3ac1803",
+   "kind": "content_changed",
+   "to_hash": "03219df1573335c61e6e551c6b4c208ad37a43dd4c26b696d599ed337f6d1dbd"
   }
  ],
  "content": {
@@ -25,20 +34,16 @@
     "text": "Remote"
    },
    {
-    "source": "offices.location",
-    "text": "Turkey"
-   },
-   {
     "source": "offices.name",
-    "text": "EMEA"
+    "text": "United Kingdom"
    }
   ],
   "published": "2026-09-08T13:52:41-04:00",
   "title": "Site Reliability Engineer, Infrastructure Platforms — UK (Intermediate to Senior Staff)",
   "workplace_type": null
  },
- "content_changed_at": "2026-11-05T22:13:41.942088+00:00",
- "content_hash": "1eb56b6c2133b1fb9a9523f7ae79dd23c06906572d9dd4db9173cfc9c3ac1803",
+ "content_changed_at": "2026-12-08T22:36:47.145923+00:00",
+ "content_hash": "03219df1573335c61e6e551c6b4c208ad37a43dd4c26b696d599ed337f6d1dbd",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -57,23 +62,15 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
-      "schema_version": "evidence-1",
-      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8773546002"
-     },
-     {
-      "interpretation": null,
-      "method": "ats_field:offices.location",
-      "quote": "Turkey",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-08T22:36:47.145923+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8773546002"
      },
      {
       "interpretation": null,
       "method": "ats_field:offices.name",
-      "quote": "EMEA",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "quote": "United Kingdom",
+      "retrieved_at": "2026-12-08T22:36:47.145923+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8773546002"
      },
@@ -81,7 +78,7 @@
       "interpretation": null,
       "method": "description_text",
       "quote": "Please note: This position is open to candidates based in the United Kingdom only. Candidates based in the United States or Canada can apply to this posting: Site Reliability Engineer, Infrastructure Platforms — AMER (Intermediate to Senior Staff)",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-08T22:36:47.145923+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8773546002"
      }
@@ -94,7 +91,7 @@
       "interpretation": null,
       "method": "description_section:What you'll bring",
       "quote": "Experience keeping production systems reliable, combining an operations mindset with real software engineering practice\nExperience building net-new infrastructure tooling and automation, not just configuring existing tools. For example, Terraform modules, Kubernetes operators or controllers, or production automation and services written from scratch\nThe ability to read, debug, and reason about code. Most of our teams work in Go; some work in Ruby. You can discuss a piece of code's behavior, performance, and failure modes\nExperience with infrastructure as code, and with Kubernetes and its ecosystem, at a depth appropriate to your level\nHands-on experience with at least one major cloud provider (GCP or AWS)\nFamiliarity with observability practices, including metrics, logging, alerting, and SLOs or SLIs, and using data to inform operational decisions\nComfort participating in on-call and incident response, with a structured approach to troubleshooting under pressure\nStrong written communication and the ability to operate as a manager-of-one in an async, distributed environment\nA track record of using automation, and increasingly AI, to reduce toil and improve how you and your team work\nAlignment with GitLab's values and a commitment to working in accordance with them",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-08T22:36:47.145923+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8773546002"
      }
@@ -111,7 +108,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote",
-      "retrieved_at": "2026-11-05T22:13:41.942088+00:00",
+      "retrieved_at": "2026-12-08T22:36:47.145923+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8773546002"
      }

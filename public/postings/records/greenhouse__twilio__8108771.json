@@ -23,6 +23,15 @@
    "from_hash": "6ebef6d3de67f98cd7c02b238eb87059a487cd0457359ba290db31411ab00130",
    "kind": "content_changed",
    "to_hash": "52263e0a78cd8fba76f3150d826b9f4c7d4bc2f45be0482dff308043754b78fc"
+  },
+  {
+   "changed_at": "2026-12-08T22:36:47.145923+00:00",
+   "fields": [
+    "title"
+   ],
+   "from_hash": "52263e0a78cd8fba76f3150d826b9f4c7d4bc2f45be0482dff308043754b78fc",
+   "kind": "content_changed",
+   "to_hash": "65ad51e6ff9103bbe5f6bdc6158a1d9a1c49000bb7b3af73bb02cf97c8eb3ad3"
   }
  ],
  "content": {
@@ -39,11 +48,11 @@
    }
   ],
   "published": "2026-08-05T11:42:36-04:00",
-  "title": "DevOps Engineer (Observability)",
+  "title": "Software Engineer (DevOps Observability)",
   "workplace_type": null
  },
- "content_changed_at": "2026-11-18T19:32:43.174288+00:00",
- "content_hash": "52263e0a78cd8fba76f3150d826b9f4c7d4bc2f45be0482dff308043754b78fc",
+ "content_changed_at": "2026-12-08T22:36:47.145923+00:00",
+ "content_hash": "65ad51e6ff9103bbe5f6bdc6158a1d9a1c49000bb7b3af73bb02cf97c8eb3ad3",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -62,7 +71,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote - Ireland",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-08T22:36:47.145923+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8108771"
      },
@@ -70,7 +79,7 @@
       "interpretation": null,
       "method": "description_section:Location",
       "quote": "This role will be remote from Ireland.",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-08T22:36:47.145923+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8108771"
      }
@@ -83,7 +92,7 @@
       "interpretation": null,
       "method": "description_section:Qualifications",
       "quote": "Twilio values diverse experiences from all kinds of industries, and we encourage everyone who meets the required qualifications to apply. If your career is just starting or hasn't followed a traditional path, don't let that stop you from considering Twilio. We are always looking for people who will bring something new to the table!",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-08T22:36:47.145923+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8108771"
      },
@@ -91,7 +100,7 @@
       "interpretation": null,
       "method": "description_section:*Required:",
       "quote": "Proven expertise in building and scaling observability systems (e.g., logging platforms, metrics pipelines, tracing infrastructure, or profiling tools).\nLead technical execution for major components of Twilio’s observability overhaul, including our shift to centralized S3-based data lakes, OpenTelemetry instrumentation, and ClickHouse-backed query engines.\nProficiency in at least one modern programming language (e.g., Go, Python, Java).\nFamiliarity with high-cardinality data challenges and telemetry correlation techniques.\nExperience designing high-scale telemetry systems (e.g., Prometheus, ClickHouse, OpenTelemetry, Kafka, or equivalent).\nSolid understanding of distributed systems and the challenges of observability in complex, microservice-based environments.\nExperience with AWS, Kubernetes, and infrastructure-as-code tools.\nProvide architectural guidance and thought leadership across teams, helping to establish clear telemetry standards, efficient usage patterns, and scalable platform abstractions.\nAbility to make forward-looking technical decisions and lead others through ambiguity and chan",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-08T22:36:47.145923+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8108771"
      }
@@ -104,7 +113,7 @@
       "interpretation": null,
       "method": "description_section:Desired:",
       "quote": "Familiarity with ClickHouse, Grafana Mimir, Athena, or equivalent systems for log and metrics querying.\nContributions to open-source observability tools or communities.\nExperience building cost visibility or FinOps tooling for cloud compute and telemetry pipelines.",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-08T22:36:47.145923+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8108771"
      }
@@ -117,7 +126,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote - Ireland",
-      "retrieved_at": "2026-11-18T19:32:43.174288+00:00",
+      "retrieved_at": "2026-12-08T22:36:47.145923+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8108771"
      }
