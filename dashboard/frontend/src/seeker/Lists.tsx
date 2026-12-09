@@ -1,5 +1,5 @@
 // The job seeker's screens built from cards: Today (plan U5), everything else (the full list), and the hidden jobs (U2).
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Job } from '../types';
 import { TodayData, fetchJobs, fetchHiddenJobs } from '../api';
 import { updatedNote } from '../jobHelpers';
@@ -25,55 +25,189 @@ const Section: React.FC<{ title: string; count?: number; children: React.ReactNo
 const NEW_SHOWN = 5;   // the first Best match stays near the top of a phone screen even after a long absence
 
 export type ListView = 'all' | 'applications' | 'hidden' | 'best' | 'worth' | 'good';
-export const TodayView: React.FC<{ data: TodayData; baseline: number; lastRunAt: string | null | undefined; actions: CardActions; go: (view: ListView) => void }> = ({ data, baseline, lastRunAt, actions, go }) => {
+export const TodayView: React.FC<{ name?: string; data: TodayData; baseline: number; lastRunAt: string | null | undefined; actions: CardActions; go: (view: ListView) => void }> = ({ name, data, baseline, lastRunAt, actions, go }) => {
   const [openWorth, setOpenWorth] = useState(false);
   const [allNew, setAllNew] = useState(false);
-  const all = [...data.best, ...data.worth_a_try];   // "New" is drawn from the two lists only (tenth-man review)
-  const newOnes = all.filter((j, i) => all.findIndex((x) => x.id === j.id) === i && listedAt(j) > baseline);
-  const isNew = new Set(newOnes.map((j) => j.id));
-  const best = data.best.filter((j) => !isNew.has(j.id));
-  const worth = data.worth_a_try.filter((j) => !isNew.has(j.id));
+  const [query, setQuery] = useState('');
+  const [roleFilter, setRoleFilter] = useState('');
+  const all = useMemo(() => [...data.best, ...data.worth_a_try], [data.best, data.worth_a_try]);   // "New" is drawn from the two lists only (tenth-man review)
+  const newOnes = useMemo(() => all.filter((j, i) => all.findIndex((x) => x.id === j.id) === i && listedAt(j) > baseline), [all, baseline]);
+  const isNew = useMemo(() => new Set(newOnes.map((j) => j.id)), [newOnes]);
+  const matchesFilter = (j: Job) => {
+    if (roleFilter && (j.role_family || 'Other') !== roleFilter) return false;
+    const q = query.trim().toLowerCase();
+    if (!q) return true;
+    const skills = (j.score?.breakdown?.matched_skills || []).join(' ').toLowerCase();
+    return `${j.title} ${j.company} ${j.location_restrictions || ''} ${j.role_family || ''} ${skills}`.toLowerCase().includes(q);
+  };
+  const filteredNew = newOnes.filter(matchesFilter);
+  const best = data.best.filter((j) => !isNew.has(j.id) && matchesFilter(j));
+  const worth = data.worth_a_try.filter((j) => !isNew.has(j.id) && matchesFilter(j));
+  const hasFilter = Boolean(query.trim() || roleFilter);
   const c = data.counts;
   const note = updatedNote(lastRunAt);
   const card = (j: Job, fresh = false) => <JobCard key={j.id} job={j} isNew={fresh} {...actions} />;
+
+  const roleMix = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const j of all) {
+      const k = j.role_family || 'Other';
+      counts.set(k, (counts.get(k) || 0) + 1);
+    }
+    return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+  }, [all]);
+  const topSkills = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const j of all) {
+      for (const s of j.score?.breakdown?.matched_skills || []) {
+        const k = String(s || '').trim();
+        if (k) counts.set(k, (counts.get(k) || 0) + 1);
+      }
+    }
+    return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
+  }, [all]);
+  const pipeTotal = Math.max(1, c.applications.total);
+
   return (
     <div className="space-y-6">
-      <p className="text-sm text-slate-700" data-testid="status-line">
-        <span>{todayLabel()}</span>
-        <span> · {newOnes.length} new since your last visit</span>
-        <span> · </span><button type="button" onClick={() => go('good')} className="underline underline-offset-2 min-h-[44px] -my-3" data-testid="more-good">{c.more_good} more good match{c.more_good === 1 ? '' : 'es'}</button>
-        {note && (note.stale
-          ? <span> · <span role="status" className="rounded-full bg-amber-200 text-amber-950 px-2" data-testid="updated-note">{note.label}</span></span>
-          : <span data-testid="updated-note"> · {updatedText(lastRunAt)}</span>)}
-      </p>
-      {c.followups_due > 0 && (
-        <button type="button" onClick={() => go('applications')} data-testid="nudge" className="w-full min-h-[44px] rounded-xl bg-amber-100 text-amber-950 border border-amber-300 text-base font-semibold px-4 text-left">
-          {c.followups_due} follow-up{c.followups_due === 1 ? '' : 's'} due →
-        </button>
-      )}
-      {newOnes.length > 0 && (
-        <Section title="New since your last visit" count={newOnes.length} testid="section-new">
-          {(allNew ? newOnes : newOnes.slice(0, NEW_SHOWN)).map((j) => card(j, true))}
-          {newOnes.length > NEW_SHOWN && !allNew && <button type="button" className={btnPlain} onClick={() => setAllNew(true)}>Show all {newOnes.length} new</button>}
-        </Section>
-      )}
-      <Section title="Best matches" count={c.best} testid="section-best">
-        {best.length ? best.map((j) => card(j)) : <p className="text-base text-slate-600">{c.best ? 'All of them are under "New" above.' : 'None today. Look through "Worth a try" below.'}</p>}
-        {c.best > data.best.length && <button type="button" className={btnPlain} onClick={() => go('best')}>Show all {c.best} best matches</button>}
-      </Section>
-      <section aria-label="Worth a try" data-testid="section-worth" className="space-y-3">
-        {/* site QA 21 Nov: a heading (for heading navigation) that holds the open/close button */}
-        <h2 className="text-lg font-bold text-slate-900">
-          <button type="button" aria-expanded={openWorth} onClick={() => setOpenWorth((o) => !o)} className="w-full min-h-[44px] flex items-center justify-between text-left">
-            <span>Worth a try ({c.worth_a_try})</span><span aria-hidden="true">{openWorth ? '▴' : '▾'}</span>
+      <div className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm space-y-4">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="text-2xl font-bold text-slate-900 tracking-tight">{name ? `${name}'s Job Dashboard` : "Today's Dashboard"}</h2>
+            <p className="text-sm text-slate-700 mt-1" data-testid="status-line">
+              <span>{todayLabel()}</span>
+              <span> · {newOnes.length} new since your last visit</span>
+              <span> · </span><button type="button" onClick={() => go('good')} className="underline underline-offset-2 min-h-[44px] -my-3 font-medium text-slate-900" data-testid="more-good">{c.more_good} more good match{c.more_good === 1 ? '' : 'es'}</button>
+              {note && (note.stale
+                ? <span> · <span role="status" className="rounded-full bg-amber-200 text-amber-950 px-2.5 py-0.5 font-medium" data-testid="updated-note">{note.label}</span></span>
+                : <span data-testid="updated-note"> · {updatedText(lastRunAt)}</span>)}
+            </p>
+          </div>
+          <button type="button" onClick={() => go('all')} className={btnPlain}>Browse all jobs</button>
+        </div>
+
+        {c.followups_due > 0 && (
+          <button type="button" onClick={() => go('applications')} data-testid="nudge" className="w-full min-h-[44px] rounded-xl bg-amber-100 text-amber-950 border border-amber-300 text-base font-semibold px-4 text-left hover:bg-amber-200/70 transition-colors">
+            {c.followups_due} follow-up{c.followups_due === 1 ? '' : 's'} due — review now →
           </button>
-        </h2>
-        {openWorth && (worth.length ? worth.map((j) => card(j)) : <p className="text-base text-slate-600">Nothing else here today.</p>)}
-        {openWorth && c.worth_a_try > data.worth_a_try.length && <button type="button" className={btnPlain} onClick={() => go('worth')}>Show all {c.worth_a_try}</button>}
-      </section>
-      <div className="flex flex-wrap gap-3 pt-2 border-t border-slate-200">
-        <button type="button" onClick={() => go('all')} className={btnPlain} data-testid="show-everything">Show everything else ({c.everything_else ?? c.everything - c.best - c.worth_a_try})</button>
-        {c.hidden > 0 && <button type="button" onClick={() => go('hidden')} className={btnPlain}>Hidden jobs ({c.hidden})</button>}
+        )}
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+          <button type="button" onClick={() => go('best')} className="text-left rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5 hover:bg-emerald-50 transition-colors min-h-[44px]">
+            <p className="text-sm font-semibold text-emerald-900">Best matches</p>
+            <p className="text-2xl font-bold text-slate-900 mt-1">{c.best}</p>
+            <p className="text-sm text-emerald-800 mt-0.5">Ready to apply</p>
+          </button>
+          <button type="button" onClick={() => go('worth')} className="text-left rounded-xl border border-amber-200 bg-amber-50/50 p-3.5 hover:bg-amber-50 transition-colors min-h-[44px]">
+            <p className="text-sm font-semibold text-amber-950">Worth a try</p>
+            <p className="text-2xl font-bold text-slate-900 mt-1">{c.worth_a_try}</p>
+            <p className="text-sm text-amber-900 mt-0.5">{newOnes.length} new today</p>
+          </button>
+          <button type="button" onClick={() => go('applications')} className="text-left rounded-xl border border-stone-200 bg-stone-50/70 p-3.5 hover:bg-stone-100/70 transition-colors min-h-[44px]">
+            <p className="text-sm font-semibold text-slate-800">My applications</p>
+            <p className="text-2xl font-bold text-slate-900 mt-1">{c.applications.total}</p>
+            <p className="text-sm text-slate-600 mt-0.5">{c.applications.saved} saved · {c.applications.waiting} waiting</p>
+          </button>
+          <button type="button" onClick={() => go('good')} className="text-left rounded-xl border border-stone-200 bg-stone-50/70 p-3.5 hover:bg-stone-100/70 transition-colors min-h-[44px]">
+            <p className="text-sm font-semibold text-slate-800">More to review</p>
+            <p className="text-2xl font-bold text-slate-900 mt-1">{c.everything_else}</p>
+            <p className="text-sm text-slate-600 mt-0.5">{c.more_good} good · {c.says_india} remote/India</p>
+          </button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-6 items-start">
+        <div className="space-y-6 min-w-0">
+          <div className="bg-white rounded-2xl border border-stone-200/90 p-3 shadow-sm flex flex-wrap items-center gap-3">
+            <input type="search" aria-label="Filter today's jobs" placeholder="Filter today's picks by title, company, or skill" value={query} onChange={(e) => setQuery(e.target.value)}
+              className="flex-1 min-w-[200px] min-h-[44px] rounded-xl border border-slate-300 px-3 text-base placeholder:text-slate-500" />
+            {hasFilter && (
+              <button type="button" onClick={() => { setQuery(''); setRoleFilter(''); }} className={btnPlain}>Clear filter</button>
+            )}
+          </div>
+
+          {(newOnes.length > 0 || hasFilter) && filteredNew.length > 0 && (
+            <Section title="New since your last visit" count={filteredNew.length} testid="section-new">
+              {(allNew ? filteredNew : filteredNew.slice(0, NEW_SHOWN)).map((j) => card(j, true))}
+              {filteredNew.length > NEW_SHOWN && !allNew && <button type="button" className={btnPlain} onClick={() => setAllNew(true)}>Show all {filteredNew.length} new</button>}
+            </Section>
+          )}
+
+          <Section title="Best matches" count={hasFilter ? best.length : c.best} testid="section-best">
+            {best.length ? best.map((j) => card(j)) : <p className="text-base text-slate-600">{hasFilter ? 'No Best matches match that filter.' : c.best ? 'All of them are under "New" above.' : 'None today. Look through "Worth a try" below.'}</p>}
+            {!hasFilter && c.best > data.best.length && <button type="button" className={btnPlain} onClick={() => go('best')}>Show all {c.best} best matches</button>}
+          </Section>
+
+          <section aria-label="Worth a try" data-testid="section-worth" className="space-y-3 bg-white rounded-2xl border border-stone-200/90 p-4 shadow-sm">
+            {/* site QA 21 Nov: a heading (for heading navigation) that holds the open/close button */}
+            <h2 className="text-lg font-bold text-slate-900">
+              <button type="button" aria-expanded={openWorth || hasFilter} onClick={() => setOpenWorth((o) => !o)} className="w-full min-h-[44px] flex items-center justify-between text-left">
+                <span>Worth a try ({hasFilter ? worth.length : c.worth_a_try})</span><span aria-hidden="true">{openWorth || hasFilter ? '▴' : '▾'}</span>
+              </button>
+            </h2>
+            {(openWorth || hasFilter) && (worth.length ? <div className="space-y-3">{worth.map((j) => card(j))}</div> : <p className="text-base text-slate-600">Nothing else here today.</p>)}
+            {(openWorth || hasFilter) && !hasFilter && c.worth_a_try > data.worth_a_try.length && <button type="button" className={btnPlain} onClick={() => go('worth')}>Show all {c.worth_a_try}</button>}
+          </section>
+
+          <div className="flex flex-wrap gap-3 pt-2">
+            <button type="button" onClick={() => go('all')} className={btnPlain} data-testid="show-everything">Show everything else ({c.everything_else ?? c.everything - c.best - c.worth_a_try})</button>
+            {c.hidden > 0 && <button type="button" onClick={() => go('hidden')} className={btnPlain}>Hidden jobs ({c.hidden})</button>}
+          </div>
+        </div>
+
+        <aside aria-label="Insights and pipeline" className="space-y-4 lg:sticky lg:top-20">
+          <section className="bg-white rounded-2xl border border-stone-200/90 p-4 shadow-sm space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-base font-bold text-slate-900">Application pipeline</h3>
+              <button type="button" onClick={() => go('applications')} className="text-sm font-semibold text-slate-900 underline underline-offset-2 min-h-[44px]">Open tracker →</button>
+            </div>
+            <div className="space-y-2.5 text-sm">
+              {[
+                ['Saved to review', c.applications.saved, 'bg-slate-700'],
+                ['Applied & waiting', c.applications.waiting, 'bg-emerald-600'],
+                ['Finished', c.applications.finished, 'bg-stone-400'],
+              ].map(([label, n, bar]) => (
+                <div key={String(label)} className="space-y-1">
+                  <div className="flex justify-between text-slate-700"><span>{label}</span><span className="font-semibold text-slate-900">{n}</span></div>
+                  <div className="h-2 rounded-full bg-stone-100 overflow-hidden"><div className={`h-full rounded-full ${bar}`} style={{ width: `${Math.min(100, Math.round((Number(n) / pipeTotal) * 100))}%` }} /></div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {roleMix.length > 0 && (
+            <section className="bg-white rounded-2xl border border-stone-200/90 p-4 shadow-sm space-y-3">
+              <h3 className="text-base font-bold text-slate-900">Today's focus areas</h3>
+              <div className="space-y-2">
+                {roleMix.map(([family, count]) => {
+                  const active = roleFilter === family;
+                  const pct = Math.round((count / Math.max(1, all.length)) * 100);
+                  return (
+                    <button key={family} type="button" onClick={() => setRoleFilter(active ? '' : family)}
+                      className={`w-full text-left rounded-xl p-2 min-h-[44px] border transition-colors ${active ? 'border-slate-900 bg-stone-100' : 'border-transparent hover:bg-stone-50'}`}>
+                      <div className="flex justify-between text-sm text-slate-800"><span className="font-medium truncate pr-2">{family}</span><span className="font-semibold shrink-0">{count}</span></div>
+                      <div className="h-1.5 rounded-full bg-stone-100 mt-1.5 overflow-hidden"><div className="h-full rounded-full bg-emerald-600" style={{ width: `${pct}%` }} /></div>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          {topSkills.length > 0 && (
+            <section className="bg-white rounded-2xl border border-stone-200/90 p-4 shadow-sm space-y-3">
+              <h3 className="text-base font-bold text-slate-900">Top skills in today's picks</h3>
+              <div className="flex flex-wrap gap-2">
+                {topSkills.map(([skill, count]) => (
+                  <button key={skill} type="button" onClick={() => setQuery(query.toLowerCase() === skill.toLowerCase() ? '' : skill)}
+                    className={`min-h-[44px] px-3 rounded-xl text-sm border transition-colors ${query.toLowerCase() === skill.toLowerCase() ? 'bg-slate-900 text-white border-slate-900' : 'bg-stone-50 text-slate-800 border-stone-200 hover:bg-stone-100'}`}>
+                    {skill} ({count})
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+        </aside>
       </div>
     </div>
   );
@@ -123,17 +257,19 @@ export const AllView: React.FC<{ candidateId: string; which: string; total: numb
   const pages = Math.max(1, Math.ceil(count / 25));
   return (
     <div className="space-y-4">
-      {/* the count only when it is this answer's: not while loading, not after a failed load */}
-      <h2 ref={heading} tabIndex={-1} className="text-lg font-bold text-slate-900 scroll-mt-20 rounded-lg outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2" data-testid="list-heading">{list.title}{loading || error ? '' : ` (${count})`}</h2>
-      {/* site QA 21 Nov: the search also matches the posting text, so the box says so; the placeholder is slate-500 (4.8:1 on white) */}
-      <input type="search" aria-label="Search jobs" placeholder="Search titles, employers, places or posting text" value={search} onChange={(e) => setSearch(e.target.value)}
-        className="w-full min-h-[44px] rounded-xl border border-slate-300 px-3 text-base placeholder:text-slate-500" />
-      <div className="flex flex-wrap gap-3" role="group" aria-label="Show">
-        {FILTERS.map(([k, l]) => <button key={k} type="button" aria-pressed={filter === k} onClick={() => setFilter(k)}
-          className={filter === k ? btnChosen : btnPlain}>{l}</button>)}
-        <select aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value)} className="min-h-[44px] rounded-xl border border-slate-300 px-3 text-sm bg-white">
-          <option value="score_desc">Best match first</option><option value="date_desc">Newest first</option>
-        </select>
+      <div className="bg-white rounded-2xl border border-stone-200/90 p-4 shadow-sm space-y-4">
+        {/* the count only when it is this answer's: not while loading, not after a failed load */}
+        <h2 ref={heading} tabIndex={-1} className="text-xl font-bold text-slate-900 scroll-mt-20 rounded-lg outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2" data-testid="list-heading">{list.title}{loading || error ? '' : ` (${count})`}</h2>
+        {/* site QA 21 Nov: the search also matches the posting text, so the box says so; the placeholder is slate-500 (4.8:1 on white) */}
+        <input type="search" aria-label="Search jobs" placeholder="Search titles, employers, places or posting text" value={search} onChange={(e) => setSearch(e.target.value)}
+          className="w-full min-h-[44px] rounded-xl border border-slate-300 px-3 text-base placeholder:text-slate-500" />
+        <div className="flex flex-wrap gap-3" role="group" aria-label="Show">
+          {FILTERS.map(([k, l]) => <button key={k} type="button" aria-pressed={filter === k} onClick={() => setFilter(k)}
+            className={filter === k ? btnChosen : btnPlain}>{l}</button>)}
+          <select aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value)} className="min-h-[44px] rounded-xl border border-slate-300 px-3 text-sm bg-white">
+            <option value="score_desc">Best match first</option><option value="date_desc">Newest first</option>
+          </select>
+        </div>
       </div>
       {error && <p role="alert" className="text-base text-rose-800">{error}</p>}
       <p role="status" aria-atomic="true" className="sr-only" data-testid="list-status">{said}</p>

@@ -34,7 +34,7 @@ const Item: React.FC<Props & { job: Job; followUp?: FollowUp; onFollowUp: (job: 
   const due = followUpState(followUp?.follow_up_at, todayIndia);
   const noteChanged = note !== (a.notes || '');
   return (
-    <li data-job-id={job.id} data-testid="application" className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+    <li data-job-id={job.id} data-testid="application" className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm space-y-3">
       <div>
         <h3 className="text-base font-semibold text-slate-900 leading-snug break-words">
           <a href={`#job-${encodeURIComponent(job.id)}`} onClick={(e) => { e.preventDefault(); onOpen(job); }} className={titleLink}>{job.title}</a>
@@ -90,15 +90,36 @@ export const ApplicationsView: React.FC<Props> = (props) => {
     return (
       <section aria-label={title} data-testid={testid} className="space-y-3">
         <h3 className="text-lg font-bold text-slate-900">{title} ({list.length})</h3>
-        {list.length ? <ul className="space-y-3">{list.map((j) => <Item key={j.id} {...props} job={j} followUp={followUps.find((f) => f.job_id === j.id)} onFollowUp={onFollowUp} />)}</ul>
+        {list.length ? <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">{list.map((j) => <Item key={j.id} {...props} job={j} followUp={followUps.find((f) => f.job_id === j.id)} onFollowUp={onFollowUp} />)}</ul>
           : <p className="text-base text-slate-600">{empty}</p>}
       </section>
     );
   };
+  const savedCount = (jobs || []).filter((j) => j.application && SAVED_GROUP.includes(j.application.status)).length;
+  const waitingCount = (jobs || []).filter((j) => j.application && WAITING_GROUP.includes(j.application.status)).length;
+  const finishedCount = (jobs || []).filter((j) => j.application && FINISHED_GROUP.includes(j.application.status)).length;
   return (
     <div className="space-y-6">
-      <h2 className="text-xl font-bold text-slate-900">{name}'s applications</h2>
-      <p className="text-sm text-slate-600">This is your own record; the employer isn't told.</p>
+      <div className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm space-y-3">
+        <h2 className="text-2xl font-bold text-slate-900 tracking-tight">{name}'s applications</h2>
+        <p className="text-sm text-slate-600">This is your own record; the employer isn't told.</p>
+        {jobs !== null && (
+          <div className="grid grid-cols-3 gap-3 pt-1">
+            <div className="rounded-xl bg-stone-50 border border-stone-200 p-3">
+              <p className="text-sm text-slate-700 font-medium">Saved</p>
+              <p className="text-2xl font-bold text-slate-900 mt-0.5">{savedCount}</p>
+            </div>
+            <div className="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3">
+              <p className="text-sm text-emerald-900 font-medium">Waiting</p>
+              <p className="text-2xl font-bold text-slate-900 mt-0.5">{waitingCount}</p>
+            </div>
+            <div className="rounded-xl bg-stone-50 border border-stone-200 p-3">
+              <p className="text-sm text-slate-700 font-medium">Finished</p>
+              <p className="text-2xl font-bold text-slate-900 mt-0.5">{finishedCount}</p>
+            </div>
+          </div>
+        )}
+      </div>
       {error && <p role="alert" className="text-base text-rose-800">{error}</p>}
       {jobs === null ? <p className="text-base text-slate-600">Loading…</p> : <>
         {group('Saved, not applied', SAVED_GROUP, 'group-saved', 'Tap Save on any job to keep it here.')}

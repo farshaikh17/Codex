@@ -255,19 +255,23 @@ export const SeekerApp: React.FC = () => {
   // ---- screens ----
   const counts = data?.counts;
   const topBar = (
-    <header className="sticky top-0 z-40 bg-white border-b border-slate-200">
-      <div className="max-w-3xl mx-auto px-4 h-14 flex items-center gap-2 max-[359px]:h-auto max-[359px]:min-h-14 max-[359px]:flex-wrap max-[359px]:gap-0 max-[359px]:px-1">
-        <div role="group" aria-label="Whose jobs" className="flex rounded-xl border border-slate-300 p-0.5 shrink-0">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200">
+      <div className="max-w-6xl mx-auto px-4 h-16 flex items-center gap-3 max-[359px]:h-auto max-[359px]:min-h-14 max-[359px]:flex-wrap max-[359px]:gap-1 max-[359px]:px-2">
+        <div role="group" aria-label="Whose jobs" className="flex rounded-xl border border-stone-300 bg-stone-50 p-0.5 shrink-0">
           {PEOPLE.map((p) => (
             <button key={p} type="button" aria-pressed={person === p} onClick={() => go({ person: p, view: person && route.view !== 'home' ? route.view : 'today', jobId: null })}
-              className={`min-h-[44px] px-2.5 rounded-lg text-sm font-semibold ${person === p ? 'bg-slate-900 text-white' : 'text-slate-700'}`}>{NAME[p]}</button>
+              className={`min-h-[44px] px-3 rounded-lg text-sm font-semibold transition-colors ${person === p ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-700 hover:text-slate-900'}`}>{NAME[p]}</button>
           ))}
         </div>
         {person && <>
-        <button type="button" onClick={() => go({ person, view: 'today', jobId: null })} aria-current={route.view === 'today' ? 'page' : undefined}
-          className={`min-h-[44px] px-2 text-sm font-semibold rounded-lg ${route.view === 'today' ? 'text-slate-900 underline underline-offset-4' : 'text-slate-600'}`}>Today</button>
+        <nav aria-label="Views" className="flex items-center gap-1 sm:gap-2">
+          <button type="button" onClick={() => go({ person, view: 'today', jobId: null })} aria-current={route.view === 'today' ? 'page' : undefined}
+            className={`min-h-[44px] px-3 text-sm font-semibold rounded-xl transition-colors ${route.view === 'today' ? 'bg-stone-100 text-slate-900' : 'text-slate-600 hover:bg-stone-50'}`}>Today</button>
+          <button type="button" onClick={() => go({ person, view: 'all', jobId: null })} aria-current={['all', 'best', 'worth', 'good'].includes(route.view) ? 'page' : undefined}
+            className={`hidden sm:inline-flex items-center min-h-[44px] px-3 text-sm font-semibold rounded-xl transition-colors ${['all', 'best', 'worth', 'good'].includes(route.view) ? 'bg-stone-100 text-slate-900' : 'text-slate-600 hover:bg-stone-50'}`}>All jobs</button>
+        </nav>
         <button type="button" onClick={() => go({ person, view: 'applications', jobId: null })} aria-current={route.view === 'applications' ? 'page' : undefined}
-          data-testid="my-applications" className={`ml-auto min-h-[44px] px-2 text-sm font-semibold rounded-lg whitespace-nowrap ${route.view === 'applications' ? 'text-slate-900 underline underline-offset-4' : 'text-slate-600'}`}>
+          data-testid="my-applications" className={`ml-auto min-h-[44px] px-3 text-sm font-semibold rounded-xl whitespace-nowrap transition-colors ${route.view === 'applications' ? 'bg-slate-900 text-white' : 'bg-stone-100 text-slate-900 hover:bg-stone-200/70'}`}>
           <span className="min-[400px]:hidden">Applications</span><span className="hidden min-[400px]:inline">My applications</span>{counts ? ` (${counts.applications.total})` : ''}
         </button>
         </>}
@@ -278,12 +282,23 @@ export const SeekerApp: React.FC = () => {
   let body: React.ReactNode;
   if (!person) {
     body = (
-      <div className="space-y-6 pt-6">
-        <h2 className="text-xl font-bold text-slate-900">Whose jobs?</h2>
-        <div className="grid gap-3">
-          {PEOPLE.map((p) => <button key={p} type="button" onClick={() => go({ person: p, view: 'today', jobId: null })} className={`${btnPrimary} text-lg min-h-[56px]`}>{NAME[p]}</button>)}
+      <div className="max-w-3xl mx-auto space-y-6 pt-8">
+        <div className="space-y-2">
+          <h2 className="text-3xl font-bold text-slate-900 tracking-tight">Whose jobs?</h2>
+          <p className="text-base text-slate-700">Choose your personal career dashboard to review today's best-fit openings, track applications, and set follow-up reminders.</p>
         </div>
-        <p className="text-base text-slate-600">Your choice is remembered on this phone.</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {PEOPLE.map((p) => (
+            <div key={p} className="bg-white rounded-2xl border border-stone-200/90 p-6 shadow-sm flex flex-col justify-between gap-4">
+              <div className="space-y-1">
+                <h3 className="text-xl font-bold text-slate-900">{NAME[p]}'s Dashboard</h3>
+                <p className="text-sm text-slate-600">Daily ranked shortlist, saved roles, and application tracker.</p>
+              </div>
+              <button type="button" onClick={() => go({ person: p, view: 'today', jobId: null })} className={`${btnPrimary} w-full text-base min-h-[48px]`}>{NAME[p]}</button>
+            </div>
+          ))}
+        </div>
+        <p className="text-sm text-slate-600">Your choice is remembered on this device.</p>
       </div>
     );
   } else if (loadError && !data) {
@@ -297,13 +312,13 @@ export const SeekerApp: React.FC = () => {
     body = <HiddenView key={candidateId} candidateId={candidateId!} actions={actions} onRestore={restore} refreshKey={refreshKey} />;
   } else {
     body = !data ? null
-      : <TodayView data={data} baseline={baseline.current[person]} lastRunAt={lastRunAt} actions={actions} go={(v) => go({ person, view: v, jobId: null })} />;
+      : <TodayView name={NAME[person]} data={data} baseline={baseline.current[person]} lastRunAt={lastRunAt} actions={actions} go={(v) => go({ person, view: v, jobId: null })} />;
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 text-base">
+    <div className="min-h-screen bg-[#FBF5EA] text-slate-900 text-base">
       {topBar}
-      <main className="max-w-3xl mx-auto px-4 py-4 pb-28">
+      <main className="max-w-6xl mx-auto px-4 py-6 pb-28">
         <h1 className="sr-only">{person ? `${NAME[person]}'s jobs` : 'Jobs'}</h1>
         {ready && access === false && !isTrackerOpen() && person && <p className="mb-3 text-sm text-slate-600">Saving and tracking are switched off on this site just now.</p>}
         {person && route.view === 'today' && (

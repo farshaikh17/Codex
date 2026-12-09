@@ -34,19 +34,39 @@ export const JobCard: React.FC<Props> = ({ job, onOpen, onPosting, onSave, onApp
   const stage = job.application?.status;
   const saved = stage === 'SAVED' || stage === 'REVIEWING';
   const meta = [employerName(job.company, job.original_posting_url || job.source_url), placeText(job), foundText(job.discovered_at)].filter(Boolean).join(' · ');
+  const score = Math.round(job.score?.overall_score || 0);
+  const scoreTone = score >= 80 ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
+    : score >= 60 ? 'bg-amber-50 text-amber-900 border-amber-200'
+    : 'bg-stone-100 text-slate-700 border-stone-200';
+  const wt = String(job.workplace_type || '').toUpperCase();
+  const modeLabel = wt.startsWith('REMOTE') ? (job.remote_from_india === 'CONFIRMED' ? 'Remote · India' : 'Remote')
+    : wt === 'HYBRID' ? 'Hybrid'
+    : wt === 'ONSITE' ? 'On-site'
+    : '';
   return (
-    <article data-job-id={job.id} data-testid="job-card" className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-      <div className="flex items-start gap-2">
-        <h3 className="text-base font-semibold text-slate-900 leading-snug flex-1 min-w-0">
-          <a href={`#job-${encodeURIComponent(job.id)}`} onClick={(e) => { e.preventDefault(); onOpen(job); }} className={titleLink}>{job.title}</a>
-        </h3>
-        {isNew && <span className="shrink-0 text-sm font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-full px-2">New</span>}
+    <article data-job-id={job.id} data-testid="job-card" className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm hover:shadow-md hover:border-stone-300 transition-all">
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex-1 min-w-0">
+          <h3 className="text-base font-semibold text-slate-900 leading-snug">
+            <a href={`#job-${encodeURIComponent(job.id)}`} onClick={(e) => { e.preventDefault(); onOpen(job); }} className={titleLink}>{job.title}</a>
+          </h3>
+          <p className="text-sm text-slate-600 mt-1 break-words">{meta}</p>
+        </div>
+        <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
+          {isNew && <span className="text-sm font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-full px-2.5 py-0.5">New</span>}
+          {score > 0 && <span className={`text-sm font-semibold border rounded-full px-2.5 py-0.5 ${scoreTone}`}>{score}% match</span>}
+        </div>
       </div>
-      <p className="text-sm text-slate-600 mt-1 break-words">{meta}</p>
-      {job.why_line && <p className="text-sm text-slate-800 mt-1.5" data-testid="why-line">{job.why_line}</p>}
-      {!!job.more_places && <p className="text-sm text-slate-600 mt-1 break-words" data-testid="more-places">+{job.more_places} more place{job.more_places === 1 ? '' : 's'}{job.other_places?.length ? `: ${job.other_places.join(' · ')}` : ''}</p>}
-      {stage && <p className="text-sm font-semibold mt-1.5 text-emerald-800" data-testid="card-state">{saved ? (stage === 'REVIEWING' ? 'Saved · preparing' : 'Saved') : stageWord(stage)}</p>}
-      <div className="mt-3 flex flex-wrap gap-3">
+      {(modeLabel || job.role_family) && (
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          {modeLabel && <span className="text-sm font-medium text-sky-900 bg-sky-50 border border-sky-200 rounded-full px-2.5 py-0.5">{modeLabel}</span>}
+          {job.role_family && <span className="text-sm text-slate-700 bg-stone-100 border border-stone-200 rounded-full px-2.5 py-0.5">{job.role_family}</span>}
+        </div>
+      )}
+      {job.why_line && <p className="text-sm text-slate-800 mt-3 bg-stone-50 border-l-2 border-emerald-600 pl-3 py-1.5 rounded-r-lg" data-testid="why-line">{job.why_line}</p>}
+      {!!job.more_places && <p className="text-sm text-slate-600 mt-2 break-words" data-testid="more-places">+{job.more_places} more place{job.more_places === 1 ? '' : 's'}{job.other_places?.length ? `: ${job.other_places.join(' · ')}` : ''}</p>}
+      {stage && <p className="text-sm font-semibold mt-2 text-emerald-800" data-testid="card-state">{saved ? (stage === 'REVIEWING' ? 'Saved · preparing' : 'Saved') : stageWord(stage)}</p>}
+      <div className="mt-4 flex flex-wrap gap-3">
         {url
           ? <a href={url} target="_blank" rel="noopener noreferrer" onClick={() => onPosting(job)} aria-label={`Open posting: ${job.title}`} className={btnPrimary}>Open posting</a>
           : <span className={`${btnPlain} text-slate-500 cursor-default`}>No link available</span>}
