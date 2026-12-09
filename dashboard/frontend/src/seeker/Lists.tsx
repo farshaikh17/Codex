@@ -30,11 +30,15 @@ export const TodayView: React.FC<{ name?: string; data: TodayData; baseline: num
   const [allNew, setAllNew] = useState(false);
   const [query, setQuery] = useState('');
   const [roleFilter, setRoleFilter] = useState('');
+  const [modeFilter, setModeFilter] = useState<'ALL' | 'REMOTE' | 'ONSITE'>('ALL');
   const all = useMemo(() => [...data.best, ...data.worth_a_try], [data.best, data.worth_a_try]);   // "New" is drawn from the two lists only (tenth-man review)
   const newOnes = useMemo(() => all.filter((j, i) => all.findIndex((x) => x.id === j.id) === i && listedAt(j) > baseline), [all, baseline]);
   const isNew = useMemo(() => new Set(newOnes.map((j) => j.id)), [newOnes]);
   const matchesFilter = (j: Job) => {
     if (roleFilter && (j.role_family || 'Other') !== roleFilter) return false;
+    const wt = String(j.workplace_type || '').toUpperCase();
+    if (modeFilter === 'REMOTE' && !wt.startsWith('REMOTE')) return false;
+    if (modeFilter === 'ONSITE' && wt !== 'ONSITE' && wt !== 'HYBRID') return false;
     const q = query.trim().toLowerCase();
     if (!q) return true;
     const skills = (j.score?.breakdown?.matched_skills || []).join(' ').toLowerCase();
@@ -43,7 +47,7 @@ export const TodayView: React.FC<{ name?: string; data: TodayData; baseline: num
   const filteredNew = newOnes.filter(matchesFilter);
   const best = data.best.filter((j) => !isNew.has(j.id) && matchesFilter(j));
   const worth = data.worth_a_try.filter((j) => !isNew.has(j.id) && matchesFilter(j));
-  const hasFilter = Boolean(query.trim() || roleFilter);
+  const hasFilter = Boolean(query.trim() || roleFilter || modeFilter !== 'ALL');
   const c = data.counts;
   const note = updatedNote(lastRunAt);
   const card = (j: Job, fresh = false) => <JobCard key={j.id} job={j} isNew={fresh} {...actions} />;
@@ -118,12 +122,20 @@ export const TodayView: React.FC<{ name?: string; data: TodayData; baseline: num
 
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-6 items-start">
         <div className="space-y-6 min-w-0">
-          <div className="bg-white rounded-2xl border border-stone-200/90 p-3 shadow-sm flex flex-wrap items-center gap-3">
-            <input type="search" aria-label="Filter today's jobs" placeholder="Filter today's picks by title, company, or skill" value={query} onChange={(e) => setQuery(e.target.value)}
-              className="flex-1 min-w-[200px] min-h-[44px] rounded-xl border border-slate-300 px-3 text-base placeholder:text-slate-500" />
-            {hasFilter && (
-              <button type="button" onClick={() => { setQuery(''); setRoleFilter(''); }} className={btnPlain}>Clear filter</button>
-            )}
+          <div className="bg-white rounded-2xl border border-stone-200/90 p-3 shadow-sm space-y-2.5">
+            <div className="flex flex-wrap items-center gap-3">
+              <input type="search" aria-label="Filter today's jobs" placeholder="Filter today's picks by title, company, or skill" value={query} onChange={(e) => setQuery(e.target.value)}
+                className="flex-1 min-w-[200px] min-h-[44px] rounded-xl border border-slate-300 px-3 text-base placeholder:text-slate-500" />
+              {hasFilter && (
+                <button type="button" onClick={() => { setQuery(''); setRoleFilter(''); setModeFilter('ALL'); }} className={btnPlain}>Clear filter</button>
+              )}
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Workplace filter">
+              {([['ALL', 'All modes'], ['REMOTE', 'Remote'], ['ONSITE', 'On-site / Hybrid']] as const).map(([k, label]) => (
+                <button key={k} type="button" aria-pressed={modeFilter === k} onClick={() => setModeFilter(k)}
+                  className={modeFilter === k ? btnChosen : btnPlain}>{label}</button>
+              ))}
+            </div>
           </div>
 
           {(newOnes.length > 0 || hasFilter) && filteredNew.length > 0 && (
@@ -149,9 +161,12 @@ export const TodayView: React.FC<{ name?: string; data: TodayData; baseline: num
             {(openWorth || hasFilter) && !hasFilter && c.worth_a_try > data.worth_a_try.length && <button type="button" className={btnPlain} onClick={() => go('worth')}>Show all {c.worth_a_try}</button>}
           </section>
 
-          <div className="flex flex-wrap gap-3 pt-2">
-            <button type="button" onClick={() => go('all')} className={btnPlain} data-testid="show-everything">Show everything else ({c.everything_else ?? c.everything - c.best - c.worth_a_try})</button>
-            {c.hidden > 0 && <button type="button" onClick={() => go('hidden')} className={btnPlain}>Hidden jobs ({c.hidden})</button>}
+          <div className="bg-white rounded-2xl border border-stone-200/90 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-slate-700">Want more options? Explore <strong className="text-slate-900">{c.more_good}</strong> good matches or browse the full list.</p>
+            <div className="flex flex-wrap gap-3">
+              <button type="button" onClick={() => go('all')} className={btnPlain} data-testid="show-everything">Show everything else ({c.everything_else ?? c.everything - c.best - c.worth_a_try})</button>
+              {c.hidden > 0 && <button type="button" onClick={() => go('hidden')} className={btnPlain}>Hidden jobs ({c.hidden})</button>}
+            </div>
           </div>
         </div>
 

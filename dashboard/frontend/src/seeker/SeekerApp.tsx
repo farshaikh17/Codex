@@ -191,7 +191,24 @@ export const SeekerApp: React.FC = () => {
       await markJob(job.id, cid(job), 'DOWN');
       const plainSaved = job.application?.status === 'SAVED' && !(job.application.notes || '').trim();
       if (plainSaved) await unsave(job).catch(() => {});
-      setData((d) => d && { ...d, best: d.best.filter((j) => j.id !== job.id), worth_a_try: d.worth_a_try.filter((j) => j.id !== job.id), recent: d.recent.filter((j) => j.id !== job.id) });
+      setData((d) => {
+        if (!d) return d;
+        const inBest = d.best.some((j) => j.id === job.id);
+        const inWorth = d.worth_a_try.some((j) => j.id === job.id);
+        return {
+          ...d,
+          best: d.best.filter((j) => j.id !== job.id),
+          worth_a_try: d.worth_a_try.filter((j) => j.id !== job.id),
+          recent: d.recent.filter((j) => j.id !== job.id),
+          counts: {
+            ...d.counts,
+            best: Math.max(0, d.counts.best - (inBest ? 1 : 0)),
+            worth_a_try: Math.max(0, d.counts.worth_a_try - (inWorth ? 1 : 0)),
+            hidden: d.counts.hidden + 1,
+            applications: plainSaved ? { ...d.counts.applications, saved: Math.max(0, d.counts.applications.saved - 1), total: Math.max(0, d.counts.applications.total - 1) } : d.counts.applications,
+          },
+        };
+      });
       say('Hidden', { label: 'Undo', run: async () => { try { await markJob(job.id, cid(job), 'CLEAR'); if (plainSaved) await setStage({ ...job, application: null }, 'SAVED', undefined, false); say('Back on your list'); reload(); } catch (e) { failed(e); } } });
       if (route.jobId === job.id) closeJob();
       reload();
@@ -235,7 +252,26 @@ export const SeekerApp: React.FC = () => {
       return (!onsiteA && !onsiteB) || String(j.location_restrictions || '').trim().toLowerCase() === String(job.location_restrictions || '').trim().toLowerCase();
     };
     if (!(await setStage(job, 'APPLIED', undefined, false, true))) return;
-    setData((d) => d && { ...d, best: d.best.filter((j) => !isTwin(j)), worth_a_try: d.worth_a_try.filter((j) => !isTwin(j)), recent: d.recent.filter((j) => !isTwin(j)) });
+    setData((d) => {
+      if (!d) return d;
+      const dropBest = d.best.filter((j) => isTwin(j)).length;
+      const dropWorth = d.worth_a_try.filter((j) => isTwin(j)).length;
+      const wasSaved = prev && ['SAVED', 'REVIEWING'].includes(prev.status);
+      return {
+        ...d,
+        best: d.best.filter((j) => !isTwin(j)),
+        worth_a_try: d.worth_a_try.filter((j) => !isTwin(j)),
+        recent: d.recent.filter((j) => !isTwin(j)),
+        counts: {
+          ...d.counts,
+          best: Math.max(0, d.counts.best - dropBest),
+          worth_a_try: Math.max(0, d.counts.worth_a_try - dropWorth),
+          applications: prev
+            ? { ...d.counts.applications, saved: wasSaved ? Math.max(0, d.counts.applications.saved - 1) : d.counts.applications.saved, waiting: wasSaved ? d.counts.applications.waiting + 1 : d.counts.applications.waiting }
+            : { ...d.counts.applications, waiting: d.counts.applications.waiting + 1, total: d.counts.applications.total + 1 },
+        },
+      };
+    });
     if (route.jobId === job.id) closeJob();
     say('Marked as applied', {
       label: 'Undo',
@@ -256,22 +292,22 @@ export const SeekerApp: React.FC = () => {
   const counts = data?.counts;
   const topBar = (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200">
-      <div className="max-w-6xl mx-auto px-4 h-16 flex items-center gap-3 max-[359px]:h-auto max-[359px]:min-h-14 max-[359px]:flex-wrap max-[359px]:gap-1 max-[359px]:px-2">
+      <div className="max-w-6xl mx-auto px-3 sm:px-4 h-16 flex items-center gap-1.5 sm:gap-3 max-[359px]:h-auto max-[359px]:min-h-14 max-[359px]:flex-wrap max-[359px]:gap-1 max-[359px]:px-2">
         <div role="group" aria-label="Whose jobs" className="flex rounded-xl border border-stone-300 bg-stone-50 p-0.5 shrink-0">
           {PEOPLE.map((p) => (
             <button key={p} type="button" aria-pressed={person === p} onClick={() => go({ person: p, view: person && route.view !== 'home' ? route.view : 'today', jobId: null })}
-              className={`min-h-[44px] px-3 rounded-lg text-sm font-semibold transition-colors ${person === p ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-700 hover:text-slate-900'}`}>{NAME[p]}</button>
+              className={`min-h-[44px] px-2.5 sm:px-3 rounded-lg text-sm font-semibold transition-colors ${person === p ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-700 hover:text-slate-900'}`}>{NAME[p]}</button>
           ))}
         </div>
         {person && <>
         <nav aria-label="Views" className="flex items-center gap-1 sm:gap-2">
           <button type="button" onClick={() => go({ person, view: 'today', jobId: null })} aria-current={route.view === 'today' ? 'page' : undefined}
-            className={`min-h-[44px] px-3 text-sm font-semibold rounded-xl transition-colors ${route.view === 'today' ? 'bg-stone-100 text-slate-900' : 'text-slate-600 hover:bg-stone-50'}`}>Today</button>
+            className={`min-h-[44px] px-2.5 sm:px-3 text-sm font-semibold rounded-xl transition-colors ${route.view === 'today' ? 'bg-stone-100 text-slate-900' : 'text-slate-600 hover:bg-stone-50'}`}>Today</button>
           <button type="button" onClick={() => go({ person, view: 'all', jobId: null })} aria-current={['all', 'best', 'worth', 'good'].includes(route.view) ? 'page' : undefined}
             className={`hidden sm:inline-flex items-center min-h-[44px] px-3 text-sm font-semibold rounded-xl transition-colors ${['all', 'best', 'worth', 'good'].includes(route.view) ? 'bg-stone-100 text-slate-900' : 'text-slate-600 hover:bg-stone-50'}`}>All jobs</button>
         </nav>
         <button type="button" onClick={() => go({ person, view: 'applications', jobId: null })} aria-current={route.view === 'applications' ? 'page' : undefined}
-          data-testid="my-applications" className={`ml-auto min-h-[44px] px-3 text-sm font-semibold rounded-xl whitespace-nowrap transition-colors ${route.view === 'applications' ? 'bg-slate-900 text-white' : 'bg-stone-100 text-slate-900 hover:bg-stone-200/70'}`}>
+          data-testid="my-applications" className={`ml-auto min-h-[44px] px-2.5 sm:px-3 text-sm font-semibold rounded-xl whitespace-nowrap transition-colors ${route.view === 'applications' ? 'bg-slate-900 text-white' : 'bg-stone-100 text-slate-900 hover:bg-stone-200/70'}`}>
           <span className="min-[400px]:hidden">Applications</span><span className="hidden min-[400px]:inline">My applications</span>{counts ? ` (${counts.applications.total})` : ''}
         </button>
         </>}
@@ -316,7 +352,7 @@ export const SeekerApp: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#FBF5EA] text-slate-900 text-base">
+    <div className="min-h-screen bg-[#FBF5EA] text-slate-900 text-base overflow-x-hidden">
       {topBar}
       <main className="max-w-6xl mx-auto px-4 py-6 pb-28">
         <h1 className="sr-only">{person ? `${NAME[person]}'s jobs` : 'Jobs'}</h1>
