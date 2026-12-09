@@ -84,3 +84,16 @@ test('the audit fails twins on a person\'s shortlist (the selector\'s key), only
   // a copy a person since applied to is theirs, not a twin the screen made
   assert.ok(audit([stored[0], { ...stored[1], decided: 1 }], { report: {}, now: NOW }).ok);
 });
+
+test('a held copy with a canonicalized Zoho or Lever URL (or alt_url) blocks cross-source duplicates', () => {
+  const heldZoho = { kind: 'held', candidate_id: F, job_id: 'h-zoho', company: 'Global Business Advisors', title: 'AI-Powered B2B Lead Generation Specialist',
+    location: 'Remote', workplace: 'REMOTE', status: 'APPLIED', url: 'https://businessfinancialgroup.zohorecruit.com/jobs/Careers/44488000015390903' };
+  const poolZoho = row({ job_id: 'p-zoho', company: 'Business Financial Group', title: 'AI-Powered B2B Lead Generation Specialist',
+    url: 'https://businessfinancialgroup.zohorecruit.com/jobs/Careers/44488000015390903/AI-Powered-B2B-Lead-Generation-Specialist?source=Indeed', score: 88, location: 'Remote - India', workplace: 'REMOTE' });
+  const heldLever = { kind: 'held', candidate_id: F, job_id: 'h-lev', company: 'Drivetrain', title: 'Solutions Consultant - FP&A',
+    location: 'Remote', workplace: 'REMOTE', status: 'APPLIED', url: 'https://other-shortlink.example/x', alt_url: 'https://jobs.lever.co/drivetrain/ad7869b5-1d27-4ed6-87c3-5b540bd57214/apply' };
+  const poolLever = row({ job_id: 'p-lev', company: 'Drivetrain Tech', title: 'Solutions Consultant - FP&A',
+    url: 'https://jobs.lever.co/drivetrain/ad7869b5-1d27-4ed6-87c3-5b540bd57214', score: 86, location: 'Remote - India', workplace: 'REMOTE' });
+  const res = selectShortlist([heldZoho, poolZoho, heldLever, poolLever], { now: NOW });
+  assert.deepEqual(onList(res), []);
+});

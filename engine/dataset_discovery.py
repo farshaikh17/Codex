@@ -499,7 +499,7 @@ ORACLE_CX_JOB = re.compile(r'^/hcmUI/CandidateExperience/(?:[a-z]{2}(?:-[A-Za-z]
 
 
 def posting_url_key(url):
-    """One key per posting across sources: lower-case host without 'www.', path without trailing slash, the remaining parameters sorted."""
+    """One key per posting across sources: lower-case host without 'www.', canonical ATS host/path, path without trailing slash, the remaining parameters sorted."""
     from urllib.parse import urlsplit, parse_qsl, urlencode
     try:
         u = urlsplit(clean_posting_url(url))
@@ -509,8 +509,16 @@ def posting_url_key(url):
         return ''
     host = (u.hostname or '').lower()   # never the port (':443')
     host = host[4:] if host.startswith('www.') else host
+    if host == 'job-boards.greenhouse.io':
+        host = 'boards.greenhouse.io'
+    elif host == 'job-boards.eu.greenhouse.io':
+        host = 'boards.eu.greenhouse.io'
     q = urlencode(sorted(parse_qsl(u.query, keep_blank_values=True)))
     path = ORACLE_CX_JOB.sub(r'/hcmUI/CandidateExperience/job/\1', u.path)
+    if host.endswith('.zohorecruit.com'):
+        path = re.sub(r'^(/jobs/Careers/\d+)(?:/[^/]+)?$', r'\1', path, flags=re.I)
+    if host == 'jobs.lever.co' or re.search(r'/apply/?$', path, re.I):
+        path = re.sub(r'/apply/?$', '', path, flags=re.I) or path
     return host + path.rstrip('/') + ('?' + q if q else '') + ('#' + u.fragment if u.fragment else '')
 
 
@@ -1091,6 +1099,7 @@ SHORTLIST_MARK = 'Shortlisted automatically. '
 POOL_COLS = """q.candidate_id, j.id AS job_id, j.title, j.company, j.location_restrictions AS location, j.workplace_type AS workplace,
   j.source_adapter AS source, j.provenance, j.discovered_at, j.last_verified_at, j.is_active AS active,
   CASE WHEN j.original_posting_url LIKE 'https://%' THEN j.original_posting_url ELSE j.source_url END AS url,
+  CASE WHEN j.source_url LIKE 'https://%' THEN j.source_url ELSE NULL END AS alt_url,
   substr(COALESCE(j.description, ''), 1, 2000) AS description,
   COALESCE(s.overall_score, 0) AS score, COALESCE(s.skill_score, 0) AS skill_score, q.eligibility_status AS eligibility,
   q.qualification_status AS status, q.qualification_reason AS reason, c.qualification_threshold AS threshold,
@@ -1128,13 +1137,18 @@ def shortlist_pool(local=None, per_candidate=300):
             AND s.score_breakdown LIKE '%"{RULES_MARKER}":true%'
             AND (s.skill_score >= 40 OR s.score_breakdown LIKE '%"target_exact":true%') AND {fits}
           ORDER BY s.overall_score DESC, q.job_id LIMIT {int(per_candidate)}""", local)]
-        # url and source too: the selector's one-posting-per-URL rule (urlTwinKey) checks held rows by their posting URL, which needs it here.
+        # url, alt_url, and source too: the selector's one-posting-per-URL rule (urlTwinKey) checks held, applied, and user-hidden rows by all stored URLs.
         rows += [{**r, 'kind': 'held'} for r in d1(f"""SELECT q.candidate_id, j.id AS job_id, j.title, j.company, j.location_restrictions AS location, j.workplace_type AS workplace,
             q.qualification_status AS status, j.source_adapter AS source,
-            CASE WHEN j.original_posting_url LIKE 'https://%' THEN j.original_posting_url ELSE j.source_url END AS url
+            CASE WHEN j.original_posting_url LIKE 'https://%' THEN j.original_posting_url ELSE j.source_url END AS url,
+            CASE WHEN j.source_url LIKE 'https://%' THEN j.source_url ELSE NULL END AS alt_url
           FROM candidate_qualifications q JOIN jobs j ON j.id = q.job_id
-          WHERE q.candidate_id = {cid} AND q.qualification_status IN ('READY','READY_HIGH','STRETCH_READY')
-            AND NOT ({auto} AND {POOL_FREE}) ORDER BY +q.job_id""", local)]
+          WHERE q.candidate_id = {cid} AND (
+            (q.qualification_status IN ('READY','READY_HIGH','STRETCH_READY') AND NOT ({auto} AND {POOL_FREE}))
+            OR q.qualification_status = 'APPLIED'
+            OR (q.qualification_status = 'HOLD' AND COALESCE(q.qualification_reason, '') LIKE 'You marked this Not for me%')
+            OR EXISTS (SELECT 1 FROM applications a WHERE a.candidate_id = q.candidate_id AND a.job_id = q.job_id AND COALESCE(a.status, 'SAVED') NOT IN ('SAVED', 'REVIEWING'))
+          ) ORDER BY +q.job_id""", local)]
     return rows
 
 

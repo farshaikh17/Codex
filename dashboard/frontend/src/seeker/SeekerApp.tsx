@@ -9,7 +9,7 @@ import { TodayView, AllView, HiddenView, CardActions } from './Lists';
 import { ApplicationsView } from './ApplicationsView';
 import { JobPanel } from './JobPanel';
 import { useDialogFocus } from './useDialogFocus';
-import { btn, btnPlain, btnPrimary } from './JobCard';
+import { btn, btnPlain, btnPrimary, postingUrl } from './JobCard';
 
 interface Toast { id: number; message: string; action?: { label: string; run: () => void } }
 const PENDING_KEY = 'seeker:asked-apply';
@@ -84,13 +84,22 @@ export const SeekerApp: React.FC = () => {
   // the profile's skills, for "Skills the posting names" in the panel (loaded once per person, only when a panel opens)
   const [skills, setSkills] = useState<Record<string, string[]>>({});
   const [panelJob, setPanelJob] = useState<Job | null>(null);
+  const [panelLoading, setPanelLoading] = useState(false);
   useEffect(() => {
-    if (!ready || !candidateId || !route.jobId) { setPanelJob(null); return; }
+    if (!ready || !candidateId || !route.jobId) { setPanelJob(null); setPanelLoading(false); return; }
     const known = [...(data?.best || []), ...(data?.worth_a_try || []), ...(data?.recent || [])].find((j) => j.id === route.jobId);
     if (known) setPanelJob({ ...known, candidate_id: candidateId });
     let live = true;
-    fetchJobDetail(route.jobId, candidateId).then((j) => { if (live && j) setPanelJob({ ...j, why_line: j.why_line || known?.why_line, candidate_id: candidateId }); })
-      .catch(() => { if (live && !known) say('This job could not be opened. It may have closed.'); });
+    setPanelLoading(true);
+    fetchJobDetail(route.jobId, candidateId).then((j) => {
+      if (!live) return;
+      if (j) setPanelJob({ ...j, why_line: j.why_line || known?.why_line, candidate_id: candidateId });
+      setPanelLoading(false);
+    }).catch(() => {
+      if (!live) return;
+      setPanelLoading(false);
+      if (!known) say('This job could not be opened. It may have closed.');
+    });
     if (!skills[candidateId]) fetchProfile(candidateId).then((p) => setSkills((s) => ({ ...s, [candidateId]: p.primary_skills || [] }))).catch(() => {});
     return () => { live = false; };
   }, [ready, candidateId, route.jobId, refreshKey]);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -155,7 +164,7 @@ export const SeekerApp: React.FC = () => {
     next.finally(() => { if (chain.current[jobId] === next) { delete chain.current[jobId]; setBusy((b) => { const c = { ...b }; delete c[jobId]; return c; }); } }).catch(() => {});
     return next;
   };
-  const setStage = useCallback(async (job: Job, status: ApplicationStatus, notes: string | undefined, clearNotes: boolean): Promise<boolean> => {
+  const setStage = useCallback(async (job: Job, status: ApplicationStatus, notes: string | undefined, clearNotes: boolean, silent = false): Promise<boolean> => {
     try {
       await queued(job.id, async () => {
         const known = job.id in fresh.current ? fresh.current[job.id] : (job.application ? (job.application.updated_at ?? undefined) : null);
@@ -163,7 +172,7 @@ export const SeekerApp: React.FC = () => {
           ...(known !== undefined ? { expected_updated_at: known } : {}) });
         fresh.current[job.id] = saved?.application?.updated_at ?? null;
       });
-      say(status === 'SAVED' && !job.application ? 'Saved' : clearNotes ? 'Note cleared' : notes !== undefined && status === job.application?.status ? 'Note saved' : `Saved: ${STAGE_SAY[status] || 'updated'}`);
+      if (!silent) say(status === 'SAVED' && !job.application ? 'Saved' : clearNotes ? 'Note cleared' : notes !== undefined && status === job.application?.status ? 'Note saved' : `Saved: ${STAGE_SAY[status] || 'updated'}`);
       reload();
       return true;
     } catch (e) { failed(e); return false; }
@@ -202,7 +211,46 @@ export const SeekerApp: React.FC = () => {
     else if (choice === 'later') { if (!job.application) await setStage(job, 'SAVED', undefined, false); else say('Kept in your saved jobs'); }
     else await hide(job);
   };
-  const actions: CardActions = { onOpen: openJob, onPosting, onSave: toggleSave, onHide: hide };
+  const applyJob = useCallback(async (job: Job) => {
+    if (busy[job.id]) return;
+    const prev = job.application;
+    const hadNote = !!(prev?.notes && prev.notes.trim());
+    const cardUrl = (j: Job) => {
+      const raw = postingUrl(j);
+      if (!raw) return '';
+      try {
+        const u = new URL(raw);
+        u.hash = '';
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'ref', 'source', 'gh_src'].forEach((k) => u.searchParams.delete(k));
+        return `${u.hostname.replace(/^www\./, '').toLowerCase()}${u.pathname.replace(/\/apply\/?$/i, '').replace(/\/+$/, '')}${u.search}`;
+      } catch { return raw.toLowerCase(); }
+    };
+    const isTwin = (j: Job) => {
+      if (j.id === job.id) return true;
+      const ua = cardUrl(j), ub = cardUrl(job);
+      if (ua && ub && ua === ub) return true;
+      if (employerName(j.company, j.original_posting_url || j.source_url).toLowerCase() !== employerName(job.company, job.original_posting_url || job.source_url).toLowerCase()) return false;
+      if (String(j.title || '').trim().toLowerCase() !== String(job.title || '').trim().toLowerCase()) return false;
+      const onsiteA = /ONSITE|HYBRID/i.test(j.workplace_type || ''), onsiteB = /ONSITE|HYBRID/i.test(job.workplace_type || '');
+      return (!onsiteA && !onsiteB) || String(j.location_restrictions || '').trim().toLowerCase() === String(job.location_restrictions || '').trim().toLowerCase();
+    };
+    if (!(await setStage(job, 'APPLIED', undefined, false, true))) return;
+    setData((d) => d && { ...d, best: d.best.filter((j) => !isTwin(j)), worth_a_try: d.worth_a_try.filter((j) => !isTwin(j)), recent: d.recent.filter((j) => !isTwin(j)) });
+    if (route.jobId === job.id) closeJob();
+    say('Marked as applied', {
+      label: 'Undo',
+      run: async () => {
+        if (prev) {
+          if (await setStage(job, prev.status, undefined, false, true)) say('Moved back to your list');
+        } else if (await setStage(job, 'SAVED', undefined, false, true)) {
+          if (!hadNote) await unsave(job).catch(() => {});
+          reload();
+          say('Moved back to your list');
+        }
+      },
+    });
+  }, [busy, setStage, say, reload, route.jobId, closeJob]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const actions: CardActions = { onOpen: openJob, onPosting, onSave: toggleSave, onApply: applyJob, onHide: hide };
 
   // ---- screens ----
   const counts = data?.counts;
@@ -266,7 +314,7 @@ export const SeekerApp: React.FC = () => {
         {body}
       </main>
       {panelJob && person && (
-        <JobPanel job={panelJob} profileSkills={skills[candidateId!]} onClose={closeJob} onPosting={onPosting} onHide={hide} onGoodMatch={goodMatch}
+        <JobPanel job={panelJob} profileSkills={skills[candidateId!]} descriptionLoading={panelLoading} onClose={closeJob} onPosting={onPosting} onHide={hide} onGoodMatch={goodMatch}
           onStage={(job, status, notes, clear) => setStage(job, status, notes, clear)} busy={!!busy[panelJob.id]} />
       )}
       {asking && <AskDialog title={asking.title} company={employerName(asking.company, asking.original_posting_url || asking.source_url)} onClose={() => setAsking(null)} onAnswer={answer} />}

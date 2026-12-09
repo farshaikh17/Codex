@@ -155,6 +155,32 @@ class ShortlistPool(unittest.TestCase):
                 dd.write_pool(path)
             self.assertFalse(path.exists(), 'a failed export leaves no pool file, so the selector does not run and the lists stay as they are')
 
+    def test_applied_and_hidden_rows_are_exported_as_held_and_urls_canonicalized(self):
+        self.assertEqual(
+            dd.posting_url_key('https://jobs.lever.co/drivetrain/ad7869b5-1d27-4ed6-87c3-5b540bd57214/apply'),
+            dd.posting_url_key('https://jobs.lever.co/drivetrain/ad7869b5-1d27-4ed6-87c3-5b540bd57214'),
+        )
+        self.assertEqual(
+            dd.posting_url_key('https://businessfinancialgroup.zohorecruit.com/jobs/Careers/44488000015390903/AI-Powered-Role?source=Indeed'),
+            dd.posting_url_key('https://businessfinancialgroup.zohorecruit.com/jobs/Careers/44488000015390903'),
+        )
+        self.assertEqual(
+            dd.posting_url_key('https://job-boards.greenhouse.io/alpaca/jobs/123'),
+            dd.posting_url_key('https://boards.greenhouse.io/alpaca/jobs/123'),
+        )
+        self.add(F, 'applied_status', 85, status='APPLIED', url='https://jobs.lever.co/acme/11111111-1111-1111-1111-111111111111')
+        self.add(F, 'app_rejected', 85, status='NEEDS_REVIEW', url='https://boards.greenhouse.io/alpaca/jobs/999')
+        self.db.execute("INSERT INTO applications(id,candidate_id,job_id,status) VALUES ('ap-rej',?,?,'REJECTED')", (F, 'app_rejected'))
+        self.add(F, 'hidden_user', 85, status='HOLD', reason='You marked this Not for me. Earlier reason')
+        self.add(F, 'generic_hold', 85, status='HOLD', reason='Held automatically (low match).')
+        self.db.commit()
+        held = {r['job_id']: r for r in self.pool() if r['kind'] == 'held'}
+        self.assertIn('applied_status', held)
+        self.assertIn('app_rejected', held)
+        self.assertIn('hidden_user', held)
+        self.assertNotIn('generic_hold', held)
+        self.assertIn('alt_url', held['applied_status'])
+
 
 if __name__ == '__main__':
     unittest.main()

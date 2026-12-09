@@ -3,35 +3,43 @@ failing feed does not stop the others. No network: the fetch function is replace
 import json
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
 from pathlib import Path
 from unittest import mock
 
 from engine import remote_boards as rb
 
-RSS = b"""<rss><channel><item><title>Acme: Implementation Manager</title><link>https://weworkremotely.com/remote-jobs/acme-im</link>
-<region>Anywhere in the World</region><description>&lt;p&gt;CRM work&lt;/p&gt;</description><pubDate>Fri, 06 Nov 2026 10:00:00 +0000</pubDate></item>
+RECENT = datetime.now(timezone.utc) - timedelta(days=2)
+RECENT_ISO = RECENT.strftime('%Y-%m-%dT%H:%M:%SZ')
+RECENT_OFFSET = RECENT.strftime('%Y-%m-%dT%H:%M:%S+00:00')
+RECENT_RSS = format_datetime(RECENT)
+
+RSS = f"""<rss><channel><item><title>Acme: Implementation Manager</title><link>https://weworkremotely.com/remote-jobs/acme-im</link>
+<region>Anywhere in the World</region><description>&lt;p&gt;CRM work&lt;/p&gt;</description><pubDate>{RECENT_RSS}</pubDate></item>
 <item><title>Beta: Senior Software Engineer</title><link>https://weworkremotely.com/remote-jobs/beta-swe</link><region>USA Only</region>
-<description>x</description><pubDate>Fri, 06 Nov 2026 10:00:00 +0000</pubDate></item></channel></rss>"""
+<description>x</description><pubDate>{RECENT_RSS}</pubDate></item></channel></rss>""".encode()
 
 
 def fake_get(url, timeout=30):
     if 'remoteok' in url:
         return json.dumps([{'legal': 'terms'}, {'position': 'RevOps Manager', 'company': 'Gamma', 'location': '', 'url': 'https://remoteOK.com/remote-jobs/1',
-                                                 'description': '<b>Ops</b>', 'date': '2026-11-06T00:00:00+00:00', 'salary_min': 60000, 'salary_max': 0}]).encode()
+                                                 'description': '<b>Ops</b>', 'date': RECENT_OFFSET, 'salary_min': 60000, 'salary_max': 0}]).encode()
     if 'weworkremotely' in url:
         return RSS
     if 'search_by_date' in url:
-        return json.dumps({'hits': [{'title': 'Ask HN: Who wants to be hired? (November 2026)', 'objectID': '1'},
-                                    {'title': 'Ask HN: Who is hiring? (November 2026)', 'objectID': '2'}]}).encode()
+        month_year = RECENT.strftime('%B %Y')
+        return json.dumps({'hits': [{'title': f'Ask HN: Who wants to be hired? ({month_year})', 'objectID': '1'},
+                                    {'title': f'Ask HN: Who is hiring? ({month_year})', 'objectID': '2'}]}).encode()
     if '/items/2' in url:
         return json.dumps({'children': [
-            {'id': 11, 'created_at': '2026-11-02T16:00:00Z', 'text': 'Acme | Chief of Staff, RevOps Lead | REMOTE (worldwide) | Full-time<p>We build things.'},
-            {'id': 12, 'created_at': '2026-11-02T16:00:00Z', 'text': 'Beta | ONSITE | San Francisco, CA<p>Many roles.'},
-            {'id': 13, 'created_at': '2026-11-02T16:00:00Z', 'text': 'no pipes here'}]}).encode()
+            {'id': 11, 'created_at': RECENT_ISO, 'text': 'Acme | Chief of Staff, RevOps Lead | REMOTE (worldwide) | Full-time<p>We build things.'},
+            {'id': 12, 'created_at': RECENT_ISO, 'text': 'Beta | ONSITE | San Francisco, CA<p>Many roles.'},
+            {'id': 13, 'created_at': RECENT_ISO, 'text': 'no pipes here'}]}).encode()
     if 'himalayas' in url:
         raise TimeoutError('feed down')
     return json.dumps([{'title': 'Reliability Engineer', 'company_name': 'Delta', 'url': 'https://www.workingnomads.com/jobs/2', 'location': 'Dubai',
-                        'description': 'Plant', 'pub_date': '2026-11-06T00:00:00Z'}]).encode()
+                        'description': 'Plant', 'pub_date': RECENT_ISO}]).encode()
 
 
 class RemoteBoards(unittest.TestCase):

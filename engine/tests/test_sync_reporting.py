@@ -128,6 +128,30 @@ class TestSyncReportingAndFailurePropagation(unittest.TestCase):
         d1_remote = codex_to_d1_job(pure_remote_job)
         self.assertEqual(d1_remote['workplace_type'], 'REMOTE')
 
+    def test_unrecognized_workplace_defaults_to_unknown_and_word_hybrid_mandates_detected(self):
+        """Missing/unrecognized workplace_type must map to UNKNOWN (never REMOTE_RESTRICTED), and word-number mandates must classify as HYBRID."""
+        unspecified_job = {
+            'key': 'job_unknown_wp',
+            'title': 'Operations Lead',
+            'employer_name': 'Opaque Co',
+            'workplace_type': '',
+            'locations': [{'text': 'Bengaluru, India'}],
+            'description': 'Manage local vendor operations.'
+        }
+        d1_unknown = codex_to_d1_job(unspecified_job)
+        self.assertEqual(d1_unknown['workplace_type'], 'UNKNOWN')
+
+        word_hybrid_job = {
+            'key': 'job_word_hybrid',
+            'title': 'Implementation Lead',
+            'employer_name': 'Office Co',
+            'workplace_type': 'REMOTE',
+            'locations': [{'text': 'San Francisco, CA'}],
+            'description': 'You will work three days a week in the office collaborating with product teams.'
+        }
+        d1_hybrid = codex_to_d1_job(word_hybrid_job)
+        self.assertEqual(d1_hybrid['workplace_type'], 'HYBRID')
+
 
 if __name__ == '__main__':
     unittest.main()

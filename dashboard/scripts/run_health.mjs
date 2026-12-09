@@ -10,6 +10,7 @@
 // A source skipped or stopped for time is a warning line (timeWarnings()), not a failure.
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const num = (x) => (Number.isFinite(Number(x)) ? Number(x) : 0);
 
@@ -45,7 +46,7 @@ export function timeWarnings(...reports) {
 
 const read = (dir, f) => { try { return JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch { return null; } };
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
   const i = args.indexOf('--work');
   const dir = i >= 0 ? args[i + 1] : '../work';

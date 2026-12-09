@@ -605,3 +605,52 @@ test('due count and follow-up list exclude each synthetic marker while keeping r
     { due: 1, jobs: ['k1'] });
   assert.deepEqual(stored(), before);
 });
+
+test('applied and rejected jobs suppress cross-source canonical URL and employer+title duplicates on Today and job lists', async () => {
+  const w = world();
+  const add = (id, title, company, status, { score = 80, url, sourceUrl = null, workplace = 'REMOTE', loc = 'Remote - India', at = new Date().toISOString() } = {}) => {
+    w.run(`INSERT INTO jobs(id,title,company,source_adapter,source_url,original_posting_url,is_active,location_restrictions,description,workplace_type,discovered_at,provenance) VALUES (?,?,?,?,?,?,1,?,?,?,?,?)`,
+      id, title, company, 'indeed', sourceUrl || url, url, loc, 'Workflow automation and CRM configuration role.', workplace, at, 'LIVE_PUBLIC');
+    w.run(`INSERT INTO candidate_qualifications(candidate_id,job_id,qualification_status,eligibility_status,qualification_reason) VALUES (?,?,?,?,?)`,
+      F, id, status, 'ELIGIBLE', 'Cloud discovery match.');
+    w.run(`INSERT INTO candidate_job_scores(candidate_id,job_id,overall_score,skill_score,score_breakdown) VALUES (?,?,?,?,?)`,
+      F, id, score, 40, '{"preliminary":true}');
+  };
+  // 1. Canonical Zoho Recruit URL match across different employer strings (Global Business Advisors vs Business Financial Group)
+  add('b-app', 'AI-Powered B2B Lead Generation Specialist', 'Global Business Advisors', 'APPLIED',
+    { url: 'https://businessfinancialgroup.zohorecruit.com/jobs/Careers/44488000015390903', sourceUrl: 'https://in.indeed.com/viewjob?jk=aaa' });
+  add('b-dup', 'AI-Powered B2B Lead Generation Specialist', 'Business Financial Group', 'STRETCH_READY',
+    { url: 'https://businessfinancialgroup.zohorecruit.com/jobs/Careers/44488000015390903/AI-Powered-B2B-Lead-Generation-Specialist?source=Indeed', sourceUrl: 'https://in.indeed.com/viewjob?jk=bbb', score: 85 });
+  w.run(`INSERT INTO applications(id,candidate_id,job_id,status) VALUES ('app-b',?,?,'APPLIED')`, F, 'b-app');
+  // 2. Lever /apply URL + employer+title match
+  add('d-app', 'Solutions Consultant - FP&A', 'Drivetrain', 'APPLIED',
+    { url: 'https://jobs.lever.co/drivetrain/ad7869b5-1d27-4ed6-87c3-5b540bd57214/apply', sourceUrl: 'https://jobs.lever.co/drivetrain/ad7869b5-1d27-4ed6-87c3-5b540bd57214' });
+  add('d-dup', 'Solutions Consultant - FP&A', 'Drivetrain Inc', 'NEEDS_REVIEW',
+    { url: 'https://jobs.lever.co/drivetrain/ad7869b5-1d27-4ed6-87c3-5b540bd57214', score: 82 });
+  w.run(`INSERT INTO applications(id,candidate_id,job_id,status) VALUES ('app-d',?,?,'REJECTED')`, F, 'd-app');
+  // 3. Employer+title twin across aggregator shortlink (grnh.se vs Greenhouse)
+  add('a-app', 'Project Manager - India (Gift City)', 'Alpaca', 'APPLIED',
+    { url: 'https://boards.greenhouse.io/alpaca/jobs/123' });
+  add('a-dup', 'Project Manager - India (Gift City)', 'Alpaca', 'STRETCH_READY',
+    { url: 'https://grnh.se/shortlink', score: 83 });
+  w.run(`INSERT INTO applications(id,candidate_id,job_id,status) VALUES ('app-a',?,?,'APPLIED')`, F, 'a-app');
+  // 4. SAVED application does NOT suppress a twin; on-site jobs in different cities stay separate
+  add('s-app', 'RevOps Lead', 'SavedCo', 'READY', { url: 'https://jobs.example/rev/1' });
+  add('s-keep', 'RevOps Lead', 'SavedCo', 'NEEDS_REVIEW', { url: 'https://jobs.example/rev/2', score: 75 });
+  w.run(`INSERT INTO applications(id,candidate_id,job_id,status) VALUES ('app-s',?,?,'SAVED')`, F, 's-app');
+  add('o-app', 'Plant Lead', 'PlantCo', 'APPLIED', { url: 'https://jobs.example/plant/1', workplace: 'ONSITE', loc: 'Pune, India' });
+  add('o-keep', 'Plant Lead', 'PlantCo', 'READY', { url: 'https://jobs.example/plant/2', workplace: 'ONSITE', loc: 'Chennai, India', score: 88 });
+  w.run(`INSERT INTO applications(id,candidate_id,job_id,status) VALUES ('app-o',?,?,'APPLIED')`, F, 'o-app');
+
+  const today = await req(w.env, 'GET', `/api/today?candidate_id=${F}`, { key: null });
+  assert.equal(today.status, 200);
+  const shown = [...today.json.best, ...today.json.worth_a_try, ...today.json.recent].map((j) => j.id);
+  for (const drop of ['b-dup', 'd-dup', 'a-dup']) assert.ok(!shown.includes(drop), `${drop} must be hidden on Today`);
+  for (const keep of ['s-app', 'o-keep']) assert.ok(shown.includes(keep), `${keep} must still appear on Today`);
+  assert.equal(today.json.counts.worth_a_try, 0, 'both shadowed STRETCH_READY twins excluded from count');
+
+  const list = await req(w.env, 'GET', `/api/jobs?candidate_id=${F}&exclude_applied=true&exclude_dismissed=true&limit=100`, { key: null });
+  const listIds = new Set(list.json.jobs.map((j) => j.id));
+  for (const drop of ['b-dup', 'd-dup', 'a-dup']) assert.ok(!listIds.has(drop), `${drop} must be hidden on /api/jobs`);
+  assert.ok(listIds.has('s-keep') && listIds.has('o-keep'));
+});

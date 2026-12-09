@@ -15,6 +15,7 @@
 // The script itself only reads; the SQL file it writes is applied by the workflow. Counts only in its output, no job text.
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 
 const q = (v) => (v === null || v === undefined ? 'NULL' : typeof v === 'number' ? String(v) : `'${String(v).replace(/'/g, "''")}'`);
 const parse = (s) => { try { return s == null ? null : JSON.parse(s); } catch { return null; } };
@@ -98,7 +99,7 @@ function d1(sql, remote) {
   return (Array.isArray(parsed) ? parsed : [parsed]).flatMap((p) => p.results || []);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
   const opt = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
   const since = opt('--since'), candidate = opt('--candidate'), network = opt('--network'), rowsFile = opt('--rows');

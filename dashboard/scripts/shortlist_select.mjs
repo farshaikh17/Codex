@@ -13,6 +13,7 @@
 // and keeps the guards: no manual override, no application, only rows the screen shortlisted (marked by their reason). Running the file twice
 // changes nothing. With no pool file nothing is written, so the lists stay as they are.
 import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { indianPlace as namesIndia, worldwidePlace } from '../worker/discovery.ts';   // an unconfirmed Farhan row needs a place naming India or a worldwide place (fitsStretchRule)
 import { companyKey, familyOf, placeBand, remoteFromStored, listedOnlyGulf, LISTED_DAYS, postingUrlKey, AGGREGATOR_SOURCE, twinText, twinEmployer } from '../worker/discovery.ts';
 import { titleKey } from '../worker/twins.ts';
@@ -37,8 +38,10 @@ export function when(s) {
 // Plan S4: two matched skills, or a title that is exactly one of the person's target roles. Jobs QA 13 Nov: the title alone stands in for the two
 // skills only when the posting has a description to check it against (300+ characters; 'Reliability Engineer II' at a trading firm had none).
 export const EXACT_TITLE_MIN_TEXT = 300;
-const skillsOk = (r) => Number(r.skill_score) >= 40 || (!!Number(r.target_exact) && String(r.description || '').trim().length >= EXACT_TITLE_MIN_TEXT);
-const base = (r) => !!Number(r.active) && !!Number(r.marked) && skillsOk(r) && !r.dead && !r.placeOut;
+const seniorCapped = (r) => /\b(?:above the candidate's level|far above the candidate's level)\b/i.test(String(r.reason || '')) || (Number(r.skill_score) < 40 && /\b(?:principal|director|vp|svp|evp|head of|general manager|co-?founder|avp|staff (?:technical )?(?:program|project|product) manager)\b/i.test(String(r.title || '')));
+const farhanNonRemote = (r) => r.candidate_id === 'farhan_shaikh' && /^(?:ONSITE|ON_SITE|ON-SITE|HYBRID)$/i.test(String(r.workplace || '').trim()) && !/^\s*remote\b/i.test(String(r.location || ''));
+const skillsOk = (r) => Number(r.skill_score) >= 40 || (!!Number(r.target_exact) && !seniorCapped(r) && String(r.description || '').trim().length >= EXACT_TITLE_MIN_TEXT);
+const base = (r) => !!Number(r.active) && !!Number(r.marked) && skillsOk(r) && !r.dead && !r.placeOut && !farhanNonRemote(r);
 /** Ready: score at the person's threshold and eligibility confirmed. */
 export const fitsReady = (r) => base(r) && Number(r.score) >= Number(r.threshold) && r.eligibility === 'ELIGIBLE';
 /** Stretch's own rule: the threshold with eligibility still to confirm, or confirmed and up to 10 below. Jobs QA 2 (14 Nov): for Farhan (remote from India
@@ -271,15 +274,16 @@ function pickFor(rows, held, ctx) {
   // meets a second copy of the same employer and title.
   const usable = ranked(keepTwins(rows.filter((r) => shortlistable(r) && !dupes.has(r.job_id) && !shortlistTenant(r)), now), now);
   const pos = new Map(usable.map((r, i) => [r.job_id, i]));
-  const heldKeys = new Set([...held.map(twinKey), ...held.map((r) => 'url|' + urlTwinKey(r))]);
+  const heldUrls = (r) => ['url|' + urlTwinKey(r), ...(r.alt_url ? ['url|' + urlTwinKey({ ...r, url: r.alt_url })] : [])];
+  const heldKeys = new Set([...held.map(twinKey), ...held.flatMap(heldUrls)]);
   const lists = { READY: [], STRETCH_READY: [] };
   const tierOf = new Map();
   const qualifies = (r, tier) => (tier === 'READY' ? readyOk(r) : fitsReady(r) || fitsStretchRule(r));
   // Hard rules: one posting per employer and title across both tiers and the rows a person holds; and those of ctx.hard (plan A4).
   const hardOk = (r, tier, without = null) => {
     const k = twinKey(r);
-    if (heldKeys.has(k) || heldKeys.has('url|' + urlTwinKey(r))) return false;
-    for (const t of TIERS) for (const x of lists[t]) if (x !== without && x !== r && (twinKey(x) === k || urlTwinKey(x) === urlTwinKey(r) || textTwinKey(x) === textTwinKey(r))) return false;
+    if (heldKeys.has(k) || heldUrls(r).some((u) => heldKeys.has(u))) return false;
+    for (const t of TIERS) for (const x of lists[t]) if (x !== without && x !== r && (twinKey(x) === k || heldUrls(r).some((u) => heldUrls(x).includes(u)) || textTwinKey(x) === textTwinKey(r))) return false;
     return (ctx.hard || HARD_RULES).every((h) => h(r, tier, lists, without, ctx));
   };
   const fill = (tier, candidates) => {
@@ -461,7 +465,7 @@ export function selectionSql(changes, nowIso = new Date().toISOString()) {
   return out.length ? out.join('\n') + '\n' : '';
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
   const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
   const read = (f) => (f && fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null);

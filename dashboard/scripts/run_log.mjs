@@ -4,6 +4,7 @@
 // A run the budget guard skipped: node scripts/run_log.mjs --skipped budget --kind discovery --event schedule  (writes {kind, event, skipped: "budget"})
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const read = (dir, f) => { try { return JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch { return null; } };
 const num = (x) => (Number.isFinite(Number(x)) ? Number(x) : 0);
@@ -68,7 +69,7 @@ export function runLogSql(record, now = new Date()) {
   return `INSERT OR REPLACE INTO discovery_state(key, value, updated_at) VALUES (${q(key)}, ${q(JSON.stringify(record))}, ${q(now.toISOString().slice(0, 19).replace('T', ' '))});\n`;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
   const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
   const dir = opt('--work', '../work');

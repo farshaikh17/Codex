@@ -11,6 +11,7 @@ export interface CardActions {
   onOpen: (job: Job) => void;
   onPosting: (job: Job) => void;
   onSave: (job: Job) => void;
+  onApply: (job: Job) => void;
   onHide: (job: Job) => void;
 }
 
@@ -112,7 +113,7 @@ export const AllView: React.FC<{ candidateId: string; which: string; total: numb
     setError('');
     setLoading(true);
     setSaid(userChange ? 'Loading…' : '');
-    fetchJobs({ candidate_id: candidateId, exclude_applied: true, exclude_dismissed: true, sort_by: sort, search: term || undefined, page, limit: 25,
+    fetchJobs({ candidate_id: candidateId, exclude_applied: true, exclude_dismissed: true, sort_by: sort, search: term || undefined, page, limit: 25, compact: true,
       ...list.filters,
       eligibility: filter === 'INDIA' ? 'ELIGIBLE' : undefined, workplace_type: filter === 'REMOTE' ? 'REMOTE_ANY' : undefined })
       .then((r) => { if (live) { setJobs(r.jobs); setCount(r.total); setLoading(false); if (userChange) setSaid(`${r.total} job${r.total === 1 ? '' : 's'} found.`); } })

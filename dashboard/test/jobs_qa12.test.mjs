@@ -22,8 +22,9 @@ const listedF = (e) => e.status !== 'INELIGIBLE' && (e.eligibility === 'ELIGIBLE
 const listedS = (e) => e.status !== 'INELIGIBLE' && (e.eligibility === 'ELIGIBLE' ? e.score >= 50 : e.score >= 60);
 const capS = (title, D, o = {}) => { const e = evS(title, PLANT + PLANT + D, o); assert.equal(e.eligibility, 'ELIGIBLE', e.reason); assert.ok(e.score < 60 && e.score >= 50, `${title}: ${e.score} ${e.qualification_reason}`); return e; };
 
-test('marker: the rules changed, so every stored row is re-scored once (profile_v28)', () => {
-  assert.equal(RULES_MARKER, 'profile_v28');
+test('marker: the rules changed, so every stored row is re-scored once (profile_v28, bumped again by later rule changes)', () => {
+  const v = /^profile_v(\d+)$/.exec(RULES_MARKER);
+  assert.ok(v && Number(v[1]) >= 28, RULES_MARKER);
 });
 
 // ---- Farhan --------------------------------------------------------------------------------------------------------------------------------------

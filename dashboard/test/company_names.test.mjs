@@ -4,12 +4,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createDb } from './harness.mjs';
 import { employerKey, tenantEmployer, shortlistTenant, tableName, selectShortlist, MARK } from '../scripts/shortlist_select.mjs';
 import { audit } from '../scripts/shortlist_audit.mjs';
 import { companyKey } from '../worker/discovery.ts';
 
-const SQL = fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'migrations', '0021_company_display_names.sql'), 'utf8');
+const SQL = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'migrations', '0021_company_display_names.sql'), 'utf8');
 
 test('migration 0021 names the stored tenant ids, skips decided and applied jobs, and is idempotent', () => {
   const { sqlite } = createDb();
@@ -40,7 +41,7 @@ test('caps and dedupe use the display name: a renamed row and a row stored under
   assert.equal(tenantEmployer('Fa Espx Saasfaprod1', 'oracle', 'https://fa-espx-saasfaprod1.fa.ocs.oraclecloud.com/'), true, 'an unnamed tenant is still kept off the shortlist');
 });
 
-const SQL23 = fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'migrations', '0023_company_names_svkm.sql'), 'utf8');
+const SQL23 = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'migrations', '0023_company_names_svkm.sql'), 'utf8');
 
 test('migration 0023 names the SVKM tenant stored with its site, only on its own host, and is idempotent', () => {
   const { sqlite } = createDb();

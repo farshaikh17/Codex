@@ -8,6 +8,7 @@
 // Output: one line per input line {k, cid, score, status, eligibility, band}. A candidate that is not in candidates.json gets status 'UNKNOWN_CANDIDATE'.
 import fs from 'node:fs';
 import readline from 'node:readline';
+import { pathToFileURL } from 'node:url';
 import { evaluate, placeBand, companyKey, onsiteByText, remoteFlagTrusted } from '../worker/discovery.ts';
 
 export const plain = (s) => String(s || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
@@ -42,7 +43,7 @@ export function prescore(cand, ctx, row) {
   return { score: r.score, status: r.status, eligibility: r.eligibility, band: placeBand(cand.id, p.location, null, p.remote, p.description) };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
   const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
   const candidates = JSON.parse(fs.readFileSync(opt('--candidates'), 'utf8'));

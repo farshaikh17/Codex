@@ -4,11 +4,11 @@ export const RULE_VERSION = 'cloud-conservative-review-1';
 // The rules marker (plan R9): a score breakdown carrying {"<RULES_MARKER>": true} was scored under the current rules. The ONLY place it is written;
 // scripts/dataset_apply.mjs imports it and engine/dataset_discovery.py reads it from this line. Bump it once per phase that changes evaluate()
 // or a scoring rule (every stored row is then re-scored over the next runs). This module is not the Worker entry (worker/index.ts), so exporting is safe.
-export const RULES_MARKER = 'profile_v28';
+export const RULES_MARKER = 'profile_v29';
 const PAGE = 10, MAX_BYTES = 512 * 1024, DAY_JOBS = 120, DAY_SOURCES = 48;
 type DB = D1Database;
 type Source = {id:string;kind:string;slug:string;name:string;cursor:number;failures:number;cursor_token?:string;cursor_started_at?:number};
-export type Posting = {id:string;title:string;url:string;location:string;description:string;remote:boolean;salary?:any;company?:string;board?:boolean;observedAt?:string;sourceLabel?:string;source?:string};
+export type Posting = {id:string;title:string;url:string;location:string;description:string;remote:boolean;workplace?:string;salary?:any;company?:string;board?:boolean;observedAt?:string;sourceLabel?:string;source?:string};
 const iso = () => new Date().toISOString();
 const epoch = () => Math.floor(Date.now()/1000);
 const plain = (s:any) => String(s || '').replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
@@ -67,7 +67,7 @@ export const AVOID_TITLE_CAP=40, FOREIGN_LOCATION_PENALTY=15, RANKING_TAG='ranki
 // Hard avoid: software, ML, security and test-automation role families are always capped.
 // Owner rules 2026-11-07 added: business analyst, deal desk, sales, admin, junior/intern, data engineering, and roles that need
 // hands-on Salesforce, HubSpot or Zoho administration or development.
-const FARHAN_HARD_AVOID=/\b((?:clinical|construction|health(?:care)?|medical) (?:\w+ )?(?:program|project|operations) manager|project manager,? -? ?construction|(?:[a-z0-9+#.]+ )?developer|(?:salesforce|hubspot|zoho|netsuite|dynamics 365) crm (?:admin|administrator|developer|engineer)|business (?:systems )?analyst|sales engineer|pre-?sales|treasury|strategic solutions engineer|cyber[a-z]*|(?:payments?|compensation|pricing|tax|audit|legal|procurement|total rewards|benefits|payroll|travel|hr|people) (?:operations|analyst|specialist)|deal desk|account executive|sales (?:development|representative|executive|associate)|business development (?:representative|executive|associate)|inside sales|administrative assistant|office (?:administrator|assistant)|receptionist|data engineer|intern|internship|junior|apprentice(?:ship)?|trainee|sde|(?:salesforce|hubspot|zoho|netsuite|dynamics 365) (?:admin|administrator|developer|engineer)|software (?:engineer|developer|architect)|software development engineer|(?:back|front)[- ]?end|full[- ]?stack|devops|sre|site reliability|machine learning|ml (?:engineer|scientist)|data scientist|ai engineer|(?:cyber)?security (?:engineer|analyst|architect|specialist)|cyber ?security|infosec|sdet|qa engineer|test automation|qa automation|qa analyst|qa lead|quality assurance|test engineer|tester|solutions architect|systems architect|engineering manager|staff engineer|principal engineer|infrastructure|cloud operations|platform operations|product manager|clinical|territory operations|atqc|automation frameworks?)\b/i;   // jobs QA 13 Nov: other fields reached his lists through "operations", "solutions" or "architect"
+const FARHAN_HARD_AVOID=/\b((?:clinical|construction|health(?:care)?|medical) (?:\w+ )?(?:program|project|operations) manager|project manager,? -? ?construction|(?:[a-z0-9+#.]+ )?developer|(?:salesforce|hubspot|zoho|netsuite|dynamics 365) crm (?:admin|administrator|developer|engineer)|business (?:systems )?analyst|sales engineer|pre-?sales|treasury|strategic solutions engineer|cyber[a-z]*|(?:payments?|compensation|pricing|tax|audit|legal|procurement|total rewards|benefits|payroll|travel|hr|people) (?:operations|analyst|specialist)|(?:financial|finops|laboratory|lab|wet[- ]lab|biotech|hospital|logistics|warehouse) operations|laboratory (?:\w+ )*(?:operations|solution )?(?:lead|manager|supervisor|specialist|coordinator)|deal desk|account executive|sales (?:development|representative|executive|associate)|business development (?:representative|executive|associate)|inside sales|administrative assistant|office (?:administrator|assistant)|receptionist|data engineer|intern|internship|junior|apprentice(?:ship)?|trainee|sde|(?:salesforce|hubspot|zoho|netsuite|dynamics 365) (?:admin|administrator|developer|engineer)|software (?:engineer|developer|architect)|software development engineer|(?:back|front)[- ]?end|full[- ]?stack|devops|sre|site reliability|machine learning|ml (?:engineer|scientist)|data scientist|ai engineer|(?:cyber)?security (?:engineer|analyst|architect|specialist)|cyber ?security|infosec|sdet|qa engineer|test automation|qa automation|qa analyst|qa lead|quality assurance|test engineer|tester|(?:solutions|systems|enterprise|integration|platform|cloud|data|technical|network|infrastructure) architect|engineering manager|staff engineer|principal engineer|infrastructure|cloud operations|platform operations|product manager|clinical|territory operations|atqc|automation frameworks?)\b/i;   // jobs QA 13 Nov: other fields reached his lists through "operations", "solutions" or "architect"
 // Jobs QA 13 Nov: "Commercial Operations Specialist" is capped unless the title also says RevOps / revenue operations ("... (RevOps)" is his field).
 const FARHAN_REVOPS_ONLY_AVOID=/\bcommercial operations specialist\b/i, REVOPS_WORDS=/\brev(?:enue)?[- ]?ops\b|\brevenue operations\b/i;
 // Soft avoid: finance, support and engineering-management families, capped unless the title also names one of his own target areas
@@ -117,7 +117,7 @@ export function underLevel(title:string,description:string,have:number){
 }
 // A role built around one enterprise platform (title names it) that the candidate's skills do not list: "Workday Time & Absence Implementation Lead"
 // matched Farhan's "implementation" and scored 80. Capped (plan S7), not excluded: a person may still want it.
-const PLATFORMS=['workday','sap','servicenow','netsuite','peoplesoft','successfactors','dynamics 365','d365','salesforce','hubspot','zoho','oracle','guidewire','veeva','coupa','kronos','ukg','adp','snowflake','databricks','pega','appian','mulesoft','boomi','sharepoint','jira','zendesk','marketo','shopify','magento','odoo'];
+const PLATFORMS=['workday','sap','servicenow','netsuite','peoplesoft','successfactors','dynamics 365','d365','salesforce','hubspot','zoho','oracle','guidewire','veeva','coupa','kronos','ukg','adp','snowflake','databricks','pega','appian','mulesoft','boomi','sharepoint','jira','zendesk','marketo','shopify','magento','odoo','vena','blackline','anaplan','onestream','kyriba'];
 export function platformGap(title:string,skills:unknown){
  const t=' '+String(title||'').toLowerCase().replace(/[^a-z0-9]+/g,' ')+' ';
  const mine=' '+list(skills).join(' ').toLowerCase().replace(/[^a-z0-9]+/g,' ')+' ';
@@ -666,7 +666,13 @@ export function textLocation(description:string|null|undefined){const m=LOCATION
 export function titlePlaces(title:string|null|undefined):string[]{
  const t=String(title||''),out:string[]=[];let m:RegExpExecArray|null;const br=/\(([^)]*)\)|\[([^\]]*)\]/g;
  while((m=br.exec(t)))out.push(m[1]??m[2]??'');
- const last=t.replace(/\([^)]*\)|\[[^\]]*\]/g,' ').split(/\s[-–—|/]\s/);if(last.length>1)out.push(last[last.length-1]);
+ const cleaned=t.replace(/\([^)]*\)|\[[^\]]*\]/g,' '), last=cleaned.split(/\s[-–—|/]\s/);
+ if(last.length>1){
+  out.push(last[last.length-1]);
+  if(last.length>2&&/^\s*(?:remote|hybrid|on-?site|onsite|worldwide|global|anywhere)\b/i.test(last[last.length-1])&&cleaned.includes('|')){
+   for(let i=last.length-2;i>=1;i--)out.push(last[i]);
+  }
+ }
  return out.map((x)=>x.trim()).filter(Boolean);
 }
 /** Jobs QA 3: the title or the text's Location line names only places outside India (no India, APAC, Asia, worldwide, anywhere or global). */
@@ -678,7 +684,7 @@ export function foreignPlaceInPosting(title:string|null|undefined,description:st
 // Jobs QA 3: principal, director and vice-president titles are far above Farhan's level (owner brief: not principal/director-level). They stay in
 // To review below his Worth-a-try floor (threshold - 10), whatever their skills and taste. 'General manager' keeps plan S6 (threshold - 1); 'Head of'
 // joined the far-above titles in jobs QA 4.
-const FARHAN_FAR_ABOVE=/\b(?:director|principal|vp|svp|evp|vice[- ]president|chief(?! of staff)|head of)\b/i;   // jobs QA 4: 'Head of' too (brief: head-of is far above him)
+const FARHAN_FAR_ABOVE=/\b(?:director|principal|vp|avp|svp|evp|executive vice president|assistant vice president|deputy vice president|vice[- ]president|chief(?! of staff)|(?:coo|cto|cfo|cro|cmo|cio|cpo|ciso)|head of|(?<!assistant |deputy |asst\.? |dy\.? )general manager|staff (?:technical )?(?:program|project|product) manager)\b|\bhead\s*[-–—:/]\s*\w|(?<!\bfor |\bto )\bco-?founders?\b|\b(?:technical |operations |product )?founder\b(?!['’]s)/i;   // jobs QA 4: 'Head of' too (brief: head-of is far above him)
 export const FAR_ABOVE_GAP=16;   // 54 for him: below the floor of 60 even with the largest taste raise (+5, scripts/taste_rules.mjs)
 // Jobs QA 3: a remote job for Farhan that names no India, APAC, Asia, worldwide or anywhere wording at all (place 'Remote', a US or European
 // employer) is not ruled out, but it ranks below the remote jobs that do say they hire from India.
@@ -686,7 +692,7 @@ export const INDIA_UNCONFIRMED_PENALTY=10;
 const HIRING_REACH=/\b(?:india|indian|apac|asia|asia[- ]pacific|worldwide|anywhere|global(?:ly)?|international(?:ly)?|any country|offshore|overseas)\b/i;
 // Jobs QA 7: a US 'Operating Engineer' or 'Stationary Engineer' is a licensed shift operator's trade, under a watch engineer.
 const SANA_BELOW_LEVEL=/\b(?:operating|stationary) engineers?\b|\btechnicians?\b|(?<!\b(?:system|grid|network|transmission|distribution|independent)\s)\boperators?\b|\bfield officers?\b/i;
-const SENIOR_TITLE=/\b(senior|sr|lead|principal|staff|head|manager|director)\b/i;
+const SENIOR_TITLE=/\b(senior|sr|lead|staff|manager)\b/i;
 const EXEC_TITLE=/\b(?:vp|svp|evp|vice[- ]president|chief(?! of staff)|plant head|(?<!assistant |deputy |asst\.? |dy\.? )general manager|head of)\b/i;   // AGM / DGM are mid-senior Indian grades   // plan S6 ('Chief of Staff' is a builder role, not an executive one)
 // ---- Jobs QA 4 (17 Nov: every job on both live lists hand-judged by two reviewers) ----------------------------------------------------------
 // Sana: titles of other job families that matched one of her words (power, energy, plant, utilities, O&M): procurement and tendering, quality,
@@ -964,7 +970,7 @@ export function farhanCrmDevelopment(title:string|null|undefined,description:str
 // implementation experience'; NetSuite, SAP, Workday Financials / HCM, Oracle EBS). Asked as years of the product or as its implementation
 // experience, in an implementation / consultant / analyst post that names the product or finance work. His CRM platforms are not in the list
 // (owner: the Zoho / HubSpot / Salesforce platform cap stays as it is).
-const FINANCE_PRODUCT='kyriba|treasury management systems?|TMS(?= implementation| experience| or kyriba| and kyriba|\\s*\\(treasury)|netsuite|sap(?: s/4 ?hana| fico| ariba| successfactors)?|workday(?: financials| hcm| financial management)?|oracle (?:ebs|e-business suite|fusion|financials|cloud erp)|coupa|blackline|anaplan|onestream';
+const FINANCE_PRODUCT='kyriba|treasury management systems?|TMS(?= implementation| experience| or kyriba| and kyriba|\\s*\\(treasury)|netsuite|sap(?: s/4 ?hana| fico| ariba| successfactors)?|workday(?: financials| hcm| financial management)?|oracle (?:ebs|e-business suite|fusion|financials|cloud erp)|coupa|blackline|anaplan|onestream|vena(?: solutions)?';
 const FINANCE_PRODUCT_ASKED=new RegExp(`\\b\\d{1,2}\\s*\\+?\\s*(?:-\\s*\\d{1,2}\\s*)?years?\\b[^.;]{0,30}?\\b(?:${FINANCE_PRODUCT})\\b|\\b(?:${FINANCE_PRODUCT})\\b(?: or [\\w/-]+)? (?:implementation|configuration) experience\\b`,'i');
 const FINANCE_PRODUCT_TITLE=new RegExp(`\\b(?:${FINANCE_PRODUCT})\\b`,'i');
 // A requirement only welcomed ('NetSuite implementation experience is a plus', 'preferred') or denied is not one. TMS counts only as a treasury
@@ -1227,7 +1233,7 @@ const CIRT_PLATFORMS=[/\bRTIR\b/,/\bMISP\b/,/\bOpenCTI\b/i,/\bWazuh\b/i,/\bSecur
 const OTHER_DOMAIN=String.raw`consumer packaged goods|CPG|shopper marketing|print production|packaging production|creative production|finance|economics|public policy|pharma\w*|biotech\w*|clinical (?:research|trials?|studies)|life sciences|drug development|information security|IT compliance|GRC|cyber ?security|data[- ]warehous\w*|ETL|data model(?:l)?ing|data architecture`;
 const DOMAIN_YEARS=new RegExp(String.raw`\b\d{1,2}\s*\+?\s*(?:(?:-|–|to)\s*\d{1,2}\s*)?years?\b[^.;]{0,90}?\b(?:${OTHER_DOMAIN})\b|\bmandatory\b\s*:?[^.;]{0,80}?\b(?:${OTHER_DOMAIN})\b`,'i');
 const FARHAN_OWN_PLATFORM=/\b(?:hubspot|salesforce|zoho|gohighlevel|ghl|zapier|make\.com|n8n|workato)\b/i;
-const SPECIALIST_PLATFORM=String.raw`servicenow|successfactors|sap(?: [a-z0-9/]{2,12})?|workday(?: [a-z]{3,12})?|oracle (?:hcm|erp|fusion|ebs|e-business suite|cloud)|netsuite|coupa|anaplan|kyriba|guidewire|pega(?:systems)?|veeva`;
+const SPECIALIST_PLATFORM=String.raw`servicenow|successfactors|sap(?: [a-z0-9/]{2,12})?|workday(?: [a-z]{3,12})?|oracle (?:hcm|erp|fusion|ebs|e-business suite|cloud)|netsuite|coupa|anaplan|kyriba|blackline|onestream|vena(?: solutions)?|guidewire|pega(?:systems)?|veeva`;
 const SPECIALIST_REQUIRED=new RegExp(String.raw`\b\d{1,2}\s*\+?\s*(?:(?:-|–|to)\s*\d{1,2}\s*)?years?\b(?: of)?(?: hands-on| professional| proven| relevant)?\s+(?:${SPECIALIST_PLATFORM})\b|\b(?:${SPECIALIST_PLATFORM})\b[^.;]{0,80}?\bcertifi(?:cation|ed)\b[^.;]{0,60}?(?:\(\s*)?\b(?:required|mandatory)\b`,'i');
 const STRONG_CODING=/\bstrong (?:development|programming|coding|software development) skills in (?:typescript|javascript|python|java|c#|c\+\+|go|golang)\b|\bstrong (?:typescript|javascript|python|java|c#) (?:development|programming|coding) skills\b/i;
 const DEV_CERT_REQUIRED=/\bmandatory\b[^.;]{0,40}\bcertification\b|\bcertification\b[^.;]{0,20}\b(?:is )?(?:required|mandatory)\b|\b(?:PL-400|PL-500|PL-600|AZ-204|PD1|PD2)\b[^.;]{0,30}\b(?:required|mandatory)\b/i;
@@ -1530,7 +1536,8 @@ export function evaluate(candidate:any,p:Posting,ctx:EvalContext={}) {
  const negated=(pattern:RegExp)=>{const g=new RegExp(pattern.source,pattern.flags.includes('g')?pattern.flags:pattern.flags+'g');let m:RegExpExecArray|null;while((m=g.exec(lower))){const before=lower.slice(Math.max(0,m.index-55),m.index),after=lower.slice(m.index+m[0].length,m.index+m[0].length+45);if(/\b(no|not|without|unavailable|unable|never|cannot|can't|won't|isn't|aren't|doesn't|don't|no longer)\b[^.!?]*$/.test(before)||/^\s+(?:(?:is |are |will be )?(?:not|no longer|never|unavailable|unsupported)|isn't|aren't|won't be|will not be)\b/.test(after))return true;}return false};   // ANY denial of a sponsorship/relocation phrase wins over a welcoming one
  const indiana=indianaPlace(p.location,p.description,p.source,p.url), india=sanaIndiaCity(p.location)&&!indiana;
  const onsiteText=onsiteByText(p.description);
- const remote=(p.remote&&!onsiteText)||/\b(remote|work from home|telecommut)/i.test(p.location);
+ const explicitNonRemote=/^(?:ONSITE|ON_SITE|ON-SITE|HYBRID)$/i.test(String(p.workplace||'').trim())&&!/^\s*remote\b/i.test(String(p.location||''));
+ const remote=((p.remote&&!onsiteText)||/\b(remote|work from home|telecommut)/i.test(p.location))&&!explicitNonRemote;
  const locLine=textLocation(p.description), lineIndiaRemote=indianPlace(locLine)&&/\b(?:remote|work from home|wfh)\b/i.test(locLine);   // jobs QA 3: 'Location: India (remote)'
  // Jobs QA 4: a remote posting whose title names India among its places ('Marketing Automation Manager - Canada, Spain, India') hires from India.
  const titleIndiaRemote=remote&&titlePlaces(p.title).some((x)=>indianPlace(x));
@@ -1592,6 +1599,7 @@ export function evaluate(candidate:any,p:Posting,ctx:EvalContext={}) {
   const remoteSignal=remote||explicitIndiaRemote||globalRemote||/\b(fully remote|100% remote|remote[- ]first|remote position|remote role|work from anywhere)\b/i.test(remoteDesc);
   const lockedTo=remoteLockedElsewhere(p.description);   // jobs QA 10
   if(blocked){eligibility='INELIGIBLE';reason='Posting explicitly restricts work location outside India.';}
+  else if(explicitNonRemote){eligibility='INELIGIBLE';reason='Not a remote role (posting workplace is on-site or hybrid).';}
   else if(FARHAN_SKIP_EMPLOYER.test(p.company||'')){eligibility='INELIGIBLE';reason='Employer the candidate asked to skip.';}
   // Jobs QA 10: the text locks the remote job to one other country ('This is a remote position open to candidates based in Mexico', 'can be worked
   // from any location in the United States'), whatever India entry the place string or an aggregator's worldwide tag carries.
@@ -1725,6 +1733,8 @@ export function evaluate(candidate:any,p:Posting,ctx:EvalContext={}) {
  if(tooSenior)score=Math.min(score,threshold-1);
  const farAbove=candidate.id==='farhan_shaikh'&&!prof&&role&&FARHAN_FAR_ABOVE.test(p.title||'')&&!list(candidate.target_roles).some((t)=>FARHAN_FAR_ABOVE.test(String(t)));
  if(farAbove)score=Math.min(score,threshold-FAR_ABOVE_GAP);
+ const seniorSingleSkill=role&&!prof&&skills.length<2&&(tooSenior||(have>0&&need>have));
+ if(seniorSingleSkill)score=Math.min(score,threshold-12);
  // Jobs QA 4 (both built-in profiles): another job family read from the title or the description, a part-time / freelance / contractor gig, and a
  // required language other than English. Field and gig are capped like an avoid-list title; a required language stays below the Worth-a-try floor.
  const offField=!prof&&role?(candidate.id==='sana_ansari'?sanaOffField(p.title,p.description):candidate.id==='farhan_shaikh'?farhanOffField(p.title,p.description):null):null;
@@ -1756,8 +1766,10 @@ export function evaluate(candidate:any,p:Posting,ctx:EvalContext={}) {
  const yearsFar=(farhanBuiltIn||sanaBuiltIn)?yearsFarAbove(p.description,have):0;
  if(yearsFar)score=Math.min(score,UNDER_LEVEL_CAP);
  const sanaStretch=sanaBuiltIn&&!otherProfession&&!sanaSupervisorLow&&!sanaTechnician?sanaStretchOnly(p.title,p.description,p.company,have,p.location):null;
- // Jobs QA 12: a role match resting on generic skills alone is a stretch too (genericSkillsOnly).
- const softOnly=(farhanBuiltIn||sanaBuiltIn)&&!farhanStretch&&!sanaStretch&&!engField&&!otherProfession&&fit!=='exact'&&genericSkillsOnly(skills);
+ // Jobs QA 12: a role match resting on generic skills alone is a stretch too (genericSkillsOnly). Off-domain prefixed titles ("Payroll Implementation Manager") must not bypass this via targetFit substring match.
+ const domainPrefix=/\b(?:payroll|benefits|compensation|hris|total rewards|clinical|medical|health|laboratory|construction|manufacturing|warehouse|logistics|supply chain)\b/i.test(p.title||'');
+ const softOnly=(farhanBuiltIn||sanaBuiltIn)&&!farhanStretch&&!sanaStretch&&!engField&&!otherProfession&&(fit!=='exact'||domainPrefix)&&genericSkillsOnly(skills);
+ if(farhanBuiltIn&&/\b(?:payroll|benefits|hris)\b/i.test(p.title||'')&&/\b(?:payroll processing|tax filing|garnishments?|w-?2|w-?4|payrun|pay run|run payroll|payroll compliance|adp|ukg|dayforce|gusto|rippling|deel)\b/i.test(p.description||''))score=Math.min(score,AVOID_TITLE_CAP);
  const stretchOnly=farhanStretch||sanaStretch||(softOnly?'a match on generic skills only':null);
  // Only on a confirmed row from the employer's own channel: an unconfirmed row, or a job-board row (stored unconfirmed, PUBLIC_FEED_UNVERIFIED), is
  // already Worth a try at most, and capping it below the threshold would hide it.
@@ -1840,8 +1852,13 @@ export function postingUrlKey(url:string|null|undefined):string{
  u.searchParams.sort();const q=u.searchParams.toString();
  // Jobs QA 10 (DP World req 28315: '.../hcmUI/CandidateExperience/en/sites/CX_1/job/28315' and a job board's ':443/hcmUI/CandidateExperience/en/job/28315'):
  // an Oracle Recruiting job is its host and requisition id, whatever the language and site parts (the port never counts: hostname has none).
- const path=u.pathname.replace(ORACLE_CX_JOB,'/hcmUI/CandidateExperience/job/$1');
- return u.hostname.toLowerCase().replace(/^www\./,'')+path.replace(/\/+$/,'')+(q?'?'+q:'')+(u.hash.length>1?u.hash:'');   // a fragment can be the job ('...oraclecloud.com/?site_number=CX#26081')
+ let host=u.hostname.toLowerCase().replace(/^www\./,'');
+ if(host==='job-boards.greenhouse.io')host='boards.greenhouse.io';
+ else if(host==='job-boards.eu.greenhouse.io')host='boards.eu.greenhouse.io';
+ let path=u.pathname.replace(ORACLE_CX_JOB,'/hcmUI/CandidateExperience/job/$1');
+ if(host.endsWith('.zohorecruit.com'))path=path.replace(/^(\/jobs\/Careers\/\d+)(?:\/[^/]+)?$/i,'$1');
+ if(host==='jobs.lever.co'||/\/apply\/?$/i.test(path))path=path.replace(/\/apply\/?$/i,'')||path;
+ return host+path.replace(/\/+$/,'')+(q?'?'+q:'')+(u.hash.length>1?u.hash:'');   // a fragment can be the job ('...oraclecloud.com/?site_number=CX#26081')
 }
 function canonical(url:string){const u=new URL(url),keys:string[]=[];u.searchParams.forEach((_,k)=>keys.push(k));for(const k of keys)if(/^(utm_|gh_src|source|ref|lever-source)/.test(k))u.searchParams.delete(k);u.hash='';u.pathname=u.pathname.replace(/\/$/,'');return u.toString().replace(/\/$/,'');}
 export async function persist(db:DB,s:Source,p:Posting,now=iso()) {
@@ -1901,7 +1918,7 @@ export async function assessBacklog(db:DB, limit=ASSESS_BATCH, now=iso()) {
  if (!rows.length) return { assessed: 0, by_status: {} as Record<string, number> };
  const statements: D1PreparedStatement[] = []; const byStatus: Record<string, number> = {};
  for (const r of rows) {
-  const posting: Posting = { id: r.job_id, title: r.title || '', url: '', location: r.location || '', description: plain(r.description), remote: /^REMOTE/i.test(r.workplace_type || '') };
+  const posting: Posting = { id: r.job_id, title: r.title || '', url: '', location: r.location || '', description: plain(r.description), remote: /^REMOTE/i.test(r.workplace_type || ''), workplace: r.workplace_type || undefined };
   const result = evaluate({ id: r.candidate_id, primary_skills: r.primary_skills, search_profile: r.search_profile }, posting);
   byStatus[result.status] = (byStatus[result.status] || 0) + 1;
   const guard = `candidate_id = ? AND job_id = ? AND manual_override_status IS NULL AND qualification_reason LIKE '[GITHUB_COLLECTOR] Unassessed%'

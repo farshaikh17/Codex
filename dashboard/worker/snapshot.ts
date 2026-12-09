@@ -17,21 +17,22 @@
 // read, so two requests that patch or rebuild at once cannot overwrite each other's newer state; the loser's answer is still correct for its
 // own request and simply not stored. A dirty mark is removed only with the exact value the request saw, so a mark made after the request read
 // survives to the next read.
-import { reviewKey } from './twins';
+import { reviewKey, urlHashKey } from './twins';
 
 type DB = any;
-export type SnapRow = { id: string; st: string; sc: number; f: string; fj: number | null; qj: number | null; el: string; wt: string | null; u: number; k: string; l: string | null; h: number };
+export type SnapRow = { id: string; st: string; sc: number; f: string; fj: number | null; qj: number | null; el: string; wt: string | null; u: number; k: string; l: string | null; h: number; u1?: string; u2?: string };
 /** builtAt: when the copy's rows were read (seconds); an answer made from it is as old as that (the response cache stores it with that time). */
 export interface Snapshot { rows: SnapRow[]; hidden: SnapRow[]; state: 'built' | 'kept' | 'patched'; builtAt: number }
 
-export const SNAPSHOT_VERSION = 's1';
+export const SNAPSHOT_VERSION = 's2';
 const CHUNK_TARGET = 30_000, CHUNK_MAX = 60_000, DIRTY_MAX = 400;
 
 // The list predicate: exactly the one /api/jobs builds for exclude_dismissed + exclude_applied, and /api/today's listWhere.
 export const NOT_APPLIED_SQL = `COALESCE((SELECT a2.status FROM applications a2 WHERE a2.candidate_id = q.candidate_id AND a2.job_id = q.job_id ORDER BY a2.rowid DESC LIMIT 1), 'SAVED') = 'SAVED'`;
 const COLS = `q.job_id AS id, q.qualification_status AS st, COALESCE(s.overall_score, 0) AS sc, j.discovered_at AS f, julianday(j.discovered_at) AS fj,
   julianday(q.qualified_at) AS qj, q.eligibility_status AS el, j.workplace_type AS wt,
-  CASE WHEN q.qualification_reason LIKE '[GITHUB_COLLECTOR] Unassessed%' THEN 1 ELSE 0 END AS u, j.title AS t, j.company AS c, j.location_restrictions AS l`;
+  CASE WHEN q.qualification_reason LIKE '[GITHUB_COLLECTOR] Unassessed%' THEN 1 ELSE 0 END AS u, j.title AS t, j.company AS c, j.location_restrictions AS l,
+  j.original_posting_url AS ou, j.source_url AS su`;
 const SCORE = 'LEFT JOIN candidate_job_scores s ON s.candidate_id = q.candidate_id AND s.job_id = q.job_id';
 const LIST_REST = `AND j.is_active = 1 AND COALESCE(q.manual_override_status, '') NOT IN ('INELIGIBLE', 'CLOSED', 'HOLD') AND ${NOT_APPLIED_SQL}`;
 const HIDDEN_WHERE = `j.is_active = 1 AND q.qualification_status = 'HOLD' AND q.qualification_reason LIKE 'You marked this Not for me%'`;
@@ -51,10 +52,10 @@ export const BY_IDS_SQL = [
     WHERE ${HIDDEN_WHERE}`,
 ].join('\nUNION ALL\n');
 
-const enc = (r: SnapRow) => [r.id, r.st, r.sc, r.f, r.fj, r.qj, r.el, r.wt, r.u, r.k, r.l, r.h];
-const dec = (a: any[]): SnapRow => ({ id: a[0], st: a[1], sc: a[2], f: a[3], fj: a[4], qj: a[5], el: a[6], wt: a[7], u: a[8], k: a[9], l: a[10], h: a[11] });
+const enc = (r: SnapRow) => [r.id, r.st, r.sc, r.f, r.fj, r.qj, r.el, r.wt, r.u, r.k, r.l, r.h, r.u1 || '', r.u2 || ''];
+const dec = (a: any[]): SnapRow => ({ id: a[0], st: a[1], sc: a[2], f: a[3], fj: a[4], qj: a[5], el: a[6], wt: a[7], u: a[8], k: a[9], l: a[10], h: a[11], u1: a[12] || '', u2: a[13] || '' });
 const fromSql = (r: any): SnapRow => ({ id: r.id, st: r.st, sc: r.sc, f: r.f, fj: r.fj ?? null, qj: r.qj ?? null, el: r.el, wt: r.wt ?? null, u: Number(r.u) ? 1 : 0,
-  k: reviewKey(r.c, r.t), l: r.l ?? null, h: Number(r.h) ? 1 : 0 });
+  k: reviewKey(r.c, r.t), l: r.l ?? null, h: Number(r.h) ? 1 : 0, u1: urlHashKey(r.ou), u2: urlHashKey(r.su) });
 const byteLen = (s: string) => (/[^\x00-\x7f]/.test(s) ? new TextEncoder().encode(s).length : s.length);
 function fnv(s: string): number { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h; }
 function layout(rows: SnapRow[], parts: number): string[] {

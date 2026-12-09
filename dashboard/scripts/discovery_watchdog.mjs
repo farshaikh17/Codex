@@ -5,6 +5,7 @@
 // last RECENT_HOURS (a run that failed fast is not retried in a loop), it starts one (workflow_dispatch with this run's GITHUB_TOKEN).
 //   env: GITHUB_TOKEN, GITHUB_REPOSITORY, DUE_HOURS (default 24), RECENT_HOURS (default 3), DRY_RUN
 import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
 /** Pure decision. runs = newest first: [{ id, status, conclusion, created_at, discover }] where discover is the 'discover' job's conclusion. */
 // budgetSkip: the run's 'skipped' job succeeded, i.e. the budget guard postponed a due run (D1 reads over the start limit).
@@ -33,7 +34,7 @@ async function gh(path, token, init = {}) {
   return res.status === 204 ? null : res.json();
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { GITHUB_TOKEN: token, GITHUB_REPOSITORY: repo } = process.env;
   const dueHours = Number(process.env.DUE_HOURS || 24), recentHours = Number(process.env.RECENT_HOURS || 3);
   let d;

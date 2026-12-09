@@ -7,6 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createDb, loadWorker, makeEnv, ADMIN_KEY } from './harness.mjs';
 
 const F = 'farhan_shaikh';
@@ -92,7 +93,7 @@ test('the thumbs rating is stored, private, and can be cleared', async () => {
 
 test('migration 0020 moves only the two Drivetrain marketing roles out of Stretch, once', () => {
   const w = world();
-  const sql = fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'migrations', '0020_farhan_drop_marketing_stretch.sql'), 'utf8');
+  const sql = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'migrations', '0020_farhan_drop_marketing_stretch.sql'), 'utf8');
   w.job('m1', 'Organic Marketing', 'Drivetrain'); w.job('m2', 'SEO Content Specialist', 'Drivetrain'); w.job('m3', 'Organic Marketing', 'Other Co');
   w.job('m4', 'Solutions Consultant - FP&A', 'Drivetrain'); w.job('m5', 'SEO Content Specialist', 'Drivetrain');
   for (const id of ['m1', 'm2', 'm3', 'm4', 'm5']) w.run(`INSERT INTO candidate_qualifications(candidate_id,job_id,qualification_status) VALUES (?,?,?)`, F, id, 'STRETCH_READY');

@@ -23,10 +23,10 @@ test('the string profile_v<N> appears in the code only where RULES_MARKER is def
   const roots = ['dashboard/worker', 'dashboard/scripts', 'dashboard/frontend/src', 'engine', '.github/workflows'].map((r) => path.join(repo, r));
   const hits = [];
   for (const root of roots) for (const f of files(root)) {
-    fs.readFileSync(f, 'utf8').split('\n').forEach((line, i) => { if (/profile_v\d/.test(line)) hits.push(`${path.relative(repo, f)}:${i + 1}`); });
+    fs.readFileSync(f, 'utf8').split(/\r?\n/).forEach((line, i) => { if (/profile_v\d/.test(line)) hits.push(`${path.relative(repo, f).replace(/\\/g, '/')}:${i + 1}`); });
   }
   for (const f of fs.readdirSync(repo)) if (/\.py$/.test(f) && !/^test/.test(f) && /profile_v\d/.test(fs.readFileSync(path.join(repo, f), 'utf8'))) hits.push(f);
-  const def = fs.readFileSync(path.join(repo, 'dashboard/worker/discovery.ts'), 'utf8').split('\n').findIndex((l) => /^export const RULES_MARKER = 'profile_v\d+';$/.test(l));
+  const def = fs.readFileSync(path.join(repo, 'dashboard/worker/discovery.ts'), 'utf8').split(/\r?\n/).findIndex((l) => /^export const RULES_MARKER = 'profile_v\d+';$/.test(l));
   assert.ok(def >= 0, 'the definition line');
   assert.deepEqual(hits, [`dashboard/worker/discovery.ts:${def + 1}`]);
 });

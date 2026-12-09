@@ -2,7 +2,7 @@
 // seeker's To review lists and their counts show one row per employer and title (titleKey: the title without bracketed parts and trailing place or
 // work-mode parts, as the shortlist compares titles), the best-scored one, with the other places as a note. Rows are only hidden from those lists;
 // nothing stored changes. The shortlist (scripts/shortlist_select.mjs) uses the same titleKey.
-import { companyKey, indianPlace, gulfPlace, foreignLocation } from './discovery.ts';
+import { companyKey, indianPlace, gulfPlace, foreignLocation, remoteFromStored, postingUrlKey } from './discovery.ts';
 
 const MODE_SEG = /^\s*(?:remote|hybrid|on-?site|onsite|wfh|work from home|anywhere|worldwide|global|apac|emea|asia|latam)\b/i;
 const placeSeg = (seg: string) => MODE_SEG.test(seg) || indianPlace(seg) || gulfPlace(seg) || foreignLocation(seg);
@@ -15,6 +15,29 @@ export function titleKey(title: string | null | undefined) {
 /** Employer and title: the To review twin key. */
 export function reviewKey(company: string | null | undefined, title: string | null | undefined) {
   return (companyKey(company) || String(company || '').trim().toLowerCase()) + '|' + titleKey(title);
+}
+/** On-site/hybrid city segment for twin matching: two plants in different cities stay separate jobs; remote jobs have ''. */
+export function onsiteCity(workplace: string | null | undefined, location: string | null | undefined): string {
+  const wp = String(workplace || '').trim();
+  const loc = String(location || '').trim();
+  const onsite = /^(?:ONSITE|ON_SITE|HYBRID)$/i.test(wp) && !remoteFromStored(wp, loc);
+  return onsite ? loc.split(/[,;/|]/)[0].toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() : '';
+}
+/** Same twinKey as scripts/shortlist_select.mjs: employer + normalized title + (on-site city if on-site/hybrid). */
+export function employerTwinKey(r: { company?: string | null; title?: string | null; workplace?: string | null; workplace_type?: string | null; location?: string | null; location_restrictions?: string | null }): string {
+  return reviewKey(r.company, r.title) + '|' + onsiteCity(r.workplace ?? r.workplace_type, r.location ?? r.location_restrictions);
+}
+/** Short 64-bit FNV-1a/1 pair digest of postingUrlKey(url) for compact snapshot storage and O(1) duplicate lookup. */
+export function urlHashKey(url: string | null | undefined): string {
+  const k = postingUrlKey(url);
+  if (!k) return '';
+  let h1 = 0x811c9dc5, h2 = 0x811c9dc5 ^ 0x9e3779b9;
+  for (let i = 0; i < k.length; i++) {
+    const c = k.charCodeAt(i);
+    h1 ^= c; h1 = Math.imul(h1, 0x01000193) >>> 0;
+    h2 = Math.imul(h2 ^ c, 0x01000193) >>> 0; h2 ^= h2 >>> 13;
+  }
+  return h1.toString(36) + '.' + h2.toString(36);
 }
 export type TwinRow = { id: string; title: string | null; company: string | null; location?: string | null; score?: number | null; found?: string | null; unscreened?: number | boolean | null;
   key?: string };   // key: reviewKey(company, title) when the caller already has it (worker/snapshot.ts)

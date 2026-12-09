@@ -7,6 +7,7 @@
 //   env: GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_RUN_ID, WORKFLOW_FILE, REAL_JOB, MIN_GAP_HOURS, EVENT
 //   writes skip=true|false to $GITHUB_OUTPUT. Unknown (API refused) -> a scheduled trigger skips, a manual run goes ahead.
 import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
 /** Pure decision. runs = newest first: [{ id, run_started_at, jobs: [{ name, conclusion }] }] (the current run excluded). */
 export function decide(runs, { now = Date.now(), minGapHours, realJob, event }) {
@@ -27,7 +28,7 @@ async function gh(path, token) {
   return res.json();
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { GITHUB_TOKEN: token, GITHUB_REPOSITORY: repo, GITHUB_RUN_ID: runId, WORKFLOW_FILE: wf, REAL_JOB: realJob, EVENT: event = 'schedule' } = process.env;
   const minGapHours = Number(process.env.MIN_GAP_HOURS || 20);
   let d;

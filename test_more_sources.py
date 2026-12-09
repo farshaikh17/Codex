@@ -14,13 +14,17 @@ SF_ROW = ('<tr class="data-row"><td class="colTitle"><span class="jobTitle hidde
 
 
 def fake_http(url, data=None, headers=None, timeout=40):
+    from datetime import datetime, timedelta, timezone
+    recent_dt = datetime.now(timezone.utc) - timedelta(days=2)
+    recent_iso = recent_dt.strftime('%Y-%m-%dT%H:%M:%SZ')
+    recent_epoch = int(recent_dt.timestamp())
     if 'workable' in url:
         return json.dumps({'jobs': [{'id': 'w1', 'title': 'RevOps Manager', 'url': 'https://jobs.workable.com/view/1', 'workplace': 'remote',
                                      'company': {'title': 'Acme'}, 'location': {'city': '', 'countryName': 'India'}, 'description': '<p>CRM</p>',
-                                     'created': '2026-11-06T00:00:00Z'}], 'nextPageToken': None}).encode()
+                                     'created': recent_iso}], 'nextPageToken': None}).encode()
     if 'arbeitnow' in url:
         return json.dumps({'data': [{'title': 'Maintenance Engineer', 'company_name': 'Kraftwerk GmbH', 'url': 'https://www.arbeitnow.com/jobs/x',
-                                     'location': 'Hamburg', 'remote': False, 'description': 'Turbines', 'created_at': 1794000000, 'visa_sponsorship': True}]}).encode()
+                                     'location': 'Hamburg', 'remote': False, 'description': 'Turbines', 'created_at': recent_epoch, 'visa_sponsorship': True}]}).encode()
     if 'services/rss' in url:
         raise AssertionError('the SuccessFactors RSS (/services/) is disallowed by robots.txt and must not be requested')
     if 'jobs.engie.com/search/?' in url and 'startrow=0' in url:
@@ -32,12 +36,12 @@ def fake_http(url, data=None, headers=None, timeout=40):
                 b'<description>Canada</description><pubDate>Thu, 12 Sep 2024 00:00:00 +0000</pubDate></item></channel></rss>')
     if 'careers.fluor.com' in url:
         return json.dumps({'positions': [{'id': '1', 'name': 'Electrical Engineer IV', 'location': 'Houston, US-TX', 'work_location_option': 'onsite',
-                                          'canonicalPositionUrl': 'https://careers.fluor.com/careers/job/1', 't_create': 1793970544, 'department': ['Engineering']}]}).encode()
+                                          'canonicalPositionUrl': 'https://careers.fluor.com/careers/job/1', 't_create': recent_epoch, 'department': ['Engineering']}]}).encode()
     if 'careers.neom.com' in url or 'careers.taqa.com' in url:
         raise OSError('Name or service not known')
     if 'un.org' in url:
         return json.dumps({'data': {'list': [{'jobId': 5, 'postingTitle': 'Energy Efficiency Consultant', 'jobDescription': 'Home-based assignment',
-                                              'startDate': '2026-11-05T00:00:00Z'}]}}).encode()
+                                              'startDate': recent_iso}]}}).encode()
     raise TimeoutError('down')
 
 

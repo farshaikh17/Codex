@@ -3,6 +3,7 @@
 //   env: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, MAX_READS (job may start only below this), EVENT (github event name)
 //   writes skip=true|false to $GITHUB_OUTPUT. Never fails the workflow: a skipped run is a clean, visible "skipped".
 import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
 export const WRITE_LIMIT = 100000;
 
@@ -41,7 +42,7 @@ export async function todaysUsage(token, account) {
   return res.ok ? usageFromAnalytics(body) : null;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const token = process.env.CLOUDFLARE_API_TOKEN, account = process.env.CLOUDFLARE_ACCOUNT_ID;
   const maxReads = Number(process.env.MAX_READS || 3500000), event = process.env.EVENT || 'workflow_dispatch';
   let usage = null;

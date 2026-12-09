@@ -23,12 +23,13 @@ interface Props {
   onOpen: (job: Job) => void;           // the panel
   onPosting: (job: Job) => void;        // "Open posting" was tapped (for "Did you apply?")
   onSave?: (job: Job) => void;
+  onApply?: (job: Job) => void;
   onHide?: (job: Job) => void;
   onRestore?: (job: Job) => void;       // hidden list
   isNew?: boolean;
 }
 
-export const JobCard: React.FC<Props> = ({ job, onOpen, onPosting, onSave, onHide, onRestore, isNew }) => {
+export const JobCard: React.FC<Props> = ({ job, onOpen, onPosting, onSave, onApply, onHide, onRestore, isNew }) => {
   const url = postingUrl(job);
   const stage = job.application?.status;
   const saved = stage === 'SAVED' || stage === 'REVIEWING';
@@ -53,6 +54,9 @@ export const JobCard: React.FC<Props> = ({ job, onOpen, onPosting, onSave, onHid
           <button type="button" onClick={() => onSave(job)} aria-pressed={saved} aria-label={`${saved ? 'Saved' : 'Save'}: ${job.title}`} className={saved ? `${btn} bg-emerald-50 text-emerald-900 border border-emerald-300` : btnPlain}>
             {saved ? 'Saved ✓' : 'Save'}
           </button>
+        )}
+        {onApply && (!stage || saved) && (
+          <button type="button" onClick={() => onApply(job)} aria-label={`I applied: ${job.title}`} className={btnPlain}>I applied</button>
         )}
         {onHide && <button type="button" onClick={() => onHide(job)} aria-label={`Not for me: ${job.title}`} className={btnPlain}>Not for me</button>}
         {onRestore && <button type="button" onClick={() => onRestore(job)} aria-label={`Restore: ${job.title}`} className={btnPlain}>Restore</button>}

@@ -276,9 +276,9 @@ test('tenth-man fixes: titles compare without place and work-mode parts; the sam
   assert.equal(titleKey('Delivery Manager – Remote, India'), 'delivery manager');
   assert.notEqual(titleKey('Engineer - Maintenance'), titleKey('Engineer - Reliability'));
   const pool = [row({ job_id: 'z1', company: 'Zapier', title: 'Solutions Engineer', score: 90 }), row({ job_id: 'z2', company: 'Zapier, Inc.', title: 'Solutions Engineer (Remote)', score: 89 }),
-    row({ job_id: 'a1', company: 'Adani Power', title: 'Electrical Maintenance Engineer', location: 'Udupi, Karnataka, India', workplace: 'ONSITE', score: 83 }),
-    row({ job_id: 'a2', company: 'Adani Power', title: 'Electrical Maintenance Engineer', location: 'Kawai, Rajasthan, India', workplace: 'ONSITE', score: 82 }),
-    row({ job_id: 'a3', company: 'Adani Power', title: 'Electrical Maintenance Engineer', location: 'Udupi, India', workplace: 'ONSITE', score: 81 }),
+    row({ job_id: 'a1', candidate_id: 'sana_ansari', company: 'Adani Power', title: 'Electrical Maintenance Engineer', location: 'Udupi, Karnataka, India', workplace: 'ONSITE', score: 83 }),
+    row({ job_id: 'a2', candidate_id: 'sana_ansari', company: 'Adani Power', title: 'Electrical Maintenance Engineer', location: 'Kawai, Rajasthan, India', workplace: 'ONSITE', score: 82 }),
+    row({ job_id: 'a3', candidate_id: 'sana_ansari', company: 'Adani Power', title: 'Electrical Maintenance Engineer', location: 'Udupi, India', workplace: 'ONSITE', score: 81 }),
     row({ job_id: 'tl', company: 'Turing Labs', title: 'Implementation Engineer', score: 80 })];
   const t = tiers(sel(pool));
   assert.equal(t.z1, 'READY'); assert.equal(t.z2, undefined, 'the same Zapier job once');

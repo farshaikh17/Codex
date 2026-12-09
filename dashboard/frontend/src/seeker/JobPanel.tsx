@@ -12,6 +12,7 @@ import { postingUrl, btn, btnPlain, btnPrimary } from './JobCard';
 interface Props {
   job: Job;
   profileSkills?: string[];
+  descriptionLoading?: boolean;
   onClose: () => void;
   onPosting: (job: Job) => void;
   onHide: (job: Job) => void;
@@ -32,7 +33,7 @@ const levelText = (job: Job) => {
 
 // Tenth-man review: the stage saves the moment it is chosen (as in My applications; choosing "I applied" and closing used to save nothing),
 // an unsaved job says "Not saved yet", and a note being typed is never replaced by a reload.
-export const JobPanel: React.FC<Props> = ({ job, profileSkills, onClose, onPosting, onHide, onGoodMatch, onStage, busy = false }) => {
+export const JobPanel: React.FC<Props> = ({ job, profileSkills, descriptionLoading = false, onClose, onPosting, onHide, onGoodMatch, onStage, busy = false }) => {
   const ref = useDialogFocus<HTMLDivElement>(onClose);   // Tab / Shift+Tab stay inside; Escape closes
   const [good, setGood] = useState(false);
   const saved = (job.application?.status as ApplicationStatus) || '';
@@ -132,7 +133,7 @@ export const JobPanel: React.FC<Props> = ({ job, profileSkills, onClose, onPosti
                   </ul>
                 </div>
               )}
-              {job.description?.trim() ? <div><h4 className="font-semibold">The posting</h4><p className="whitespace-pre-line break-words">{job.description}</p></div> : <p>The source provided no job description.{url ? ' Open the employer posting to check the requirements.' : ''}</p>}
+              {job.description?.trim() ? <div><h4 className="font-semibold">The posting</h4><p className="whitespace-pre-line break-words">{job.description}</p></div> : descriptionLoading ? <p>Loading the full description…</p> : <p>The source provided no job description.{url ? ' Open the employer posting to check the requirements.' : ''}</p>}
             </div>
           </details>
         </div>

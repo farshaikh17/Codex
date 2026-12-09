@@ -20,6 +20,7 @@
 //     started; an application made after that change is the person's own later choice). An automatic row
 //     a person later saved or applied to keeps its mark; that alone is a person's choice, not a broken rule, and is counted, not failed.
 import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { MARK, REPOSTER_CAP, EMPLOYER_TIER_CAP, EMPLOYER_SKILL_CAP, VERIFIED_DAYS, employerKey, isReposter, skillEmployer, skillsOf, shortlistTenant, twinGroups, when } from './shortlist_select.mjs';
 import { companyKey, listedOnlyGulf, LISTED_DAYS } from '../worker/discovery.ts';
 
@@ -84,7 +85,7 @@ export function audit(rows, { candidates = [], report = null, relaxed = false, n
   return { ok: problems.length === 0, problems, info };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
   const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
   const read = (f) => (f && fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null);

@@ -45,7 +45,7 @@ test('assessment writes exactly what evaluate() decides for each unassessed coll
   const w = world();
   const res = await assessBacklog(w.d1, 40, '2026-11-06T20:00:00Z');
   assert.equal(res.assessed, 6);   // a1, a2, a3 for both candidates; a4 (applied), a5 (override), a6 (inactive), a7 (assessed) are not candidates
-  const posting = (id) => { const j = w.sqlite.prepare('SELECT * FROM jobs WHERE id=?').get(id); return { id, title: j.title, url: '', location: j.location_restrictions, description: j.description, remote: /^REMOTE/.test(j.workplace_type) }; };
+  const posting = (id) => { const j = w.sqlite.prepare('SELECT * FROM jobs WHERE id=?').get(id); return { id, title: j.title, url: '', location: j.location_restrictions, description: j.description, remote: /^REMOTE/.test(j.workplace_type), workplace: j.workplace_type || undefined }; };
   for (const [c, skills] of [[F, FSKILLS], [S, SSKILLS]]) for (const id of ['a1', 'a2', 'a3']) {
     const want = evaluate({ id: c, primary_skills: skills }, posting(id)), got = row(w, c, id);
     assert.deepEqual([got.st, got.lane, got.es, got.er, got.qr, got.score], [want.status, want.lane, want.eligibility, want.reason, want.qualification_reason, want.score], `${c} ${id}`);

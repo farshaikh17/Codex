@@ -20,9 +20,9 @@ def normalize_posting_url(raw_url: str) -> str:
         path = path[:-6]
     elif path.endswith('/apply/'):
         path = path[:-7]
-    drop_prefixes = ('utm_', 'gh_src', 'lever-', 'ref', 'source', 'rb', 'sid')
+    drop_prefixes = ('utm_', 'gh_src', 'lever-', 'ref', 'source', 'rb', 'sid', 'fbclid', 'gclid', 'mc_', 'trk', 'feedid')
     query_parts = urllib.parse.parse_qsl(parsed.query, keep_blank_values=False)
-    filtered_parts = [(k, v) for k, v in query_parts if not any(k.lower().startswith(prefix) for prefix in drop_prefixes)]
+    filtered_parts = [(k, v) for k, v in query_parts if k.lower() != 'src' and not any(k.lower().startswith(prefix) for prefix in drop_prefixes)]
     new_query = urllib.parse.urlencode(filtered_parts)
     return urllib.parse.urlunparse((parsed.scheme, parsed.netloc, path.rstrip('/'), '', new_query, ''))
 
@@ -74,7 +74,8 @@ def codex_to_d1_job(job: Dict[str, Any], observed_at: Optional[str] = None) -> D
     # Check for explicit hybrid patterns in description or location text
     # e.g., '3 days in the office per week', 'hybrid work model', 'hybrid schedule'
     has_hybrid_mandate = bool(
-        re.search(r'\b\d+\s*days?\s+(?:a|per)?\s*week\s+in\s+(?:the\s+)?office\b', desc_raw) or
+        re.search(r'\b(?:\d+|one|two|three|four|five)\s*days?\s*(?:a|per|/)?\s*week\s+(?:in\s+(?:the\s+|our\s+(?:[a-z]+\s+)?)?office|on-?site|onsite)\b', desc_raw) or
+        re.search(r'\b(?:\d+|one|two|three|four|five)\s*days?\s+(?:in\s+(?:the\s+|our\s+(?:[a-z]+\s+)?)?office|on-?site|onsite)(?:\s+(?:a|per|/)?\s*week)?\b', desc_raw) or
         re.search(r'\bhybrid\s+(?:work\s+model|schedule|environment|setup|role|model)\b', desc_raw) or
         'hybrid' in loc_raw
     )
@@ -86,7 +87,7 @@ def codex_to_d1_job(job: Dict[str, Any], observed_at: Optional[str] = None) -> D
     elif 'onsite' in wp_raw or 'on-site' in wp_raw:
         workplace_type = 'ONSITE'
     else:
-        workplace_type = 'REMOTE_RESTRICTED'
+        workplace_type = 'UNKNOWN'
 
     locs = job.get('locations') or []
     loc_texts = []
@@ -387,7 +388,7 @@ class D1StagingBridge:
                 company_headquarters = COALESCE(NULLIF(excluded.company_headquarters, ''), jobs.company_headquarters),
                 original_posting_url = COALESCE(NULLIF(excluded.original_posting_url, ''), jobs.original_posting_url),
                 workplace_type = CASE 
-                    WHEN excluded.workplace_type IS NOT NULL AND excluded.workplace_type != '' AND excluded.workplace_type != 'REMOTE_RESTRICTED' THEN excluded.workplace_type 
+                    WHEN excluded.workplace_type IS NOT NULL AND excluded.workplace_type != '' AND excluded.workplace_type NOT IN ('UNKNOWN', 'REMOTE_RESTRICTED') THEN excluded.workplace_type 
                     ELSE jobs.workplace_type 
                 END,
                 location_restrictions = COALESCE(NULLIF(excluded.location_restrictions, ''), jobs.location_restrictions),

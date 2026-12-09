@@ -260,6 +260,7 @@ export async function fetchJobs(params?: {
   strategy_lane?: string;
   found_on?: string;
   collapse_twins?: boolean;
+  compact?: boolean;
   page?: number;
   limit?: number;
   offset?: number;
@@ -287,6 +288,7 @@ export async function fetchJobs(params?: {
   if (params?.strategy_lane && params.strategy_lane !== 'ALL') query.append('strategy_lane', params.strategy_lane);
   if (params?.found_on && params.found_on !== 'ALL') query.append('found_on', params.found_on);
   if (params?.collapse_twins) query.append('collapse_twins', 'true');
+  if (params?.compact) query.append('compact', '1');
   
   const limit = params?.limit || 50;
   const offset = params?.offset !== undefined ? params.offset : (params?.page ? (params.page - 1) * limit : 0);
@@ -951,7 +953,7 @@ export async function fetchToday(candidateId: string): Promise<TodayData> {
 }
 /** Jobs this person marked Not for me (plan U2), so one can be restored. */
 export async function fetchHiddenJobs(candidateId: string): Promise<Job[]> {
-  const res = await authedFetch(`${API_BASE}/jobs?candidate_id=${encodeURIComponent(candidateId)}&hidden=true&limit=100`);
+  const res = await authedFetch(`${API_BASE}/jobs?candidate_id=${encodeURIComponent(candidateId)}&hidden=true&compact=1&limit=100`);
   if (!res.ok) throw new Error('Could not load the hidden jobs.');
   return (await res.json()).jobs || [];
 }

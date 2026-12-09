@@ -7,7 +7,7 @@ import { runDiscovery, automationStatus, sourceURL, assessBacklog, ASSESS_EVERY_
 import * as site from './site';
 import { whyLine } from './why';
 import { postingUrl } from './posting_url';
-import { collapseTwins, sectionsWithoutTwins, type Twins, type TwinRow } from './twins';
+import { collapseTwins, sectionsWithoutTwins, employerTwinKey, onsiteCity, urlHashKey, type Twins, type TwinRow } from './twins';
 import { seekerSnapshot, seekerTouched, SNAPSHOT_VERSION, byScore, byDate, byScoreId, cmpBin, twinRows, type Snapshot } from './snapshot';
 import { BUILTIN_IDS, loadRegistry, forgetRegistry, referencedCandidates, viewTokenCandidate, newViewToken, sha256Hex, parseClient, slugId, CLIENT_ID, csvRow } from './clients';
 import { FIT_VALUES, FIT_SQL, PAY_SQL, SORTS, UNCLASSIFIED, ROLE_FAMILIES, fitOf, parsePay, roleFamilyOf, validRoleFamily, assessmentConflict, listIndiaRemote, type LightRow } from './listing';
@@ -1539,6 +1539,8 @@ const JOB_COLUMNS = `
         a.notes as app_notes, a.rejection_stage as app_rejection_stage,
         a.rejection_reason_category as app_rejection_reason_category,
         a.rejection_notes as app_rejection_notes, a.updated_at as app_updated_at`;
+const JOB_LIST_COLUMNS = JOB_COLUMNS.replace('j.description,', "'' AS description,");
+
 function shapeJob(r: any, candidateId: string, threshold: number | null) {
       let scoreBreakdown = null;
       try {
@@ -1656,6 +1658,33 @@ async function listSnapshot(request: Request, env: Env, candidateId: string): Pr
   return snap;
 }
 
+type ShadowSet = { twinKeys: Set<string>; urlHashes: Set<string> };
+async function loadAppliedShadows(env: Env, candidateId: string): Promise<ShadowSet> {
+  const { results } = await env.DB.prepare(`
+    SELECT j.company, j.title, j.workplace_type, j.location_restrictions, j.original_posting_url, j.source_url
+    FROM applications a JOIN jobs j ON j.id = a.job_id
+    WHERE a.candidate_id = ? AND COALESCE(a.status, 'SAVED') NOT IN ('SAVED', 'REVIEWING')
+  `).bind(candidateId).all<any>();
+  const twinKeys = new Set<string>(), urlHashes = new Set<string>();
+  for (const r of results || []) {
+    if (String(r.company || '').trim() && String(r.title || '').trim()) twinKeys.add(employerTwinKey(r));
+    const u1 = urlHashKey(r.original_posting_url), u2 = urlHashKey(r.source_url);
+    if (u1) urlHashes.add(u1);
+    if (u2) urlHashes.add(u2);
+  }
+  return { twinKeys, urlHashes };
+}
+const hasShadows = (s: ShadowSet) => s.twinKeys.size > 0 || s.urlHashes.size > 0;
+const isShadowedSnapRow = (r: Snapshot['rows'][number], s: ShadowSet) =>
+  s.twinKeys.has(r.k + '|' + onsiteCity(r.wt, r.l)) || !!(r.u1 && s.urlHashes.has(r.u1)) || !!(r.u2 && s.urlHashes.has(r.u2));
+const isShadowedSqlRow = (r: any, s: ShadowSet) =>
+  s.twinKeys.has(employerTwinKey(r)) || s.urlHashes.has(urlHashKey(r.original_posting_url)) || s.urlHashes.has(urlHashKey(r.source_url));
+async function filterAppliedShadowIds(env: Env, where: string, params: any[], shadows: ShadowSet): Promise<string[]> {
+  if (!hasShadows(shadows)) return [];
+  const { results } = await env.DB.prepare(`SELECT q.job_id AS id, j.company, j.title, j.workplace_type, j.location_restrictions, j.original_posting_url, j.source_url ${where}`).bind(...params).all<any>();
+  return (results || []).filter((r: any) => isShadowedSqlRow(r, shadows)).map((r: any) => r.id);
+}
+
 router.get('/api/jobs', async (request, env, _params, url) => {
   const candidateId = knownCandidate(url?.searchParams?.get('candidate_id'));
   if (!candidateId) return badCandidate(request, env, url?.searchParams?.get('candidate_id'));
@@ -1678,6 +1707,7 @@ router.get('/api/jobs', async (request, env, _params, url) => {
   // "New today" (owner plan 2026-11-12): found, or put on this person's list, in the last 1 or 7 days.
   const newWithin = ({ '1': 1, '7': 7 } as Record<string, number>)[url.searchParams.get('new_within') || ''] || 0;
   const sortBy = url.searchParams.get('sort_by') || 'score_desc';
+  const compact = url.searchParams.get('compact') === '1' || url.searchParams.get('compact') === 'true';
   const limit = Math.min(Math.max(1, parseInt(url.searchParams.get('limit') || '50', 10) || 50), isOperatorRequest(request) ? 1000 : 100);
   const offset = Math.max(0, parseInt(url.searchParams.get('offset') || '0', 10) || 0);
 
@@ -1738,8 +1768,10 @@ router.get('/api/jobs', async (request, env, _params, url) => {
     const snapshotPath = universe && sortBy !== 'title_asc' && sortBy !== 'company_asc' && !['JOB_SITES', 'BOARDS', 'EMPLOYER'].includes(foundOn)
       && !(sourceAdapter && sourceAdapter !== 'ALL') && !(strategyLane && strategyLane !== 'ALL') && fitParam === 'ALL' && !payParam && !newWithin;
     const snap = snapshotPath ? await listSnapshot(request, env, candidateId) : null;
+    const shadows = (excludeApplied && !hiddenOnly) ? await loadAppliedShadows(env, candidateId) : { twinKeys: new Set<string>(), urlHashes: new Set<string>() };
     if (snap) {
       let rows = universe === 'hidden' ? snap.hidden : snap.rows;
+      if (universe === 'list' && hasShadows(shadows)) rows = rows.filter((r) => !isShadowedSnapRow(r, shadows));
       if (search) {
         // Which of the copy's jobs contain the text: the same LIKE as the full query, asked of exactly those jobs by key (in groups, so each
         // statement stays small), whatever their status.
@@ -1775,6 +1807,10 @@ router.get('/api/jobs', async (request, env, _params, url) => {
         .sort(sortBy === 'date_desc' ? byDate : sortBy === 'score_desc' ? byScore : byScoreId);
       pageIds = page.slice(offset, offset + limit).map((r) => ({ id: r.id }));
     } else {
+      if (excludeApplied && !hiddenOnly && hasShadows(shadows)) {
+        const shadowIds = await filterAppliedShadowIds(env, baseWhere, baseParams, shadows);
+        if (shadowIds.length) { baseWhere += ` AND q.job_id NOT IN (SELECT value FROM json_each(?))`; baseParams.push(JSON.stringify(shadowIds)); }
+      }
       if (url.searchParams.get('collapse_twins') === 'true') {
         twins = usableTwins(collapseTwins(await reviewRows(env, baseWhere, baseParams)));
         if (twins.hidden.length) { baseWhere += ` AND q.job_id NOT IN (SELECT value FROM json_each(?))`; baseParams.push(JSON.stringify(twins.hidden)); }
@@ -1826,7 +1862,7 @@ router.get('/api/jobs', async (request, env, _params, url) => {
     if (pageIds?.length) {
       const ids = pageIds.map((r: any) => r.id);
       const { results: full } = await env.DB.prepare(`
-        SELECT ${JOB_COLUMNS}
+        SELECT ${compact ? JOB_LIST_COLUMNS : JOB_COLUMNS}
         FROM candidate_qualifications q
         JOIN jobs j ON q.job_id = j.id
         LEFT JOIN candidate_job_scores s ON q.candidate_id = s.candidate_id AND q.job_id = s.job_id
@@ -1877,15 +1913,17 @@ router.get('/api/jobs', async (request, env, _params, url) => {
 // worker/twins.ts), as the lists asked with collapse_twins=true show them.
 const TODAY_LIST = 25;
 const UNSCREENED_SQL = `q.qualification_reason LIKE '[GITHUB_COLLECTOR] Unassessed%'`;
-async function todayCounts(env: Env, candidateId: string, snap: Snapshot | null = null) {
+async function todayCounts(env: Env, candidateId: string, snap: Snapshot | null = null, shadowIds: string[] = []) {
   // The same predicate as /api/jobs?exclude_applied=true&exclude_dismissed=true. Jobs QA 13 Nov: To review is counted one row per employer and title,
   // within each count's own rows, exactly as the lists with collapse_twins=true group them.
+  const shadowClause = shadowIds.length ? ` AND q.job_id NOT IN (SELECT value FROM json_each(?))` : '';
+  const listParams: any[] = shadowIds.length ? [candidateId, JSON.stringify(shadowIds)] : [candidateId];
   const listWhere = `FROM candidate_qualifications q JOIN jobs j ON j.id = q.job_id
     WHERE q.candidate_id = ? AND j.is_active = 1
       AND q.qualification_status NOT IN ('INELIGIBLE', 'CLOSED', 'HOLD') AND COALESCE(q.manual_override_status, '') NOT IN ('INELIGIBLE', 'CLOSED', 'HOLD')
-      AND ${NOT_APPLIED}`;
+      AND ${NOT_APPLIED}${shadowClause}`;
   // From the person's stored copy (the same rows as listWhere, and the Hidden rows) when there is one; otherwise the full queries.
-  const review: (TwinRow & { eligibility: string })[] = snap ? twinRows(snap.rows.filter((r) => r.st === 'NEEDS_REVIEW')) : await reviewRows(env, listWhere, [candidateId]);
+  const review: (TwinRow & { eligibility: string })[] = snap ? twinRows(snap.rows.filter((r) => r.st === 'NEEDS_REVIEW')) : await reviewRows(env, listWhere, listParams);
   const screened = review.filter((r) => !Number(r.unscreened));
   const groups = (rows: TwinRow[]) => { const t = usableTwins(collapseTwins(rows)); return Number.isNaN(t.groups) ? rows.length : t.groups; };
   const count = (pred: (r: Snapshot['rows'][number]) => boolean) => snap!.rows.reduce((k, r) => k + (pred(r) ? 1 : 0), 0);
@@ -1899,7 +1937,7 @@ async function todayCounts(env: Env, candidateId: string, snap: Snapshot | null 
       SUM(CASE WHEN q.eligibility_status = 'ELIGIBLE' THEN 1 ELSE 0 END) AS says_india,
       SUM(CASE WHEN q.qualification_status = 'NEEDS_REVIEW' THEN 1 ELSE 0 END) AS review_rows,
       SUM(CASE WHEN q.qualification_status = 'NEEDS_REVIEW' AND q.eligibility_status = 'ELIGIBLE' THEN 1 ELSE 0 END) AS review_india
-    ${listWhere}`).bind(candidateId).first<any>();
+    ${listWhere}`).bind(...listParams).first<any>();
   const hidden = snap ? { n: snap.hidden.length } : await env.DB.prepare(`SELECT COUNT(*) AS n FROM candidate_qualifications q JOIN jobs j ON j.id = q.job_id
     WHERE q.candidate_id = ? AND j.is_active = 1 AND q.qualification_status = 'HOLD' AND q.qualification_reason LIKE 'You marked this Not for me%'`).bind(candidateId).first<any>();
   const apps = await env.DB.prepare(`SELECT
@@ -1933,27 +1971,32 @@ router.get('/api/today', async (request, env, _params, url) => {
   if (!candidateId) return badCandidate(request, env, url?.searchParams?.get('candidate_id'));
   try {
     const snap = await listSnapshot(request, env, candidateId);
-    const counts = await todayCounts(env, candidateId, snap);
+    const shadows = await loadAppliedShadows(env, candidateId);
+    const activeSnap = snap && hasShadows(shadows) ? { ...snap, rows: snap.rows.filter((r) => !isShadowedSnapRow(r, shadows)) } : snap;
     const base = `FROM candidate_qualifications q JOIN jobs j ON j.id = q.job_id
       LEFT JOIN candidate_job_scores s2 ON s2.candidate_id = q.candidate_id AND s2.job_id = q.job_id
       WHERE q.candidate_id = ? AND j.is_active = 1 AND COALESCE(q.manual_override_status, '') NOT IN ('INELIGIBLE', 'CLOSED', 'HOLD') AND ${NOT_APPLIED}`;
+    const shadowIds = !activeSnap && hasShadows(shadows) ? await filterAppliedShadowIds(env, base, [candidateId], shadows) : [];
+    const counts = await todayCounts(env, candidateId, activeSnap, shadowIds);
+    const shadowClause = shadowIds.length ? ` AND q.job_id NOT IN (SELECT value FROM json_each(?))` : '';
+    const shadowParam = shadowIds.length ? [JSON.stringify(shadowIds)] : [];
     const order = `ORDER BY COALESCE(s2.overall_score, 0) DESC, j.discovered_at DESC, q.job_id LIMIT ${TODAY_LIST}`;
-    const ids = async (where: string, extra: any[] = []) => ((await env.DB.prepare(`SELECT q.job_id AS id ${base} AND ${where} ${order}`).bind(candidateId, ...extra).all<any>()).results || []).map((r: any) => r.id);
+    const ids = async (where: string, extra: any[] = []) => ((await env.DB.prepare(`SELECT q.job_id AS id ${base}${shadowClause} AND ${where} ${order}`).bind(candidateId, ...shadowParam, ...extra).all<any>()).results || []).map((r: any) => r.id);
     // the same three lists from the stored copy: its rows are base's rows (Today's sections only ask for statuses the list holds), in the same order
-    const top = (pred: (r: Snapshot['rows'][number]) => boolean) => snap!.rows.filter(pred).sort(byScore).slice(0, TODAY_LIST).map((r) => r.id);
+    const top = (pred: (r: Snapshot['rows'][number]) => boolean) => activeSnap!.rows.filter(pred).sort(byScore).slice(0, TODAY_LIST).map((r) => r.id);
     const since = new Date(Date.now() - 7 * 86400000).toISOString();
     // SQLite's own julianday of the cut-off (no row read), compared with the copy's julianday values: the same comparison as the query's
-    const sinceJd = snap ? Number((await env.DB.prepare('SELECT julianday(?) AS jd').bind(since).first<any>())?.jd) : 0;
-    const best = snap ? top((r) => r.st === 'READY' || r.st === 'READY_HIGH') : await ids(`q.qualification_status IN ('READY','READY_HIGH')`);
-    const worth = snap ? top((r) => r.st === 'STRETCH_READY') : await ids(`q.qualification_status = 'STRETCH_READY'`);
+    const sinceJd = activeSnap ? Number((await env.DB.prepare('SELECT julianday(?) AS jd').bind(since).first<any>())?.jd) : 0;
+    const best = activeSnap ? top((r) => r.st === 'READY' || r.st === 'READY_HIGH') : await ids(`q.qualification_status IN ('READY','READY_HIGH')`);
+    const worth = activeSnap ? top((r) => r.st === 'STRETCH_READY') : await ids(`q.qualification_status = 'STRETCH_READY'`);
     // Good matches found in the last 7 days, for "New since your last visit" (the page compares the found time with its own last visit)
-    const recent = snap ? top((r) => r.st === 'NEEDS_REVIEW' && !r.u && r.sc >= 60 && ((r.fj != null && r.fj >= sinceJd) || (r.qj != null && r.qj >= sinceJd)))
+    const recent = activeSnap ? top((r) => r.st === 'NEEDS_REVIEW' && !r.u && r.sc >= 60 && ((r.fj != null && r.fj >= sinceJd) || (r.qj != null && r.qj >= sinceJd)))
       : await ids(`q.qualification_status = 'NEEDS_REVIEW' AND NOT COALESCE(${UNSCREENED_SQL}, 0) AND COALESCE(s2.overall_score, 0) >= 60
       AND (julianday(j.discovered_at) >= julianday(?) OR julianday(q.qualified_at) >= julianday(?))`, [since, since]);
     const all = [...new Set([...best, ...worth, ...recent])];
     const byId = new Map<string, any>();
     if (all.length) {
-      const { results: full } = await env.DB.prepare(`SELECT ${JOB_COLUMNS}
+      const { results: full } = await env.DB.prepare(`SELECT ${JOB_LIST_COLUMNS}
         FROM candidate_qualifications q JOIN jobs j ON q.job_id = j.id
         LEFT JOIN candidate_job_scores s ON q.candidate_id = s.candidate_id AND q.job_id = s.job_id
         LEFT JOIN applications a ON a.rowid = (SELECT MAX(a2.rowid) FROM applications a2 WHERE a2.candidate_id = q.candidate_id AND a2.job_id = q.job_id)

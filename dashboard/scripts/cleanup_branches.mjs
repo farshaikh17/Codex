@@ -7,6 +7,7 @@
 // branch at that commit).
 //   env: GITHUB_TOKEN, GITHUB_REPOSITORY, MODE = delete | preview
 import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
 export const KEEP = new Set(['main', 'improvements', 'build/crawl4ai']);
 
@@ -34,7 +35,7 @@ async function all(path, token) {
   return out;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { GITHUB_TOKEN: token, GITHUB_REPOSITORY: repo } = process.env;
   const mode = process.env.MODE === 'preview' ? 'preview' : 'delete';
   const branches = await all(`/repos/${repo}/branches`, token);
