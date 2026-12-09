@@ -5,7 +5,17 @@
   "state": "listed"
  },
  "board": "twilio",
- "changes": [],
+ "changes": [
+  {
+   "changed_at": "2026-12-09T22:37:12.917009+00:00",
+   "fields": [
+    "title"
+   ],
+   "from_hash": "6b1c8d73e2c54f667b892813da1343623d8f8d01ae7f0246a1d45f022cdfb745",
+   "kind": "content_changed",
+   "to_hash": "f9ae435fa33a1fdf6119f0b4995f0785f30977b51d1313c503fa8d6d2f42e43d"
+  }
+ ],
  "content": {
   "compensation_raw": null,
   "description": "Who we are\n\nAt Twilio, we’re shaping the future of communications, all from the comfort of our homes. We deliver innovative solutions to hundreds of thousands of businesses and empower millions of developers worldwide to craft personalized customer experiences.\n\nOur dedication to remote-first work, and strong culture of connection and global inclusion means that no matter your location, you’re part of a vibrant team with diverse experiences making a global impact each day. As we continue to revolutionize how the world interacts, we’re acquiring new skills and experiences that make work feel truly rewarding. Your career at Twilio is in your hands.\n.\n\nHiring and how we work\n\nWe use Artificial Intelligence (AI) to help make our hiring process efficient. That said, every hiring decision is made by real Twilions!\n\nAlso, while we are a remote-first company, you may be asked to report in person on an ad-hoc basis for team gatherings, functional off-sites or customer meetings.\n.\n\nSee yourself at Twilio\n\nJoin the team as Twilio’s next Staff Content Designer.\n\nAbout the job\n\nThis position is needed to drive strategic content initiatives across a broad product area.\n\nYou’ll join our team to drive cohesive experiences across multiple product teams. You’ll step into our most complex technical areas to create connected, coherent journeys and ensure a consistent content experience across the Twilio platform, whether users are building with APIs or our UI. You aren’t just polishing strings; you’re identifying strategic content opportunities to elevate the customer journey, then designing and building solutions in partnership with product design, product management, and engineering. You’re designing from the API layer up, ensuring that foundational backend concepts and data models translate logically into intuitive workflows.\n\nResponsibilities\n\nIn this role, you’ll:\n\nIdentify, prioritize, and drive strategic content opportunities across your product areas to deliver measurable business impact.\n\nShape mental models, flows, and information architecture in partnership with product design, product management, product marketing, and other stakeholders.\n\nLead and collaborate on highly complex cross-functional projects to ensure a cohesive content experience across the platform.\n\nGuide discussions to navigate complex challenges and resolve dependencies.\n\nConduct research and use existing data to guide decisions and continuously improve content performance.\n\nRaise the bar for content design by contributing to teamwide systems, critiques, and craft evolution to ensure quality and scale impact.\n\nQualifications\n\nTwilio values diverse experiences from all kinds of industries, and we encourage everyone who meets the required qualifications to apply. If your career is just starting or hasn't followed a traditional path, don't let that stop you from considering Twilio. We are always looking for people who will bring something new to the table!\n\n*Required:\n\n8+ years of experience in content design or UX writing for technical software products, with a portfolio demonstrating both high-level systems thinking and detailed content design craft.\n\nProven track record of partnering with design, research, product, and engineering leaders to drive a cohesive experience across a broad product area or multiple product teams. Expertise in scoping, planning, and executing highly complex projects independently while proactively identifying and managing cross-functional dependencies. Demonstrated ability to prioritize high-impact initiatives and create clarity in ambiguous, fast-evolving environments.\n\nAdvanced proficiency in conducting research and using customer insights and business data to drive strategic design direction, fill knowledge gaps, and advocate for content-led solutions.\n\nStrong systems-thinking skills, with experience evolving content design systems and frameworks to scale impact across an organization.\n\nDemonstrated influence in shaping product direction from the earliest design stages, as well as building consensus among senior stakeholders and leadership.\n\nExperience designing for developers, with a practical understanding of how they use APIs and technical tools to build.\n\nExperience developing, using, and maintaining AI tools that help teams create and manage content more efficiently.\n\nExperience coaching partners, like product designers, PMs, and engineers, on how to apply content design principles to their own work.\n\nDesired:\n\nHands-on experience designing for AI features, including intelligent assistants and generative components.\n\nAn understanding of API-first product development and how underlying API structures dictate UI terminology, navigation, and the overall developer experience.\n\nExperience designing content for technical product workflows, including AI-assisted development.\n\nLocation\n\nThis role will be remote, but is not eligible to be hired in California (within the San Francisco Bay area), New York (within the New York City area), New Jersey (within the New York City area), or Washington State (within the Seattle area):\n\nTravel\n\nWe prioritize connection and opportunities to build relationships with our customers and each other. For this role, you may be required to travel occasionally to participate in project or team in-person meetings.\n\nWhat We Offer\n\nWorking at Twilio offers many benefits, including competitive pay, generous time off, ample parental and wellness leave, healthcare, a retirement savings program, and much more. Offerings vary by location.\n\nCompensation\n\n*Please note the salary range information provided applies only to candidates residing in California, Colorado, Hawaii, Illinois, Maryland, Massachusetts, Minnesota, New Jersey, New York, Vermont, Washington D.C., and Washington State due to local requirements. Compensation for candidates in other locations will be discussed during the hiring process. Please note that hiring for this role is not restricted to the locations listed above.\n\nThe estimated pay ranges for this role are as follows:\n\nBased in Colorado, Hawaii, Illinois, Maryland (outside of the DC area), Massachusetts, Minnesota, or Vermont: $144,800 (Developing Minimum for Tier 3) - $181,000 (Mid for Tier 3)\n\nBased in New York (outside of the New York City area), New Jersey (outside of the New York City area), Washington State (outside of the Seattle area), Washington D.C., Washington D.C. area, Maryland, or California (outside of the San Francisco Bay area): $153,280 (Developing Minimum for Tier 2) - $191,600 (Mid for Tier 2).\n\nBased in California (within the San Francisco Bay area), New York (within the New York City area), New Jersey (within the New York City area), or Washington State (within the Seattle area): $170,320 (Developing Minimum for Tier 1) - $212,900 (Mid for Tier 1).\n\nThis role may be eligible to participate in Twilio’s equity plan and corporate bonus plan. All roles are generally eligible for the following benefits: health care insurance, 401(k) retirement account, paid sick time, paid personal time off, paid parental leave.\n\nThe successful candidate’s starting salary will be determined based on permissible, non-discriminatory factors such as skills, experience, and geographic location.\n\nApplication deadline information\n\nApplications for this role are intended to be accepted until January 15, but may change based on business needs.\n\n.\n\nTwilio thinks big. Do you?\n\nWe like to solve problems, take initiative, pitch in when needed, and are always up for trying new things. That's why we seek out colleagues who embody our values — something we call Twilio Magic. Additionally, we empower employees to build positive change in their communities by supporting their volunteering and donation efforts.\n\nSo, if you're ready to unleash your full potential, do your best work, and be the best version of yourself, apply now! If this role isn't what you're looking for, please consider other open positions.\n.\n\nStay alert to recruitment fraud\n\nWe care about your safety. Scammers sometimes impersonate Twilio recruiters through fake job postings, emails, websites, or messages. Please ensure you are engaging with an official @twilio.com email address. We will never ask for payment, gift cards, cryptocurrency, or banking information during the recruiting process. We do not make job offers without a formal interview process or conduct interviews exclusively through text-based messaging apps.\n.\n\nTwilio is proud to be an equal opportunity employer. We do not discriminate based upon race, religion, color, national origin, sex (including pregnancy, childbirth, reproductive health decisions, or related medical conditions), sexual orientation, gender identity, gender expression, age, status as a protected veteran, status as an individual with a disability, genetic information, political views or activity, or other applicable legally protected characteristics. We also consider qualified applicants with criminal histories, consistent with applicable federal, state and local law. Qualified applicants with arrest or conviction records will be considered for employment in accordance with the Los Angeles County Fair Chance Ordinance for Employers and the California Fair Chance Act. Additionally, Twilio participates in the E-Verify program in certain locations, as required by law.",
@@ -20,11 +30,11 @@
    }
   ],
   "published": "2026-12-09T08:33:27-05:00",
-  "title": "Staff Content Desgner",
+  "title": "Staff Content Designer",
   "workplace_type": null
  },
- "content_changed_at": "2026-12-09T13:33:56.803527+00:00",
- "content_hash": "6b1c8d73e2c54f667b892813da1343623d8f8d01ae7f0246a1d45f022cdfb745",
+ "content_changed_at": "2026-12-09T22:37:12.917009+00:00",
+ "content_hash": "f9ae435fa33a1fdf6119f0b4995f0785f30977b51d1313c503fa8d6d2f42e43d",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -87,7 +97,7 @@
       },
       "method": "description_section:Compensation",
       "quote": "*Please note the salary range information provided applies only to candidates residing in California, Colorado, Hawaii, Illinois, Maryland, Massachusetts, Minnesota, New Jersey, New York, Vermont, Washington D.C., and Washington State due to local requirements. Compensation for candidates in other locations will be discussed during the hiring process. Please note that hiring for this role is not restricted to the locations listed above.\nThe estimated pay ranges for this role are as follows:\nBased in Colorado, Hawaii, Illinois, Maryland (outside of the DC area), Massachusetts, Minnesota, or Vermont: $144,800 (Developing Minimum for Tier 3) - $181,000 (Mid for Tier 3)\nBased in New York (outside of the New York City area), New Jersey (outside of the New York City area), Washington State (outside of the Seattle area), Washington D.C., Washington D.C. area, Maryland, or California (outside of the San Francisco Bay area): $153,280 (Developing Minimum for Tier 2) - $191,600 (Mid for Tier 2).\nBased in California (within the San Francisco Bay area), New York (within the New York City area), New Jersey (within the New York City area), or Washington State (within the Seattle area): $170,320 (Developing Minimum for Tier 1) - $212,900 (Mid for Tier 1).\nThis role may be eligible to participate in Twilio’s equity plan and corporate bonus plan. All roles are generally eligible for the following benefits: health care insurance, 401(k) retirement account, paid sick time, paid personal time off, paid parental leave.\nThe successful candidate’s starting salary will be determined based on permissible, non-discriminatory factors such as skills, experience, and geographic location.",
-      "retrieved_at": "2026-12-09T13:33:56.803527+00:00",
+      "retrieved_at": "2026-12-09T22:37:12.917009+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8417808"
      }
@@ -104,7 +114,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote - US",
-      "retrieved_at": "2026-12-09T13:33:56.803527+00:00",
+      "retrieved_at": "2026-12-09T22:37:12.917009+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8417808"
      },
@@ -112,7 +122,7 @@
       "interpretation": null,
       "method": "description_section:Location",
       "quote": "This role will be remote, but is not eligible to be hired in California (within the San Francisco Bay area), New York (within the New York City area), New Jersey (within the New York City area), or Washington State (within the Seattle area):",
-      "retrieved_at": "2026-12-09T13:33:56.803527+00:00",
+      "retrieved_at": "2026-12-09T22:37:12.917009+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8417808"
      }
@@ -125,7 +135,7 @@
       "interpretation": null,
       "method": "description_section:Qualifications",
       "quote": "Twilio values diverse experiences from all kinds of industries, and we encourage everyone who meets the required qualifications to apply. If your career is just starting or hasn't followed a traditional path, don't let that stop you from considering Twilio. We are always looking for people who will bring something new to the table!",
-      "retrieved_at": "2026-12-09T13:33:56.803527+00:00",
+      "retrieved_at": "2026-12-09T22:37:12.917009+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8417808"
      },
@@ -133,7 +143,7 @@
       "interpretation": null,
       "method": "description_section:*Required:",
       "quote": "8+ years of experience in content design or UX writing for technical software products, with a portfolio demonstrating both high-level systems thinking and detailed content design craft.\nProven track record of partnering with design, research, product, and engineering leaders to drive a cohesive experience across a broad product area or multiple product teams. Expertise in scoping, planning, and executing highly complex projects independently while proactively identifying and managing cross-functional dependencies. Demonstrated ability to prioritize high-impact initiatives and create clarity in ambiguous, fast-evolving environments.\nAdvanced proficiency in conducting research and using customer insights and business data to drive strategic design direction, fill knowledge gaps, and advocate for content-led solutions.\nStrong systems-thinking skills, with experience evolving content design systems and frameworks to scale impact across an organization.\nDemonstrated influence in shaping product direction from the earliest design stages, as well as building consensus among senior stakeholders and leadership.\nExperience designing for developers, with a practical understanding of how they use APIs and technical tools to build.\nExperience developing, using, and maintaining AI tools that help teams create and manage content more efficiently.\nExperience coaching partners, like product designers, PMs, and engineers, on how to apply content design principles to their own work.",
-      "retrieved_at": "2026-12-09T13:33:56.803527+00:00",
+      "retrieved_at": "2026-12-09T22:37:12.917009+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8417808"
      }
@@ -146,7 +156,7 @@
       "interpretation": null,
       "method": "description_section:Desired:",
       "quote": "Hands-on experience designing for AI features, including intelligent assistants and generative components.\nAn understanding of API-first product development and how underlying API structures dictate UI terminology, navigation, and the overall developer experience.\nExperience designing content for technical product workflows, including AI-assisted development.",
-      "retrieved_at": "2026-12-09T13:33:56.803527+00:00",
+      "retrieved_at": "2026-12-09T22:37:12.917009+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8417808"
      }
@@ -159,7 +169,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote - US",
-      "retrieved_at": "2026-12-09T13:33:56.803527+00:00",
+      "retrieved_at": "2026-12-09T22:37:12.917009+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8417808"
      }

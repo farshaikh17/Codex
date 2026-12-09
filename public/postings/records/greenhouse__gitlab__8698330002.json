@@ -23,6 +23,15 @@
    "from_hash": "3f11a4f26810620f249b1b63a17cc03f7d8d534c7966a6de2f7d5e7e3bd4946d",
    "kind": "content_changed",
    "to_hash": "9e9f39fa7b5ee63f3e315e6dff4626b576a6ffcf8d3f6e1b334eb4358b7652ce"
+  },
+  {
+   "changed_at": "2026-12-09T22:37:12.917009+00:00",
+   "fields": [
+    "title"
+   ],
+   "from_hash": "9e9f39fa7b5ee63f3e315e6dff4626b576a6ffcf8d3f6e1b334eb4358b7652ce",
+   "kind": "content_changed",
+   "to_hash": "82b71bb80ccd230fb427058766713a91ca3b7656dcf86be8f91444d18edebd47"
   }
  ],
  "content": {
@@ -39,11 +48,11 @@
    }
   ],
   "published": "2026-08-20T21:22:41-04:00",
-  "title": "Fullsatck Engineer (Typescript), AI Engineering: Duo Client SDK",
+  "title": "Fullstack Engineer (Typescript), AI Engineering: Duo Client SDK",
   "workplace_type": null
  },
- "content_changed_at": "2026-12-08T07:16:17.408245+00:00",
- "content_hash": "9e9f39fa7b5ee63f3e315e6dff4626b576a6ffcf8d3f6e1b334eb4358b7652ce",
+ "content_changed_at": "2026-12-09T22:37:12.917009+00:00",
+ "content_hash": "82b71bb80ccd230fb427058766713a91ca3b7656dcf86be8f91444d18edebd47",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -62,7 +71,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, Canada",
-      "retrieved_at": "2026-12-08T07:16:17.408245+00:00",
+      "retrieved_at": "2026-12-09T22:37:12.917009+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8698330002"
      },
@@ -70,7 +79,7 @@
       "interpretation": null,
       "method": "ats_field:offices.name",
       "quote": "Canada",
-      "retrieved_at": "2026-12-08T07:16:17.408245+00:00",
+      "retrieved_at": "2026-12-09T22:37:12.917009+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8698330002"
      }
@@ -83,7 +92,7 @@
       "interpretation": null,
       "method": "description_section:What you'll bring",
       "quote": "Strong proficiency with TypeScript across frontend and backend systems, including experience building and maintaining Node.js services.\nExperience with modern build and packaging tools, including monorepos, multi-module builds, ECMAScript modules (ESM), and dependency management.\nExperience with Vue 3 and the Composition API, or comparable component-based frontend experience and a willingness to learn Vue.\nExperience designing APIs that other people use, with the ability to explain what you'd do differently.\nUnderstanding of the differences between running code in Node.js and in the browser, and how to write code that works in both.\nA security-minded development approach, including careful credential handling and performance optimization.\nAbility to communicate clearly and concisely in writing about technical problems, propose iterative solutions, and work effectively in an agile environment.\nSelf-motivation, strong organizational skills, and the judgment to ask for help when needed while thriving in a fully remote organization aligned with GitLab's values.",
-      "retrieved_at": "2026-12-08T07:16:17.408245+00:00",
+      "retrieved_at": "2026-12-09T22:37:12.917009+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8698330002"
      }
@@ -100,7 +109,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, Canada",
-      "retrieved_at": "2026-12-08T07:16:17.408245+00:00",
+      "retrieved_at": "2026-12-09T22:37:12.917009+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8698330002"
      },
@@ -108,7 +117,7 @@
       "interpretation": "remote",
       "method": "description_text",
       "quote": "Self-motivation, strong organizational skills, and the judgment to ask for help when needed while thriving in a fully remote organization aligned with GitLab's values.",
-      "retrieved_at": "2026-12-08T07:16:17.408245+00:00",
+      "retrieved_at": "2026-12-09T22:37:12.917009+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8698330002"
      }

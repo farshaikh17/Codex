@@ -1,8 +1,8 @@
 {
  "availability": {
-  "at": "2026-12-07T20:08:09.230569+00:00",
-  "reason": "listed again after missing",
-  "state": "listed"
+  "at": "2026-12-09T22:37:12.917009+00:00",
+  "reason": "absent from successful retrieval",
+  "state": "missing"
  },
  "board": "oyster",
  "changes": [
