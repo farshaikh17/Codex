@@ -284,17 +284,17 @@ export const App: React.FC = () => {
   const indiaRemoteCount = indiaRemoteSummary?.total_confirmed ?? 0;
 
   if (linkInvalid) return (
-    <main className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-      <div role="alert" data-testid="share-link-invalid" className="bg-white rounded-2xl border border-slate-200 shadow-sm w-full max-w-sm p-6 space-y-3 text-sm text-slate-700">
+    <main className="min-h-screen bg-[#FBF5EA] flex items-center justify-center p-4">
+      <div role="alert" data-testid="share-link-invalid" className="bg-white rounded-2xl border border-stone-200/90 shadow-sm w-full max-w-sm p-6 space-y-3 text-sm text-slate-700">
         <h1 className="text-lg font-bold text-slate-900">This shared link is no longer valid</h1>
         <p>It was revoked or is incomplete. Ask the sender for a new link.</p>
-        <p><a className="text-indigo-700 underline" href="/">Go to the website</a></p>
+        <p><a className="text-slate-900 font-medium underline" href="/">Go to the website</a></p>
       </div>
     </main>
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans">
+    <div className="min-h-screen flex flex-col bg-[#FBF5EA] text-slate-900 font-sans">
       <Navbar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
@@ -549,8 +549,8 @@ export const App: React.FC = () => {
         }}
       />}
 
-      <footer className="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400">
-        Career Job Engine • Cloudflare Workers + D1 • Free tier • Viewing is public, changes need the operator key
+      <footer className="bg-white border-t border-stone-200 py-4 text-center text-sm text-slate-600">
+        Career Job Engine · Daily job screening & application tracking · Viewing is public, changes need the operator key
       </footer>
 
       {/* Operator Auth Sign-in / Logout Modal */}
