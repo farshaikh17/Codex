@@ -33,13 +33,17 @@ const Item: React.FC<Props & { job: Job; followUp?: FollowUp; onFollowUp: (job: 
   const waiting = WAITING_GROUP.includes(a.status);
   const due = followUpState(followUp?.follow_up_at, todayIndia);
   const noteChanged = note !== (a.notes || '');
+  const dueAlert = waiting && (due.key === 'overdue' || due.key === 'today');
   return (
     <li data-job-id={job.id} data-testid="application" className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm space-y-3">
-      <div>
-        <h3 className="text-base font-semibold text-slate-900 leading-snug break-words">
-          <a href={`#job-${encodeURIComponent(job.id)}`} onClick={(e) => { e.preventDefault(); onOpen(job); }} className={titleLink}>{job.title}</a>
-        </h3>
-        <p className="text-sm text-slate-600 break-words">{employerName(job.company, job.original_posting_url || job.source_url)} · {placeText(job)}</p>
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0 flex-1">
+          <h3 className="text-base font-semibold text-slate-900 leading-snug break-words">
+            <a href={`#job-${encodeURIComponent(job.id)}`} onClick={(e) => { e.preventDefault(); onOpen(job); }} className={titleLink}>{job.title}</a>
+          </h3>
+          <p className="text-sm text-slate-600 break-words mt-0.5">{employerName(job.company, job.original_posting_url || job.source_url)} · {placeText(job)}</p>
+        </div>
+        {dueAlert && <span className="shrink-0 text-sm font-semibold text-amber-950 bg-amber-100 border border-amber-300 rounded-full px-2.5 py-0.5">{due.label}</span>}
       </div>
       <label className="block text-sm text-slate-700">Where are you with this job?
         <select aria-label={`Stage for ${job.title}`} value={shown} disabled={wait}
@@ -70,9 +74,10 @@ const Item: React.FC<Props & { job: Job; followUp?: FollowUp; onFollowUp: (job: 
 };
 
 export const ApplicationsView: React.FC<Props> = (props) => {
-  const { candidateId, name, refreshKey, toast } = props;
+  const { candidateId, name, refreshKey, todayIndia, toast } = props;
   const [jobs, setJobs] = useState<Job[] | null>(null);
   const [followUps, setFollowUps] = useState<FollowUp[]>([]);
+  const [query, setQuery] = useState('');
   const [error, setError] = useState('');
   useEffect(() => {
     let live = true;
@@ -85,24 +90,40 @@ export const ApplicationsView: React.FC<Props> = (props) => {
     try { await setFollowUp(job.id, candidateId, date); setFollowUps(await fetchFollowUps(candidateId)); toast(date ? 'Follow-up date saved' : 'Follow-up date cleared'); }
     catch (e: any) { toast(e?.message || 'Could not save the date'); }
   };
+  const q = query.trim().toLowerCase();
+  const visible = (jobs || []).filter((j) => {
+    if (!q) return true;
+    return `${j.title} ${j.company} ${j.application?.notes || ''}`.toLowerCase().includes(q);
+  });
   const group = (title: string, statuses: string[], testid: string, empty: string) => {
-    const list = (jobs || []).filter((j) => j.application && statuses.includes(j.application.status));
+    const list = visible.filter((j) => j.application && statuses.includes(j.application.status));
     return (
       <section aria-label={title} data-testid={testid} className="space-y-3">
         <h3 className="text-lg font-bold text-slate-900">{title} ({list.length})</h3>
         {list.length ? <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">{list.map((j) => <Item key={j.id} {...props} job={j} followUp={followUps.find((f) => f.job_id === j.id)} onFollowUp={onFollowUp} />)}</ul>
-          : <p className="text-base text-slate-600">{empty}</p>}
+          : <p className="text-base text-slate-600">{q ? 'No matching applications in this group.' : empty}</p>}
       </section>
     );
   };
   const savedCount = (jobs || []).filter((j) => j.application && SAVED_GROUP.includes(j.application.status)).length;
   const waitingCount = (jobs || []).filter((j) => j.application && WAITING_GROUP.includes(j.application.status)).length;
   const finishedCount = (jobs || []).filter((j) => j.application && FINISHED_GROUP.includes(j.application.status)).length;
+  const dueCount = followUps.filter((f) => {
+    const app = (jobs || []).find((j) => j.id === f.job_id)?.application;
+    if (!app || !WAITING_GROUP.includes(app.status)) return false;
+    const st = followUpState(f.follow_up_at, todayIndia);
+    return st.key === 'overdue' || st.key === 'today';
+  }).length;
   return (
     <div className="space-y-6">
       <div className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm space-y-3">
         <h2 className="text-2xl font-bold text-slate-900 tracking-tight">{name}'s applications</h2>
         <p className="text-sm text-slate-600">This is your own record; the employer isn't told.</p>
+        {dueCount > 0 && (
+          <p className="text-sm font-semibold text-amber-950 bg-amber-100 border border-amber-300 rounded-xl px-3.5 py-2">
+            {dueCount} follow-up{dueCount === 1 ? '' : 's'} due today — check your Waiting list below.
+          </p>
+        )}
         {jobs !== null && (
           <div className="grid grid-cols-3 gap-3 pt-1">
             <div className="rounded-xl bg-stone-50 border border-stone-200 p-3">
@@ -117,6 +138,13 @@ export const ApplicationsView: React.FC<Props> = (props) => {
               <p className="text-sm text-slate-700 font-medium">Finished</p>
               <p className="text-2xl font-bold text-slate-900 mt-0.5">{finishedCount}</p>
             </div>
+          </div>
+        )}
+        {(jobs?.length || 0) > 0 && (
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <input type="search" aria-label="Search your applications" placeholder="Search applications by title, employer, or note" value={query} onChange={(e) => setQuery(e.target.value)}
+              className="flex-1 min-w-[200px] min-h-[44px] rounded-xl border border-slate-300 px-3 text-base placeholder:text-slate-500" />
+            {q && <button type="button" onClick={() => setQuery('')} className={btnPlain}>Clear</button>}
           </div>
         )}
       </div>

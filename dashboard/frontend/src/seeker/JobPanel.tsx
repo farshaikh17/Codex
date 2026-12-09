@@ -59,33 +59,71 @@ export const JobPanel: React.FC<Props> = ({ job, profileSkills, descriptionLoadi
   const people = peopleSearchLinks(employerName(job.company, job.original_posting_url || job.source_url));   // the stored name unless a known account name or a hiring-system suffix was cleaned
   const level = levelText(job);
   const hadNote = !!(job.application?.notes || '').trim();
+  const score = Math.round(job.score?.overall_score || 0);
+  const scoreTone = score >= 80 ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
+    : score >= 60 ? 'bg-amber-50 text-amber-900 border-amber-200'
+    : 'bg-stone-100 text-slate-700 border-stone-200';
+  const wt = String(job.workplace_type || '').toUpperCase();
+  const modeLabel = wt.startsWith('REMOTE') ? (job.remote_from_india === 'CONFIRMED' ? 'Remote · India' : 'Remote')
+    : wt === 'HYBRID' ? 'Hybrid'
+    : wt === 'ONSITE' ? 'On-site'
+    : '';
+  const canApply = !saved || ['SAVED', 'REVIEWING'].includes(saved);
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-end sm:items-center justify-center" onClick={onClose}>
       <div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-label={`Job: ${job.title}`} onClick={(e) => e.stopPropagation()}
-        className="bg-white w-full sm:max-w-2xl h-[100dvh] sm:h-auto sm:max-h-[92vh] sm:rounded-2xl overflow-y-auto outline-none">
-        <div className="sticky top-0 bg-white border-b border-slate-200 px-4 py-2 flex items-center justify-between">
-          <span className="text-sm text-slate-600">{sourceText(job.source_adapter, job.provenance, job.company)}</span>
+        className="bg-[#FBF5EA] w-full sm:max-w-2xl h-[100dvh] sm:h-auto sm:max-h-[92vh] sm:rounded-2xl overflow-y-auto outline-none shadow-2xl">
+        <div className="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-stone-200 px-5 py-2.5 flex items-center justify-between">
+          <span className="text-sm font-medium text-slate-600">{sourceText(job.source_adapter, job.provenance, job.company)}</span>
           <button type="button" aria-label="Close" onClick={onClose} className={`${btnPlain} px-3`}>Close</button>
         </div>
-        <div className="p-4 space-y-5">
-          <section>
+        <div className="p-5 space-y-5">
+          <section className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm">
+            <div className="flex flex-wrap items-center gap-2 mb-2">
+              {score > 0 && <span className={`text-sm font-semibold border rounded-full px-2.5 py-0.5 ${scoreTone}`}>{score}% match</span>}
+              {modeLabel && <span className="text-sm font-medium text-sky-900 bg-sky-50 border border-sky-200 rounded-full px-2.5 py-0.5">{modeLabel}</span>}
+              {job.role_family && <span className="text-sm text-slate-700 bg-stone-100 border border-stone-200 rounded-full px-2.5 py-0.5">{job.role_family}</span>}
+            </div>
             <h2 className="text-xl font-bold text-slate-900 leading-snug break-words">{job.title}</h2>
             <p className="text-base text-slate-700 mt-1 break-words">{employerName(job.company, job.original_posting_url || job.source_url)} · {placeText(job)}</p>
             <p className="text-sm text-slate-600 mt-0.5">{foundText(job.discovered_at)}</p>
-            {job.why_line && <p className="text-base text-slate-900 mt-2" data-testid="panel-why">{job.why_line}</p>}
-            <div className="mt-3 flex flex-wrap gap-3">
+            {job.why_line && <p className="text-base text-slate-900 mt-3 bg-stone-50 border-l-2 border-emerald-600 pl-3 py-2 rounded-r-lg" data-testid="panel-why">{job.why_line}</p>}
+            <div className="mt-4 flex flex-wrap gap-3">
               {url ? <a href={url} target="_blank" rel="noopener noreferrer" onClick={() => onPosting(job)} className={btnPrimary}>Open the posting</a>
                 : <span className={`${btnPlain} text-slate-500`}>No link available</span>}
+              {canApply && <button type="button" disabled={busy} onClick={() => chooseStage('APPLIED')} className={btnPlain}>Mark as applied</button>}
               <button type="button" aria-pressed={good} title="Thumbs Up: a good match. Similar jobs move a little higher."
                 onClick={async () => { const next = !good; setGood(next); try { await onGoodMatch(job, next); } catch { setGood(!next); } }}
                 className={good ? `${btn} bg-emerald-50 text-emerald-900 border border-emerald-300` : btnPlain}>Good match{good ? ' ✓' : ''}</button>
               {job.qualification_status !== 'APPLIED' && <button type="button" onClick={() => onHide(job)} className={btnPlain}>Not for me</button>}
             </div>
-            <p className="text-sm text-slate-600 mt-2">Good match moves similar jobs a little higher; Not for me hides this one (you can undo) and moves similar ones a little lower.</p>
+            <p className="text-sm text-slate-600 mt-3">Good match moves similar jobs a little higher; Not for me hides this one (you can undo) and moves similar ones a little lower.</p>
           </section>
 
-          <section className="rounded-2xl border border-slate-200 p-4 space-y-3" aria-label="Your progress on this job">
+          {gaps.asked.length > 0 && (
+            <section data-testid="skill-gaps" className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm space-y-3">
+              <h3 className="text-base font-bold text-slate-900">Skills the posting names</h3>
+              {gaps.have.length > 0 && (
+                <div className="space-y-1.5">
+                  <p className="text-sm font-medium text-emerald-900">On your profile ({gaps.have.length})</p>
+                  <div className="flex flex-wrap gap-2">
+                    {gaps.have.map((s) => <span key={s} className="text-sm bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-full px-3 py-0.5">{s}</span>)}
+                  </div>
+                </div>
+              )}
+              {gaps.missing.length > 0 && (
+                <div className="space-y-1.5">
+                  <p className="text-sm font-medium text-amber-950">Not on the profile ({gaps.missing.length} — worth a look if you have them)</p>
+                  <div className="flex flex-wrap gap-2">
+                    {gaps.missing.map((s) => <span key={s} className="text-sm bg-amber-50 text-amber-950 border border-amber-200 rounded-full px-3 py-0.5">{s}</span>)}
+                  </div>
+                </div>
+              )}
+            </section>
+          )}
+
+          <section className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm space-y-3" aria-label="Your progress on this job">
             <h3 className="text-base font-semibold text-slate-900">Your progress on this job</h3>
             <label className="block text-sm text-slate-700">Where are you with this job?
               <select aria-label="Where are you with this job?" value={stage} disabled={busy} onChange={(e) => chooseStage(e.target.value)}
@@ -108,7 +146,7 @@ export const JobPanel: React.FC<Props> = ({ job, profileSkills, descriptionLoadi
             <p className="text-sm text-slate-600">This is your own record; the employer isn't told.</p>
           </section>
 
-          <details className="rounded-2xl border border-slate-200 p-4 group" data-testid="how-scored">
+          <details className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm group" data-testid="how-scored">
             <summary className="text-base font-semibold text-slate-900 cursor-pointer min-h-[44px] flex items-center">How this was scored</summary>
             <div className="mt-3 space-y-4 text-sm text-slate-800">
               <div><h4 className="font-semibold">Why it's here</h4><p>{whyText(withoutAutoMark(job.qualification_reason))}</p></div>
@@ -118,13 +156,6 @@ export const JobPanel: React.FC<Props> = ({ job, profileSkills, descriptionLoadi
                 <p>Match: {Math.round(job.score?.overall_score || 0)} out of 100{(job.score?.breakdown?.matched_skills || []).length ? ` · your skills it names: ${(job.score?.breakdown?.matched_skills || []).join(', ')}` : ''}</p>
                 {level && <p>{level}</p>}
                 <p>Pay: {jobPayText(job) ?? 'not stated'}</p></div>
-              {gaps.asked.length > 0 && (
-                <div data-testid="skill-gaps">
-                  <h4 className="font-semibold">Skills the posting names</h4>
-                  {gaps.have.length > 0 && <p>On your profile: {gaps.have.join(', ')}</p>}
-                  {gaps.missing.length > 0 && <p>Not on the profile: {gaps.missing.join(', ')} (worth a look if you have them)</p>}
-                </div>
-              )}
               {people.length > 0 && (
                 <div data-testid="people-links">
                   <h4 className="font-semibold">Find people at {employerName(job.company, job.original_posting_url || job.source_url)}</h4>
