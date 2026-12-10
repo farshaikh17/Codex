@@ -14,6 +14,15 @@
    "from_hash": "f2d423fe3115db18d5022733dd99dc25e483d64ef1a829cb828f89e291486e2f",
    "kind": "content_changed",
    "to_hash": "77af14cafde94e9fb5663fe895c672e18a3ced269931670b1a30eb5f9dfb856c"
+  },
+  {
+   "changed_at": "2026-12-10T23:26:57.381739+00:00",
+   "fields": [
+    "title"
+   ],
+   "from_hash": "77af14cafde94e9fb5663fe895c672e18a3ced269931670b1a30eb5f9dfb856c",
+   "kind": "content_changed",
+   "to_hash": "a1dbd6eada9059607be4b25fc175451e32c2402c5b81a2cb68d6803333ad2c5d"
   }
  ],
  "content": {
@@ -30,11 +39,11 @@
    }
   ],
   "published": "2026-09-03T15:22:34.409000+00:00",
-  "title": "Field Marketing Representative",
+  "title": "Field Marketing Representative (Events)",
   "workplace_type": "hybrid"
  },
- "content_changed_at": "2026-11-28T03:29:30.475486+00:00",
- "content_hash": "77af14cafde94e9fb5663fe895c672e18a3ced269931670b1a30eb5f9dfb856c",
+ "content_changed_at": "2026-12-10T23:26:57.381739+00:00",
+ "content_hash": "a1dbd6eada9059607be4b25fc175451e32c2402c5b81a2cb68d6803333ad2c5d",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -53,7 +62,7 @@
       "interpretation": null,
       "method": "ats_field:categories.location",
       "quote": "Dallas",
-      "retrieved_at": "2026-11-28T03:29:30.475486+00:00",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/ae2b4f94-c5be-4345-b3b0-da87da14cf57"
      }
@@ -66,7 +75,7 @@
       "interpretation": null,
       "method": "description_section:Who You Are",
       "quote": "You’re a highly organized, relationship driven field marketer who thrives in fast paced event environments and can independently manage onsite execution with confidence. You bring strong communication skills, operational ownership, and a strategic mindset to every event experience.\nYou’re comfortable representing HighLevel in front of customers, partners, and prospects, while also collaborating cross functionally behind the scenes to ensure flawless execution. You know how to balance logistics, brand representation, lead generation, and attendee engagement, all while adapting quickly in dynamic environments.\nYou’re proactive, resourceful, and solutions oriented, with the ability to anticipate challenges, improve processes, and contribute ideas that elevate the impact of field marketing initiatives.",
-      "retrieved_at": "2026-11-28T03:29:30.475486+00:00",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/ae2b4f94-c5be-4345-b3b0-da87da14cf57"
      },
@@ -74,7 +83,7 @@
       "interpretation": null,
       "method": "description_section:What You’ll Bring",
       "quote": "2 to 5 years of experience in field marketing, event marketing, brand activation, experiential marketing, or related customer facing roles\nProven experience executing trade shows, conferences, or large scale events independently",
-      "retrieved_at": "2026-11-28T03:29:30.475486+00:00",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/ae2b4f94-c5be-4345-b3b0-da87da14cf57"
      },
@@ -82,7 +91,7 @@
       "interpretation": null,
       "method": "description_section:What You’ll Bring",
       "quote": "Presentation and public speaking skills with the ability to engage both small and large audiences\nAbility to confidently communicate product value and qualify prospective customers in live event settings\nStrong organizational skills with the ability to manage multiple priorities and adapt quickly in fast paced environments\nDemonstrated problem solving ability and sound judgment during live event execution\nExperience collaborating cross functionally with product, marketing, and customer facing teams\nProficiency with Google Workspace, CRM systems, and lead capture or event technology tools\nWillingness and ability to travel frequently, including internationally\nPhysically capable of lifting and setting up event materials up to 50 lbs and standing on your feet for long periods of time\nBachelor’s degree in Marketing, Communications, Business, or related field, or equivalent professional experience\nExperience/Education Required\nBachelor's degree in Marketing, Communications, Business, or a related field, or equivalent professional experience\nValid passport and ability to travel internationally without restrictions\nMust be available to work and attend in-person or virtual meetings during US hours, Monday through Friday, 9:00 am - 5:00 pm CST.",
-      "retrieved_at": "2026-11-28T03:29:30.475486+00:00",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/ae2b4f94-c5be-4345-b3b0-da87da14cf57"
      }
@@ -95,7 +104,7 @@
       "interpretation": null,
       "method": "inline_marker_in:What You’ll Bring",
       "quote": "Experience working in SaaS, marketing technology, or high growth startup environments preferred",
-      "retrieved_at": "2026-11-28T03:29:30.475486+00:00",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/ae2b4f94-c5be-4345-b3b0-da87da14cf57"
      }
@@ -108,7 +117,7 @@
       "interpretation": "hybrid",
       "method": "ats_field:workplace_type",
       "quote": "hybrid",
-      "retrieved_at": "2026-11-28T03:29:30.475486+00:00",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/ae2b4f94-c5be-4345-b3b0-da87da14cf57"
      }

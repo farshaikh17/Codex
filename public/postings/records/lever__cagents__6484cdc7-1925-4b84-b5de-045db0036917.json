@@ -14,6 +14,15 @@
    "from_hash": "9d510c730b7a18a00ae0cc38c09d5ad43fea944d8f1608badf9cc019e55fa80d",
    "kind": "content_changed",
    "to_hash": "7ca29922e4c9523ed6a1d4358d7465125a3c01779ef80ce37cb2fee60bd0235a"
+  },
+  {
+   "changed_at": "2026-12-10T23:26:57.381739+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "7ca29922e4c9523ed6a1d4358d7465125a3c01779ef80ce37cb2fee60bd0235a",
+   "kind": "content_changed",
+   "to_hash": "6d57aef43fd8eacf78e745c890fead9ff8c455b027caa6321df9c787c97e812e"
   }
  ],
  "content": {
@@ -43,14 +52,18 @@
    {
     "source": "categories.allLocations",
     "text": "Kenosha, Wisconsin"
+   },
+   {
+    "source": "categories.allLocations",
+    "text": "Lansing, Michigan"
    }
   ],
   "published": "2021-01-11T20:36:37.169000+00:00",
   "title": "Validation Engineer",
   "workplace_type": "onsite"
  },
- "content_changed_at": "2026-11-12T17:50:54.117167+00:00",
- "content_hash": "7ca29922e4c9523ed6a1d4358d7465125a3c01779ef80ce37cb2fee60bd0235a",
+ "content_changed_at": "2026-12-10T23:26:57.381739+00:00",
+ "content_hash": "6d57aef43fd8eacf78e745c890fead9ff8c455b027caa6321df9c787c97e812e",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -61,7 +74,7 @@
       "interpretation": null,
       "method": "ats_field:compensation",
       "quote": "Average base salary range - not including benefits, and potential overtime and/or Cost of Living Adjustment.\n \nCAI Benefits:",
-      "retrieved_at": "2026-11-12T17:50:54.117167+00:00",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/6484cdc7-1925-4b84-b5de-045db0036917"
      },
@@ -69,7 +82,7 @@
       "interpretation": null,
       "method": "ats_field:compensation",
       "quote": "Comprehensive Health Insurance coverage",
-      "retrieved_at": "2026-11-12T17:50:54.117167+00:00",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/6484cdc7-1925-4b84-b5de-045db0036917"
      },
@@ -77,7 +90,7 @@
       "interpretation": null,
       "method": "ats_field:compensation",
       "quote": "24 days of Paid Time Off",
-      "retrieved_at": "2026-11-12T17:50:54.117167+00:00",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/6484cdc7-1925-4b84-b5de-045db0036917"
      },
@@ -85,7 +98,7 @@
       "interpretation": null,
       "method": "ats_field:compensation",
       "quote": "Company paid Life Insurance",
-      "retrieved_at": "2026-11-12T17:50:54.117167+00:00",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/6484cdc7-1925-4b84-b5de-045db0036917"
      },
@@ -93,7 +106,7 @@
       "interpretation": null,
       "method": "ats_field:compensation",
       "quote": "Company paid Long Term Disability",
-      "retrieved_at": "2026-11-12T17:50:54.117167+00:00",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/6484cdc7-1925-4b84-b5de-045db0036917"
      }
@@ -110,7 +123,7 @@
       "interpretation": null,
       "method": "ats_field:categories.location",
       "quote": "Indianapolis, Indiana",
-      "retrieved_at": "2026-11-12T17:50:54.117167+00:00",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/6484cdc7-1925-4b84-b5de-045db0036917"
      },
@@ -118,7 +131,7 @@
       "interpretation": null,
       "method": "ats_field:categories.allLocations",
       "quote": "Columbus, Ohio",
-      "retrieved_at": "2026-11-12T17:50:54.117167+00:00",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/6484cdc7-1925-4b84-b5de-045db0036917"
      },
@@ -126,7 +139,7 @@
       "interpretation": null,
       "method": "ats_field:categories.allLocations",
       "quote": "Bloomington, Indiana",
-      "retrieved_at": "2026-11-12T17:50:54.117167+00:00",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/6484cdc7-1925-4b84-b5de-045db0036917"
      },
@@ -134,7 +147,7 @@
       "interpretation": null,
       "method": "ats_field:categories.allLocations",
       "quote": "Madison, Wisconsin",
-      "retrieved_at": "2026-11-12T17:50:54.117167+00:00",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/6484cdc7-1925-4b84-b5de-045db0036917"
      },
@@ -142,7 +155,15 @@
       "interpretation": null,
       "method": "ats_field:categories.allLocations",
       "quote": "Kenosha, Wisconsin",
-      "retrieved_at": "2026-11-12T17:50:54.117167+00:00",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://jobs.lever.co/cagents/6484cdc7-1925-4b84-b5de-045db0036917"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:categories.allLocations",
+      "quote": "Lansing, Michigan",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/6484cdc7-1925-4b84-b5de-045db0036917"
      }
@@ -163,7 +184,7 @@
       "interpretation": "onsite",
       "method": "ats_field:workplace_type",
       "quote": "onsite",
-      "retrieved_at": "2026-11-12T17:50:54.117167+00:00",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/6484cdc7-1925-4b84-b5de-045db0036917"
      }

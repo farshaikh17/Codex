@@ -15,6 +15,15 @@
    "from_hash": "06123865adf9e2dbe31c27d08e0be33570d7f3ed0f6a89078b53e83ac75dd66a",
    "kind": "content_changed",
    "to_hash": "fdb2005cedf940d9642bf8176b88d4383a5776a4f6d2ac92e8d12d27b8c1c840"
+  },
+  {
+   "changed_at": "2026-12-10T23:26:57.381739+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "fdb2005cedf940d9642bf8176b88d4383a5776a4f6d2ac92e8d12d27b8c1c840",
+   "kind": "content_changed",
+   "to_hash": "f815d9d8b1b4b0f0bce36cdf596eb8dde66d808834ff046a785fd1049e6b5699"
   }
  ],
  "content": {
@@ -27,15 +36,15 @@
    },
    {
     "source": "offices.name",
-    "text": "Remote - United Kingdom"
+    "text": "Remote - Germany"
    }
   ],
   "published": "2026-11-26T04:53:56-05:00",
   "title": "Senior Strategic Account Executive (Central EMEA)",
   "workplace_type": null
  },
- "content_changed_at": "2026-12-08T22:36:47.145923+00:00",
- "content_hash": "fdb2005cedf940d9642bf8176b88d4383a5776a4f6d2ac92e8d12d27b8c1c840",
+ "content_changed_at": "2026-12-10T23:26:57.381739+00:00",
+ "content_hash": "f815d9d8b1b4b0f0bce36cdf596eb8dde66d808834ff046a785fd1049e6b5699",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -54,7 +63,15 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote - United Kingdom",
-      "retrieved_at": "2026-12-08T22:36:47.145923+00:00",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8405811"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:offices.name",
+      "quote": "Remote - Germany",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8405811"
      },
@@ -62,7 +79,7 @@
       "interpretation": null,
       "method": "description_section:Location",
       "quote": "The position will be remote and based in the United Kingdom.",
-      "retrieved_at": "2026-12-08T22:36:47.145923+00:00",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8405811"
      }
@@ -75,7 +92,7 @@
       "interpretation": null,
       "method": "description_section:Qualifications",
       "quote": "Twilio values diverse experiences from all kinds of industries, and we encourage everyone who meets the required qualifications to apply. If your career is just starting or hasn't followed a traditional path, don't let that stop you from considering Twilio. We are always looking for people who will bring something new to the table!",
-      "retrieved_at": "2026-12-08T22:36:47.145923+00:00",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8405811"
      },
@@ -83,7 +100,7 @@
       "interpretation": null,
       "method": "description_section:*Required:",
       "quote": "7+ years of Account Management/Sales experience covering selling and closing complex technical solutions to a large customer base.\nHistory of working with accounts ranging from large multinational enterprise customers to Digital Natives.\nDemonstrated success by achieving quota on a consistent basis.\nTrack record of Account Management experience and a solid understanding of how to cross and upsell solutions within a mature customer base.\nA solid understanding of financial reporting within a direct customer base - Revenue tracking\nGerman language proficiency",
-      "retrieved_at": "2026-12-08T22:36:47.145923+00:00",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8405811"
      }
@@ -96,7 +113,7 @@
       "interpretation": null,
       "method": "description_section:Desired:",
       "quote": "Ideally, you also have experience selling both to a business and technical audience.\nExperience and understanding of working in the communications market is preferable. Have sold or worked with Messaging, Voice Calling, Email, Account Security Verification. Or have prior experience in a traditional telecommunications environment/business.\nCurious networker\nStrong emotional intelligence",
-      "retrieved_at": "2026-12-08T22:36:47.145923+00:00",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8405811"
      }
@@ -109,7 +126,15 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote - United Kingdom",
-      "retrieved_at": "2026-12-08T22:36:47.145923+00:00",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8405811"
+     },
+     {
+      "interpretation": "remote",
+      "method": "location_text",
+      "quote": "Remote - Germany",
+      "retrieved_at": "2026-12-10T23:26:57.381739+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8405811"
      }
