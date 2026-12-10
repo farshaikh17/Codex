@@ -24,6 +24,15 @@
    "from_hash": "2234290b9aab9fa95a033a78b8bf3cbce4326dee8b9ae528a09f2aa60b0d8be1",
    "kind": "content_changed",
    "to_hash": "9d554ef5957bda94b4afab26a8e1309329a802568db6891112bfbe3cf34c869e"
+  },
+  {
+   "changed_at": "2026-12-10T06:25:18.853836+00:00",
+   "fields": [
+    "title"
+   ],
+   "from_hash": "9d554ef5957bda94b4afab26a8e1309329a802568db6891112bfbe3cf34c869e",
+   "kind": "content_changed",
+   "to_hash": "99e4583b6d8569e4c15f6d62fc7208b42ff0a153e3dff5097a45db40bf7fb124"
   }
  ],
  "content": {
@@ -40,11 +49,11 @@
    }
   ],
   "published": "2026-11-11T17:49:47.412000+00:00",
-  "title": "Strategic Finance",
+  "title": "Strategic Finance Manager",
   "workplace_type": "Remote"
  },
- "content_changed_at": "2026-12-03T13:47:42.786794+00:00",
- "content_hash": "9d554ef5957bda94b4afab26a8e1309329a802568db6891112bfbe3cf34c869e",
+ "content_changed_at": "2026-12-10T06:25:18.853836+00:00",
+ "content_hash": "99e4583b6d8569e4c15f6d62fc7208b42ff0a153e3dff5097a45db40bf7fb124",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -63,7 +72,7 @@
       "interpretation": null,
       "method": "ats_field:location",
       "quote": "Remote (US)",
-      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
+      "retrieved_at": "2026-12-10T06:25:18.853836+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/PostHog/b0362f5c-ce12-42cd-9e8d-f2d3085b00a0"
      },
@@ -71,7 +80,7 @@
       "interpretation": null,
       "method": "ats_field:address.addressCountry",
       "quote": "United States",
-      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
+      "retrieved_at": "2026-12-10T06:25:18.853836+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/PostHog/b0362f5c-ce12-42cd-9e8d-f2d3085b00a0"
      }
@@ -84,7 +93,7 @@
       "interpretation": null,
       "method": "description_section:REQUIREMENTS",
       "quote": "- You've built integrated three-statement models from scratch, in strategic finance, FP&A, investment banking or PE, and can walk us through one you built yourself.",
-      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
+      "retrieved_at": "2026-12-10T06:25:18.853836+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/PostHog/b0362f5c-ce12-42cd-9e8d-f2d3085b00a0"
      },
@@ -92,7 +101,7 @@
       "interpretation": null,
       "method": "description_section:REQUIREMENTS",
       "quote": "- You turn unclear business questions into models, separate facts from assumptions, and know which inputs drive the answer.\n- You reconcile your models to source data and chase down discrepancies until you understand them.\n- AI is part of how you work. You use it to build and check models or automate reporting, and can show us examples.\n- Comfortable in a small team where processes are still forming.\n- You pull your own data. You can write SQL to get the numbers you need, with AI help if that's how you work, and you check the results before they go into a model.",
-      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
+      "retrieved_at": "2026-12-10T06:25:18.853836+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/PostHog/b0362f5c-ce12-42cd-9e8d-f2d3085b00a0"
      }
@@ -105,7 +114,7 @@
       "interpretation": null,
       "method": "inline_marker_in:REQUIREMENTS",
       "quote": "- You've owned a number end to end, such as the company forecast, a board pack or a pricing decision, ideally at a startup or high-growth company.",
-      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
+      "retrieved_at": "2026-12-10T06:25:18.853836+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/PostHog/b0362f5c-ce12-42cd-9e8d-f2d3085b00a0"
      },
@@ -113,7 +122,7 @@
       "interpretation": null,
       "method": "description_section:Nice to have",
       "quote": "- Experience with usage-based or consumption pricing\n- Cost modelling experience, such as infrastructure costs, COGS or unit economics\n- Investment banking or growth equity experience\n- Experience at a developer tools, infrastructure or SaaS company\nIf you have a disability, please let us know if there's any way we can make the interview process better for you - we're happy to accommodate!\n#LI-DNI",
-      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
+      "retrieved_at": "2026-12-10T06:25:18.853836+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/PostHog/b0362f5c-ce12-42cd-9e8d-f2d3085b00a0"
      }
@@ -126,7 +135,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote (US)",
-      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
+      "retrieved_at": "2026-12-10T06:25:18.853836+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/PostHog/b0362f5c-ce12-42cd-9e8d-f2d3085b00a0"
      },
@@ -134,7 +143,7 @@
       "interpretation": "remote",
       "method": "ats_field:workplace_type",
       "quote": "Remote",
-      "retrieved_at": "2026-12-03T13:47:42.786794+00:00",
+      "retrieved_at": "2026-12-10T06:25:18.853836+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/PostHog/b0362f5c-ce12-42cd-9e8d-f2d3085b00a0"
      }
