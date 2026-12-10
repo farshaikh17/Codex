@@ -126,3 +126,21 @@ export function updatedNote(lastRunAt: string | null | undefined, now: Date = ne
   const stale = (now.getTime() - t) / 3600000 > STALE_HOURS;
   return { label: stale ? 'Not updated today' : `Updated ${when}`, stale, title: `Last daily update: ${when}` };
 }
+
+/** Deterministic, human-reviewed talking points for applying to a role. */
+export function buildApplicationBrief(job: Pick<Job, 'title' | 'role_family' | 'location_restrictions'>, company: string, matched: string[], missing: string[]): string {
+  const lines = [
+    `Application prep: ${job.title} at ${company || 'this company'}`,
+    job.role_family ? `Focus area: ${job.role_family}` : '',
+    matched.length ? `Matched skills to highlight: ${matched.slice(0, 6).join(', ')}` : 'Highlight relevant hands-on operational or engineering experience.',
+    missing.length ? `Topics to prepare if asked: ${missing.slice(0, 4).join(', ')}` : 'All named vocabulary skills are already on your profile.',
+  ].filter(Boolean);
+  return lines.join('\n');
+}
+
+/** Short, ready-to-edit outreach note for recruiters or hiring managers on LinkedIn. */
+export function buildOutreachNote(job: Pick<Job, 'title'>, company: string, matched: string[]): string {
+  const skills = matched.length ? ` with hands-on experience in ${matched.slice(0, 3).join(', ')}` : '';
+  const where = company ? ` at ${company}` : '';
+  return `Hi — I just applied for the ${job.title} role${where}${skills}. Would appreciate a quick look at my profile or connecting if you're hiring for the team!`;
+}

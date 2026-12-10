@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useDialogFocus } from './useDialogFocus';
 import { Job, ApplicationStatus } from '../types';
 import { fetchJobFeedback } from '../api';
-import { jobPayText, peopleSearchLinks, skillGaps, withoutAutoMark } from '../jobHelpers';
+import { jobPayText, peopleSearchLinks, skillGaps, withoutAutoMark, buildApplicationBrief, buildOutreachNote } from '../jobHelpers';
 import { whyText } from '../components/JobTable';
 import { placeText, foundText, STAGES, indiaWords, sourceText, employerName } from './format';
 import { postingUrl, btn, btnPlain, btnPrimary } from './JobCard';
@@ -40,6 +40,7 @@ export const JobPanel: React.FC<Props> = ({ job, profileSkills, descriptionLoadi
   const [stage, setStage] = useState<string>(saved);
   const [notes, setNotes] = useState(job.application?.notes || '');
   const [typed, setTyped] = useState(false);
+  const [copied, setCopied] = useState<'brief' | 'outreach' | null>(null);
   useEffect(() => { setStage(saved); }, [job.id, saved]);
   useEffect(() => { if (!typed) setNotes(job.application?.notes || ''); }, [job.id, job.application?.notes]);   // eslint-disable-line react-hooks/exhaustive-deps
   const chooseStage = async (next: string) => {
@@ -55,8 +56,13 @@ export const JobPanel: React.FC<Props> = ({ job, profileSkills, descriptionLoadi
   }, [job.id, job.candidate_id]);
 
   const url = postingUrl(job);
+  const companyName = employerName(job.company, job.original_posting_url || job.source_url);
   const gaps = skillGaps(job.description || '', profileSkills);
-  const people = peopleSearchLinks(employerName(job.company, job.original_posting_url || job.source_url));   // the stored name unless a known account name or a hiring-system suffix was cleaned
+  const matchedList = gaps.have.length ? gaps.have : (job.score?.breakdown?.matched_skills || []);
+  const people = peopleSearchLinks(companyName);   // the stored name unless a known account name or a hiring-system suffix was cleaned
+  const copyText = async (kind: 'brief' | 'outreach', content: string) => {
+    try { await navigator.clipboard?.writeText(content); setCopied(kind); window.setTimeout(() => setCopied((c) => (c === kind ? null : c)), 2500); } catch { /* clipboard optional */ }
+  };
   const level = levelText(job);
   const hadNote = !!(job.application?.notes || '').trim();
   const score = Math.round(job.score?.overall_score || 0);
@@ -122,6 +128,19 @@ export const JobPanel: React.FC<Props> = ({ job, profileSkills, descriptionLoadi
               )}
             </section>
           )}
+
+          <section data-testid="application-prep" className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm space-y-3" aria-label="Application prep">
+            <h3 className="text-base font-bold text-slate-900">Prepare your application</h3>
+            <p className="text-sm text-slate-700">Copy tailored talking points or a short outreach message before you apply — nothing is sent automatically.</p>
+            <div className="flex flex-wrap gap-3">
+              <button type="button" onClick={() => copyText('brief', buildApplicationBrief(job, companyName, matchedList, gaps.missing))} className={btnPlain}>
+                {copied === 'brief' ? 'Talking points copied ✓' : 'Copy talking points'}
+              </button>
+              <button type="button" onClick={() => copyText('outreach', buildOutreachNote(job, companyName, matchedList))} className={btnPlain}>
+                {copied === 'outreach' ? 'Outreach note copied ✓' : 'Copy outreach note'}
+              </button>
+            </div>
+          </section>
 
           <section className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm space-y-3" aria-label="Your progress on this job">
             <h3 className="text-base font-semibold text-slate-900">Your progress on this job</h3>

@@ -7,6 +7,7 @@ import {
 } from '../worker/discovery.ts';
 import { selectShortlist, fitsReady, fitsStretchRule } from '../scripts/shortlist_select.mjs';
 import { createDb, loadWorker, makeEnv, ADMIN_KEY } from './harness.mjs';
+import { buildApplicationBrief, buildOutreachNote } from '../frontend/src/jobHelpers.ts';
 
 const farhan = {
   id: 'farhan_shaikh',
@@ -169,4 +170,45 @@ test('compact list endpoints omit heavy descriptions while job detail and full l
 
   const detail = await call('/api/jobs/j-compact?candidate_id=farhan_shaikh');
   assert.equal(detail.description, longDesc, '/api/jobs/:id returns full description');
+});
+
+test('application prep helpers and custom client profile scoring work cleanly', () => {
+  const brief = buildApplicationBrief(
+    { title: 'Revenue Operations Specialist', role_family: 'Revenue systems / RevOps', location_restrictions: 'Remote - India' },
+    'Termgrid Inc.',
+    ['HubSpot', 'API Integrations'],
+    ['Workato'],
+  );
+  assert.match(brief, /Revenue Operations Specialist at Termgrid Inc\./);
+  assert.match(brief, /HubSpot, API Integrations/);
+  assert.match(brief, /Workato/);
+
+  const note = buildOutreachNote({ title: 'Revenue Operations Specialist' }, 'Termgrid Inc.', ['HubSpot', 'Zapier']);
+  assert.match(note, /Revenue Operations Specialist role at Termgrid Inc\. with hands-on experience in HubSpot, Zapier/);
+
+  const customClient = {
+    id: 'client_test_devops',
+    qualification_threshold: 65,
+    total_years_experience: 6,
+    primary_skills: JSON.stringify(['Kubernetes', 'Terraform', 'AWS', 'CI/CD']),
+    target_roles: JSON.stringify(['Platform Engineer', 'Site Reliability Engineer']),
+    search_profile: JSON.stringify({
+      role_keywords: ['Platform Engineer', 'Site Reliability Engineer'],
+      location_mode: 'REMOTE_FROM_HOME',
+      home_country: 'India',
+    }),
+  };
+  const ev = evaluate(customClient, {
+    id: 'ext1',
+    title: 'Platform Engineer',
+    company: 'CloudCo',
+    url: 'https://cloudco.example/1',
+    location: 'Remote - India',
+    description: 'Build Kubernetes clusters and Terraform CI/CD pipelines on AWS. Fully remote in India. '.repeat(3),
+    remote: true,
+    workplace: 'REMOTE',
+    source: 'greenhouse',
+  });
+  assert.equal(ev.eligibility, 'ELIGIBLE');
+  assert.ok(ev.score >= 65, `expected custom client score >= 65, got ${ev.score}`);
 });

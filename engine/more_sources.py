@@ -58,9 +58,9 @@ QUERIES = {
                       # 16 of 20); onboarding (HR onboarding), technical account manager, customer engineer and business systems returned few and were left out
                       'implementation', 'solutions consultant',
                       # 19 Nov: a live read returned 14 of his titles in 39 postings and 3 new rows at or above his threshold
-                      'marketing operations'],
+                      'marketing operations', 'technical delivery', 'technical project manager'],
     'sana_ansari': ['power plant', 'reliability engineer', 'maintenance engineer', 'electrical engineer', 'energy efficiency',
-                    'commissioning engineer', 'operations engineer', 'decarbonization',
+                    'commissioning engineer', 'operations engineer', 'decarbonization', 'utilities engineer',
                     # plan D1 (13 Nov): her non-maintenance roles, kept where a live Workable read returned mostly her field (utilities engineer 17 of 20,
                     # energy manager 18, plant engineer 13, O&M engineer 8); asset performance returned finance roles only and was left out
                     'utilities engineer', 'energy manager', 'plant engineer', 'O&M engineer',
