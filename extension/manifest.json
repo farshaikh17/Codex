@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Career Job Engine — Auto-Fill & Apply Helper",
+  "version": "1.0.0",
+  "description": "Safely auto-fills job applications for Farhan & Sana using local profile settings, checks for missing answers or verification gates, and syncs applied status.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://career-job-engine.farshaikh17.workers.dev/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Career Job Engine Auto-Fill"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://boards.greenhouse.io/*",
+        "https://job-boards.greenhouse.io/*",
+        "https://job-boards.eu.greenhouse.io/*",
+        "https://jobs.lever.co/*",
+        "https://jobs.ashbyhq.com/*",
+        "https://*.zohorecruit.com/*",
+        "https://*.zohorecruit.in/*",
+        "https://*.myworkdayjobs.com/*"
+      ],
+      "js": ["fieldMatcher.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Career Job Engine — Auto-Fill Profile &amp; Resume</title>
+    <style>
+      :root {
+        --bg: #fbf5ea;
+        --surface: #fffdf9;
+        --border: #e5d8c3;
+        --text: #1f2421;
+        --muted: #665e52;
+        --primary: #1f4e5f;
+        --primary-hover: #173b48;
+        --accent: #b45309;
+        --success-bg: #ecfdf5;
+        --success-text: #065f46;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 32px 16px 48px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.5;
+      }
+      .container {
+        max-width: 720px;
+        margin: 0 auto;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 8px 24px rgba(31, 36, 33, 0.06);
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 22px;
+        font-weight: 700;
+      }
+      .subtitle {
+        margin: 0 0 20px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .privacy-note {
+        background: #fef3c7;
+        border: 1px solid #f59e0b;
+        color: #78350f;
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-size: 13px;
+        margin-bottom: 20px;
+      }
+      .candidate-bar {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+      .tab-btn {
+        flex: 1;
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .tab-btn.active {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #fff;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      @media (max-width: 600px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .field.full {
+        grid-column: 1 / -1;
+      }
+      label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      input[type='text'],
+      input[type='email'],
+      input[type='tel'],
+      input[type='url'] {
+        padding: 9px 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 14px;
+        background: #fff;
+        color: var(--text);
+      }
+      input:focus {
+        outline: 2px solid var(--primary);
+        border-color: var(--primary);
+      }
+      .resume-box {
+        border: 1px dashed var(--border);
+        border-radius: 10px;
+        padding: 14px;
+        background: var(--bg);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .resume-status {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 22px;
+      }
+      .btn-save {
+        padding: 11px 20px;
+        border: none;
+        border-radius: 10px;
+        background: var(--primary);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn-save:hover {
+        background: var(--primary-hover);
+      }
+      .btn-clear {
+        padding: 9px 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .status {
+        margin-top: 14px;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        display: none;
+      }
+      .status.visible {
+        display: block;
+        background: var(--success-bg);
+        color: var(--success-text);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <h1>Career Job Engine — Local Auto-Fill Settings</h1>
+      <p class="subtitle">
+        Configure each candidate's contact details and PDF resume for one-click form filling.
+      </p>
+
+      <div class="privacy-note">
+        <strong>100% Local Storage:</strong> Everything you enter here stays in your browser's
+        <code>chrome.storage.local</code>. Nothing is uploaded to GitHub or public servers.
+      </div>
+
+      <div class="candidate-bar" role="tablist" aria-label="Candidate profile">
+        <button type="button" class="tab-btn active" data-candidate="farhan_shaikh">Farhan</button>
+        <button type="button" class="tab-btn" data-candidate="sana_ansari">Sana</button>
+      </div>
+
+      <form id="profile-form">
+        <div class="grid">
+          <div class="field">
+            <label for="full_name">Full Name</label>
+            <input id="full_name" name="full_name" type="text" placeholder="First Last" />
+          </div>
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <input id="phone" name="phone" type="tel" placeholder="+91 ..." />
+          </div>
+          <div class="field">
+            <label for="location">City / Location</label>
+            <input id="location" name="location" type="text" placeholder="Bengaluru / Remote" />
+          </div>
+          <div class="field">
+            <label for="linkedin_url">LinkedIn URL</label>
+            <input
+              id="linkedin_url"
+              name="linkedin_url"
+              type="url"
+              placeholder="https://www.linkedin.com/in/..."
+            />
+          </div>
+          <div class="field">
+            <label for="portfolio_url">Portfolio / GitHub URL</label>
+            <input
+              id="portfolio_url"
+              name="portfolio_url"
+              type="url"
+              placeholder="https://..."
+            />
+          </div>
+          <div class="field">
+            <label for="current_company">Current / Most Recent Company</label>
+            <input id="current_company" name="current_company" type="text" placeholder="Company" />
+          </div>
+          <div class="field">
+            <label for="years_experience">Years of Experience</label>
+            <input id="years_experience" name="years_experience" type="text" placeholder="e.g. 6" />
+          </div>
+          <div class="field">
+            <label for="notice_period">Notice Period</label>
+            <input id="notice_period" name="notice_period" type="text" placeholder="e.g. 30 days" />
+          </div>
+          <div class="field">
+            <label for="expected_salary">Expected Compensation</label>
+            <input id="expected_salary" name="expected_salary" type="text" placeholder="Optional" />
+          </div>
+          <div class="field full">
+            <label for="work_authorization">Work Authorization</label>
+            <input
+              id="work_authorization"
+              name="work_authorization"
+              type="text"
+              placeholder="e.g. Authorized to work in India"
+            />
+          </div>
+          <div class="field full">
+            <label for="resume_file">Resume PDF</label>
+            <div class="resume-box">
+              <input id="resume_file" type="file" accept=".pdf,application/pdf" />
+              <div id="resume_status" class="resume-status">No PDF uploaded yet.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="clear-resume" class="btn-clear">Remove Saved PDF</button>
+          <button type="submit" class="btn-save">Save Local Profile</button>
+        </div>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </form>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>
