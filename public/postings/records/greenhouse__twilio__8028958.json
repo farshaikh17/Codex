@@ -23,6 +23,15 @@
    "from_hash": "c375f085f27b1a0f7a06bf9eae38c54e40bbbaff47a8c6f2f9c85cb03a31d40d",
    "kind": "content_changed",
    "to_hash": "ab15688ef7a2b9ce40a396b7f6dd9e40fa531d0b419f8d924c5076ed69c57aeb"
+  },
+  {
+   "changed_at": "2026-12-12T11:27:35.164177+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "ab15688ef7a2b9ce40a396b7f6dd9e40fa531d0b419f8d924c5076ed69c57aeb",
+   "kind": "content_changed",
+   "to_hash": "7aac98cbd2e56b85875c447a2c5a7ee95c73522a94e0a6eb61a2e4eccba62086"
   }
  ],
  "content": {
@@ -35,15 +44,15 @@
    },
    {
     "source": "offices.name",
-    "text": "Remote - Colombia"
+    "text": "Remote - US"
    }
   ],
   "published": "2026-07-06T18:12:14-04:00",
   "title": "Technical Account Manager 3",
   "workplace_type": null
  },
- "content_changed_at": "2026-12-11T17:04:58.239490+00:00",
- "content_hash": "ab15688ef7a2b9ce40a396b7f6dd9e40fa531d0b419f8d924c5076ed69c57aeb",
+ "content_changed_at": "2026-12-12T11:27:35.164177+00:00",
+ "content_hash": "7aac98cbd2e56b85875c447a2c5a7ee95c73522a94e0a6eb61a2e4eccba62086",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -62,7 +71,15 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote - Colombia",
-      "retrieved_at": "2026-12-11T17:04:58.239490+00:00",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8028958"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:offices.name",
+      "quote": "Remote - US",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8028958"
      },
@@ -70,7 +87,7 @@
       "interpretation": null,
       "method": "description_section:Location",
       "quote": "This role will be remote and based in Bogota, Colombia, providing support during 9am to 6pm US Central Time",
-      "retrieved_at": "2026-12-11T17:04:58.239490+00:00",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8028958"
      }
@@ -83,7 +100,7 @@
       "interpretation": null,
       "method": "description_section:Qualifications",
       "quote": "Twilio values diverse experiences from all kinds of industries, and we encourage everyone who meets the required qualifications to apply. If your career is just starting or hasn't followed a traditional path, don't let that stop you from considering Twilio. We are always looking for people who will bring something new to the table!",
-      "retrieved_at": "2026-12-11T17:04:58.239490+00:00",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8028958"
      },
@@ -91,7 +108,7 @@
       "interpretation": null,
       "method": "description_section:*Required:",
       "quote": "4 to 6+ years of relevant experience\nGood knowledge of RESTful technology, previous work with APIs and ability to understand and troubleshoot issues with cloud solutions.\nBroad capabilities to troubleshoot server-side code (Java, Node.js, PHP, C#, Python) and client-side JavaScript, with a good understanding of React and Redux\nDevelopment experience in a scripting language (REACT, Node.js, Javascript, Python)\nSkilled in troubleshooting network connectivity issues, with an understanding of TCP/UDP, and basics of SSL/TLS.\nHigh competency in communicating complex technical issues to both technical and non-technical audiences via phone or email mediums\nComfortable in working with customers’ developers to troubleshoot use of the Twilio helper libraries.\nHave an inquisitive mind to understand how things work\nAdvanced time management skills, ability to work well under pressure, and proficiency at developing workflows to increase troubleshooting efficiency while still following standard processes and procedures.\nExcellence in task prioritization and evaluation of situational urgency.\nInterest in utilizing customer feedback to identify and drive improvements in our products.\nEnthusiasm for interacting and collaborating with other departments within Twilio in your search for the solutions our customers need.\nAbility to stand in the customer’s shoes and demonstrated dedication to the customer experience.\nExperience in managing dedicated customer accounts.",
-      "retrieved_at": "2026-12-11T17:04:58.239490+00:00",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8028958"
      }
@@ -104,7 +121,7 @@
       "interpretation": null,
       "method": "description_section:Desired:",
       "quote": "Understanding of Telecoms and VOIP including WebRTC and SIP",
-      "retrieved_at": "2026-12-11T17:04:58.239490+00:00",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8028958"
      }
@@ -117,7 +134,15 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote - Colombia",
-      "retrieved_at": "2026-12-11T17:04:58.239490+00:00",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8028958"
+     },
+     {
+      "interpretation": "remote",
+      "method": "location_text",
+      "quote": "Remote - US",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/twilio/jobs/8028958"
      }

@@ -25,6 +25,15 @@
    "from_hash": "943098b83ae96c3fbf6e2c3b258feea8fdd4e474e0d0d9fb95860b2265e59973",
    "kind": "content_changed",
    "to_hash": "d2126d91c3fa2901f50427341296fc9bfb3001c3c1c0be9220289e66a9c640a2"
+  },
+  {
+   "changed_at": "2026-12-12T11:27:35.164177+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "d2126d91c3fa2901f50427341296fc9bfb3001c3c1c0be9220289e66a9c640a2",
+   "kind": "content_changed",
+   "to_hash": "da3d7be8659df5e2d534c0cd49ddb9769588ad60e42e7324a4b17d804e32a3fd"
   }
  ],
  "content": {
@@ -74,14 +83,26 @@
    {
     "source": "categories.allLocations",
     "text": "Austin, Texas"
+   },
+   {
+    "source": "categories.allLocations",
+    "text": "Chicago, Illinois"
+   },
+   {
+    "source": "categories.allLocations",
+    "text": "Milwaukee, WI"
+   },
+   {
+    "source": "categories.allLocations",
+    "text": "Indianapolis, Indiana"
    }
   ],
   "published": "2023-08-29T14:54:25.859000+00:00",
   "title": "Data Center Services Electrical Commissioning Engineer",
   "workplace_type": "hybrid"
  },
- "content_changed_at": "2026-11-20T18:27:48.802263+00:00",
- "content_hash": "d2126d91c3fa2901f50427341296fc9bfb3001c3c1c0be9220289e66a9c640a2",
+ "content_changed_at": "2026-12-12T11:27:35.164177+00:00",
+ "content_hash": "da3d7be8659df5e2d534c0cd49ddb9769588ad60e42e7324a4b17d804e32a3fd",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -92,7 +113,7 @@
       "interpretation": null,
       "method": "ats_field:compensation",
       "quote": "Average salary range, not including benefits or compensatory time and possible discretionary bonuses.\n \nCAI Benefits:",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/0bdd45ca-8fb7-47c2-8527-a1b1df021d7c"
      },
@@ -100,7 +121,7 @@
       "interpretation": null,
       "method": "ats_field:compensation",
       "quote": "Comprehensive Health Insurance coverage",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/0bdd45ca-8fb7-47c2-8527-a1b1df021d7c"
      },
@@ -108,7 +129,7 @@
       "interpretation": null,
       "method": "ats_field:compensation",
       "quote": "Retirement Contribution",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/0bdd45ca-8fb7-47c2-8527-a1b1df021d7c"
      },
@@ -116,7 +137,7 @@
       "interpretation": null,
       "method": "ats_field:compensation",
       "quote": "24 days of Paid Time Off",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/0bdd45ca-8fb7-47c2-8527-a1b1df021d7c"
      },
@@ -124,7 +145,7 @@
       "interpretation": null,
       "method": "ats_field:compensation",
       "quote": "Company paid Life Insurance",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/0bdd45ca-8fb7-47c2-8527-a1b1df021d7c"
      },
@@ -132,7 +153,7 @@
       "interpretation": null,
       "method": "ats_field:compensation",
       "quote": "Company paid Long Term Disability",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/0bdd45ca-8fb7-47c2-8527-a1b1df021d7c"
      }
@@ -149,7 +170,7 @@
       "interpretation": null,
       "method": "ats_field:categories.location",
       "quote": "Ashburn, Virginia",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/0bdd45ca-8fb7-47c2-8527-a1b1df021d7c"
      },
@@ -157,7 +178,7 @@
       "interpretation": null,
       "method": "ats_field:categories.allLocations",
       "quote": "Columbus, Ohio",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/0bdd45ca-8fb7-47c2-8527-a1b1df021d7c"
      },
@@ -165,7 +186,7 @@
       "interpretation": null,
       "method": "ats_field:categories.allLocations",
       "quote": "United States",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/0bdd45ca-8fb7-47c2-8527-a1b1df021d7c"
      },
@@ -173,7 +194,7 @@
       "interpretation": null,
       "method": "ats_field:categories.allLocations",
       "quote": "Des Moines, Iowa",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/0bdd45ca-8fb7-47c2-8527-a1b1df021d7c"
      },
@@ -181,7 +202,7 @@
       "interpretation": null,
       "method": "ats_field:categories.allLocations",
       "quote": "Kansas City, Missouri",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/0bdd45ca-8fb7-47c2-8527-a1b1df021d7c"
      },
@@ -189,7 +210,7 @@
       "interpretation": null,
       "method": "ats_field:categories.allLocations",
       "quote": "Atlanta, Georgia",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/0bdd45ca-8fb7-47c2-8527-a1b1df021d7c"
      },
@@ -197,7 +218,7 @@
       "interpretation": null,
       "method": "ats_field:categories.allLocations",
       "quote": "Raleigh, North Carolina",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/0bdd45ca-8fb7-47c2-8527-a1b1df021d7c"
      },
@@ -205,7 +226,7 @@
       "interpretation": null,
       "method": "ats_field:categories.allLocations",
       "quote": "Miami, Florida",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/0bdd45ca-8fb7-47c2-8527-a1b1df021d7c"
      },
@@ -213,7 +234,7 @@
       "interpretation": null,
       "method": "ats_field:categories.allLocations",
       "quote": "Dallas, Texas",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/0bdd45ca-8fb7-47c2-8527-a1b1df021d7c"
      },
@@ -221,7 +242,31 @@
       "interpretation": null,
       "method": "ats_field:categories.allLocations",
       "quote": "Austin, Texas",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://jobs.lever.co/cagents/0bdd45ca-8fb7-47c2-8527-a1b1df021d7c"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:categories.allLocations",
+      "quote": "Chicago, Illinois",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://jobs.lever.co/cagents/0bdd45ca-8fb7-47c2-8527-a1b1df021d7c"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:categories.allLocations",
+      "quote": "Milwaukee, WI",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://jobs.lever.co/cagents/0bdd45ca-8fb7-47c2-8527-a1b1df021d7c"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:categories.allLocations",
+      "quote": "Indianapolis, Indiana",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/0bdd45ca-8fb7-47c2-8527-a1b1df021d7c"
      }
@@ -242,7 +287,7 @@
       "interpretation": "hybrid",
       "method": "ats_field:workplace_type",
       "quote": "hybrid",
-      "retrieved_at": "2026-11-20T18:27:48.802263+00:00",
+      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/0bdd45ca-8fb7-47c2-8527-a1b1df021d7c"
      }
