@@ -14,6 +14,15 @@
    "from_hash": "ae84e48e1a175f94dcc412e80bd2291624139701df8e87c907cd28165c5aa6b7",
    "kind": "content_changed",
    "to_hash": "900a1e594a83934ee3ce8b8ee8f158709514415d1d1fb4d2236c4483e72512a1"
+  },
+  {
+   "changed_at": "2026-12-14T16:18:38.988888+00:00",
+   "fields": [
+    "title"
+   ],
+   "from_hash": "900a1e594a83934ee3ce8b8ee8f158709514415d1d1fb4d2236c4483e72512a1",
+   "kind": "content_changed",
+   "to_hash": "dcf31877b2b98f24ad6267f4dddb395009d265bd36029b6be878b95aaee03aff"
   }
  ],
  "content": {
@@ -30,11 +39,11 @@
    }
   ],
   "published": "2026-12-10T06:15:56-05:00",
-  "title": "Professional Services Technical Architect",
+  "title": "Professional Services Technical Architect - KSA",
   "workplace_type": null
  },
- "content_changed_at": "2026-12-11T17:04:58.239490+00:00",
- "content_hash": "900a1e594a83934ee3ce8b8ee8f158709514415d1d1fb4d2236c4483e72512a1",
+ "content_changed_at": "2026-12-14T16:18:38.988888+00:00",
+ "content_hash": "dcf31877b2b98f24ad6267f4dddb395009d265bd36029b6be878b95aaee03aff",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -53,7 +62,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, KSA",
-      "retrieved_at": "2026-12-11T17:04:58.239490+00:00",
+      "retrieved_at": "2026-12-14T16:18:38.988888+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8967026002"
      },
@@ -61,7 +70,7 @@
       "interpretation": null,
       "method": "ats_field:offices.name",
       "quote": "Saudi Arabia",
-      "retrieved_at": "2026-12-11T17:04:58.239490+00:00",
+      "retrieved_at": "2026-12-14T16:18:38.988888+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8967026002"
      }
@@ -74,7 +83,7 @@
       "interpretation": null,
       "method": "description_section:What you’ll bring",
       "quote": "Deep experience delivering GitLab services and providing technical direction to engineering teams during customer engagements.\nExperience leading delivery and training that help customers adopt GitLab and expand their use of it after an engagement.\nExperience working with partner delivery models.\nExperience designing service offerings.\nAbility to explain technical decisions clearly, coach consultants, and help teams improve delivery quality.\nExperience assessing technical skills when vetting partner consultants and job candidates.\nAbility to speak English and Arabic.\nAbility to travel to customer sites when needed, in line with GitLab’s travel policy.\nWe welcome candidates who can show these skills through different career paths.",
-      "retrieved_at": "2026-12-11T17:04:58.239490+00:00",
+      "retrieved_at": "2026-12-14T16:18:38.988888+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8967026002"
      }
@@ -91,7 +100,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, KSA",
-      "retrieved_at": "2026-12-11T17:04:58.239490+00:00",
+      "retrieved_at": "2026-12-14T16:18:38.988888+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8967026002"
      }
