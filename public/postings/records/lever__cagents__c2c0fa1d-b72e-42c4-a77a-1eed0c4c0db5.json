@@ -5,30 +5,38 @@
   "state": "listed"
  },
  "board": "cagents",
- "changes": [],
+ "changes": [
+  {
+   "changed_at": "2026-12-15T12:58:56.179810+00:00",
+   "fields": [
+    "description",
+    "locations",
+    "title"
+   ],
+   "from_hash": "e727fa2d92684f11662bba310f93b752666ef644cbe794a4f0cad524db6694d8",
+   "kind": "content_changed",
+   "to_hash": "b57c3afa229d9aa3180be0fe8c3feece1f48f1f2308a788b33027b687b44b5d0"
+  }
+ ],
  "content": {
   "compensation_raw": null,
-  "description": "At CAI, we are passionate about delivering excellence in life sciences. Our teams work at the forefront of pharmaceutical and biotechnology projects, supporting the delivery of innovative manufacturing facilities and critical production systems that bring life-changing therapies to patients around the world.\n\nWe are currently seeking an experienced CSV / Automation Engineer to support a major manufacturing project during a critical commissioning and qualification phase.\n\nLocation: Boxmeer, Netherlands\nDuration: 12 Month Contract\nStart: ASAP\n\nWhy This Opportunity?\n\nThis role offers the chance to work on a high profile project where you will have genuine ownership and visibility across automation, digital systems, commissioning, qualification and validation activities.\n\nYou will join a collaborative project team and work closely with engineering, automation, validation and vendor partners to ensure critical systems are delivered compliantly and ready for operation.\n\nThis position is ideal for someone who enjoys combining technical automation knowledge with hands on validation and project delivery activities.\n\nWhat You'll Be Doing\n\nLead and support Computer System Validation (CSV) activities for GMP regulated automation and digital systems.\n\nReview and assess automation and digital system deliverables throughout the project lifecycle.\n\nDevelop and execute validation documentation including protocols, reports and risk assessments.\n\nSupport commissioning, startup and qualification activities for automated equipment and systems.\n\nParticipate in FAT, SAT and field testing activities.\n\nCollaborate with equipment vendors, engineering teams and internal stakeholders to ensure compliant system delivery.\n\nAssess system changes and support change control activities.\n\nEnsure compliance with GMP, Data Integrity, GAMP and regulatory requirements.\n\nSupport the integration of new equipment and systems into the site's digital landscape.\n\nWhat We're Looking For\n\nRequired:\n\nDegree in Engineering, Automation, Computer Science or a related technical discipline.\n\n5+ years' experience within Computer System Validation, Automation Validation, CQV or Digital Manufacturing projects.\n\nStrong understanding of the system development lifecycle (SDLC) and validation methodologies.\n\nExperience delivering validation activities for GMP manufacturing systems.\n\nKnowledge of GMP, GAMP 5, Data Integrity and relevant regulatory requirements.\n\nHands-on experience supporting commissioning and qualification activities.\n\nStrong stakeholder management and problem-solving skills.\n\nApplicants must have existing authorisation to work in the Netherlands. Unfortunately, sponsorship or visa support is not available for this opportunity.\n\nHighly Desirable:\n\nExperience with PLC, SCADA and/or DCS systems.\n\nAutomation platform experience such as Siemens, Rockwell, DeltaV or similar.\n\nFAT and SAT execution experience.\n\nExperience with electronic validation systems such as Kneat.\n\nEquipment integration experience within pharmaceutical or biotechnology manufacturing facilities.\n\nAt CAI, our people are our greatest asset. We offer the opportunity to work on challenging projects, collaborate with industry leading professionals and make a meaningful impact within the life sciences sector.\n\nIf you are looking for your next challenge and want to be part of an exciting project in the Netherlands, we'd love to hear from you.",
+  "description": "At CAI, we are passionate about delivering excellence in life sciences. Our teams work at the forefront of pharmaceutical and biotechnology projects, supporting the delivery of innovative manufacturing facilities and critical production systems that bring life-changing therapies to patients around the world.\nWe are currently seeking an experienced CSV Engineer to support a major manufacturing project during a critical commissioning and qualification phase.\nInitial Assignment: Dublin\nDuration: 12 Month Contract\nStart: ASAP\nCAI is seeking an experienced CSV Engineer to support validation and qualification activities within a GMP-regulated pharmaceutical manufacturing environment in Dublin.\nWe're particularly interested in candidates with strong CSV experience, ideally combined with Bulk Drug Substance (BDS) CQV, Small Scale Process Equipment (SSPE) qualification and DeltaV automation experience.\nKey Responsibilities\nLead and support CSV activities for GMP-regulated automation and manufacturing systems.\nDevelop, review and execute validation documentation, including risk assessments, IQ/OQ/PQ protocols and reports.\nSupport commissioning and qualification activities for BDS manufacturing systems and equipment.\nSupport qualification of Small Scale Process Equipment (SSPE).\nReview and assess DeltaV automation system validation deliverables.\nParticipate in FAT, SAT and commissioning activities.\nSupport deviations, change controls and validation lifecycle activities.\nCollaborate with engineering, automation and quality teams to ensure compliant system delivery.\nWhat We're Looking For\nStrong CSV experience within GMP-regulated pharmaceutical or biotechnology environments.\nGood knowledge of GAMP 5, 21 CFR Part 11 and data integrity requirements.\nExperience developing and executing validation documentation, including risk assessments, IQ/OQ/PQ protocols and reports.\nUnderstanding of commissioning, qualification and validation activities.\nStrong communication and stakeholder management skills.\nDegree in Engineering, Automation, Computer Science or a related discipline.\nHighly Desirable\nBulk Drug Substance (BDS) CQV experience.\nSmall Scale Process Equipment (SSPE) qualification experience.\nEmerson DeltaV automation system experience.\nExperience supporting equipment integration within pharmaceutical or biotechnology manufacturing facilities.\nAdditional Requirements\nApplicants must have existing authorisation to work in Ireland. Visa sponsorship is not available for this opportunity.\nThe initial project will be based in Dublin, CAI supports clients across Ireland and Europe, and future assignments may be based in different European locations.\nWe're looking for candidates who are genuinely open to substantial travel and working on projects across Europe, offering the opportunity to gain experience across different facilities, technologies and project environments.\nInterested?\nIf you're an experienced CSV Engineer looking to contribute to pharmaceutical and biotechnology projects in Dublin and across Europe, we'd love to hear from you.\nApply today to explore opportunities with CAI.",
   "locations": [
    {
     "source": "categories.location",
-    "text": "Netherlands"
+    "text": "Dublin"
    },
    {
     "source": "categories.allLocations",
-    "text": "Netherlands"
-   },
-   {
-    "source": "categories.allLocations",
-    "text": "Ireland, Ireland"
+    "text": "Dublin"
    }
   ],
   "published": "2026-10-28T09:37:26.694000+00:00",
-  "title": "Automation / CSV Engineer",
+  "title": "CSV Engineer",
   "workplace_type": "onsite"
  },
- "content_changed_at": "2026-10-29T01:11:58.821444+00:00",
- "content_hash": "e727fa2d92684f11662bba310f93b752666ef644cbe794a4f0cad524db6694d8",
+ "content_changed_at": "2026-12-15T12:58:56.179810+00:00",
+ "content_hash": "b57c3afa229d9aa3180be0fe8c3feece1f48f1f2308a788b33027b687b44b5d0",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -46,16 +54,16 @@
      {
       "interpretation": null,
       "method": "ats_field:categories.location",
-      "quote": "Netherlands",
-      "retrieved_at": "2026-10-29T01:11:58.821444+00:00",
+      "quote": "Dublin",
+      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/c2c0fa1d-b72e-42c4-a77a-1eed0c4c0db5"
      },
      {
       "interpretation": null,
-      "method": "ats_field:categories.allLocations",
-      "quote": "Ireland, Ireland",
-      "retrieved_at": "2026-10-29T01:11:58.821444+00:00",
+      "method": "description_text",
+      "quote": "Applicants must have existing authorisation to work in Ireland. Visa sponsorship is not available for this opportunity.",
+      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/c2c0fa1d-b72e-42c4-a77a-1eed0c4c0db5"
      }
@@ -66,17 +74,17 @@
     "items": [
      {
       "interpretation": null,
-      "method": "description_section:Required:",
-      "quote": "Degree in Engineering, Automation, Computer Science or a related technical discipline.\n5+ years' experience within Computer System Validation, Automation Validation, CQV or Digital Manufacturing projects.\nStrong understanding of the system development lifecycle (SDLC) and validation methodologies.\nExperience delivering validation activities for GMP manufacturing systems.\nKnowledge of GMP, GAMP 5, Data Integrity and relevant regulatory requirements.\nHands-on experience supporting commissioning and qualification activities.\nStrong stakeholder management and problem-solving skills.\nApplicants must have existing authorisation to work in the Netherlands. Unfortunately, sponsorship or visa support is not available for this opportunity.",
-      "retrieved_at": "2026-10-29T01:11:58.821444+00:00",
+      "method": "description_section:What We're Looking For",
+      "quote": "Strong CSV experience within GMP-regulated pharmaceutical or biotechnology environments.\nGood knowledge of GAMP 5, 21 CFR Part 11 and data integrity requirements.\nExperience developing and executing validation documentation, including risk assessments, IQ/OQ/PQ protocols and reports.\nUnderstanding of commissioning, qualification and validation activities.\nStrong communication and stakeholder management skills.\nDegree in Engineering, Automation, Computer Science or a related discipline.",
+      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/c2c0fa1d-b72e-42c4-a77a-1eed0c4c0db5"
      },
      {
       "interpretation": null,
-      "method": "description_section:Required:",
-      "quote": "Experience with PLC, SCADA and/or DCS systems.\nAutomation platform experience such as Siemens, Rockwell, DeltaV or similar.\nFAT and SAT execution experience.\nExperience with electronic validation systems such as Kneat.\nEquipment integration experience within pharmaceutical or biotechnology manufacturing facilities.\nAt CAI, our people are our greatest asset. We offer the opportunity to work on challenging projects, collaborate with industry leading professionals and make a meaningful impact within the life sciences sector.\nIf you are looking for your next challenge and want to be part of an exciting project in the Netherlands, we'd love to hear from you.",
-      "retrieved_at": "2026-10-29T01:11:58.821444+00:00",
+      "method": "description_section:What We're Looking For",
+      "quote": "Bulk Drug Substance (BDS) CQV experience.\nSmall Scale Process Equipment (SSPE) qualification experience.\nEmerson DeltaV automation system experience.\nExperience supporting equipment integration within pharmaceutical or biotechnology manufacturing facilities.\nAdditional Requirements\nApplicants must have existing authorisation to work in Ireland. Visa sponsorship is not available for this opportunity.\nThe initial project will be based in Dublin, CAI supports clients across Ireland and Europe, and future assignments may be based in different European locations.\nWe're looking for candidates who are genuinely open to substantial travel and working on projects across Europe, offering the opportunity to gain experience across different facilities, technologies and project environments.\nInterested?\nIf you're an experienced CSV Engineer looking to contribute to pharmaceutical and biotechnology projects in Dublin and across Europe, we'd love to hear from you.\nApply today to explore opportunities with CAI.",
+      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/c2c0fa1d-b72e-42c4-a77a-1eed0c4c0db5"
      }
@@ -87,9 +95,9 @@
     "items": [
      {
       "interpretation": null,
-      "method": "inline_marker_in:Required:",
-      "quote": "Highly Desirable:",
-      "retrieved_at": "2026-10-29T01:11:58.821444+00:00",
+      "method": "inline_marker_in:What We're Looking For",
+      "quote": "Highly Desirable",
+      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/c2c0fa1d-b72e-42c4-a77a-1eed0c4c0db5"
      }
@@ -102,7 +110,7 @@
       "interpretation": "onsite",
       "method": "ats_field:workplace_type",
       "quote": "onsite",
-      "retrieved_at": "2026-10-29T01:11:58.821444+00:00",
+      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/c2c0fa1d-b72e-42c4-a77a-1eed0c4c0db5"
      }

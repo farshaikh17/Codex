@@ -5,10 +5,20 @@
   "state": "listed"
  },
  "board": "gohighlevel",
- "changes": [],
+ "changes": [
+  {
+   "changed_at": "2026-12-15T12:58:56.179810+00:00",
+   "fields": [
+    "description"
+   ],
+   "from_hash": "6202850acb869736451b7c29a6e9b1e56047b274d5f41d1b86c70cc0e78d7db9",
+   "kind": "content_changed",
+   "to_hash": "753ac4cede15036db59960c5054b3be6908a46ec128fed3de0de78ec64bf99d2"
+  }
+ ],
  "content": {
   "compensation_raw": null,
-  "description": "About HighLevel:HighLevel is an AI-powered business operating system that gives agencies, entrepreneurs and SMBs the infrastructure to build, automate and scale. Today, HighLevel supports SMBs across 150+ countries, fueling community-driven growth rooted in real customer outcomes.\nTo date, businesses operating on HighLevel have generated over $7 billion in ecosystem value, demonstrating the impact of shared infrastructure at scale. By centralizing conversations, automation and intelligence into one system, we help businesses move faster, reduce complexity and execute efficiently.\nBehind the platform, HighLevel powers more than 4 billion API hits and 2.5 billion message events daily. With 250 terabytes of distributed data, 250+ microservices and over 1 million domain names supported, our architecture is built for performance, resilience and long-term scalability.\n\nOur people\nWith over 2,000 team members across 10+ countries, HighLevel operates as a global, remote-first organization built for speed and ownership. We value initiative, clarity and execution, creating space for ambitious people to build systems that support millions of businesses worldwide. Here, innovation thrives, ideas are celebrated and people come first, no matter where they call home.\n\nOur impact\nEvery month, HighLevel enables more than 1.5 billion messages, 200 million leads and 20 million conversations for the more than 1 million businesses we support. Behind those numbers are real people building independence, expanding opportunity and creating measurable impact. We’re proud to be a part of that.\nLearn more about us on our YouTube Channel or Blog Posts\n\nAbout the Role:\nWe’re seeking an experienced Engineering Manager to lead the Custom Objects team. The team responsible for designing, building, scaling, and supporting the foundation of flexible data models within the HighLevel CRM. This team enables users to model and manage any entity their business tracks, beyond standard CRM objects, empowering powerful workflows, relations, reporting, and automation.This is not a ticket-pushing or process-only role. You’ll be a technical leader who owns architectural direction, team outcomes, platform quality, and the future of one of HighLevel’s most strategic building blocks.\nRequirements:\n8+ years in software engineering, with at least 2+ years managing teams building complex, high-scale, product-driven systems.\n\nExperience with scalable, high-availability distributed systems.\n\nDemonstrated success mentoring engineers and developing leaders.\n\nStrong track record influencing architectural direction for multi-surface platforms.\n\nPreferable but not required: Experience with GoHighLevel’s stack or similar (e.g., Node.js/TypeScript, Go, GCP, Firestore, MongoDB, Redis, Elasticsearch, ClickHouse).\nWhat You’ll Lead:\nA team of ~10-15 engineers building the Custom Objects platform, including backend services, APIs, UI integrations, and automation support.\n\nSystems that allow customers to define, extend, associate, and use custom data objects with scale, performance, and safety in mind.\n\nA distributed system that sits at the heart of HighLevel automation, workflows, reporting, and data relationships.\n\nEngineering excellence from architecture and reliability to observability and performance.\nWhat You’ll Drive:\nArchitecture & Extensibility: Evolve the Custom Objects platform into a modular, reliable, extensible service that can support dynamic schemas, associations, and integrations across products.\n\nExecution & Reliability: Ensure clarity of shipping timelines, high quality, observability, and operational stability as new capabilities roll out.\n\nPeople & Culture: Hire effectively, develop talent, set engineering standards, and foster a psychologically safe, high-impact culture.\n\nCross-Functional Collaboration: Partner closely with Product, Design, and other engineering teams to define and deliver new capabilities users love.\nWhat Success Looks Like:\nYour team ships predictable, well-tested features that expand Custom Objects adoption and delight customers.\n\nThe Custom Objects platform scales smoothly with usage, automation, and data complexity.\n\nEngineers feel empowered and supported, and you’re recognized as a leader people trust.\n\nThe platform becomes a foundation other teams build on, with clear APIs, documentation, and reliability guarantees.\nEEO Statement:\nThe company is an Equal Opportunity Employer. As an employer subject to affirmative action regulations, we invite you to voluntarily provide the following demographic information. This information is used solely for compliance with government recordkeeping, reporting, and other legal requirements. Providing this information is voluntary and refusal to do so will not affect your application status. This data will be kept separate from your application and will not be used in the hiring decision.\n\nWe encourage you to review our Privacy Policy before submitting your application",
+  "description": "About HighLevel:\nHighLevel is the AI-powered business operating system that has served about 1 million businesses worldwide. We started in 2018 with one conviction: help small businesses get more customers and make more money. That conviction hasn’t changed. What has changed is the scale at which we’re doing it.\nWhat started as an agency platform grew into a full operating system with AI at the core, one that now powers how businesses attract leads, close deals, retain customers and operate more efficiently, all from a single platform.\nToday, more than 150,000 total customers run on HighLevel. And the AI built into the platform isn’t decorative. On an annualized basis, it’s booking more than 3.5 million appointments, generating more than 6.2 million reviews, completing more than 22 million calls and sending more than 318 million messages.* Ask AI logs more than 4.7 million sessions and AI Studio sees more than 1.3 million projects created annually.* These aren’t pilot numbers. This is AI at work, in the wild, for real businesses every day.\nBehind the platform, HighLevel powers more than 4 billion API hits and 2.5 billion message events daily. With 250 terabytes of distributed data, 250+ microservices and over 1 million domain names supported, our architecture is built for performance, resilience and long-term scalability.\n\n*Annualized using Q2'26 actual agentic actions.\n\nOur People\nWe’re a global, remote-first team of 2,000+ across 10+ countries. We move fast, we own outcomes and we build things that ship. With nearly a third of our team dedicated to R&D, there’s no shortage of hard problems to work on or sharp people to work alongside. Innovation isn’t a department here. It’s just how we operate.\n\nOur Impact\nEvery quarter, HighLevel AI takes about 90 million agentic actions** on behalf of businesses. Our community includes more than 60,000 Growth Partners as of Q2'26 and customers across over 165 countries. Behind every one of those actions is a business owner trying to grow something real, and behind every feature that makes it possible is someone on this team.\nThat’s what working at HighLevel feels like. The impact isn’t abstract. Every problem solved, every feature shipped and every system improved connects directly to a business somewhere that needed it to work. And it did.\n**Metric as of Q2'26. An agentic action represents work performed by HighLevel AI on behalf of a business, such as sending a message, handling a call or responding to a review.\n\nSound like something you want to be a part of? Learn more about us on our YouTube Channel or Blog Posts\n\nAbout the Role:\nWe’re seeking an experienced Engineering Manager to lead the Custom Objects team. The team responsible for designing, building, scaling, and supporting the foundation of flexible data models within the HighLevel CRM. This team enables users to model and manage any entity their business tracks, beyond standard CRM objects, empowering powerful workflows, relations, reporting, and automation.This is not a ticket-pushing or process-only role. You’ll be a technical leader who owns architectural direction, team outcomes, platform quality, and the future of one of HighLevel’s most strategic building blocks.\nRequirements:\n8+ years in software engineering, with at least 2+ years managing teams building complex, high-scale, product-driven systems.\n\nExperience with scalable, high-availability distributed systems.\n\nDemonstrated success mentoring engineers and developing leaders.\n\nStrong track record influencing architectural direction for multi-surface platforms.\n\nPreferable but not required: Experience with GoHighLevel’s stack or similar (e.g., Node.js/TypeScript, Go, GCP, Firestore, MongoDB, Redis, Elasticsearch, ClickHouse).\nWhat You’ll Lead:\nA team of ~10-15 engineers building the Custom Objects platform, including backend services, APIs, UI integrations, and automation support.\n\nSystems that allow customers to define, extend, associate, and use custom data objects with scale, performance, and safety in mind.\n\nA distributed system that sits at the heart of HighLevel automation, workflows, reporting, and data relationships.\n\nEngineering excellence from architecture and reliability to observability and performance.\nWhat You’ll Drive:\nArchitecture & Extensibility: Evolve the Custom Objects platform into a modular, reliable, extensible service that can support dynamic schemas, associations, and integrations across products.\n\nExecution & Reliability: Ensure clarity of shipping timelines, high quality, observability, and operational stability as new capabilities roll out.\n\nPeople & Culture: Hire effectively, develop talent, set engineering standards, and foster a psychologically safe, high-impact culture.\n\nCross-Functional Collaboration: Partner closely with Product, Design, and other engineering teams to define and deliver new capabilities users love.\nWhat Success Looks Like:\nYour team ships predictable, well-tested features that expand Custom Objects adoption and delight customers.\n\nThe Custom Objects platform scales smoothly with usage, automation, and data complexity.\n\nEngineers feel empowered and supported, and you’re recognized as a leader people trust.\n\nThe platform becomes a foundation other teams build on, with clear APIs, documentation, and reliability guarantees.\nEEO Statement:\nThe company is an Equal Opportunity Employer. As an employer subject to affirmative action regulations, we invite you to voluntarily provide the following demographic information. This information is used solely for compliance with government recordkeeping, reporting, and other legal requirements. Providing this information is voluntary and refusal to do so will not affect your application status. This data will be kept separate from your application and will not be used in the hiring decision.\n\nWe encourage you to review our Privacy Policy before submitting your application",
   "locations": [
    {
     "source": "categories.location",
@@ -23,8 +33,8 @@
   "title": "Engineering Manager II - Custom Objects Team",
   "workplace_type": "remote"
  },
- "content_changed_at": "2026-10-27T20:29:45.949737+00:00",
- "content_hash": "6202850acb869736451b7c29a6e9b1e56047b274d5f41d1b86c70cc0e78d7db9",
+ "content_changed_at": "2026-12-15T12:58:56.179810+00:00",
+ "content_hash": "753ac4cede15036db59960c5054b3be6908a46ec128fed3de0de78ec64bf99d2",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -43,7 +53,7 @@
       "interpretation": null,
       "method": "ats_field:categories.location",
       "quote": "India",
-      "retrieved_at": "2026-10-27T20:29:45.949737+00:00",
+      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/13a4725e-8511-47f6-a0b6-3db420ad5930"
      }
@@ -56,7 +66,7 @@
       "interpretation": null,
       "method": "description_section:Requirements:",
       "quote": "8+ years in software engineering, with at least 2+ years managing teams building complex, high-scale, product-driven systems.\nExperience with scalable, high-availability distributed systems.\nDemonstrated success mentoring engineers and developing leaders.\nStrong track record influencing architectural direction for multi-surface platforms.",
-      "retrieved_at": "2026-10-27T20:29:45.949737+00:00",
+      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/13a4725e-8511-47f6-a0b6-3db420ad5930"
      },
@@ -64,7 +74,7 @@
       "interpretation": null,
       "method": "description_section:Requirements:",
       "quote": "What You’ll Lead:\nA team of ~10-15 engineers building the Custom Objects platform, including backend services, APIs, UI integrations, and automation support.\nSystems that allow customers to define, extend, associate, and use custom data objects with scale, performance, and safety in mind.\nA distributed system that sits at the heart of HighLevel automation, workflows, reporting, and data relationships.\nEngineering excellence from architecture and reliability to observability and performance.\nWhat You’ll Drive:\nArchitecture & Extensibility: Evolve the Custom Objects platform into a modular, reliable, extensible service that can support dynamic schemas, associations, and integrations across products.\nExecution & Reliability: Ensure clarity of shipping timelines, high quality, observability, and operational stability as new capabilities roll out.\nPeople & Culture: Hire effectively, develop talent, set engineering standards, and foster a psychologically safe, high-impact culture.\nCross-Functional Collaboration: Partner closely with Product, Design, and other engineering teams to define and deliver new capabilities users love.",
-      "retrieved_at": "2026-10-27T20:29:45.949737+00:00",
+      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/13a4725e-8511-47f6-a0b6-3db420ad5930"
      }
@@ -77,7 +87,7 @@
       "interpretation": null,
       "method": "inline_marker_in:Requirements:",
       "quote": "Preferable but not required: Experience with GoHighLevel’s stack or similar (e.g., Node.js/TypeScript, Go, GCP, Firestore, MongoDB, Redis, Elasticsearch, ClickHouse).",
-      "retrieved_at": "2026-10-27T20:29:45.949737+00:00",
+      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/13a4725e-8511-47f6-a0b6-3db420ad5930"
      }
@@ -90,7 +100,7 @@
       "interpretation": "remote",
       "method": "ats_field:workplace_type",
       "quote": "remote",
-      "retrieved_at": "2026-10-27T20:29:45.949737+00:00",
+      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/13a4725e-8511-47f6-a0b6-3db420ad5930"
      }

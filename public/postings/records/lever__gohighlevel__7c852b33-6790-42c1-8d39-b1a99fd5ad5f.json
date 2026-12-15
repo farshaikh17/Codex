@@ -14,6 +14,15 @@
    "from_hash": "5d025da6f5ffbc58ba67f4945cfb62ed5641fb587940921ed28c1738b88e66cc",
    "kind": "content_changed",
    "to_hash": "4bba5641f4dd035773239c49f2a0ef534fa6f90c46ff3f5208666790f1cfbe63"
+  },
+  {
+   "changed_at": "2026-12-15T12:58:56.179810+00:00",
+   "fields": [
+    "title"
+   ],
+   "from_hash": "4bba5641f4dd035773239c49f2a0ef534fa6f90c46ff3f5208666790f1cfbe63",
+   "kind": "content_changed",
+   "to_hash": "966493f41e6a36643b02226c41dd134cc81c9d88db8c03bc7e56d1f551654a11"
   }
  ],
  "content": {
@@ -30,11 +39,11 @@
    }
   ],
   "published": "2026-12-02T14:55:35.265000+00:00",
-  "title": "GTM Insights & Strategy Manager",
+  "title": "GTM Strategy & Insights Manager",
   "workplace_type": "remote"
  },
- "content_changed_at": "2026-12-12T11:27:35.164177+00:00",
- "content_hash": "4bba5641f4dd035773239c49f2a0ef534fa6f90c46ff3f5208666790f1cfbe63",
+ "content_changed_at": "2026-12-15T12:58:56.179810+00:00",
+ "content_hash": "966493f41e6a36643b02226c41dd134cc81c9d88db8c03bc7e56d1f551654a11",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -53,7 +62,7 @@
       "interpretation": null,
       "method": "ats_field:categories.location",
       "quote": "India",
-      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
+      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/7c852b33-6790-42c1-8d39-b1a99fd5ad5f"
      }
@@ -66,7 +75,7 @@
       "interpretation": null,
       "method": "description_section:Who You Are",
       "quote": "You are a commercially minded operator who takes a strategic GTM initiative from an ambiguous mandate to a measured business outcome. You are equally comfortable shaping the plan, running the cross-functional machinery that delivers it, and standing in front of leadership to say what is working and what is not.\nYou can take a brief such as \"Grow our customer base in a new market\", \"Lift trial-to-paid conversion in a priority segment\" or \"Reduce churn among our highest-value customers\" and turn it into a clear scope, a set of success measures, an execution plan with owners, and a cadence that keeps a dozen stakeholders moving in the same direction.\nYou are not a pure project manager. You understand subscription economics well enough to know which levers matter, you can read and challenge the data behind a recommendation, and you make sure every initiative is judged on measured impact rather than activity. You combine execution discipline with executive judgment, and you are comfortable pushing back on senior stakeholders when a plan, a metric or a timeline does not hold up.",
-      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
+      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/7c852b33-6790-42c1-8d39-b1a99fd5ad5f"
      },
@@ -74,7 +83,7 @@
       "interpretation": null,
       "method": "description_section:What You’ll Bring",
       "quote": "8 or More Years of Relevant Experience: Experience across strategy, business operations, program management, Revenue Operations, GTM operations or management consulting, including meaningful time in a SaaS or subscription business. You have led cross-functional initiatives end to end and can point to measurable commercial results.\nProgram Leadership: A track record of turning ambiguous mandates into structured plans and delivering them across many teams, with clear ownership, dependency management and risk escalation.",
-      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
+      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/7c852b33-6790-42c1-8d39-b1a99fd5ad5f"
      },
@@ -82,7 +91,7 @@
       "interpretation": null,
       "method": "description_section:What You’ll Bring",
       "quote": "Influence Without Authority: The composure to align senior stakeholders, push back when a plan or timeline does not hold up, and keep partner teams accountable to their commitments.\nExecutive-Grade Communication: The ability to write crisp status updates, decision memos and leadership briefs that state the recommendation, the trade-offs and what is needed.\nStructured Thinking Under Ambiguity: The ability to break an open-ended commercial goal into workstreams, define what success looks like, and decide what evidence is needed to call it.\nOwnership and Bias to Action: You treat the initiative's outcome as your own and move it forward without waiting to be asked.\nEspecially Valuable\nLeading international or new-market launches, including localization, pricing and channel decisions.\nImproving trial or free-to-paid conversion in a product-led funnel.\nRunning retention, churn-reduction or win-back programs.\nDriving plan upgrades, expansion or pricing and packaging changes.\nExperience in a high-volume SMB or product-led business.\nManaging or mentoring analysts in a player-coach role.",
-      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
+      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/7c852b33-6790-42c1-8d39-b1a99fd5ad5f"
      }
@@ -95,7 +104,7 @@
       "interpretation": null,
       "method": "inline_marker_in:What You’ll Bring",
       "quote": "Commercial and Analytical Fluency: A strong grasp of acquisition, conversion, expansion and retention economics. You can read a dashboard critically, frame the right analytical question, and challenge numbers that do not hold up. SQL is a plus, not a requirement.",
-      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
+      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/7c852b33-6790-42c1-8d39-b1a99fd5ad5f"
      }
@@ -108,7 +117,7 @@
       "interpretation": "remote",
       "method": "ats_field:workplace_type",
       "quote": "remote",
-      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
+      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/7c852b33-6790-42c1-8d39-b1a99fd5ad5f"
      },
@@ -116,7 +125,7 @@
       "interpretation": "remote",
       "method": "description_text",
       "quote": "Location: India (Fully Remote)",
-      "retrieved_at": "2026-12-12T11:27:35.164177+00:00",
+      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/7c852b33-6790-42c1-8d39-b1a99fd5ad5f"
      }

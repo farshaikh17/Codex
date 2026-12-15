@@ -14,6 +14,15 @@
    "from_hash": "0ffe1543a84b3836d147b30650bfdac4d6c42398a8b2540d5853353d7dc6d922",
    "kind": "content_changed",
    "to_hash": "3a8a7a3cc4684122ce6625fd9f067b05ee717be7c8c4aae270c44a92c4b2c5f9"
+  },
+  {
+   "changed_at": "2026-12-15T12:58:56.179810+00:00",
+   "fields": [
+    "title"
+   ],
+   "from_hash": "3a8a7a3cc4684122ce6625fd9f067b05ee717be7c8c4aae270c44a92c4b2c5f9",
+   "kind": "content_changed",
+   "to_hash": "396ed0e340a686805d5a09bdfae63d631165371056ba84c9078416e7b8f41d7f"
   }
  ],
  "content": {
@@ -30,11 +39,11 @@
    }
   ],
   "published": "2026-11-11T11:47:57.102000+00:00",
-  "title": "Electrical Commissioning Engineer",
+  "title": "Electrical Commissioning Engineer - Data Centre",
   "workplace_type": "onsite"
  },
- "content_changed_at": "2026-12-03T15:28:58.787866+00:00",
- "content_hash": "3a8a7a3cc4684122ce6625fd9f067b05ee717be7c8c4aae270c44a92c4b2c5f9",
+ "content_changed_at": "2026-12-15T12:58:56.179810+00:00",
+ "content_hash": "396ed0e340a686805d5a09bdfae63d631165371056ba84c9078416e7b8f41d7f",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -53,7 +62,7 @@
       "interpretation": null,
       "method": "ats_field:categories.location",
       "quote": "United Kingdom, UK",
-      "retrieved_at": "2026-12-03T15:28:58.787866+00:00",
+      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/3fc8b196-39a2-4361-9db3-f8bed8e8648d"
      },
@@ -61,7 +70,7 @@
       "interpretation": null,
       "method": "description_text",
       "quote": "Must be eligible to work within the EU without sponsorship",
-      "retrieved_at": "2026-12-03T15:28:58.787866+00:00",
+      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/3fc8b196-39a2-4361-9db3-f8bed8e8648d"
      }
@@ -74,7 +83,7 @@
       "interpretation": null,
       "method": "description_section:What We're Looking For",
       "quote": "2+ years of electrical commissioning experience within data centres or mission critical facilities\nExperience testing and commissioning critical electrical systems\nAbility to interpret electrical drawings and specifications\nStrong communication and technical reporting skills\nWillingness to travel across Europe as project requirements dictate\nEurope-based role\nExtensive travel required\nMust be eligible to work within the EU without sponsorship\nWhether you're currently a Commissioning Engineer, Electrical Engineer, Commissioning Agent (CxA), or Critical Facilities professional looking to specialise in hyperscale data centres, we'd love to hear from you!",
-      "retrieved_at": "2026-12-03T15:28:58.787866+00:00",
+      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/3fc8b196-39a2-4361-9db3-f8bed8e8648d"
      }
@@ -91,7 +100,7 @@
       "interpretation": "onsite",
       "method": "ats_field:workplace_type",
       "quote": "onsite",
-      "retrieved_at": "2026-12-03T15:28:58.787866+00:00",
+      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/cagents/3fc8b196-39a2-4361-9db3-f8bed8e8648d"
      }
