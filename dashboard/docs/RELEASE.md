@@ -58,9 +58,9 @@ read cache makes repeats cheap, but avoid repeated full suites against productio
 
 ## Open tracker, limits and undo
 
-Owner decision of 12 Nov: Farhan and Sana use their tracker without a key. `OPEN_TRACKER = "on"` in `dashboard/wrangler.toml` lets keyless
-requests save, set a stage, write notes and follow-ups, mark Good match / Not for me, for the two built-in (non-private) people only. Set it to
-`"off"` and release to require the operator key again.
+Closed on 16 Dec: `OPEN_TRACKER = "off"` in `dashboard/wrangler.toml`, so saving, stages, notes, follow-ups, Good match / Not for me and
+deletes need the operator key, and public reads no longer return private notes. (From 12 Nov to 16 Dec it was `"on"`: keyless requests could
+make those changes for the two built-in people, and every public read kept their notes.) The limits below apply only if it is set to `"on"` again.
 * **Limits.** At most 60 keyless tracker writes an hour per network (a hash of the address, kept in `auth_failures`); notes and other free text
   at most 2,000 characters; a write carries the record's `updated_at` and a stale one is refused with 409 "This changed elsewhere; reload"; an
   empty note never silently replaces a written one. A tracker click clears only that person's cached lists.
