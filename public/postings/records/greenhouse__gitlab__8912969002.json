@@ -14,6 +14,15 @@
    "from_hash": "bb56612ec4907d4f1b0a43c5dbd0b92973cab3e2c5c45bef344373a377270eca",
    "kind": "content_changed",
    "to_hash": "854af49db886f911d6496858d4f139abbc898c261e39ebae5a85fb23782661c9"
+  },
+  {
+   "changed_at": "2026-12-16T07:45:46.357607+00:00",
+   "fields": [
+    "title"
+   ],
+   "from_hash": "854af49db886f911d6496858d4f139abbc898c261e39ebae5a85fb23782661c9",
+   "kind": "content_changed",
+   "to_hash": "35216b2b8cf7ce103353593565c52d58f4d3538d25937b3fd2bf55ab215ec39c"
   }
  ],
  "content": {
@@ -38,11 +47,11 @@
    }
   ],
   "published": "2026-11-03T15:54:55-05:00",
-  "title": "Recruiter, GTM (EMEA)",
+  "title": "Sales Recruiter (EMEA)",
   "workplace_type": null
  },
- "content_changed_at": "2026-12-02T09:22:08.353329+00:00",
- "content_hash": "854af49db886f911d6496858d4f139abbc898c261e39ebae5a85fb23782661c9",
+ "content_changed_at": "2026-12-16T07:45:46.357607+00:00",
+ "content_hash": "35216b2b8cf7ce103353593565c52d58f4d3538d25937b3fd2bf55ab215ec39c",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -61,7 +70,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote Ireland",
-      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
+      "retrieved_at": "2026-12-16T07:45:46.357607+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8912969002"
      },
@@ -69,7 +78,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, Netherlands",
-      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
+      "retrieved_at": "2026-12-16T07:45:46.357607+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8912969002"
      },
@@ -77,7 +86,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, United Kingdom",
-      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
+      "retrieved_at": "2026-12-16T07:45:46.357607+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8912969002"
      },
@@ -85,7 +94,7 @@
       "interpretation": null,
       "method": "ats_field:offices.name",
       "quote": "United Kingdom",
-      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
+      "retrieved_at": "2026-12-16T07:45:46.357607+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8912969002"
      },
@@ -93,7 +102,7 @@
       "interpretation": null,
       "method": "description_text",
       "quote": "Strong organization across multiple requisitions and clear written and verbal communication across time zones, with attention to detail and candidate care.",
-      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
+      "retrieved_at": "2026-12-16T07:45:46.357607+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8912969002"
      }
@@ -106,7 +115,7 @@
       "interpretation": null,
       "method": "description_section:What you'll bring",
       "quote": "Full-cycle recruiting experience in competitive markets, including offer and compensation conversations.\nSales or go-to-market recruiting experience, or a strong interest in learning sales segments, quotas, OTE, ramp time, territory design, and sales cycles.\nDeveloping advisor skills: building stakeholder trust, influencing without authority, and managing hiring team expectations.\nExperience building proactive, diversity-focused sourcing strategies and balanced pipelines.\nA data-informed approach that turns funnel insights into practical actions.\nStrong organization across multiple requisitions and clear written and verbal communication across time zones, with attention to detail and candidate care.\nExperience with an applicant tracking system and recruiting tools such as Greenhouse, LinkedIn Recruiter, Metaview, LinkedIn Insights, SeekOut, or comparable platforms; ability to evaluate AI-generated work, protect confidential information, and share responsible workflows with team members.",
-      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
+      "retrieved_at": "2026-12-16T07:45:46.357607+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8912969002"
      }
@@ -119,7 +128,7 @@
       "interpretation": null,
       "method": "inline_marker_in:What you'll bring",
       "quote": "Technology or business-to-business (B2B) software recruiting experience is helpful, not required.",
-      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
+      "retrieved_at": "2026-12-16T07:45:46.357607+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8912969002"
      }
@@ -132,7 +141,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote Ireland",
-      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
+      "retrieved_at": "2026-12-16T07:45:46.357607+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8912969002"
      },
@@ -140,7 +149,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, Netherlands",
-      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
+      "retrieved_at": "2026-12-16T07:45:46.357607+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8912969002"
      },
@@ -148,7 +157,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, United Kingdom",
-      "retrieved_at": "2026-12-02T09:22:08.353329+00:00",
+      "retrieved_at": "2026-12-16T07:45:46.357607+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8912969002"
      }

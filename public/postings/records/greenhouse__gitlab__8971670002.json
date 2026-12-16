@@ -14,6 +14,15 @@
    "from_hash": "39fa40d708f0d05939e9206f3c6c0d656ed48bbfb492f548eff7c19f23017c23",
    "kind": "content_changed",
    "to_hash": "eefe89c99ae9846c95885070a81bed5b0f0ab29df3cb01a7d3d7a0b40805bf09"
+  },
+  {
+   "changed_at": "2026-12-16T07:45:46.357607+00:00",
+   "fields": [
+    "title"
+   ],
+   "from_hash": "eefe89c99ae9846c95885070a81bed5b0f0ab29df3cb01a7d3d7a0b40805bf09",
+   "kind": "content_changed",
+   "to_hash": "08dd2d4b1a28b31199b9e8fafff2a4aa774cdb6abb19bee08c7b5801239e5613"
   }
  ],
  "content": {
@@ -30,11 +39,11 @@
    }
   ],
   "published": "2026-12-11T17:07:03-05:00",
-  "title": "Senior Solutions Architect, LATAM",
+  "title": "Senior Solutions Architect, LATAM Multisector",
   "workplace_type": null
  },
- "content_changed_at": "2026-12-15T12:58:56.179810+00:00",
- "content_hash": "eefe89c99ae9846c95885070a81bed5b0f0ab29df3cb01a7d3d7a0b40805bf09",
+ "content_changed_at": "2026-12-16T07:45:46.357607+00:00",
+ "content_hash": "08dd2d4b1a28b31199b9e8fafff2a4aa774cdb6abb19bee08c7b5801239e5613",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -53,7 +62,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, Brazil",
-      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
+      "retrieved_at": "2026-12-16T07:45:46.357607+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8971670002"
      },
@@ -61,7 +70,7 @@
       "interpretation": null,
       "method": "ats_field:offices.name",
       "quote": "Brazil",
-      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
+      "retrieved_at": "2026-12-16T07:45:46.357607+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8971670002"
      }
@@ -74,7 +83,7 @@
       "interpretation": null,
       "method": "description_section:What you'll bring",
       "quote": "Consumption experience: Leading complex consumption motions through discovery, POV, production adoption and value realization, including engaging executives and budget owners and managing trade-offs when usage changes.\nTechnical experience: Proven hands-on depth across the DevSecOps lifecycle, including CI/CD at scale, Kubernetes, application security testing and infrastructure as code, and the ability to design, size and troubleshoot self-managed and on-premises deployments alongside cloud and hybrid architectures.\nDeep experience with consumption-based, cloud, AI, platform or usage-metered products.\nA solid understanding of adoption curves, usage forecasting, economic buyers and procurement friction, including how regional economic conditions, currency fluctuations and local purchasing practices affect usage and budgets.\nThe ability to connect technical architecture to expansion, renewal and long-term value.\nThe ability to diagnose whether the customer can realize value, not just whether the solution can technically work.\nThe ability to make technical and commercial trade-offs when usage is uncertain or changing.\nThe ability to use customer evidence to influence deal strategy and account planning.\nProfessional fluency in [Spanish and/or Portuguese] and English, written and spoken. [Portuguese required for Brazil-focused roles.]\nDeep familiarity with the LATAM technology landscape, including the mix of enterprise, multisector, retail, health, energy, mining, agriculture, manufacturing, logistics and digital-native customers, and the varying cloud maturity across markets.\nMotivation from long-term customer value, adoption and expansion.\nEnergy for complex, multi-stakeholder buying decisions.\nA commitment to raising the technical and commercial bar for peers.\nAbility to travel at least 25% within the region, including cross-border travel [and occasional travel to the US or other global events]. Valid passport and ability to obtain required visas.\nBased in Brazil, with availability that overlaps with LATAM customer hours.",
-      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
+      "retrieved_at": "2026-12-16T07:45:46.357607+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8971670002"
      }
@@ -91,7 +100,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, Brazil",
-      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
+      "retrieved_at": "2026-12-16T07:45:46.357607+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8971670002"
      }

@@ -14,6 +14,15 @@
    "from_hash": "05c943aba8f7e09bee00e8a2c29406c37ea5560542f0c1aa1443f5ee719f64aa",
    "kind": "content_changed",
    "to_hash": "759e2e009d1f31453da1e63518132404aeff887ff1d99bb985cc6054c6af8048"
+  },
+  {
+   "changed_at": "2026-12-16T07:45:46.357607+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "759e2e009d1f31453da1e63518132404aeff887ff1d99bb985cc6054c6af8048",
+   "kind": "content_changed",
+   "to_hash": "f2de1d1f9c98fb6dcdeedffa6664a6919613575f8c009687ff2fcff6284200f8"
   }
  ],
  "content": {
@@ -22,7 +31,7 @@
   "locations": [
    {
     "source": "location.name",
-    "text": "Remote"
+    "text": "Remote, South Korea"
    },
    {
     "source": "offices.location",
@@ -37,8 +46,8 @@
   "title": "Senior Solutions Architect (South Korea)",
   "workplace_type": null
  },
- "content_changed_at": "2026-12-14T16:18:38.988888+00:00",
- "content_hash": "759e2e009d1f31453da1e63518132404aeff887ff1d99bb985cc6054c6af8048",
+ "content_changed_at": "2026-12-16T07:45:46.357607+00:00",
+ "content_hash": "f2de1d1f9c98fb6dcdeedffa6664a6919613575f8c009687ff2fcff6284200f8",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -56,8 +65,8 @@
      {
       "interpretation": null,
       "method": "ats_field:location.name",
-      "quote": "Remote",
-      "retrieved_at": "2026-12-14T16:18:38.988888+00:00",
+      "quote": "Remote, South Korea",
+      "retrieved_at": "2026-12-16T07:45:46.357607+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8980159002"
      },
@@ -65,7 +74,7 @@
       "interpretation": null,
       "method": "ats_field:offices.location",
       "quote": "South Korea",
-      "retrieved_at": "2026-12-14T16:18:38.988888+00:00",
+      "retrieved_at": "2026-12-16T07:45:46.357607+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8980159002"
      },
@@ -73,7 +82,7 @@
       "interpretation": null,
       "method": "ats_field:offices.name",
       "quote": "Korea, Republic of",
-      "retrieved_at": "2026-12-14T16:18:38.988888+00:00",
+      "retrieved_at": "2026-12-16T07:45:46.357607+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8980159002"
      }
@@ -86,7 +95,7 @@
       "interpretation": null,
       "method": "description_section:What you’ll bring",
       "quote": "Experience engaging with enterprise customers in technical presales, consulting, or similar roles and guiding them through solution design and evaluation.\nProficiency across the software development lifecycle, including modern DevSecOps practices, continuous integration and continuous deployment workflows, and GitLab or comparable source control and collaboration platforms.\nPractical knowledge of cloud computing concepts and related technologies, with the ability to discuss deployment, security, and operations options with technical teams.\nAbility to lead technical evaluations such as proofs of concept or proofs of value, contribute to tenders or audits, and design and run workshops or value stream assessments.\nClear technical communication, presentation, and relationship-building skills, with the ability to adapt messages for practitioners and senior business and technical decision-makers and represent customer perspectives across Product Management, Engineering, Sales, and Marketing.\nMotivation to continue developing professionally by learning new technologies, deepening GitLab platform expertise, and applying transferable experience from related fields.\nFluency in Korean and English.",
-      "retrieved_at": "2026-12-14T16:18:38.988888+00:00",
+      "retrieved_at": "2026-12-16T07:45:46.357607+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8980159002"
      }
@@ -102,8 +111,8 @@
      {
       "interpretation": "remote",
       "method": "location_text",
-      "quote": "Remote",
-      "retrieved_at": "2026-12-14T16:18:38.988888+00:00",
+      "quote": "Remote, South Korea",
+      "retrieved_at": "2026-12-16T07:45:46.357607+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8980159002"
      }
