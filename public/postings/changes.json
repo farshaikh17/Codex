@@ -1,6 +1,6 @@
 {
  "cursor_from": null,
- "cursor_to": "pc1|2026-10-31T00:48:39.757986+00:00|greenhouse:avathon:4743023005",
+ "cursor_to": "pc1|2026-10-31T00:48:39.757986+00:00|greenhouse:avathon:4744942005",
  "entries": [
   {
    "availability": "listed",
@@ -9,14 +9,6 @@
    "posting_id": "ashby:oyster:094ead64-8a8b-45a1-b37d-0c09953a4f98",
    "record": "records/ashby__oyster__094ead64-8a8b-45a1-b37d-0c09953a4f98.json",
    "record_sha256": "238fe1725799dcbe3d29617f9b4335a3244f557b55c1e8e2897ddebcf8c9b2fe"
-  },
-  {
-   "availability": "listed",
-   "content_hash": "ab8b4be928c43059c594b9abde41ccf9168ab1e3929a2612dc84011d510d4e98",
-   "last_change": "2026-10-25T21:53:38.150524+00:00",
-   "posting_id": "ashby:oyster:65e78677-d98f-4dd7-ba5c-166dbb677c61",
-   "record": "records/ashby__oyster__65e78677-d98f-4dd7-ba5c-166dbb677c61.json",
-   "record_sha256": "c7365014a9ecf583c5796a4415cf8b9265610966fc8acf705893c4d166ddf6a4"
   },
   {
    "availability": "listed",
@@ -1601,6 +1593,14 @@
    "posting_id": "greenhouse:avathon:4743023005",
    "record": "records/greenhouse__avathon__4743023005.json",
    "record_sha256": "812c3640c47ca606c16bcad91156df7b727443ef639bf2389309beb37e27c1d7"
+  },
+  {
+   "availability": "listed",
+   "content_hash": "6f2bfa8185d8a5411f180f736b7ea07443ea4867fdf3fd36b197f586fe09e6de",
+   "last_change": "2026-10-31T00:48:39.757986+00:00",
+   "posting_id": "greenhouse:avathon:4744942005",
+   "record": "records/greenhouse__avathon__4744942005.json",
+   "record_sha256": "b3b459965a914b4f905f68e72437fef20c1b8ce0db07dc964fe605ba6554e7cc"
   }
  ],
  "has_more": true,
