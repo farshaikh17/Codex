@@ -1,30 +1,50 @@
 {
  "availability": {
-  "at": "2026-12-16T20:24:25.710408+00:00",
-  "reason": "absent from successful retrieval",
-  "state": "missing"
+  "at": "2026-12-17T20:44:16.486153+00:00",
+  "reason": "listed again after missing",
+  "state": "listed"
  },
  "board": "cognite",
- "changes": [],
+ "changes": [
+  {
+   "changed_at": "2026-12-17T20:44:16.486153+00:00",
+   "fields": [
+    "description",
+    "locations",
+    "title"
+   ],
+   "from_hash": "cb1ac1700a6f68544c10732760b00f57417c6cabd9d75bf6222cfbf8b9ab5495",
+   "kind": "content_changed",
+   "to_hash": "09bfd160f083f665315a8e2994cfd2caea8c258e38e063cfe280106e5ba7d048"
+  }
+ ],
  "content": {
   "compensation_raw": null,
-  "description": "What Cognite is Relentless to Achieve\n\nCognite operates at the forefront of industrial digitalization, building AI and data solutions that solve the world’s hardest, highest-impact problems. Our Moonshot is bold: unlock $100B in customer value by 2035, and redefine how global industry works.\n\nHow you’ll demonstrate Ownership\n\nOwn the Global Microsoft Strategy: Define and execute a multi-year global alliance business plan with Microsoft, aligning Cognite’s Industrial DataOps and AI offerings with Microsoft Cloud for Energy & Resources, Microsoft Fabric, and Azure OpenAI Service.\n\nDrive Co-Sell & Marketplace Revenue: Scale joint pipeline generation and co-sell execution through Microsoft Partner Center and Azure Marketplace (MACC-eligible deals), working closely with Cognite’s Global Revenue and Account Management teams across North America, EMEA, and APAC.\n\nBuild Deep Executive Alignment: Cultivate trusted relationships with Microsoft Global Partner Solutions (GPS), Industry Solution Executives, Cloud Solution Architects, and field sales leadership to secure executive sponsorship and joint field engagement.\n\nOrchestrate Joint GTM & Field Enablement: Partner with Product Marketing, Solutions Engineering, and System Integrators (GSIs) to build repeatable joint value propositions, reference architectures, and field enablement programs that empower Microsoft and Cognite sellers to win together.\n\nAlign Product & Engineering Roadmaps: Collaborate with Cognite Product Management and Engineering teams to identify strategic technical integrations, co-innovation opportunities, and joint customer lighthouse wins.\n\nThe Impact you bring to Cognite\n\nProven Hyperscaler Alliance Leader: 10+ years of experience in enterprise software strategic alliances, business development, or partner sales, with a demonstrated track record of scaling a $50M+ co-sell business with Microsoft (preferred) or another major hyperscaler.\n\nIndustrial & Cloud Fluency: Deep understanding of enterprise cloud ecosystems (Azure), data platforms, and generative AI, paired with experience selling into asset-heavy industries such as Oil & Gas, Power & Utilities, Manufacturing, or Renewables.\n\nMarketplace & Co-Sell Expert: Hands-on mastery of Microsoft co-sell motions, Azure Marketplace transacting, and Microsoft Azure Consumption Commitment (MACC) deal structuring.\n\nExecutive Influencer: Exceptional communicator capable of navigating complex matrixed organizations, aligning C-level stakeholders, and rallying cross-functional teams without direct authority.\n\nBuilder Mentality: Comfortable operating in a fast-paced, high-growth environment where you balance strategic vision with hands-on deal support and field execution.\n\nA snapshot of our many perks and benefits as a Cogniter\n\nCompetitive compensation\n\n401(k) with employer matching\n\nCompetitive health, dental, vision & disability coverages for employees and all dependents\n\nUnlimited PTO\n\nPaid Parental Leave Program\n\nEmployee Referral Program\n\nWhy Cognite\n\nYou will work at the forefront of Industrial AI, partnering with some of the world's leading industrial organisations to solve problems that actually matter at scale — not hypothetical ones. You'll join a collaborative, fast-moving environment where curiosity and ownership are the norm, not the exception. If you want delivery work you can point to and be proud of, we'd love to hear from you.\n\nEqual Opportunity\n\nCognite is committed to creating a diverse and inclusive environment at work and is proud to be an equal opportunity employer. All qualified applicants will receive the same level of consideration for employment.",
+  "description": "What Cognite is Relentless to Achieve\n\nCognite operates at the forefront of industrial digitalization, building AI and data solutions that solve the world’s hardest, highest-impact problems. Our Moonshot is bold: unlock $100B in customer value by 2035, and redefine how global industry works.\n\nHow you’ll demonstrate Ownership\n\nOwn the Global GSI & Ecosystem Strategy: Define and execute a multi-year global GSI alliance plan, building strategic co-sell and delivery relationships with leading global system integrators and technology consultancy partners.\n\nDrive Co-Sell & Practice Revenue: Scale joint pipeline generation, practice building, and co-sell execution, collaborating closely with Cognite’s Global Revenue, Services, and Account Management teams across North America, EMEA, and APAC.\n\nBuild Deep Executive Alignment: Cultivate trusted relationships with GSI executive leadership, practice leads, industry verticals, and field sales teams to secure executive sponsorship and joint field engagement.\n\nOrchestrate Enablement & GTM Programs: Partner with Product Marketing and Solutions Engineering to establish GSI certification programs, joint center-of-excellence (CoE) initiatives, and repeatable industry offerings that enable partner consultants and sellers.\n\nAlign Product & Engineering Roadmaps: Collaborate with Cognite Product Management and Engineering teams to identify strategic technical integrations, co-innovation opportunities, and joint customer lighthouse wins.\n\nThe Impact you bring to Cognite\n\nProven GSI Alliance Leader: 10+ years of experience in enterprise software strategic alliances, business development, or GSI partner sales, with a demonstrated track record of scaling $50M+ co-sell and delivery practices with top Global System Integrators.\n\nIndustrial & Ecosystem Fluency: Deep understanding of global IT/OT system integrators, consulting delivery models, data platforms, and generative AI, paired with experience selling into asset-heavy industries such as Oil & Gas, Power & Utilities, Manufacturing, or Renewables.\n\nCo-Sell & Delivery Practice Expert: Hands-on mastery of GSI co-sell dynamics, joint solution packaging, enablement frameworks, and multi-party deal structuring.\n\nExecutive Influencer: Exceptional communicator capable of navigating complex matrixed organizations, aligning C-level stakeholders, and rallying cross-functional teams without direct authority.\n\nBuilder Mentality: Comfortable operating in a fast-paced, high-growth environment where you balance strategic vision with hands-on deal support and field execution.\n\nWhy Cognite\n\nYou will work at the forefront of Industrial AI, partnering with some of the world's leading industrial organisations to solve problems that actually matter at scale — not hypothetical ones. You'll join a collaborative, fast-moving environment where curiosity and ownership are the norm, not the exception. If you want delivery work you can point to and be proud of, we'd love to hear from you.\n\nEqual Opportunity\n\nCognite is committed to creating a diverse and inclusive environment at work and is proud to be an equal opportunity employer. All qualified applicants will receive the same level of consideration for employment.",
   "locations": [
    {
     "source": "location.name",
-    "text": "USA (remote)"
+    "text": "England, United Kingdom"
+   },
+   {
+    "source": "location.name",
+    "text": "France"
+   },
+   {
+    "source": "location.name",
+    "text": "Norway (Oslo)"
    },
    {
     "source": "offices.name",
-    "text": "USA (remote)"
+    "text": "Norway (remote)"
    }
   ],
   "published": "2026-12-08T11:26:50-05:00",
-  "title": "Director Partner Business Development, Cloud Alliances - Microsoft",
+  "title": "Senior Partner Director, Global System Integrators & Ecosystem",
   "workplace_type": null
  },
- "content_changed_at": "2026-12-09T13:33:56.803527+00:00",
- "content_hash": "cb1ac1700a6f68544c10732760b00f57417c6cabd9d75bf6222cfbf8b9ab5495",
+ "content_changed_at": "2026-12-17T20:44:16.486153+00:00",
+ "content_hash": "09bfd160f083f665315a8e2994cfd2caea8c258e38e063cfe280106e5ba7d048",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -42,8 +62,32 @@
      {
       "interpretation": null,
       "method": "ats_field:location.name",
-      "quote": "USA (remote)",
-      "retrieved_at": "2026-12-09T13:33:56.803527+00:00",
+      "quote": "England, United Kingdom",
+      "retrieved_at": "2026-12-17T20:44:16.486153+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.eu.greenhouse.io/cognite/jobs/5060214101"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:location.name",
+      "quote": "France",
+      "retrieved_at": "2026-12-17T20:44:16.486153+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.eu.greenhouse.io/cognite/jobs/5060214101"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:location.name",
+      "quote": "Norway (Oslo)",
+      "retrieved_at": "2026-12-17T20:44:16.486153+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.eu.greenhouse.io/cognite/jobs/5060214101"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:offices.name",
+      "quote": "Norway (remote)",
+      "retrieved_at": "2026-12-17T20:44:16.486153+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.eu.greenhouse.io/cognite/jobs/5060214101"
      }
@@ -63,8 +107,8 @@
      {
       "interpretation": "remote",
       "method": "location_text",
-      "quote": "USA (remote)",
-      "retrieved_at": "2026-12-09T13:33:56.803527+00:00",
+      "quote": "Norway (remote)",
+      "retrieved_at": "2026-12-17T20:44:16.486153+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.eu.greenhouse.io/cognite/jobs/5060214101"
      }
