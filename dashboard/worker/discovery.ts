@@ -4,7 +4,7 @@ export const RULE_VERSION = 'cloud-conservative-review-1';
 // The rules marker (plan R9): a score breakdown carrying {"<RULES_MARKER>": true} was scored under the current rules. The ONLY place it is written;
 // scripts/dataset_apply.mjs imports it and engine/dataset_discovery.py reads it from this line. Bump it once per phase that changes evaluate()
 // or a scoring rule (every stored row is then re-scored over the next runs). This module is not the Worker entry (worker/index.ts), so exporting is safe.
-export const RULES_MARKER = 'profile_v29';
+export const RULES_MARKER = 'profile_v30';
 const PAGE = 10, MAX_BYTES = 512 * 1024, DAY_JOBS = 120, DAY_SOURCES = 48;
 type DB = D1Database;
 type Source = {id:string;kind:string;slug:string;name:string;cursor:number;failures:number;cursor_token?:string;cursor_started_at?:number};
@@ -294,10 +294,16 @@ export function roleScore(skills:number,eligible:boolean){return Math.min(90,40+
 // code ('Pithampur, IN', 'Patiala, IN' are Indian). A place that is only 'City, IN', with a city the rules do not know as Indian, is Indiana when the
 // posting's text reads American (Indiana, the United States, a 401(k), a dollar amount) or it comes from Workday (whose Indian sites are written
 // 'Pune, India' or 'IND - ...'; SuccessFactors writes the ISO code, 'Pithampur, IN'), and the text names no Indian place.
-const CITY_IN=/^[^,]+,\s*IN\s*$/;
+// QA 17 Dec: 'Portage, IN' (SMS Mill Services) reached Sana's Best matches and six 'Indianapolis, IN' postings were eligible, because their text
+// had no American clue and they did not come from Workday. A city the rules know as an Indiana city, or a five-digit US ZIP after the code
+// ('Portage, IN 46368'; Indian PIN codes have six digits), is now enough on its own. The text-names-India exception above still applies.
+const CITY_IN=/^[^,]+,\s*IN\s*(?:\d{5}(?:-\d{4})?\s*)?$/i, CITY_IN_UPPER=/^[^,]+,\s*IN\s*(?:\d{5}(?:-\d{4})?\s*)?$/, US_ZIP_IN=/,\s*IN\s*\d{5}(?:-\d{4})?\s*$/i;
+const INDIANA_CITY=/^\s*(?:indianapolis|fort wayne|ft\.? wayne|evansville|south bend|carmel|fishers|noblesville|westfield|zionsville|greenwood|lawrence|plainfield|brownsburg|avon|bloomington|lafayette|west lafayette|terre haute|muncie|anderson|kokomo|elkhart|goshen|mishawaka|gary|hammond|east chicago|whiting|merrillville|crown point|schererville|munster|highland|hobart|portage|chesterton|burns harbor|valparaiso|michigan city|la ?porte|jeffersonville|clarksville|new albany|columbus|seymour|richmond|marion|logansport|warsaw|plymouth|wabash|huntington|peru|vincennes|jasper|princeton|mount vernon|mt\.? vernon|petersburg|rockport|tell city|lawrenceburg|madison|bedford|martinsville|mooresville|greencastle|crawfordsville|frankfort|lebanon|shelbyville|greensburg|batesville|franklin|woodburn|auburn|angola|kendallville|decatur|bluffton|new castle|connersville|wheatfield|merom|whiteland|speedway|beech grove|cicero|tipton|elwood|lowell|cedar lake|dyer|st\.? john|griffith|lake station|new haven|garrett|butler|ligonier|nappanee|bremen|rochester|winamac|monticello|delphi|attica|covington|clinton|sullivan|linton|washington|loogootee|ferdinand|huntingburg|boonville|newburgh|oakland city|scottsburg|corydon|charlestown|sellersburg|north vernon|versailles|rising sun|aurora)\s*,/i;
 export function indianaPlace(location:string|null|undefined,description:string|null|undefined,source?:string|null,url?:string|null){
  const l=location||'',d=String(description||'');
  if(!CITY_IN.test(l)||indianPlace(l)||/\b(?:india|bharat)\b/i.test(d)||INDIA_PLACE.test(d))return false;
+ if(INDIANA_CITY.test(l)||US_ZIP_IN.test(l))return true;
+ if(!CITY_IN_UPPER.test(l))return false;   // a lower-case 'in' ('Pune, in') is SmartRecruiters' way of writing India
  return /^workday$/i.test(String(source||'').trim())||/\.myworkdayjobs\.com\b/i.test(String(url||''))||/\bindiana\b|\b(?:united states|usa)\b|\bu\.s\.|\b401\s?\(?k\)?(?![a-z])|\$\s?\d/i.test(d);
 }
 export function sanaIndiaCity(location:string|null|undefined){const l=location||'';return indianPlace(l)||/(?:^|, )in$/i.test(l)||sanaIndiaPin(l);}   // jobs QA 4: 'Bap, IN, 342301'
