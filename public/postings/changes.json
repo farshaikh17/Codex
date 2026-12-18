@@ -1,6 +1,6 @@
 {
  "cursor_from": null,
- "cursor_to": "pc1|2026-10-31T00:48:39.757986+00:00|greenhouse:avathon:4743023005",
+ "cursor_to": "pc1|2026-10-31T00:48:39.757986+00:00|greenhouse:avathon:4745060005",
  "entries": [
   {
    "availability": "listed",
@@ -9,14 +9,6 @@
    "posting_id": "ashby:oyster:094ead64-8a8b-45a1-b37d-0c09953a4f98",
    "record": "records/ashby__oyster__094ead64-8a8b-45a1-b37d-0c09953a4f98.json",
    "record_sha256": "238fe1725799dcbe3d29617f9b4335a3244f557b55c1e8e2897ddebcf8c9b2fe"
-  },
-  {
-   "availability": "listed",
-   "content_hash": "ab8b4be928c43059c594b9abde41ccf9168ab1e3929a2612dc84011d510d4e98",
-   "last_change": "2026-10-25T21:53:38.150524+00:00",
-   "posting_id": "ashby:oyster:65e78677-d98f-4dd7-ba5c-166dbb677c61",
-   "record": "records/ashby__oyster__65e78677-d98f-4dd7-ba5c-166dbb677c61.json",
-   "record_sha256": "c7365014a9ecf583c5796a4415cf8b9265610966fc8acf705893c4d166ddf6a4"
   },
   {
    "availability": "listed",
@@ -668,14 +660,6 @@
   },
   {
    "availability": "listed",
-   "content_hash": "6598c469099ba412da875599844b91aaf3acc76d5d5aeb2ff1e6cdb361539814",
-   "last_change": "2026-10-28T17:20:08.294293+00:00",
-   "posting_id": "greenhouse:gitlab:8860273002",
-   "record": "records/greenhouse__gitlab__8860273002.json",
-   "record_sha256": "e389cd9f9cd7a65a8362c830a6797dece668f4039098f58b1e6b3f7d672b6446"
-  },
-  {
-   "availability": "listed",
    "content_hash": "03bc2e09499164aa4d12035fda9d6373e053d5dacdc8198dacfa6021cc772311",
    "last_change": "2026-10-28T17:20:08.294293+00:00",
    "posting_id": "greenhouse:gitlab:8887401002",
@@ -913,14 +897,6 @@
    "posting_id": "ashby:oyster:c3161b23-af44-4cdf-b822-e4e281634e89",
    "record": "records/ashby__oyster__c3161b23-af44-4cdf-b822-e4e281634e89.json",
    "record_sha256": "2ecf7d30dc62e34e63fd0b37b7113768107798c15a63dece0432ea81778f11e8"
-  },
-  {
-   "availability": "listed",
-   "content_hash": "302ce7e76b9b06c43d718be57831cefb55f11f1a9fc9635c3e0344670c96f7d7",
-   "last_change": "2026-10-30T01:19:44.291401+00:00",
-   "posting_id": "greenhouse:celigo:8060217",
-   "record": "records/greenhouse__celigo__8060217.json",
-   "record_sha256": "bdf9269e88cd832bea1ab775c78bffd4f9e6861af8dc812487c8fa3cd901a0d0"
   },
   {
    "availability": "missing",
@@ -1601,6 +1577,30 @@
    "posting_id": "greenhouse:avathon:4743023005",
    "record": "records/greenhouse__avathon__4743023005.json",
    "record_sha256": "812c3640c47ca606c16bcad91156df7b727443ef639bf2389309beb37e27c1d7"
+  },
+  {
+   "availability": "listed",
+   "content_hash": "6f2bfa8185d8a5411f180f736b7ea07443ea4867fdf3fd36b197f586fe09e6de",
+   "last_change": "2026-10-31T00:48:39.757986+00:00",
+   "posting_id": "greenhouse:avathon:4744942005",
+   "record": "records/greenhouse__avathon__4744942005.json",
+   "record_sha256": "b3b459965a914b4f905f68e72437fef20c1b8ce0db07dc964fe605ba6554e7cc"
+  },
+  {
+   "availability": "listed",
+   "content_hash": "8914922d495284d81e95de94146374f66059eb49244d3c43a10ee7a1f6bb0a0c",
+   "last_change": "2026-10-31T00:48:39.757986+00:00",
+   "posting_id": "greenhouse:avathon:4745052005",
+   "record": "records/greenhouse__avathon__4745052005.json",
+   "record_sha256": "3a33be85fdf6f2eb7efa9cefda6abd3685dd9582bd430f97a569d5899d5aacad"
+  },
+  {
+   "availability": "listed",
+   "content_hash": "144f4c7c1ccc44b2cdfca2276c593df3cd4835b070161af9bd6779fa3a86a9c3",
+   "last_change": "2026-10-31T00:48:39.757986+00:00",
+   "posting_id": "greenhouse:avathon:4745060005",
+   "record": "records/greenhouse__avathon__4745060005.json",
+   "record_sha256": "dffdf43d1dc81b88d1f37179afd97635e0b6804521d799a200bf6d137d173c41"
   }
  ],
  "has_more": true,

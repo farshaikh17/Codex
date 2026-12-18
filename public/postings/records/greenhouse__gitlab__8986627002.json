@@ -14,6 +14,15 @@
    "from_hash": "9404d0a05942c40bdc2c6eb413f2cc2d4538410881851c7fe3fd88a855a20742",
    "kind": "content_changed",
    "to_hash": "02a15efe178cddb97db7e23feb2c0875de59be34b75d8c159941266e57f91146"
+  },
+  {
+   "changed_at": "2026-12-17T20:44:16.486153+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "02a15efe178cddb97db7e23feb2c0875de59be34b75d8c159941266e57f91146",
+   "kind": "content_changed",
+   "to_hash": "9404d0a05942c40bdc2c6eb413f2cc2d4538410881851c7fe3fd88a855a20742"
   }
  ],
  "content": {
@@ -22,15 +31,7 @@
   "locations": [
    {
     "source": "location.name",
-    "text": "Remote, France"
-   },
-   {
-    "source": "location.name",
     "text": "Remote, Spain"
-   },
-   {
-    "source": "location.name",
-    "text": "Remote, United Kingdom"
    },
    {
     "source": "offices.name",
@@ -41,8 +42,8 @@
   "title": "Strategic Account Executive - Spain",
   "workplace_type": null
  },
- "content_changed_at": "2026-12-16T20:24:25.710408+00:00",
- "content_hash": "02a15efe178cddb97db7e23feb2c0875de59be34b75d8c159941266e57f91146",
+ "content_changed_at": "2026-12-17T20:44:16.486153+00:00",
+ "content_hash": "9404d0a05942c40bdc2c6eb413f2cc2d4538410881851c7fe3fd88a855a20742",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -60,24 +61,8 @@
      {
       "interpretation": null,
       "method": "ats_field:location.name",
-      "quote": "Remote, France",
-      "retrieved_at": "2026-12-16T20:24:25.710408+00:00",
-      "schema_version": "evidence-1",
-      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8986627002"
-     },
-     {
-      "interpretation": null,
-      "method": "ats_field:location.name",
       "quote": "Remote, Spain",
-      "retrieved_at": "2026-12-16T20:24:25.710408+00:00",
-      "schema_version": "evidence-1",
-      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8986627002"
-     },
-     {
-      "interpretation": null,
-      "method": "ats_field:location.name",
-      "quote": "Remote, United Kingdom",
-      "retrieved_at": "2026-12-16T20:24:25.710408+00:00",
+      "retrieved_at": "2026-12-16T07:45:46.357607+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8986627002"
      },
@@ -85,7 +70,7 @@
       "interpretation": null,
       "method": "ats_field:offices.name",
       "quote": "Spain",
-      "retrieved_at": "2026-12-16T20:24:25.710408+00:00",
+      "retrieved_at": "2026-12-16T07:45:46.357607+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8986627002"
      }
@@ -98,7 +83,7 @@
       "interpretation": null,
       "method": "description_section:What you’ll bring",
       "quote": "Experience managing and growing large, complex strategic or enterprise accounts, including both new logo acquisition and expansion of existing customers.\nBackground selling software, developer tools, or related technology solutions to senior business and technical stakeholders in enterprise organisations.\nSkill in building and executing structured account plans, managing pipeline and forecast data, and coordinating cross-functional resources across pre-sales, post-sales, support, and channel partners.\nAbility to run full-cycle, multi-stakeholder sales processes using a consultative approach, from prospecting and qualification through evaluation, negotiation, and close.\nEffective communication and presentation skills, with the ability to translate customer needs into clear input for product, marketing, and technical teams.\nFamiliarity with Git, software development tools, or application lifecycle management, and interest in learning GitLab’s DevSecOps and AI-powered platform.\nAlignment with GitLab’s values, including transparency, collaboration, and inclusion, with openness to bringing transferable experience from different industries or backgrounds.",
-      "retrieved_at": "2026-12-16T20:24:25.710408+00:00",
+      "retrieved_at": "2026-12-16T07:45:46.357607+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8986627002"
      }
@@ -114,24 +99,8 @@
      {
       "interpretation": "remote",
       "method": "location_text",
-      "quote": "Remote, France",
-      "retrieved_at": "2026-12-16T20:24:25.710408+00:00",
-      "schema_version": "evidence-1",
-      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8986627002"
-     },
-     {
-      "interpretation": "remote",
-      "method": "location_text",
       "quote": "Remote, Spain",
-      "retrieved_at": "2026-12-16T20:24:25.710408+00:00",
-      "schema_version": "evidence-1",
-      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8986627002"
-     },
-     {
-      "interpretation": "remote",
-      "method": "location_text",
-      "quote": "Remote, United Kingdom",
-      "retrieved_at": "2026-12-16T20:24:25.710408+00:00",
+      "retrieved_at": "2026-12-16T07:45:46.357607+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8986627002"
      },
@@ -139,7 +108,7 @@
       "interpretation": "remote",
       "method": "description_text",
       "quote": "You’ll join a regional Strategic Sales team that focuses on GitLab’s largest and most complex customers in Spain. You’ll work closely with Solutions Architects, Customer Success, Support, and channel partners in a fully remote, asynchronous environment, using GitLab itself to plan, track, and document work across regions. We’re focused on helping enterprise customers standardize on GitLab at scale, navigate complex buying centers, and build long-term partnerships that align GitLab’s roadmap with customers’ business and technology goals.",
-      "retrieved_at": "2026-12-16T20:24:25.710408+00:00",
+      "retrieved_at": "2026-12-16T07:45:46.357607+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8986627002"
      }
