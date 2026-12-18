@@ -216,7 +216,7 @@ const INDIA_PLACE=new RegExp('\\b(?:'+[
  'kudankulam','kakinada','krishnapatnam','vizag','visakhapatnam','ramagundam','kothagudem','bellary','ballari','toranagallu','udupi','mangaluru','mangalore',
  'baddi','haridwar','pantnagar','sricity','sri city',
 ].join('|')+')\\b','i');
-const FOREIGN_NAME=/\b(latin america|south america|central america|caribbean|africa|balkans|nordics|scandinavia|dach|benelux|north macedonia|macedonia|kosovo|montenegro|nicaragua|mozambique|namibia|malawi|mongolia|fiji|türkiye|brasil|espana|osterreich|nederlands?|deutschland|españa|italia|österreich|schweiz|san jose|san diego|port harcourt|abuja|houston|phoenix|charlotte|united states|usa|united kingdom|uk|japan|tokyo|stockholm|sweden|philippines|manila|london|germany|berlin|munich|france|paris|spain|madrid|barcelona|netherlands|amsterdam|ireland|dublin|poland|warsaw|canada|toronto|vancouver|australia|sydney|melbourne|new york|san francisco|seattle|austin|boston|chicago|denver|atlanta|los angeles|dallas|miami|emea|europe|latam|north america|americas|mexico|brazil|singapore|dubai|uae|united arab emirates|afghanistan|albania|algeria|andorra|angola|argentina|armenia|austria|azerbaijan|bahrain|bangladesh|belarus|belgium|bolivia|bosnia|botswana|bulgaria|cambodia|cameroon|chile|china|colombia|costa rica|croatia|cuba|cyprus|czechia|czech republic|denmark|dominican republic|ecuador|egypt|el salvador|estonia|ethiopia|finland|georgia|ghana|greece|guatemala|honduras|hong kong|hungary|iceland|indonesia|iran|iraq|israel|italy|ivory coast|jamaica|jordan|kazakhstan|kenya|korea|kuwait|latvia|lebanon|lithuania|luxembourg|malaysia|malta|mauritius|moldova|morocco|nepal|new zealand|nigeria|norway|oman|pakistan|panama|paraguay|peru|portugal|puerto rico|qatar|romania|russia|rwanda|saudi arabia|senegal|serbia|slovakia|slovenia|south africa|sri lanka|switzerland|taiwan|tanzania|thailand|tunisia|turkey|turkiye|uganda|ukraine|uruguay|uzbekistan|venezuela|vietnam|zambia|zimbabwe|athens|lisbon|porto|prague|budapest|bucharest|vienna|zurich|geneva|brussels|copenhagen|oslo|helsinki|cairo|lagos|nairobi|cape town|johannesburg|tel aviv|istanbul|riyadh|doha|bogota|buenos aires|santiago|lima|sao paulo|mexico city|kyiv|sofia|belgrade|zagreb|tallinn|riga|vilnius|krakow|abu dhabi|shanghai|beijing|seoul|taipei|bangkok|jakarta|kuala lumpur|hanoi|ho chi minh|auckland|wellington|brisbane|perth|adelaide|darwin|hobart|pretoria|durban|calgary|ottawa|montreal|cologne|hamburg|frankfurt|milan|rome|lyon|rotterdam|gothenburg|malmo|edinburgh|glasgow|manchester|birmingham|cardiff|belfast|bristol)\b/i;   // every country except India, and the main hiring cities: a posting whose only stated place is one of them is for that place
+const FOREIGN_NAME=/\b(latin america|south america|central america|caribbean|africa|balkans|nordics|scandinavia|dach|benelux|north macedonia|macedonia|kosovo|montenegro|nicaragua|mozambique|namibia|malawi|mongolia|fiji|türkiye|brasil|espana|osterreich|nederlands?|deutschland|españa|italia|österreich|schweiz|san jose|san diego|port harcourt|abuja|houston|phoenix|charlotte|united states|usa|united kingdom|uk|japan|tokyo|stockholm|sweden|philippines|manila|london|germany|berlin|munich|france|paris|spain|madrid|barcelona|netherlands|amsterdam|ireland|dublin|poland|warsaw|canada|toronto|vancouver|australia|sydney|melbourne|new york|san francisco|seattle|austin|boston|chicago|denver|atlanta|los angeles|dallas|miami|emea|europe|latam|north america|americas|mexico|brazil|singapore|dubai|uae|united arab emirates|afghanistan|albania|algeria|andorra|angola|argentina|armenia|austria|azerbaijan|bahrain|bangladesh|belarus|belgium|bolivia|bosnia|botswana|bulgaria|cambodia|cameroon|chile|china|colombia|costa rica|croatia|cuba|cyprus|czechia|czech republic|denmark|dominican republic|ecuador|egypt|el salvador|estonia|ethiopia|finland|georgia|ghana|greece|guatemala|honduras|hong kong|hungary|iceland|indonesia|iran|iraq|israel|italy|ivory coast|jamaica|jordan|kazakhstan|kenya|korea|kuwait|latvia|lebanon|lithuania|luxembourg|malaysia|malta|mauritius|moldova|morocco|nepal|new zealand|nigeria|norway|oman|pakistan|panama|paraguay|peru|portugal|puerto rico|qatar|romania|russia|rwanda|saudi arabia|senegal|serbia|slovakia|slovenia|south africa|sri lanka|switzerland|taiwan|tanzania|thailand|tunisia|turkey|turkiye|uganda|ukraine|uruguay|uzbekistan|venezuela|vietnam|zambia|zimbabwe|athens|lisbon|porto|prague|budapest|bucharest|vienna|zurich|geneva|brussels|copenhagen|oslo|helsinki|cairo|lagos|nairobi|cape town|johannesburg|tel aviv|istanbul|riyadh|doha|bogota|buenos aires|santiago|lima|sao paulo|mexico city|kyiv|sofia|belgrade|zagreb|tallinn|riga|vilnius|krakow|abu dhabi|shanghai|beijing|seoul|taipei|bangkok|jakarta|kuala lumpur|hanoi|ho chi minh|auckland|wellington|brisbane|perth|adelaide|darwin|hobart|pretoria|durban|calgary|ottawa|montreal|cologne|hamburg|frankfurt|milan|rome|lyon|rotterdam|gothenburg|malmo|edinburgh|glasgow|manchester|birmingham|cardiff|belfast|bristol|maldives|seychelles|bhutan|myanmar|scotland|england|wales|northern ireland|lahore|karachi|islamabad|rawalpindi|faisalabad|multan|peshawar|quetta|sialkot|gujranwala|dhaka|khulna|chattogram|chittagong|sylhet|colombo|kandy|kathmandu|pokhara|thimphu|kabul|tehran|baghdad|basra|erbil|yangon|tashkent|almaty|astana|baku|kampala|dar es salaam|maputo|aberdeen|teesside|stavanger|esbjerg|antwerp|sindh|balochistan|khyber pakhtunkhwa)\b/i;   // every country except India, and the main hiring cities: a posting whose only stated place is one of them is for that place
 const FOREIGN_US_DOTTED=/(?:^|[^A-Za-z0-9])u\.s\.(?![A-Za-z0-9])/i;
 const FOREIGN_US_BARE=/(?:^|[^A-Za-z0-9.])(?:US|EU|GB)(?![A-Za-z0-9.])/;          // 'Remote - US', 'US Remote' (upper case only, so the word "us" is not matched)
 const FOREIGN_STATE=/,\s*(?:AL|AK|AZ|AR|CA|CO|CT|DC|DE|FL|GA|HI|IA|ID|IL|KS|KY|LA|MA|MD|ME|MI|MN|MO|MS|MT|NC|ND|NE|NH|NJ|NM|NV|NY|OH|OK|PA|RI|SC|SD|TN|TX|UT|VA|VT|WA|WI|WV|WY)(?![A-Za-z])|^\s*(?:AL|AK|AZ|AR|CA|CO|CT|DC|DE|FL|GA|HI|IA|ID|IL|KS|KY|LA|MA|MD|ME|MI|MN|MO|MS|MT|NC|ND|NE|NH|NJ|NM|NV|NY|OH|OK|PA|RI|SC|SD|TN|TX|UT|VA|VT|WA|WI|WV|WY)\s*-\s+[A-Z]/;   // jobs QA 13 Nov: Workday's 'AR - Little Rock' (code first) as well   // US state codes (OR and IN are omitted: ambiguous with the word "or" and India's code; TN stays, with Tamil Nadu places in INDIA_PLACE so 'Coimbatore, TN' is not foreign)
@@ -226,14 +226,15 @@ const EXCLUSION_PHRASE=new RegExp('\\b(?:excl\\.|(?:excluding|excl|except|outsid
 // Alberta, Canada', 'Perth, Western Australia'). It must end the place: end of text, a separator, a ZIP / postcode or a country, so a street
 // ('12 Washington Street') or a name ('Indiana Jones') is not read as one. Georgia is already in FOREIGN_NAME (the country); Indore, Goa and other
 // Indian places never match a whole state name, and a location that also names an Indian place is never foreign (indianPlace below).
-const FOREIGN_STATE_NAME=new RegExp(',\\s*(?:'+[
+const FOREIGN_STATE_WORDS=[
  'alabama','alaska','arizona','arkansas','california','colorado','connecticut','delaware','florida','hawaii','idaho','illinois','indiana','iowa',
  'kansas','kentucky','louisiana','maine','maryland','massachusetts','michigan','minnesota','mississippi','missouri','montana','nebraska','nevada',
  'new hampshire','new jersey','new mexico','north carolina','north dakota','ohio','oklahoma','oregon','pennsylvania','rhode island',
  'south carolina','south dakota','tennessee','texas','utah','vermont','virginia','washington','west virginia','wisconsin','wyoming',
  'alberta','british columbia','manitoba','new brunswick','newfoundland(?: and labrador)?','nova scotia','ontario','prince edward island','quebec',
  'saskatchewan','new south wales','queensland','victoria','tasmania','western australia','south australia','northern territory',
-].join('|')+')(?=\\s*(?:$|[,;/|()]|-\\s|\\d{4,5}\\b|(?:usa|us|united states|canada|australia)\\b))','i');
+];
+const FOREIGN_STATE_NAME=new RegExp(',\\s*(?:'+FOREIGN_STATE_WORDS.join('|')+')(?=\\s*(?:$|[,;/|()]|-\\s|\\d{4,5}\\b|(?:usa|us|united states|canada|australia)\\b))','i');
 // Jobs QA 13 Nov: the job-site feed (SuccessFactors, EURES) gives a bare country code as the whole location ('SE', 'EG', 'UZ', 'SA'). Exactly two capital
 // letters are a country abroad, except India's own code and the Indian state and union-territory codes (so 'MH', 'KA', 'TN' or 'GJ' stay Indian; the
 // country codes they share, such as BR, NL, CH or TR, are left unread rather than risk reading an Indian state as abroad).
@@ -315,7 +316,19 @@ const INDIA_NAMESAKE=/\b(?:punjab|hyderabad|kochi|surat|kashmir|ncr)\b/gi;   // 
 export const INDIA_STATE_CODED=/,\s*(?:AN|AP|AR|AS|BR|CG|CH|CT|DD|DL|DN|GA|GJ|HP|HR|JH|JK|KA|KL|LA|LD|MH|ML|MN|MP|MZ|NL|OD|OR|PB|PY|RJ|SK|TG|TN|TR|TS|UK|UP|UT|WB)\s*,\s*IN\s*(?:,\s*\d{3}\s?\d{3})?\s*$/i;
 const LITTLE_INDIA=/\blittle\s+india\b/gi;
 export function indianPlace(location:string|null|undefined){const l=String(location||'').replace(LITTLE_INDIA,' ');if(INDIA_STATE_CODED.test(l))return true;if(!INDIA_PLACE.test(l))return false;if(!/\b(?:india|bharat)\b/i.test(l)&&(US_STATE_LAST.test(l)||PROVINCE_CODE.test(l)))return false;   // jobs QA 3: 'Delhi, NY'
- if(/\b(?:india|bharat)\b/i.test(l)||!FOREIGN_NAME.test(l))return true;return INDIA_PLACE.test(l.replace(INDIA_NAMESAKE,' '));}
+ if(/\b(?:india|bharat)\b/i.test(l))return true;
+ if(!l.split(PLACE_LIST_SEP).some(indianSegment))return false;   // QA 17 Dec: 'Delhi, Ontario, Canada', 'Madras, Oregon', 'Hyderabad (Sindh)'
+ if(!FOREIGN_NAME.test(l))return true;return INDIA_PLACE.test(l.replace(INDIA_NAMESAKE,' '));}
+// QA 17 Dec: an Indian name followed, in the same place, only by a foreign state, province or country ('Delhi, Ontario, Canada', 'Delhi, LA, US',
+// 'Madras, Oregon', 'Calcutta, Ohio', 'Bombay Beach, California', 'Hyderabad (Sindh)', 'Kerala, Australia') is that country's town of the same name.
+// Each place of a list is read on its own ('Bangalore / London' is still India); a tail that also names an Indian place ('Hyderabad, Telangana') is India.
+const PLACE_LIST_SEP=/\s*(?:[\/;|•]|\s+or\s+)\s*/i;
+const FOREIGN_REGION=new RegExp('\\b(?:'+FOREIGN_STATE_WORDS.join('|')+'|sindh|balochistan|baluchistan|khyber pakhtunkhwa|gilgit[- ]baltistan|azad (?:jammu and )?kashmir)\\b','i');
+function indianSegment(seg:string){
+ if(!INDIA_PLACE.test(seg))return false;
+ const parts=seg.replace(/[()]/g,',').split(',').map((x)=>x.trim()).filter(Boolean), i=parts.findIndex((x)=>INDIA_PLACE.test(x)), tail=parts.slice(i+1).join(', ');
+ return !(tail&&!INDIA_PLACE.test(tail)&&(FOREIGN_REGION.test(tail)||FOREIGN_NAME.test(tail)||FOREIGN_US_BARE.test(tail)||FOREIGN_US_DOTTED.test(tail)));
+}
 export const SANA_OLD_ACCESS_REASON='Posting is in an accessible Indian location.';
 export const SANA_INDIA_ONSITE_REASON='On-site or hybrid in India: workable for the candidate (owner decision 2026-11-12).';
 export const SANA_UNKNOWN_ACCESS_REASON='Located in an Indian city. Whether a commercial airport is within about 2 hours of where the candidate would be based is not verified, so accessibility is unknown.';
@@ -591,7 +604,11 @@ export function mixedTitle(title:string|null|undefined):[string,string]|null{
 // 'hybrid working with two days a week from our London office'). The posting's text wins over the flag. A sentence that also says remote, or a
 // denied mention, does not count. A bare 'hybrid working' is not read (phase 2 tenth-man review: 'we offer flexible hybrid working' is a company perk);
 // Xelix's 'hybrid working with two days a week from our London office' is read through its office days.
-const ONSITE_TEXT=/\bposition is based (?:in|at|out of)\b|#li[-_ ]?(?:onsite|on-site|hybrid)\b|\b(?:\d|one|two|three|four)\s*(?:-\s*(?:\d|two|three|four|five)\s*)?days?\s+(?:a|per|each)\s+week\s+(?:in|from|at)\s+(?:the|our)\s+(?:[\w-]+\s+){0,3}office/gi;
+// QA 17 Dec: also 'This position is office-based', 'Work mode: Work from office (5 days)', 'WFO', 'working on-site at our Bengaluru office',
+// 'This role is not remote' and 'Hybrid (2 days in office, Pune)'; a job board's remote flag on such a posting is wrong.
+// 'Sr AI Automation Engineer (Hybrid)', 'Project Manager - On-site', 'Analyst | Hybrid' (not 'Hybrid Cloud Engineer').
+export const OFFICE_TITLE=/(?:[(\[|,]|\s[-–]\s)\s*(?:hybrid|on[- ]?site|in[- ]office|work from office)\s*(?:[)\]|,]|\s[-–]\s|$)/i;
+const ONSITE_TEXT=/\b(?:position|role|job) is office[- ]based\b|\boffice[- ]based (?:role|position|job)\b|\bwork(?:ing)? from (?:the |our )?office\b|\bwfo\b|\b(?:work(?:ing)?|based) on[- ]?site at (?:our|the)\b|\b(?:this|the) (?:role|position|job) is not (?:a )?remote\b|\bnot a remote (?:role|position|job)\b|\bhybrid\s*\(\s*(?:\d|one|two|three|four)\s*days?\b|\bposition is based (?:in|at|out of)\b|#li[-_ ]?(?:onsite|on-site|hybrid)\b|\b(?:\d|one|two|three|four)\s*(?:-\s*(?:\d|two|three|four|five)\s*)?days?\s+(?:a|per|each)\s+week\s+(?:in|from|at)\s+(?:the|our)\s+(?:[\w-]+\s+){0,3}office/gi;
 // Jobs QA 2 (14 Nov): Oracle, Workday and SuccessFactors set the dataset's remote flag on on-site postings (Mashreq, Bengaluru: nothing in the text
 // says remote). For those sources the flag counts only when the text or the place also says remote.
 // Ashby also sets isRemote on Hybrid postings. Dataset rows carry only that boolean.
@@ -604,7 +621,7 @@ export function onsiteByText(description:string|null|undefined){
  const d=String(description||'').toLowerCase();ONSITE_TEXT.lastIndex=0;let m:RegExpExecArray|null;
  while((m=ONSITE_TEXT.exec(d))){
   const before=d.slice(Math.max(0,m.index-40),m.index), start=Math.max(d.lastIndexOf('.',m.index),d.lastIndexOf('\n',m.index))+1, end=d.slice(m.index).search(/[.!?\n]/), sentence=d.slice(start,end<0?d.length:m.index+end);
-  if(/\b(?:no|not|never|isn't|without)\b[^.!?]*$/.test(before)||(/^(?:position is based|#li)/.test(m[0])&&/\b(?:remote|remotely|work from home|home[- ]based)\b/.test(sentence)))continue;
+  if(/\b(?:no|not|never|isn't|without|don't|do not|doesn't|does not|needn't|won't)\b[^.!?]*$/.test(before)||/\bor (?:from )?(?:home|remote(?:ly)?)\b/.test(d.slice(m.index,m.index+m[0].length+25))||(/^(?:position is based|#li)/.test(m[0])&&/\b(?:remote|remotely|work from home|home[- ]based)\b/.test(sentence)))continue;
   return true;
  }
  return false;
@@ -1303,7 +1320,44 @@ const LOCK_OPEN=/\b(?:india|indian|apac|asia|asia[- ]pacific|anywhere|worldwide|
 export function remoteLockedElsewhere(description:string|null|undefined):string|null{
  const d=String(description||'').replace(/[*_`#]+/g,' ').replace(/\s+/g,' ');COUNTRY_LOCK.lastIndex=0;let m:RegExpExecArray|null;
  while((m=COUNTRY_LOCK.exec(d))){if(deniedBefore(d,m.index))continue;const place=String(m[1]||m[2]||m[3]||'').replace(/\s+only\s*$/i,'').trim();if(!place||LOCK_OPEN.test(place))continue;return place;}
+ HIRE_LIMIT.lastIndex=0;
+ while((m=HIRE_LIMIT.exec(d))){if(deniedBefore(d,m.index))continue;const place=String(m[1]||m[2]||m[3]||'').replace(/\s+only\s*$/i,'').trim();if(!place||LOCK_OPEN.test(place)||!LOCK_FOREIGN.test(place))continue;return place;}
  return null;
+}
+// QA 17 Dec: more ways to say it ('Remote but must be in Canada', 'We can only hire in the US, UK and Canada', 'only able to hire in the following
+// countries: US, UK, Canada, Germany', 'This role is not open to candidates outside the US'). The place must name a country or place abroad.
+const HIRE_LIMIT=new RegExp(String.raw`\b(?:must|need to|needs to|required to|will need to) be (?:physically )?(?:in|within)\s+(?:the\s+)?${LOCK_PLACE}|\b(?:can|are|is)?\s*only (?:able to |currently )?(?:hire|hiring|employ|recruit|consider (?:candidates|applicants))(?: people| candidates| talent)? (?:in|from|based in|located in)\s+(?:the following (?:countries|locations|states)\s*:?\s*)?(?:the\s+)?${LOCK_PLACE}|\bnot open to (?:candidates|applicants|people|individuals|those) (?:based |located |living |residing )?outside (?:of )?(?:the\s+)?${LOCK_PLACE}`,'gi');
+const LOCK_FOREIGN=new RegExp(FOREIGN_NAME.source+String.raw`|(?<![A-Za-z])(?:US|USA|U\.S\.?|UK|EU|EEA)(?![A-Za-z])`,'i');
+// QA 17 Dec: a working-hours window that leaves India out ('must be located in UTC-5 to UTC+1 time zones', 'within ±3 hours of GMT', 'overlap of
+// at least 4 hours with CET' is not read: that can be met from India). India is UTC+5:30. Returns the window as written, or null.
+const TZ_ZONE:Record<string,number>={utc:0,gmt:0,cet:1,cest:2,eet:2,est:-5,edt:-4,cst:-6,cdt:-5,mst:-7,mdt:-6,pst:-8,pdt:-7,bst:1,et:-5,pt:-8,ct:-6};
+const TZ_RANGE=/\b(?:utc|gmt)\s*([+\-−–]\s*\d{1,2})(?::(\d\d))?\s*(?:to|through|and|-|–)\s*(?:utc|gmt)?\s*([+\-−–]?\s*\d{1,2})(?::(\d\d))?/gi;
+const TZ_WITHIN=/\bwithin\s*(?:\+\/-|±|\+-|plus or minus)?\s*(\d{1,2})\s*(?:hours?|hrs?|h)\s*(?:of|from)\s*(utc|gmt|cet|cest|eet|est|edt|cst|cdt|mst|mdt|pst|pdt|bst|et|pt|ct)\b/gi;
+const tzNum=(x:string)=>Number(String(x).replace(/\s+/g,'').replace(/[−–]/,'-'));
+export function timeZoneExcludesIndia(description:string|null|undefined):string|null{
+ const d=String(description||'').replace(/[*_`#]+/g,' ').replace(/\s+/g,' ');if(!d.trim()||/\b(?:india|ist|apac|asia)\b/i.test(d))return null;
+ let m:RegExpExecArray|null;TZ_RANGE.lastIndex=0;
+ while((m=TZ_RANGE.exec(d))){if(deniedBefore(d,m.index))continue;const a=tzNum(m[1])+(m[2]?Math.sign(tzNum(m[1])||1)*Number(m[2])/60:0),b=tzNum(m[3])+(m[4]?Math.sign(tzNum(m[3])||1)*Number(m[4])/60:0),lo=Math.min(a,b),hi=Math.max(a,b);if(hi-lo<=14&&(5.5<lo||5.5>hi))return m[0].trim();}
+ TZ_WITHIN.lastIndex=0;
+ while((m=TZ_WITHIN.exec(d))){if(deniedBefore(d,m.index))continue;const c=TZ_ZONE[m[2].toLowerCase()];if(c!==undefined&&Math.abs(5.5-c)>Number(m[1]))return m[0].trim();}
+ return null;
+}
+// QA 17 Dec (We Work Remotely: Keeper, Bitwarden, JFrog 'Headquarters: Remote, US'; Twilio 'Remote - Canada'; Grafana 'United States (Remote)';
+// GitLab 'Remote, United Kingdom'; Maven 'Remote, US (Hub cities)'; all tagged 'Anywhere in the World' by the board): a remote tag naming one country
+// abroad. The board's 'Headquarters:' line is the employer's own place for the job and wins over worldwide words elsewhere in the text (a company
+// blurb's 'millions of users worldwide'); the same tag elsewhere in the text ('Remote United States.') counts when the text says nothing of hiring
+// globally. Not when the text names India, APAC or Asia, or says it hires outside the US.
+const TAG_PLACE=FOREIGN_NAME.source.replace(/^\\b\(/,'(?:').replace(/\)\\b$/,')');
+const REMOTE_TAG=[new RegExp(String.raw`\bremote\s*(?:[-–,:(|]\s*)(?:the\s+)?${TAG_PLACE}(?![a-z])|\b${TAG_PLACE}\s*(?:[-–,|]\s*|\(\s*)remote\b`,'i'),
+ /\b[Rr]emote\s*(?:[-–,:(|]\s*)(?:US|USA|U\.S\.?)(?![A-Za-z])|(?<![A-Za-z.])(?:US|USA|U\.S\.?)\s*(?:[-–,|]\s*|\(\s*)[Rr]emote\b/];
+const REMOTE_TAG_BARE=new RegExp(String.raw`(?:^|[.:;|!?]\s*)remote\s+(?:${TAG_PLACE}|US|USA|U\.S\.?)\s*(?:[.;|!)]|$)`,'i');
+export function remoteTaggedElsewhere(description:string|null|undefined){
+ const d=String(description||'').replace(/[*_`#]+/g,' ').replace(/\s+/g,' ').replace(EXCLUSION_PHRASE,' ');
+ if(!d.trim()||US_TEXT_OPEN.test(d))return false;
+ const hq=/\bheadquarters\s*:\s*(.{0,70})/i.exec(d);
+ if(hq&&REMOTE_TAG.some((re)=>re.test(hq[1])))return true;
+ if(US_TEXT_GLOBAL.test(d))return false;
+ return REMOTE_TAG.some((re)=>anyNotDenied(re,d))||anyNotDenied(REMOTE_TAG_BARE,d);
 }
 // Sana, another profession (capped like an avoid-list title):
 //   control and instrumentation: an instrumentation title whose minimum qualification is an instrumentation degree ('Minimum qualification:
@@ -1582,7 +1636,7 @@ export function evaluate(candidate:any,p:Posting,ctx:EvalContext={}) {
  // office days rules a remote-only candidate out. Only wording tied to THIS job counts (tenth-man review: a company's "hybrid working model" for its office
  // staff, or a customer's hybrid schedules, are not the job); a denied mention ("this is not a hybrid role") does not count.
  // Jobs QA 10 (Orange: 'possibility to combine work from office and home (hybrid ways of working)'): that wording sets hybrid work too.
- const officeDays=onsiteText||(()=>{const re=/\b(?:this|the)\s+(?:role|position|job)\s+is\s+hybrid\b|\bhybrid\s+(?:role|position|job)\b|\(hybrid\)|\b\d\s*(?:-\s*\d\s*)?days?\s+(?:a|per)\s+week\s+in\s+(?:the|our)\s+(?:\w+\s+)?office|\bhybrid ways? of working\b|\bcombine work(?:ing)? from (?:the )?office and (?:from )?home\b/gi;const d=String(p.description||'').toLowerCase();let m:RegExpExecArray|null;while((m=re.exec(d))){const before=d.slice(Math.max(0,m.index-40),m.index);if(!/\b(?:no|not|never|isn't|without)\b[^.!?]*$/.test(before))return true;}return false;})();
+ const officeDays=onsiteText||OFFICE_TITLE.test(p.title||'')||(()=>{const re=/\b(?:this|the)\s+(?:role|position|job)\s+is\s+hybrid\b|\bhybrid\s+(?:role|position|job)\b|\(hybrid\)|\b\d\s*(?:-\s*\d\s*)?days?\s+(?:a|per)\s+week\s+in\s+(?:the|our)\s+(?:\w+\s+)?office|\bhybrid ways? of working\b|\bcombine work(?:ing)? from (?:the )?office and (?:from )?home\b/gi;const d=String(p.description||'').toLowerCase();let m:RegExpExecArray|null;while((m=re.exec(d))){const before=d.slice(Math.max(0,m.index-40),m.index);if(!/\b(?:no|not|never|isn't|without)\b[^.!?]*$/.test(before))return true;}return false;})();
  // Jobs QA 7: a posting open only to the employer's own staff is no job for either person.
  const internal=internalOnly(p.description);
  if(internal){eligibility='INELIGIBLE';reason='Internal posting: open only to the employer\'s own staff.';}
@@ -1603,21 +1657,23 @@ export function evaluate(candidate:any,p:Posting,ctx:EvalContext={}) {
  else if(candidate.id==='farhan_shaikh'){
   // Owner rules 2026-11-07: remote only (from anywhere; a role that is not remote is not shown), US-only remote is rejected.
   const remoteSignal=remote||explicitIndiaRemote||globalRemote||/\b(fully remote|100% remote|remote[- ]first|remote position|remote role|work from anywhere)\b/i.test(remoteDesc);
-  const lockedTo=remoteLockedElsewhere(p.description);   // jobs QA 10
+  const lockedTo=remoteLockedElsewhere(p.description), tzWindow=timeZoneExcludesIndia(p.description);   // jobs QA 10
   if(blocked){eligibility='INELIGIBLE';reason='Posting explicitly restricts work location outside India.';}
   else if(explicitNonRemote){eligibility='INELIGIBLE';reason='Not a remote role (posting workplace is on-site or hybrid).';}
   else if(FARHAN_SKIP_EMPLOYER.test(p.company||'')){eligibility='INELIGIBLE';reason='Employer the candidate asked to skip.';}
   // Jobs QA 10: the text locks the remote job to one other country ('This is a remote position open to candidates based in Mexico', 'can be worked
   // from any location in the United States'), whatever India entry the place string or an aggregator's worldwide tag carries.
   else if(lockedTo){eligibility='INELIGIBLE';reason=`Remote only for people based in ${lockedTo} (the posting says so), not from India.`;}
+  // QA 17 Dec: a working-hours window that leaves out India's UTC+5:30 ('UTC-5 to UTC+1', 'within ±3 hours of GMT').
+  else if(tzWindow&&!lineIndiaRemote&&!titleIndiaRemote){eligibility='INELIGIBLE';reason=`Working hours or time zone that leave out India (${tzWindow}, the posting says so).`;}
   // Jobs QA 7: the text keeps the job in the United States ('OR US Remote', 'Remote position within the United States', a US salary range or
   // benefits package, a 401(k)), whatever an aggregator's worldwide tag says. An employer's own place naming India wins (a job board's does not).
-  else if(usRemoteByText(p.description)&&!lineIndiaRemote&&!titleIndiaRemote&&!(indianPlace(p.location)&&!AGGREGATOR_SOURCE.test(String(p.source||'').trim()))){eligibility='INELIGIBLE';reason='Remote within another country only (the posting\'s text says so), not from India.';}
+  else if((usRemoteByText(p.description)||remoteTaggedElsewhere(p.description))&&!lineIndiaRemote&&!titleIndiaRemote&&!(indianPlace(p.location)&&!AGGREGATOR_SOURCE.test(String(p.source||'').trim()))){eligibility='INELIGIBLE';reason='Remote within another country only (the posting\'s text says so), not from India.';}
   // Jobs QA 7: a place written '<City> Office' ('Bengaluru Office') is an office, like hybrid or on-site.
   else if(!remoteSignal||officePlace(p.location)){eligibility='INELIGIBLE';reason='Not a remote role (candidate rule: remote only).';}
   // Jobs QA 7: the Location line says hybrid ('Location: Bangalore, Hybrid.'), or 'Work Location: Pune' with office working.
   else if(officeDays||officeByPlaceText(p.description)){eligibility='INELIGIBLE';reason='Hybrid or set office days (candidate rule: remote only).';}
-  else if(!explicitIndiaRemote&&!globalRemote&&usOnlyLocation(p.location)){eligibility='INELIGIBLE';reason='Remote within the United States only.';}
+  else if(!explicitIndiaRemote&&!globalRemote&&usOnlyLocation(p.location)){eligibility='INELIGIBLE';reason=/(?<![A-Za-z])(?:EU|EEA|GB)(?![A-Za-z])/.test(p.location||'')&&!/(?<![A-Za-z])(?:US|USA|U\.S\.?)(?![A-Za-z])|united states|,\s*[A-Z]{2}\s*$/i.test(p.location||'')?'Remote within another country or region only, not from India.':'Remote within the United States only.';}   // QA 17 Dec: 'Remote - EU'
   else if(!explicitIndiaRemote&&!globalRemote&&locationClass(p.description||'',p.location||'')==='eu_only'){eligibility='INELIGIBLE';reason='Must be based in the EU or EEA (the posting says so).';}
   // Jobs QA 13 Nov: the owner's US-only rule, extended to every other country: 'Remote (United Kingdom)', 'Remote (Mexico)', 'Remote - EMEA'. Not when the
   // place or the text names India, Asia or APAC, the place also says worldwide / anywhere / global, or the text says worldwide (S5's readings win).
