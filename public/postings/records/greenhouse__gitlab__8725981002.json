@@ -25,6 +25,15 @@
    "from_hash": "26ceb89757009389ebf24c3a4e5789072dd8bdcb807b04582c159f6863df6fa8",
    "kind": "content_changed",
    "to_hash": "f369eb5746fb00f7cdda48d0810f3aaf987812c0fd75a3072d1118e11d36c8bf"
+  },
+  {
+   "changed_at": "2026-12-18T16:53:59.039588+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "f369eb5746fb00f7cdda48d0810f3aaf987812c0fd75a3072d1118e11d36c8bf",
+   "kind": "content_changed",
+   "to_hash": "714fa850126fabcbdae68bea28be731781ac458ff876d08b9c72878841f29ed3"
   }
  ],
  "content": {
@@ -41,15 +50,15 @@
    },
    {
     "source": "offices.name",
-    "text": "Germany"
+    "text": "United Kingdom"
    }
   ],
   "published": "2026-08-19T04:50:48-04:00",
   "title": "Senior Engagement Manager, PS Sales - DACH",
   "workplace_type": null
  },
- "content_changed_at": "2026-11-15T08:24:00.399199+00:00",
- "content_hash": "f369eb5746fb00f7cdda48d0810f3aaf987812c0fd75a3072d1118e11d36c8bf",
+ "content_changed_at": "2026-12-18T16:53:59.039588+00:00",
+ "content_hash": "714fa850126fabcbdae68bea28be731781ac458ff876d08b9c72878841f29ed3",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -68,7 +77,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, Austria",
-      "retrieved_at": "2026-11-15T08:24:00.399199+00:00",
+      "retrieved_at": "2026-12-18T16:53:59.039588+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8725981002"
      },
@@ -76,15 +85,15 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, Germany",
-      "retrieved_at": "2026-11-15T08:24:00.399199+00:00",
+      "retrieved_at": "2026-12-18T16:53:59.039588+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8725981002"
      },
      {
       "interpretation": null,
       "method": "ats_field:offices.name",
-      "quote": "Germany",
-      "retrieved_at": "2026-11-15T08:24:00.399199+00:00",
+      "quote": "United Kingdom",
+      "retrieved_at": "2026-12-18T16:53:59.039588+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8725981002"
      }
@@ -97,7 +106,7 @@
       "interpretation": null,
       "method": "description_section:What you'll bring",
       "quote": "Demonstrated progressive experience structuring, scoping, and selling professional services engagements in the region\nProven success operating in a pre-sales context, conducting discovery, designing outcome-oriented proposals, and developing custom statements of work (SOWs) and staffing plans for large, complex implementation projects.\nSolid understanding of software development lifecycle (SDLC), DevOps practices, and cloud transformation initiatives, with the ability to connect technical solutions to mission objectives and measurable business outcomes.\nEffective communication and interpersonal skills with executive presence, able to build trusted advisor relationships with division chiefs, program managers, contracting stakeholders, and senior technical leaders.\nHighly developed facilitation, negotiation, and problem-solving skills, including the ability to guide customers through acquisition processes, commercial structures, and risk mitigation strategies.\nComfort working cross-functionally with sales, solutions architecture, delivery, and operations teams to align on deal strategy, staffing, and successful execution in a fast-paced environment.\nCapacity to work autonomously and asynchronously in a fully remote setting, managing multiple complex opportunities while maintaining accurate forecasting and consistent alignment with GitLab values and goals.\nFluent German\nThe Professional Services Engagement Management team at GitLab is dedicated to designing and structuring services engagements that set our customers up for successful, long-term adoption of our DevSecOps platform. We build and manage strategic relationships with customers to understand their goals, surface their services needs, and translate complex transformation initiatives into clear, outcome-oriented engagement plans. Composed of experienced services, consulting, and delivery professionals distributed across multiple regions, we operate asynchronously to support field teams, shape implementation strategies, and guide customers through their services journey. We focus on creating scalable engagement models, fostering open communication with internal stakeholders, and adapting our services offerings to the evolving needs of a rapidly maturing organization and its customers. For more on how our team works, see the Professional Services Engagement Management handbook page.",
-      "retrieved_at": "2026-11-15T08:24:00.399199+00:00",
+      "retrieved_at": "2026-12-18T16:53:59.039588+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8725981002"
      }
@@ -114,7 +123,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, Austria",
-      "retrieved_at": "2026-11-15T08:24:00.399199+00:00",
+      "retrieved_at": "2026-12-18T16:53:59.039588+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8725981002"
      },
@@ -122,7 +131,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, Germany",
-      "retrieved_at": "2026-11-15T08:24:00.399199+00:00",
+      "retrieved_at": "2026-12-18T16:53:59.039588+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8725981002"
      },
@@ -130,7 +139,7 @@
       "interpretation": "remote",
       "method": "description_text",
       "quote": "Capacity to work autonomously and asynchronously in a fully remote setting, managing multiple complex opportunities while maintaining accurate forecasting and consistent alignment with GitLab values and goals.",
-      "retrieved_at": "2026-11-15T08:24:00.399199+00:00",
+      "retrieved_at": "2026-12-18T16:53:59.039588+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8725981002"
      }
