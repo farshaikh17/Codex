@@ -1,8 +1,8 @@
 {
  "availability": {
-  "at": "2026-12-11T17:04:58.239490+00:00",
-  "reason": "absent from successful retrieval",
-  "state": "missing"
+  "at": "2026-12-19T16:01:10.582856+00:00",
+  "reason": "listed again after missing",
+  "state": "listed"
  },
  "board": "gitlab",
  "changes": [
@@ -33,6 +33,15 @@
    "from_hash": "3a2dda6bec5e22a518d64131860be0c732bd43fc9f56112c2a34ae979f7c23aa",
    "kind": "content_changed",
    "to_hash": "7ba7755b03b2d50bc78bd00e9c714c4c272880e98de89ad3bccbed160a5c0ffb"
+  },
+  {
+   "changed_at": "2026-12-19T16:01:10.582856+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "7ba7755b03b2d50bc78bd00e9c714c4c272880e98de89ad3bccbed160a5c0ffb",
+   "kind": "content_changed",
+   "to_hash": "d8feef1895b8d389390a8c33cb44957864ce0bf144f3a5ec19a04983be886292"
   }
  ],
  "content": {
@@ -45,11 +54,7 @@
    },
    {
     "source": "location.name",
-    "text": "Remote Ireland"
-   },
-   {
-    "source": "location.name",
-    "text": "Remote, Canada"
+    "text": "Remote, India"
    },
    {
     "source": "location.name",
@@ -57,23 +62,23 @@
    },
    {
     "source": "location.name",
-    "text": "Remote, United Kingdom"
+    "text": "Remote, Poland"
    },
    {
     "source": "location.name",
-    "text": "Remote, United States"
+    "text": "Remote, United Kingdom"
    },
    {
     "source": "offices.name",
-    "text": "India"
+    "text": "United Kingdom"
    }
   ],
   "published": "2026-03-27T16:29:49-04:00",
   "title": "Engineering Manager, SSCS: Supply Chain",
   "workplace_type": null
  },
- "content_changed_at": "2026-11-19T16:00:23.452573+00:00",
- "content_hash": "7ba7755b03b2d50bc78bd00e9c714c4c272880e98de89ad3bccbed160a5c0ffb",
+ "content_changed_at": "2026-12-19T16:01:10.582856+00:00",
+ "content_hash": "d8feef1895b8d389390a8c33cb44957864ce0bf144f3a5ec19a04983be886292",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -92,23 +97,15 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Bangalore, India",
-      "retrieved_at": "2026-11-19T16:00:23.452573+00:00",
+      "retrieved_at": "2026-12-19T16:01:10.582856+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8478405002"
      },
      {
       "interpretation": null,
       "method": "ats_field:location.name",
-      "quote": "Remote Ireland",
-      "retrieved_at": "2026-11-19T16:00:23.452573+00:00",
-      "schema_version": "evidence-1",
-      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8478405002"
-     },
-     {
-      "interpretation": null,
-      "method": "ats_field:location.name",
-      "quote": "Remote, Canada",
-      "retrieved_at": "2026-11-19T16:00:23.452573+00:00",
+      "quote": "Remote, India",
+      "retrieved_at": "2026-12-19T16:01:10.582856+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8478405002"
      },
@@ -116,7 +113,15 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, Israel",
-      "retrieved_at": "2026-11-19T16:00:23.452573+00:00",
+      "retrieved_at": "2026-12-19T16:01:10.582856+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8478405002"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:location.name",
+      "quote": "Remote, Poland",
+      "retrieved_at": "2026-12-19T16:01:10.582856+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8478405002"
      },
@@ -124,23 +129,15 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Remote, United Kingdom",
-      "retrieved_at": "2026-11-19T16:00:23.452573+00:00",
-      "schema_version": "evidence-1",
-      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8478405002"
-     },
-     {
-      "interpretation": null,
-      "method": "ats_field:location.name",
-      "quote": "Remote, United States",
-      "retrieved_at": "2026-11-19T16:00:23.452573+00:00",
+      "retrieved_at": "2026-12-19T16:01:10.582856+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8478405002"
      },
      {
       "interpretation": null,
       "method": "ats_field:offices.name",
-      "quote": "India",
-      "retrieved_at": "2026-11-19T16:00:23.452573+00:00",
+      "quote": "United Kingdom",
+      "retrieved_at": "2026-12-19T16:01:10.582856+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8478405002"
      }
@@ -153,7 +150,7 @@
       "interpretation": null,
       "method": "description_section:What you’ll bring",
       "quote": "Over 3 years of experience guiding backend product engineering teams in security, DevOps, or platform engineering environments.\nAbility to hire and grow backend or security engineers in distributed team environments, with practical understanding of the talent landscape for these roles.\nTechnical credibility to contribute to architecture discussions involving package registries, CI/CD pipeline security, and signing infrastructure.\nExperience managing predictable delivery across multi-quarter product roadmaps and managing cross-team dependencies.\nComfort working in an asynchronous, documentation-driven organization with clear written communication.\nFamiliarity with supply chain security, artifact management, or compliance-focused product areas, or transferable experience from related domains.\nWorking knowledge of concepts related to frameworks and ecosystems such as SLSA and Sigstore.\nAbility to build credibility with engineers, product partners, and customer-facing stakeholders through clear judgment, coaching, and teamwork.",
-      "retrieved_at": "2026-11-19T16:00:23.452573+00:00",
+      "retrieved_at": "2026-12-19T16:01:10.582856+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8478405002"
      }
@@ -169,16 +166,8 @@
      {
       "interpretation": "remote",
       "method": "location_text",
-      "quote": "Remote Ireland",
-      "retrieved_at": "2026-11-19T16:00:23.452573+00:00",
-      "schema_version": "evidence-1",
-      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8478405002"
-     },
-     {
-      "interpretation": "remote",
-      "method": "location_text",
-      "quote": "Remote, Canada",
-      "retrieved_at": "2026-11-19T16:00:23.452573+00:00",
+      "quote": "Remote, India",
+      "retrieved_at": "2026-12-19T16:01:10.582856+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8478405002"
      },
@@ -186,7 +175,15 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, Israel",
-      "retrieved_at": "2026-11-19T16:00:23.452573+00:00",
+      "retrieved_at": "2026-12-19T16:01:10.582856+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8478405002"
+     },
+     {
+      "interpretation": "remote",
+      "method": "location_text",
+      "quote": "Remote, Poland",
+      "retrieved_at": "2026-12-19T16:01:10.582856+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8478405002"
      },
@@ -194,15 +191,7 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote, United Kingdom",
-      "retrieved_at": "2026-11-19T16:00:23.452573+00:00",
-      "schema_version": "evidence-1",
-      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8478405002"
-     },
-     {
-      "interpretation": "remote",
-      "method": "location_text",
-      "quote": "Remote, United States",
-      "retrieved_at": "2026-11-19T16:00:23.452573+00:00",
+      "retrieved_at": "2026-12-19T16:01:10.582856+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8478405002"
      }

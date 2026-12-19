@@ -1,8 +1,8 @@
 {
   "schema": "market-discovery-1",
   "notice": "Untrusted public discovery evidence; never eligibility or READY. Missing is not closed; unchanged is not assessed; a healthy collection is not candidate relevance.",
-  "generated_at": "2026-12-19T06:54:25.162221+00:00",
-  "requests": 7,
+  "generated_at": "2026-12-19T16:01:49.652863+00:00",
+  "requests": 9,
   "halted": null,
   "employer_leads": [
     {
@@ -58,7 +58,20 @@
       "discovered_from": "https://remoteintech.company/companies/",
       "discovered_via": "directory_link",
       "host": "www.daktronics.com",
-      "last_seen_at": "2026-11-22T18:38:33.087282+00:00"
+      "last_seen_at": "2026-11-22T18:38:33.087282+00:00",
+      "validation": {
+        "checked_at": "2026-12-19T16:01:49.652863+00:00",
+        "retry_after": "2026-12-26T16:01:49.652863+00:00",
+        "result": "unsupported_ats",
+        "pages_read": 1,
+        "boards": [],
+        "unsupported_ats": [
+          "icims"
+        ],
+        "evidence": [],
+        "reasons": [],
+        "ownership": "unverified: a board linked from this host is a lead for human source review, not a source"
+      }
     },
     {
       "first_seen_at": "2026-11-22T18:38:33.087282+00:00",
@@ -69,7 +82,18 @@
       "discovered_from": "https://remoteintech.company/companies/",
       "discovered_via": "directory_link",
       "host": "www.dashlane.com",
-      "last_seen_at": "2026-11-22T18:38:33.087282+00:00"
+      "last_seen_at": "2026-11-22T18:38:33.087282+00:00",
+      "validation": {
+        "checked_at": "2026-12-19T16:01:49.652863+00:00",
+        "retry_after": "2026-12-26T16:01:49.652863+00:00",
+        "result": "no_board_found",
+        "pages_read": 2,
+        "boards": [],
+        "unsupported_ats": [],
+        "evidence": [],
+        "reasons": [],
+        "ownership": "unverified: a board linked from this host is a lead for human source review, not a source"
+      }
     },
     {
       "first_seen_at": "2026-11-02T08:13:27.948040+00:00",
@@ -5910,7 +5934,7 @@
   ],
   "source_proposals": {
     "schema": "source-discovery-1",
-    "run_at": "2026-12-19T06:54:25.162221+00:00",
+    "run_at": "2026-12-19T16:01:49.652863+00:00",
     "limits": {
       "max_pages": 2,
       "max_pages_cap": 20,
@@ -5931,7 +5955,7 @@
   },
   "lead_validation": {
     "schema": "source-discovery-1",
-    "run_at": "2026-12-19T06:54:25.162221+00:00",
+    "run_at": "2026-12-19T16:01:49.652863+00:00",
     "limits": {
       "max_pages": 2,
       "max_pages_cap": 20,
@@ -5949,49 +5973,55 @@
     "halted": null,
     "targets": [
       {
-        "employer": "lead-www-coursera-org",
+        "employer": "lead-www-daktronics-com",
         "employer_known": false,
-        "start_url": "https://www.coursera.org/",
+        "start_url": "https://www.daktronics.com/en-us/employment/careers",
         "pages": [
           {
-            "url": "https://www.coursera.org/",
+            "url": "https://www.daktronics.com/en-us/employment/careers",
             "via": "start",
             "depth": 0,
             "status": 200,
-            "final_url": "https://www.coursera.org/",
+            "final_url": "https://www.daktronics.com/en-us/employment/careers",
             "result": "read",
-            "links": 190,
-            "json_ld_job_postings": 0
-          },
-          {
-            "url": "https://www.coursera.org/google-career-certificates",
-            "via": "link",
-            "depth": 1,
-            "status": 200,
-            "final_url": "https://www.coursera.org/google-career-certificates",
-            "result": "read",
-            "links": 96,
+            "links": 393,
             "json_ld_job_postings": 0
           }
         ],
         "boards": [],
-        "unsupported_ats": [],
+        "unsupported_ats": [
+          {
+            "ats": "icims",
+            "url": "https://careers-daktronics.icims.com/",
+            "page": "https://www.daktronics.com/en-us/employment/careers"
+          }
+        ],
         "careers_url_proposal": null,
         "stopped": null
       },
       {
-        "employer": "lead-www-crossover-com",
+        "employer": "lead-www-dashlane-com",
         "employer_known": false,
-        "start_url": "https://www.crossover.com/jobs",
+        "start_url": "https://www.dashlane.com/about/careers",
         "pages": [
           {
-            "url": "https://www.crossover.com/jobs",
+            "url": "https://www.dashlane.com/about/careers",
             "via": "start",
             "depth": 0,
             "status": 200,
-            "final_url": "https://www.crossover.com/jobs",
+            "final_url": "https://www.dashlane.com/about/careers",
             "result": "read",
-            "links": 30,
+            "links": 101,
+            "json_ld_job_postings": 0
+          },
+          {
+            "url": "https://www.dashlane.com/about/careers/life-at-dashlane",
+            "via": "link",
+            "depth": 1,
+            "status": 200,
+            "final_url": "https://www.dashlane.com/about/careers/life-at-dashlane",
+            "result": "read",
+            "links": 102,
             "json_ld_job_postings": 0
           }
         ],
@@ -6031,11 +6061,6 @@
       "retry_after": "2026-12-20T00:53:32.483919+00:00"
     },
     {
-      "source": "query:gohighlevel",
-      "reason": "cooldown",
-      "retry_after": "2026-12-19T07:08:07.425214+00:00"
-    },
-    {
       "source": "query:crm-implementation-india",
       "reason": "cooldown",
       "retry_after": "2026-12-20T00:53:32.483919+00:00"
@@ -6046,19 +6071,14 @@
       "retry_after": "2026-12-19T16:54:22.062017+00:00"
     },
     {
-      "source": "query:automation-india",
-      "reason": "cooldown",
-      "retry_after": "2026-12-19T07:08:07.425214+00:00"
-    },
-    {
       "source": "query:business-systems-india",
       "reason": "cooldown",
       "retry_after": "2026-12-19T16:54:22.062017+00:00"
     },
     {
-      "source": "query:ai-implementation-india",
+      "source": "query:energy-india",
       "reason": "cooldown",
-      "retry_after": "2026-12-19T07:08:07.425214+00:00"
+      "retry_after": "2026-12-20T06:54:25.162221+00:00"
     },
     {
       "source": "query:electrical-india",
@@ -6118,10 +6138,14 @@
   "validated_feeds": [],
   "vacancies": [
     {
-      "key": "greenhouse:avathon:4745060005",
-      "req_id": "4745060005",
-      "title": "AI Scientist, Product Lifecycle Management (PLM)",
+      "key": "greenhouse:avathon:4737078005",
+      "req_id": "4737078005",
+      "title": "Forward Deployed Design Lead — Asset Performance Management (FDE Product Manager)",
       "locations": [
+        {
+          "text": "Austin, Texas, United States",
+          "source": "location.name"
+        },
         {
           "text": "Pleasanton, California, United States",
           "source": "location.name"
@@ -6136,9 +6160,9 @@
         }
       ],
       "workplace_type": null,
-      "url": "https://avathon.com/company/careers-job-listing/?gh_jid=4745060005",
-      "apply_url": "https://avathon.com/company/careers-job-listing/?gh_jid=4745060005",
-      "published": "2026-10-19T12:19:37-04:00",
+      "url": "https://avathon.com/company/careers-job-listing/?gh_jid=4737078005",
+      "apply_url": "https://avathon.com/company/careers-job-listing/?gh_jid=4737078005",
+      "published": "2026-09-23T11:44:53-04:00",
       "observed_at": "2026-12-19T00:52:52.216022+00:00",
       "employer": "avathon",
       "source_id": "avathon-greenhouse",
@@ -6152,11 +6176,12 @@
       },
       "stage": "exact_vacancy_unreviewed",
       "responsibility_signals": [
-        "ai-implementation"
+        "ai-implementation",
+        "asset-reliability-maintenance"
       ],
-      "signal_strength": "weak",
+      "signal_strength": "strong",
       "signal_notes": [
-        "no concrete role noun"
+        "title keywords only; fit not assessed"
       ],
       "signal_basis": "public title keywords only",
       "geographic_evidence": {
@@ -6278,14 +6303,14 @@
       "url": "https://jobs.ashbyhq.com/clipboard/86679ead-020d-4a8c-a205-d8300a64188e",
       "apply_url": "https://jobs.ashbyhq.com/clipboard/86679ead-020d-4a8c-a205-d8300a64188e/application",
       "published": "2026-11-17T19:40:34.120000+00:00",
-      "observed_at": "2026-12-19T06:54:04.136001+00:00",
+      "observed_at": "2026-12-19T16:01:10.582856+00:00",
       "employer": "clipboard",
       "source_id": "clipboard-ashby",
       "provenance": "boards/clipboard-ashby.json",
       "freshness": "last_observed",
       "source_status": "ok",
-      "source_checked_at": "2026-12-19T06:54:04.136001+00:00",
-      "source_last_success_at": "2026-12-19T06:54:04.136001+00:00",
+      "source_checked_at": "2026-12-19T16:01:10.582856+00:00",
+      "source_last_success_at": "2026-12-19T16:01:10.582856+00:00",
       "discovery": {
         "method": "configured_feed"
       },
@@ -6372,37 +6397,37 @@
       "same_title_elsewhere": []
     },
     {
-      "key": "lever:drivetrain:47a21fb7-a1fa-4852-ba68-57bd5ba47be0",
-      "req_id": "47a21fb7-a1fa-4852-ba68-57bd5ba47be0",
-      "title": "Program Manager - Founders Office",
+      "key": "lever:drivetrain:0d26b224-9643-4be7-aade-7fa2e0e53ec1",
+      "req_id": "0d26b224-9643-4be7-aade-7fa2e0e53ec1",
+      "title": "Solutions Consultant - FP&A (Product Implementation)",
       "locations": [
         {
-          "text": "India",
+          "text": "Europe",
           "source": "categories.location"
         },
         {
-          "text": "India",
+          "text": "Europe",
           "source": "categories.allLocations"
         }
       ],
       "workplace_type": "remote",
-      "url": "https://jobs.lever.co/drivetrain/47a21fb7-a1fa-4852-ba68-57bd5ba47be0",
-      "apply_url": "https://jobs.lever.co/drivetrain/47a21fb7-a1fa-4852-ba68-57bd5ba47be0/apply",
-      "published": "2025-08-05T09:02:34.132000+00:00",
-      "observed_at": "2026-12-19T06:54:04.136001+00:00",
+      "url": "https://jobs.lever.co/drivetrain/0d26b224-9643-4be7-aade-7fa2e0e53ec1",
+      "apply_url": "https://jobs.lever.co/drivetrain/0d26b224-9643-4be7-aade-7fa2e0e53ec1/apply",
+      "published": "2026-02-05T05:55:59.879000+00:00",
+      "observed_at": "2026-12-19T16:01:10.582856+00:00",
       "employer": "drivetrain",
       "source_id": "drivetrain-lever",
       "provenance": "boards/drivetrain-lever.json",
       "freshness": "last_observed",
       "source_status": "ok",
-      "source_checked_at": "2026-12-19T06:54:04.136001+00:00",
-      "source_last_success_at": "2026-12-19T06:54:04.136001+00:00",
+      "source_checked_at": "2026-12-19T16:01:10.582856+00:00",
+      "source_last_success_at": "2026-12-19T16:01:10.582856+00:00",
       "discovery": {
         "method": "configured_feed"
       },
       "stage": "exact_vacancy_unreviewed",
       "responsibility_signals": [
-        "delivery-coordination"
+        "crm-implementation"
       ],
       "signal_strength": "strong",
       "signal_notes": [
@@ -6410,13 +6435,42 @@
       ],
       "signal_basis": "public title keywords only",
       "geographic_evidence": {
-        "class": "india_explicit",
-        "india_terms": [
-          "india"
-        ]
+        "class": "remote_or_region_only",
+        "india_terms": []
       },
       "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
+      "same_title_elsewhere": [
+        {
+          "key": "lever:drivetrain:438b9c83-5a4d-4774-aebe-29a75c29351c",
+          "req_id": "438b9c83-5a4d-4774-aebe-29a75c29351c",
+          "url": "https://jobs.lever.co/drivetrain/438b9c83-5a4d-4774-aebe-29a75c29351c",
+          "provenance": "boards/drivetrain-lever.json",
+          "locations": [
+            "United States",
+            "United States"
+          ]
+        },
+        {
+          "key": "lever:drivetrain:ad7869b5-1d27-4ed6-87c3-5b540bd57214",
+          "req_id": "ad7869b5-1d27-4ed6-87c3-5b540bd57214",
+          "url": "https://jobs.lever.co/drivetrain/ad7869b5-1d27-4ed6-87c3-5b540bd57214",
+          "provenance": "boards/drivetrain-lever.json",
+          "locations": [
+            "India",
+            "India"
+          ]
+        },
+        {
+          "key": "lever:drivetrain:c414068b-9874-4276-bd23-e30273e0d52f",
+          "req_id": "c414068b-9874-4276-bd23-e30273e0d52f",
+          "url": "https://jobs.lever.co/drivetrain/c414068b-9874-4276-bd23-e30273e0d52f",
+          "provenance": "boards/drivetrain-lever.json",
+          "locations": [
+            "Canada",
+            "Canada"
+          ]
+        }
+      ]
     },
     {
       "key": "greenhouse:gitlab:8965446002",
@@ -6440,14 +6494,14 @@
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8965446002",
       "apply_url": "https://job-boards.greenhouse.io/gitlab/jobs/8965446002",
       "published": "2026-12-16T13:59:40-05:00",
-      "observed_at": "2026-12-19T06:54:04.136001+00:00",
+      "observed_at": "2026-12-19T16:01:10.582856+00:00",
       "employer": "gitlab",
       "source_id": "gitlab-greenhouse",
       "provenance": "boards/gitlab-greenhouse.json",
       "freshness": "last_observed",
       "source_status": "ok",
-      "source_checked_at": "2026-12-19T06:54:04.136001+00:00",
-      "source_last_success_at": "2026-12-19T06:54:04.136001+00:00",
+      "source_checked_at": "2026-12-19T16:01:10.582856+00:00",
+      "source_last_success_at": "2026-12-19T16:01:10.582856+00:00",
       "discovery": {
         "method": "configured_feed"
       },
@@ -6560,14 +6614,14 @@
       "url": "https://jobs.ashbyhq.com/oyster/34e9f726-4461-4ef7-9724-a0aba8c72a76",
       "apply_url": "https://jobs.ashbyhq.com/oyster/34e9f726-4461-4ef7-9724-a0aba8c72a76/application",
       "published": "2026-12-17T13:30:38.229000+00:00",
-      "observed_at": "2026-12-19T06:54:04.136001+00:00",
+      "observed_at": "2026-12-19T16:01:10.582856+00:00",
       "employer": "oyster",
       "source_id": "oyster-ashby",
       "provenance": "boards/oyster-ashby.json",
       "freshness": "last_observed",
       "source_status": "ok",
-      "source_checked_at": "2026-12-19T06:54:04.136001+00:00",
-      "source_last_success_at": "2026-12-19T06:54:04.136001+00:00",
+      "source_checked_at": "2026-12-19T16:01:10.582856+00:00",
+      "source_last_success_at": "2026-12-19T16:01:10.582856+00:00",
       "discovery": {
         "method": "configured_feed"
       },
@@ -6706,14 +6760,14 @@
       "url": "https://job-boards.greenhouse.io/twilio/jobs/8494787",
       "apply_url": "https://job-boards.greenhouse.io/twilio/jobs/8494787",
       "published": "2026-12-17T16:46:35-05:00",
-      "observed_at": "2026-12-19T06:54:04.136001+00:00",
+      "observed_at": "2026-12-19T16:01:10.582856+00:00",
       "employer": "twilio",
       "source_id": "twilio-greenhouse",
       "provenance": "boards/twilio-greenhouse.json",
       "freshness": "last_observed",
       "source_status": "ok",
-      "source_checked_at": "2026-12-19T06:54:04.136001+00:00",
-      "source_last_success_at": "2026-12-19T06:54:04.136001+00:00",
+      "source_checked_at": "2026-12-19T16:01:10.582856+00:00",
+      "source_last_success_at": "2026-12-19T16:01:10.582856+00:00",
       "discovery": {
         "method": "configured_feed"
       },
@@ -6796,14 +6850,14 @@
       "url": "https://jobs.ashbyhq.com/weave/c44a71ff-d479-4a05-841e-857458e97236",
       "apply_url": "https://jobs.ashbyhq.com/weave/c44a71ff-d479-4a05-841e-857458e97236/application",
       "published": "2026-12-11T17:20:15.251000+00:00",
-      "observed_at": "2026-12-19T06:54:04.136001+00:00",
+      "observed_at": "2026-12-19T16:01:10.582856+00:00",
       "employer": "weave",
       "source_id": "weave-ashby",
       "provenance": "boards/weave-ashby.json",
       "freshness": "last_observed",
       "source_status": "ok",
-      "source_checked_at": "2026-12-19T06:54:04.136001+00:00",
-      "source_last_success_at": "2026-12-19T06:54:04.136001+00:00",
+      "source_checked_at": "2026-12-19T16:01:10.582856+00:00",
+      "source_last_success_at": "2026-12-19T16:01:10.582856+00:00",
       "discovery": {
         "method": "configured_feed"
       },
@@ -6824,9 +6878,9 @@
       "same_title_elsewhere": []
     },
     {
-      "key": "greenhouse:avathon:4757047005",
-      "req_id": "4757047005",
-      "title": "Forward Deployed AI Scientist",
+      "key": "greenhouse:avathon:4754350005",
+      "req_id": "4754350005",
+      "title": "Forward Deployed Design Lead — Planning, (FDE Product Manager)",
       "locations": [
         {
           "text": "Pleasanton, California, United States",
@@ -6842,9 +6896,9 @@
         }
       ],
       "workplace_type": null,
-      "url": "https://avathon.com/company/careers-job-listing/?gh_jid=4757047005",
-      "apply_url": "https://avathon.com/company/careers-job-listing/?gh_jid=4757047005",
-      "published": "2026-11-19T16:32:34-05:00",
+      "url": "https://avathon.com/company/careers-job-listing/?gh_jid=4754350005",
+      "apply_url": "https://avathon.com/company/careers-job-listing/?gh_jid=4754350005",
+      "published": "2026-11-13T18:02:11-05:00",
       "observed_at": "2026-12-19T00:52:52.216022+00:00",
       "employer": "avathon",
       "source_id": "avathon-greenhouse",
@@ -6860,9 +6914,9 @@
       "responsibility_signals": [
         "ai-implementation"
       ],
-      "signal_strength": "weak",
+      "signal_strength": "strong",
       "signal_notes": [
-        "no concrete role noun"
+        "title keywords only; fit not assessed"
       ],
       "signal_basis": "public title keywords only",
       "geographic_evidence": {
@@ -6873,31 +6927,23 @@
       "same_title_elsewhere": []
     },
     {
-      "key": "lever:cagents:223be9e9-6377-4a59-8f0c-5c7b80338d16",
-      "req_id": "223be9e9-6377-4a59-8f0c-5c7b80338d16",
-      "title": "Commissioning Project Manager - Data Centre",
+      "key": "lever:cagents:94884767-9a12-4f58-8318-eb2d19d89c60",
+      "req_id": "94884767-9a12-4f58-8318-eb2d19d89c60",
+      "title": "Data Center Commissioning Project Manager",
       "locations": [
         {
-          "text": "Dublin",
+          "text": "Alberta",
           "source": "categories.location"
         },
         {
-          "text": "Dublin",
-          "source": "categories.allLocations"
-        },
-        {
-          "text": "Italy",
-          "source": "categories.allLocations"
-        },
-        {
-          "text": "Milano",
+          "text": "Alberta",
           "source": "categories.allLocations"
         }
       ],
-      "workplace_type": "onsite",
-      "url": "https://jobs.lever.co/cagents/223be9e9-6377-4a59-8f0c-5c7b80338d16",
-      "apply_url": "https://jobs.lever.co/cagents/223be9e9-6377-4a59-8f0c-5c7b80338d16/apply",
-      "published": "2026-12-10T08:57:15.806000+00:00",
+      "workplace_type": "hybrid",
+      "url": "https://jobs.lever.co/cagents/94884767-9a12-4f58-8318-eb2d19d89c60",
+      "apply_url": "https://jobs.lever.co/cagents/94884767-9a12-4f58-8318-eb2d19d89c60/apply",
+      "published": "2026-09-15T15:24:55.409000+00:00",
       "observed_at": "2026-12-19T00:52:52.216022+00:00",
       "employer": "cai",
       "source_id": "cai-lever",
@@ -6952,14 +6998,14 @@
       "url": "https://jobs.ashbyhq.com/clipboard/82df7116-0720-4434-a330-ca7e0389dc60",
       "apply_url": "https://jobs.ashbyhq.com/clipboard/82df7116-0720-4434-a330-ca7e0389dc60/application",
       "published": "2026-05-05T00:16:27.950000+00:00",
-      "observed_at": "2026-12-19T06:54:04.136001+00:00",
+      "observed_at": "2026-12-19T16:01:10.582856+00:00",
       "employer": "clipboard",
       "source_id": "clipboard-ashby",
       "provenance": "boards/clipboard-ashby.json",
       "freshness": "last_observed",
       "source_status": "ok",
-      "source_checked_at": "2026-12-19T06:54:04.136001+00:00",
-      "source_last_success_at": "2026-12-19T06:54:04.136001+00:00",
+      "source_checked_at": "2026-12-19T16:01:10.582856+00:00",
+      "source_last_success_at": "2026-12-19T16:01:10.582856+00:00",
       "discovery": {
         "method": "configured_feed"
       },
@@ -7040,9 +7086,9 @@
       ]
     },
     {
-      "key": "lever:drivetrain:edb8a8f7-16ac-4177-bf2e-99c36ab47d5f",
-      "req_id": "edb8a8f7-16ac-4177-bf2e-99c36ab47d5f",
-      "title": "Quality Assurance Engineering (QAE) - Intern",
+      "key": "lever:drivetrain:47a21fb7-a1fa-4852-ba68-57bd5ba47be0",
+      "req_id": "47a21fb7-a1fa-4852-ba68-57bd5ba47be0",
+      "title": "Program Manager - Founders Office",
       "locations": [
         {
           "text": "India",
@@ -7054,23 +7100,23 @@
         }
       ],
       "workplace_type": "remote",
-      "url": "https://jobs.lever.co/drivetrain/edb8a8f7-16ac-4177-bf2e-99c36ab47d5f",
-      "apply_url": "https://jobs.lever.co/drivetrain/edb8a8f7-16ac-4177-bf2e-99c36ab47d5f/apply",
-      "published": "2024-06-10T06:38:02.883000+00:00",
-      "observed_at": "2026-12-19T06:54:04.136001+00:00",
+      "url": "https://jobs.lever.co/drivetrain/47a21fb7-a1fa-4852-ba68-57bd5ba47be0",
+      "apply_url": "https://jobs.lever.co/drivetrain/47a21fb7-a1fa-4852-ba68-57bd5ba47be0/apply",
+      "published": "2025-08-05T09:02:34.132000+00:00",
+      "observed_at": "2026-12-19T16:01:10.582856+00:00",
       "employer": "drivetrain",
       "source_id": "drivetrain-lever",
       "provenance": "boards/drivetrain-lever.json",
       "freshness": "last_observed",
       "source_status": "ok",
-      "source_checked_at": "2026-12-19T06:54:04.136001+00:00",
-      "source_last_success_at": "2026-12-19T06:54:04.136001+00:00",
+      "source_checked_at": "2026-12-19T16:01:10.582856+00:00",
+      "source_last_success_at": "2026-12-19T16:01:10.582856+00:00",
       "discovery": {
         "method": "configured_feed"
       },
       "stage": "exact_vacancy_unreviewed",
       "responsibility_signals": [
-        "crm-implementation"
+        "delivery-coordination"
       ],
       "signal_strength": "strong",
       "signal_notes": [
@@ -7087,9 +7133,9 @@
       "same_title_elsewhere": []
     },
     {
-      "key": "greenhouse:gitlab:8974092002",
-      "req_id": "8974092002",
-      "title": "Senior Program Manager, Enterprise Technology & AI",
+      "key": "greenhouse:gitlab:8965449002",
+      "req_id": "8965449002",
+      "title": "Staff Backend Engineer, Unified Search and Query API",
       "locations": [
         {
           "text": "Remote, United States",
@@ -7101,27 +7147,27 @@
         }
       ],
       "workplace_type": null,
-      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8974092002",
-      "apply_url": "https://job-boards.greenhouse.io/gitlab/jobs/8974092002",
-      "published": "2026-12-07T17:32:46-05:00",
-      "observed_at": "2026-12-19T06:54:04.136001+00:00",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8965449002",
+      "apply_url": "https://job-boards.greenhouse.io/gitlab/jobs/8965449002",
+      "published": "2026-12-09T12:07:18-05:00",
+      "observed_at": "2026-12-19T16:01:10.582856+00:00",
       "employer": "gitlab",
       "source_id": "gitlab-greenhouse",
       "provenance": "boards/gitlab-greenhouse.json",
       "freshness": "last_observed",
       "source_status": "ok",
-      "source_checked_at": "2026-12-19T06:54:04.136001+00:00",
-      "source_last_success_at": "2026-12-19T06:54:04.136001+00:00",
+      "source_checked_at": "2026-12-19T16:01:10.582856+00:00",
+      "source_last_success_at": "2026-12-19T16:01:10.582856+00:00",
       "discovery": {
         "method": "configured_feed"
       },
       "stage": "exact_vacancy_unreviewed",
       "responsibility_signals": [
-        "delivery-coordination"
+        "crm-implementation"
       ],
-      "signal_strength": "strong",
+      "signal_strength": "weak",
       "signal_notes": [
-        "title keywords only; fit not assessed"
+        "specialist software title"
       ],
       "signal_basis": "public title keywords only",
       "geographic_evidence": {
@@ -7219,12 +7265,12 @@
       "same_title_elsewhere": []
     },
     {
-      "key": "rss:siemens-energy:287248",
-      "req_id": "287248",
-      "title": "Cost Engineer - Power Supplies & Storage",
+      "key": "rss:siemens-energy:296879",
+      "req_id": "296879",
+      "title": "Project Lead Engineer",
       "locations": [],
-      "url": "https://jobs.siemens-energy.com/jobs/FolderDetail/Cost-Engineer-Power-Supplies-Storage/287248",
-      "published": "Wed, 17 Dec 2025 00:00:00 +0000",
+      "url": "https://jobs.siemens-energy.com/jobs/FolderDetail/Project-Lead-Engineer/296879",
+      "published": "Wed, 27 May 2026 00:00:00 +0000",
       "observed_at": "2026-11-30T19:41:08.466166+00:00",
       "employer": "siemens-energy",
       "provenance": {
@@ -7246,7 +7292,7 @@
       },
       "checked_at": "2026-12-18T00:58:06.124592+00:00",
       "responsibility_signals": [
-        "power-utilities-energy"
+        "delivery-coordination"
       ],
       "signal_strength": "strong",
       "signal_notes": [
@@ -7258,7 +7304,18 @@
         "india_terms": []
       },
       "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
+      "same_title_elsewhere": [
+        {
+          "key": "rss:siemens-energy:296880",
+          "req_id": "296880",
+          "url": "https://jobs.siemens-energy.com/jobs/FolderDetail/Project-Lead-Engineer/296880",
+          "provenance": {
+            "career_feed": "https://jobs.siemens-energy.com/en_US/jobs/Jobs/feed/?folderRecordsPerPage=20&search=India",
+            "ownership_evidence": "https://www.siemens-energy.com/global/en/home/careers.html"
+          },
+          "locations": []
+        }
+      ]
     },
     {
       "key": "greenhouse:twilio:8494645",
@@ -7282,14 +7339,14 @@
       "url": "https://job-boards.greenhouse.io/twilio/jobs/8494645",
       "apply_url": "https://job-boards.greenhouse.io/twilio/jobs/8494645",
       "published": "2026-12-16T19:44:15-05:00",
-      "observed_at": "2026-12-19T06:54:04.136001+00:00",
+      "observed_at": "2026-12-19T16:01:10.582856+00:00",
       "employer": "twilio",
       "source_id": "twilio-greenhouse",
       "provenance": "boards/twilio-greenhouse.json",
       "freshness": "last_observed",
       "source_status": "ok",
-      "source_checked_at": "2026-12-19T06:54:04.136001+00:00",
-      "source_last_success_at": "2026-12-19T06:54:04.136001+00:00",
+      "source_checked_at": "2026-12-19T16:01:10.582856+00:00",
+      "source_last_success_at": "2026-12-19T16:01:10.582856+00:00",
       "discovery": {
         "method": "configured_feed"
       },
@@ -7372,14 +7429,14 @@
       "url": "https://jobs.ashbyhq.com/weave/1aba39c0-af16-4ec1-9b1c-4c082069c635",
       "apply_url": "https://jobs.ashbyhq.com/weave/1aba39c0-af16-4ec1-9b1c-4c082069c635/application",
       "published": "2026-12-10T05:25:52.680000+00:00",
-      "observed_at": "2026-12-19T06:54:04.136001+00:00",
+      "observed_at": "2026-12-19T16:01:10.582856+00:00",
       "employer": "weave",
       "source_id": "weave-ashby",
       "provenance": "boards/weave-ashby.json",
       "freshness": "last_observed",
       "source_status": "ok",
-      "source_checked_at": "2026-12-19T06:54:04.136001+00:00",
-      "source_last_success_at": "2026-12-19T06:54:04.136001+00:00",
+      "source_checked_at": "2026-12-19T16:01:10.582856+00:00",
+      "source_last_success_at": "2026-12-19T16:01:10.582856+00:00",
       "discovery": {
         "method": "configured_feed"
       },
@@ -7402,9 +7459,9 @@
       "same_title_elsewhere": []
     },
     {
-      "key": "greenhouse:avathon:4736336005",
-      "req_id": "4736336005",
-      "title": "Product Manager, Energy and Critical Resources",
+      "key": "greenhouse:avathon:4678588005",
+      "req_id": "4678588005",
+      "title": "Forward Deployed AI Engineer",
       "locations": [
         {
           "text": "Pleasanton, California, United States",
@@ -7420,13 +7477,58 @@
         }
       ],
       "workplace_type": null,
-      "url": "https://avathon.com/company/careers-job-listing/?gh_jid=4736336005",
-      "apply_url": "https://avathon.com/company/careers-job-listing/?gh_jid=4736336005",
-      "published": "2026-09-21T14:12:55-04:00",
+      "url": "https://avathon.com/company/careers-job-listing/?gh_jid=4678588005",
+      "apply_url": "https://avathon.com/company/careers-job-listing/?gh_jid=4678588005",
+      "published": "2026-03-27T18:09:52-04:00",
       "observed_at": "2026-12-19T00:52:52.216022+00:00",
       "employer": "avathon",
       "source_id": "avathon-greenhouse",
       "provenance": "boards/avathon-greenhouse.json",
+      "freshness": "last_observed",
+      "source_status": "ok",
+      "source_checked_at": "2026-12-19T00:52:52.216022+00:00",
+      "source_last_success_at": "2026-12-19T00:52:52.216022+00:00",
+      "discovery": {
+        "method": "configured_feed"
+      },
+      "stage": "exact_vacancy_unreviewed",
+      "responsibility_signals": [
+        "ai-implementation"
+      ],
+      "signal_strength": "weak",
+      "signal_notes": [
+        "specialist software title"
+      ],
+      "signal_basis": "public title keywords only",
+      "geographic_evidence": {
+        "class": "other_locations",
+        "india_terms": []
+      },
+      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
+      "same_title_elsewhere": []
+    },
+    {
+      "key": "lever:cagents:41fc7a26-4998-4476-bbd3-6043f33a2fc6",
+      "req_id": "41fc7a26-4998-4476-bbd3-6043f33a2fc6",
+      "title": "CQV Lead Utilities",
+      "locations": [
+        {
+          "text": "Netherlands",
+          "source": "categories.location"
+        },
+        {
+          "text": "Netherlands",
+          "source": "categories.allLocations"
+        }
+      ],
+      "workplace_type": "onsite",
+      "url": "https://jobs.lever.co/cagents/41fc7a26-4998-4476-bbd3-6043f33a2fc6",
+      "apply_url": "https://jobs.lever.co/cagents/41fc7a26-4998-4476-bbd3-6043f33a2fc6/apply",
+      "published": "2025-12-22T09:18:12.334000+00:00",
+      "observed_at": "2026-12-19T00:52:52.216022+00:00",
+      "employer": "cai",
+      "source_id": "cai-lever",
+      "provenance": "boards/cai-lever.json",
       "freshness": "last_observed",
       "source_status": "ok",
       "source_checked_at": "2026-12-19T00:52:52.216022+00:00",
@@ -7451,66 +7553,9 @@
       "same_title_elsewhere": []
     },
     {
-      "key": "lever:cagents:87e7a935-777d-4413-9bf6-353f0b6f6087",
-      "req_id": "87e7a935-777d-4413-9bf6-353f0b6f6087",
-      "title": "Electrical Commissioning Engineer",
-      "locations": [
-        {
-          "text": "Singapore",
-          "source": "categories.location"
-        },
-        {
-          "text": "Singapore",
-          "source": "categories.allLocations"
-        }
-      ],
-      "workplace_type": "onsite",
-      "url": "https://jobs.lever.co/cagents/87e7a935-777d-4413-9bf6-353f0b6f6087",
-      "apply_url": "https://jobs.lever.co/cagents/87e7a935-777d-4413-9bf6-353f0b6f6087/apply",
-      "published": "2025-03-20T09:40:17.818000+00:00",
-      "observed_at": "2026-12-19T00:52:52.216022+00:00",
-      "employer": "cai",
-      "source_id": "cai-lever",
-      "provenance": "boards/cai-lever.json",
-      "freshness": "last_observed",
-      "source_status": "ok",
-      "source_checked_at": "2026-12-19T00:52:52.216022+00:00",
-      "source_last_success_at": "2026-12-19T00:52:52.216022+00:00",
-      "discovery": {
-        "method": "configured_feed"
-      },
-      "stage": "exact_vacancy_unreviewed",
-      "responsibility_signals": [
-        "asset-reliability-maintenance"
-      ],
-      "signal_strength": "strong",
-      "signal_notes": [
-        "title keywords only; fit not assessed"
-      ],
-      "signal_basis": "public title keywords only",
-      "geographic_evidence": {
-        "class": "other_locations",
-        "india_terms": []
-      },
-      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": [
-        {
-          "key": "lever:cagents:f7f4f5ce-4eab-42fc-9a3e-9af267291244",
-          "req_id": "f7f4f5ce-4eab-42fc-9a3e-9af267291244",
-          "url": "https://jobs.lever.co/cagents/f7f4f5ce-4eab-42fc-9a3e-9af267291244",
-          "provenance": "boards/cai-lever.json",
-          "locations": [
-            "Sydney",
-            "Sydney",
-            "Melbourne"
-          ]
-        }
-      ]
-    },
-    {
-      "key": "lever:drivetrain:6a56a48c-32e0-43ee-ac4b-b6638c83f81f",
-      "req_id": "6a56a48c-32e0-43ee-ac4b-b6638c83f81f",
-      "title": "SDE (Automation & Quality Focus)",
+      "key": "lever:drivetrain:edb8a8f7-16ac-4177-bf2e-99c36ab47d5f",
+      "req_id": "edb8a8f7-16ac-4177-bf2e-99c36ab47d5f",
+      "title": "Quality Assurance Engineering (QAE) - Intern",
       "locations": [
         {
           "text": "India",
@@ -7522,27 +7567,27 @@
         }
       ],
       "workplace_type": "remote",
-      "url": "https://jobs.lever.co/drivetrain/6a56a48c-32e0-43ee-ac4b-b6638c83f81f",
-      "apply_url": "https://jobs.lever.co/drivetrain/6a56a48c-32e0-43ee-ac4b-b6638c83f81f/apply",
-      "published": "2024-07-21T17:30:24.682000+00:00",
-      "observed_at": "2026-12-19T06:54:04.136001+00:00",
+      "url": "https://jobs.lever.co/drivetrain/edb8a8f7-16ac-4177-bf2e-99c36ab47d5f",
+      "apply_url": "https://jobs.lever.co/drivetrain/edb8a8f7-16ac-4177-bf2e-99c36ab47d5f/apply",
+      "published": "2024-06-10T06:38:02.883000+00:00",
+      "observed_at": "2026-12-19T16:01:10.582856+00:00",
       "employer": "drivetrain",
       "source_id": "drivetrain-lever",
       "provenance": "boards/drivetrain-lever.json",
       "freshness": "last_observed",
       "source_status": "ok",
-      "source_checked_at": "2026-12-19T06:54:04.136001+00:00",
-      "source_last_success_at": "2026-12-19T06:54:04.136001+00:00",
+      "source_checked_at": "2026-12-19T16:01:10.582856+00:00",
+      "source_last_success_at": "2026-12-19T16:01:10.582856+00:00",
       "discovery": {
         "method": "configured_feed"
       },
       "stage": "exact_vacancy_unreviewed",
       "responsibility_signals": [
-        "business-systems-automation"
+        "crm-implementation"
       ],
-      "signal_strength": "weak",
+      "signal_strength": "strong",
       "signal_notes": [
-        "no concrete role noun"
+        "title keywords only; fit not assessed"
       ],
       "signal_basis": "public title keywords only",
       "geographic_evidence": {
@@ -7555,31 +7600,31 @@
       "same_title_elsewhere": []
     },
     {
-      "key": "greenhouse:gitlab:8962191002",
-      "req_id": "8962191002",
-      "title": "Backend Engineer (Go), Primitives: Workflow Engine",
+      "key": "greenhouse:gitlab:8970804002",
+      "req_id": "8970804002",
+      "title": "Quality Assurance Engineer",
       "locations": [
         {
-          "text": "Remote, United Kingdom",
+          "text": "Bangalore, India",
           "source": "location.name"
         },
         {
-          "text": "United Kingdom",
+          "text": "India",
           "source": "offices.name"
         }
       ],
       "workplace_type": null,
-      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8962191002",
-      "apply_url": "https://job-boards.greenhouse.io/gitlab/jobs/8962191002",
-      "published": "2026-12-01T04:32:27-05:00",
-      "observed_at": "2026-12-19T06:54:04.136001+00:00",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8970804002",
+      "apply_url": "https://job-boards.greenhouse.io/gitlab/jobs/8970804002",
+      "published": "2026-12-09T05:42:50-05:00",
+      "observed_at": "2026-12-19T16:01:10.582856+00:00",
       "employer": "gitlab",
       "source_id": "gitlab-greenhouse",
       "provenance": "boards/gitlab-greenhouse.json",
       "freshness": "last_observed",
       "source_status": "ok",
-      "source_checked_at": "2026-12-19T06:54:04.136001+00:00",
-      "source_last_success_at": "2026-12-19T06:54:04.136001+00:00",
+      "source_checked_at": "2026-12-19T16:01:10.582856+00:00",
+      "source_last_success_at": "2026-12-19T16:01:10.582856+00:00",
       "discovery": {
         "method": "configured_feed"
       },
@@ -7587,36 +7632,39 @@
       "responsibility_signals": [
         "crm-implementation"
       ],
-      "signal_strength": "weak",
+      "signal_strength": "strong",
       "signal_notes": [
-        "specialist software title"
+        "title keywords only; fit not assessed"
       ],
       "signal_basis": "public title keywords only",
       "geographic_evidence": {
-        "class": "other_locations",
-        "india_terms": []
+        "class": "india_explicit",
+        "india_terms": [
+          "bangalore",
+          "india"
+        ]
       },
       "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
       "same_title_elsewhere": []
     },
     {
-      "key": "lever:gohighlevel:0c2b2992-ffe4-4663-8d5d-6edc3ed9bfe6",
-      "req_id": "0c2b2992-ffe4-4663-8d5d-6edc3ed9bfe6",
-      "title": "Sr. FP&A Systems Analyst",
+      "key": "lever:gohighlevel:2ed5358c-1960-4063-a0ea-f5ae4207c426",
+      "req_id": "2ed5358c-1960-4063-a0ea-f5ae4207c426",
+      "title": "Lead Product Data Analyst - AI Products",
       "locations": [
         {
-          "text": "United States",
+          "text": "India",
           "source": "categories.location"
         },
         {
-          "text": "United States",
+          "text": "India",
           "source": "categories.allLocations"
         }
       ],
       "workplace_type": "remote",
-      "url": "https://jobs.lever.co/gohighlevel/0c2b2992-ffe4-4663-8d5d-6edc3ed9bfe6",
-      "apply_url": "https://jobs.lever.co/gohighlevel/0c2b2992-ffe4-4663-8d5d-6edc3ed9bfe6/apply",
-      "published": "2026-11-20T15:44:19.958000+00:00",
+      "url": "https://jobs.lever.co/gohighlevel/2ed5358c-1960-4063-a0ea-f5ae4207c426",
+      "apply_url": "https://jobs.lever.co/gohighlevel/2ed5358c-1960-4063-a0ea-f5ae4207c426/apply",
+      "published": "2026-09-26T03:51:23.131000+00:00",
       "observed_at": "2026-12-19T00:52:52.216022+00:00",
       "employer": "highlevel",
       "source_id": "highlevel-lever",
@@ -7630,7 +7678,7 @@
       },
       "stage": "exact_vacancy_unreviewed",
       "responsibility_signals": [
-        "business-systems-automation"
+        "ai-implementation"
       ],
       "signal_strength": "strong",
       "signal_notes": [
@@ -7638,19 +7686,21 @@
       ],
       "signal_basis": "public title keywords only",
       "geographic_evidence": {
-        "class": "other_locations",
-        "india_terms": []
+        "class": "india_explicit",
+        "india_terms": [
+          "india"
+        ]
       },
       "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
       "same_title_elsewhere": []
     },
     {
-      "key": "rss:siemens-energy:296043",
-      "req_id": "296043",
-      "title": "Lead Electrical Engineer",
+      "key": "rss:siemens-energy:298513",
+      "req_id": "298513",
+      "title": "Engineering Technical Lead, Small Gas Turbine",
       "locations": [],
-      "url": "https://jobs.siemens-energy.com/jobs/FolderDetail/Lead-Electrical-Engineer/296043",
-      "published": "Tue, 19 May 2026 00:00:00 +0000",
+      "url": "https://jobs.siemens-energy.com/jobs/FolderDetail/Engineering-Technical-Lead-Small-Gas-Turbine/298513",
+      "published": "Tue, 23 Jun 2026 00:00:00 +0000",
       "observed_at": "2026-11-30T19:41:08.466166+00:00",
       "employer": "siemens-energy",
       "provenance": {
@@ -7687,9 +7737,9 @@
       "same_title_elsewhere": []
     },
     {
-      "key": "greenhouse:twilio:8370335",
-      "req_id": "8370335",
-      "title": "Partner Program Manager",
+      "key": "greenhouse:twilio:8460569",
+      "req_id": "8460569",
+      "title": "RevOps Business Automation Manager (AI Workflows & GTM Systems)",
       "locations": [
         {
           "text": "Remote - US",
@@ -7701,23 +7751,24 @@
         }
       ],
       "workplace_type": null,
-      "url": "https://job-boards.greenhouse.io/twilio/jobs/8370335",
-      "apply_url": "https://job-boards.greenhouse.io/twilio/jobs/8370335",
-      "published": "2026-11-10T13:04:04-05:00",
-      "observed_at": "2026-12-19T06:54:04.136001+00:00",
+      "url": "https://job-boards.greenhouse.io/twilio/jobs/8460569",
+      "apply_url": "https://job-boards.greenhouse.io/twilio/jobs/8460569",
+      "published": "2026-12-07T19:01:56-05:00",
+      "observed_at": "2026-12-19T16:01:10.582856+00:00",
       "employer": "twilio",
       "source_id": "twilio-greenhouse",
       "provenance": "boards/twilio-greenhouse.json",
       "freshness": "last_observed",
       "source_status": "ok",
-      "source_checked_at": "2026-12-19T06:54:04.136001+00:00",
-      "source_last_success_at": "2026-12-19T06:54:04.136001+00:00",
+      "source_checked_at": "2026-12-19T16:01:10.582856+00:00",
+      "source_last_success_at": "2026-12-19T16:01:10.582856+00:00",
       "discovery": {
         "method": "configured_feed"
       },
       "stage": "exact_vacancy_unreviewed",
       "responsibility_signals": [
-        "delivery-coordination"
+        "crm-implementation",
+        "business-systems-automation"
       ],
       "signal_strength": "strong",
       "signal_notes": [
@@ -7734,12 +7785,807 @@
   ],
   "provisional_cards": [
     {
-      "key": "himalayas:allshore-talent/jobs/principal-program-manager-generative-ai-implementation-100-remote",
-      "title": "Principal Program Manager - Generative AI Implementation (100% Remote)",
+      "key": "himalayas:gentaskglobal/jobs/gohighlevel-specialist-social-media-coordinator",
+      "req_id": null,
+      "title": "GoHighLevel Specialist & Social Media Coordinator",
+      "locations": [
+        {
+          "text": "Australia",
+          "source": "himalayas.locationRestrictions"
+        }
+      ],
+      "url": "https://himalayas.app/companies/gentaskglobal/jobs/gohighlevel-specialist-social-media-coordinator",
+      "apply_url": "https://himalayas.app/companies/gentaskglobal/jobs/gohighlevel-specialist-social-media-coordinator?utm_source=api",
+      "published": "2026-12-18T19:31:11+00:00",
+      "valid_through": "2027-01-16T08:35:34+00:00",
+      "observed_at": "2026-12-19T16:01:49.652863+00:00",
+      "employer": "aggregator:gentaskglobal",
+      "employer_name": "GENTASK Virtual Assistance Services",
+      "salary": null,
+      "stage": "aggregator_listing_provisional",
+      "discovery": {
+        "method": "role_search",
+        "channel": "himalayas",
+        "query": "GoHighLevel",
+        "country_filter": null,
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink.",
+        "families_sought": [
+          "crm-implementation"
+        ]
+      },
+      "official_evidence": null,
+      "categories": [
+        "GoHighLevel-Specialist",
+        "Social-Media-Coordinator",
+        "CRM-Specialist",
+        "Marketing-Automation-Specialist",
+        "Digital-Marketing-Coordinator",
+        "GoHighLevel-Expert",
+        "Social-Media-Specialist",
+        "Social-Media-Marketing-Coordinator",
+        "GoHighLevel-CRM-Expert",
+        "Content-and-Social-Media-Specialist",
+        "Social-Media-Marketing-Specialist",
+        "Social-Media-Content-Specialist",
+        "Content-Creator"
+      ],
+      "responsibility_signals": [
+        "crm-implementation",
+        "delivery-coordination"
+      ],
+      "signal_strength": "strong",
+      "signal_notes": [
+        "title keywords only; fit not assessed"
+      ],
+      "signal_basis": "public title keywords only",
+      "geographic_evidence": {
+        "class": "other_locations",
+        "india_terms": []
+      },
+      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
+      "same_title_elsewhere": []
+    },
+    {
+      "key": "himalayas:cision/jobs/business-systems-analyst-iii",
+      "title": "Business Systems Analyst III",
       "locations": [
         {
           "source": "himalayas.locationRestrictions",
+          "text": "India"
+        }
+      ],
+      "url": "https://himalayas.app/companies/cision/jobs/business-systems-analyst-iii",
+      "apply_url": "https://himalayas.app/companies/cision/jobs/business-systems-analyst-iii?utm_source=api",
+      "published": "2026-12-11T14:34:18+00:00",
+      "valid_through": "2027-02-09T14:34:17+00:00",
+      "observed_at": "2026-12-18T16:54:22.062017+00:00",
+      "employer": "aggregator:cision",
+      "employer_name": "Cision",
+      "freshness": "cached_from_last_check",
+      "stage": "aggregator_listing_provisional",
+      "discovery": {
+        "channel": "himalayas",
+        "method": "role_search",
+        "query": "business systems",
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
+      },
+      "checked_at": "2026-12-18T16:54:22.062017+00:00",
+      "responsibility_signals": [
+        "business-systems-automation"
+      ],
+      "signal_strength": "strong",
+      "signal_notes": [
+        "title keywords only; fit not assessed"
+      ],
+      "signal_basis": "public title keywords only",
+      "geographic_evidence": {
+        "class": "india_explicit",
+        "india_terms": [
+          "india"
+        ]
+      },
+      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
+      "same_title_elsewhere": []
+    },
+    {
+      "key": "himalayas:colablosangeles/jobs/appointment-setter-gohighlevel-ghl",
+      "req_id": null,
+      "title": "Appointment Setter – GoHighLevel (GHL)",
+      "locations": [
+        {
+          "text": "Pakistan",
+          "source": "himalayas.locationRestrictions"
+        }
+      ],
+      "url": "https://himalayas.app/companies/colablosangeles/jobs/appointment-setter-gohighlevel-ghl",
+      "apply_url": "https://himalayas.app/companies/colablosangeles/jobs/appointment-setter-gohighlevel-ghl?utm_source=api",
+      "published": "2026-12-05T14:43:04+00:00",
+      "valid_through": "2027-02-03T14:43:03+00:00",
+      "observed_at": "2026-12-19T16:01:49.652863+00:00",
+      "employer": "aggregator:colablosangeles",
+      "employer_name": "Colab",
+      "salary": null,
+      "stage": "aggregator_listing_provisional",
+      "discovery": {
+        "method": "role_search",
+        "channel": "himalayas",
+        "query": "GoHighLevel",
+        "country_filter": null,
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink.",
+        "families_sought": [
+          "crm-implementation"
+        ]
+      },
+      "official_evidence": null,
+      "categories": [
+        "Appointment-Setter",
+        "Lead-Generation-Specialist",
+        "Sales-Development-Representative",
+        "Inside-Sales-Representative"
+      ],
+      "responsibility_signals": [
+        "crm-implementation"
+      ],
+      "signal_strength": "weak",
+      "signal_notes": [
+        "no concrete role noun"
+      ],
+      "signal_basis": "public title keywords only",
+      "geographic_evidence": {
+        "class": "other_locations",
+        "india_terms": []
+      },
+      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
+      "same_title_elsewhere": []
+    },
+    {
+      "key": "himalayas:cynet-com/jobs/senior-salesforce-admin-analyst",
+      "title": "Senior Salesforce Admin / Analyst",
+      "locations": [
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "India"
+        }
+      ],
+      "url": "https://himalayas.app/companies/cynet-com/jobs/senior-salesforce-admin-analyst",
+      "apply_url": "https://himalayas.app/companies/cynet-com/jobs/senior-salesforce-admin-analyst?utm_source=api",
+      "published": "2026-12-09T21:11:12+00:00",
+      "valid_through": "2027-02-07T21:11:11+00:00",
+      "observed_at": "2026-12-18T16:54:22.062017+00:00",
+      "employer": "aggregator:cynet-com",
+      "employer_name": "Cynet",
+      "freshness": "cached_from_last_check",
+      "salary": {
+        "currency": "USD",
+        "max": 35000,
+        "min": 20000,
+        "provenance": "Himalayas listing (aggregator, not employer-confirmed)",
+        "unit": "annual"
+      },
+      "stage": "aggregator_listing_provisional",
+      "discovery": {
+        "channel": "himalayas",
+        "method": "role_search",
+        "query": "Salesforce administrator",
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
+      },
+      "checked_at": "2026-12-18T16:54:22.062017+00:00",
+      "responsibility_signals": [
+        "crm-implementation"
+      ],
+      "signal_strength": "strong",
+      "signal_notes": [
+        "title keywords only; fit not assessed"
+      ],
+      "signal_basis": "public title keywords only",
+      "geographic_evidence": {
+        "class": "india_explicit",
+        "india_terms": [
+          "india"
+        ]
+      },
+      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
+      "same_title_elsewhere": []
+    },
+    {
+      "key": "himalayas:datahash/jobs/revenue-operations-and-ai-systems-engineer",
+      "title": "Revenue Operations and AI Systems Engineer",
+      "locations": [
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "India"
+        }
+      ],
+      "url": "https://himalayas.app/companies/datahash/jobs/revenue-operations-and-ai-systems-engineer",
+      "apply_url": "https://himalayas.app/companies/datahash/jobs/revenue-operations-and-ai-systems-engineer?utm_source=api",
+      "published": "2026-12-02T16:52:36+00:00",
+      "valid_through": "2027-01-31T16:52:36+00:00",
+      "observed_at": "2026-12-18T16:54:22.062017+00:00",
+      "employer": "aggregator:datahash",
+      "employer_name": "Datahash",
+      "freshness": "cached_from_last_check",
+      "stage": "aggregator_listing_provisional",
+      "discovery": {
+        "channel": "himalayas",
+        "method": "role_search",
+        "query": "business systems",
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
+      },
+      "checked_at": "2026-12-18T16:54:22.062017+00:00",
+      "responsibility_signals": [
+        "business-systems-automation"
+      ],
+      "signal_strength": "strong",
+      "signal_notes": [
+        "title keywords only; fit not assessed"
+      ],
+      "signal_basis": "public title keywords only",
+      "geographic_evidence": {
+        "class": "india_explicit",
+        "india_terms": [
+          "india"
+        ]
+      },
+      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
+      "same_title_elsewhere": []
+    },
+    {
+      "key": "himalayas:drivetrain/jobs/solutions-consultant-fp-a-product-implementation-2308052247",
+      "title": "Solutions Consultant - FP&A (Product Implementation)",
+      "locations": [
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "India"
+        }
+      ],
+      "url": "https://himalayas.app/companies/drivetrain/jobs/solutions-consultant-fp-a-product-implementation-2308052247",
+      "apply_url": "https://himalayas.app/companies/drivetrain/jobs/solutions-consultant-fp-a-product-implementation-2308052247?utm_source=api",
+      "published": "2026-11-18T17:12:44+00:00",
+      "valid_through": "2027-01-17T17:12:44+00:00",
+      "observed_at": "2026-12-19T00:53:32.483919+00:00",
+      "employer": "aggregator:drivetrain",
+      "employer_name": "Drivetrain",
+      "freshness": "cached_from_last_check",
+      "stage": "aggregator_listing_provisional",
+      "discovery": {
+        "channel": "himalayas",
+        "method": "role_search",
+        "query": "CRM implementation",
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
+      },
+      "official_evidence": {
+        "employer": "drivetrain",
+        "official_keys": [
+          "lever:drivetrain:0d26b224-9643-4be7-aade-7fa2e0e53ec1",
+          "lever:drivetrain:438b9c83-5a4d-4774-aebe-29a75c29351c",
+          "lever:drivetrain:ad7869b5-1d27-4ed6-87c3-5b540bd57214",
+          "lever:drivetrain:c414068b-9874-4276-bd23-e30273e0d52f"
+        ],
+        "status": "official_title_match"
+      },
+      "checked_at": "2026-12-19T00:53:32.483919+00:00",
+      "responsibility_signals": [
+        "crm-implementation"
+      ],
+      "signal_strength": "strong",
+      "signal_notes": [
+        "title keywords only; fit not assessed"
+      ],
+      "signal_basis": "public title keywords only",
+      "geographic_evidence": {
+        "class": "india_explicit",
+        "india_terms": [
+          "india"
+        ]
+      },
+      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
+      "same_title_elsewhere": []
+    },
+    {
+      "key": "himalayas:eton-technologies-private-limited/jobs/sage-intacct-implementation-functional-consultant",
+      "title": "Sage Intacct Implementation Functional Consultant",
+      "locations": [
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "India"
+        }
+      ],
+      "url": "https://himalayas.app/companies/eton-technologies-private-limited/jobs/sage-intacct-implementation-functional-consultant",
+      "apply_url": "https://himalayas.app/companies/eton-technologies-private-limited/jobs/sage-intacct-implementation-functional-consultant?utm_source=api",
+      "published": "2026-12-08T17:05:33+00:00",
+      "valid_through": "2027-02-06T17:05:33+00:00",
+      "observed_at": "2026-12-19T00:53:32.483919+00:00",
+      "employer": "aggregator:eton-technologies-private-limited",
+      "employer_name": "Eton Technologies Private Limited",
+      "freshness": "cached_from_last_check",
+      "stage": "aggregator_listing_provisional",
+      "discovery": {
+        "channel": "himalayas",
+        "method": "role_search",
+        "query": "CRM implementation",
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
+      },
+      "checked_at": "2026-12-19T00:53:32.483919+00:00",
+      "responsibility_signals": [
+        "crm-implementation"
+      ],
+      "signal_strength": "strong",
+      "signal_notes": [
+        "title keywords only; fit not assessed"
+      ],
+      "signal_basis": "public title keywords only",
+      "geographic_evidence": {
+        "class": "india_explicit",
+        "india_terms": [
+          "india"
+        ]
+      },
+      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
+      "same_title_elsewhere": []
+    },
+    {
+      "key": "himalayas:frank-darling/jobs/software-engineer-business-systems-integrations-7088943742",
+      "title": "Software Engineer, Business Systems & Integrations",
+      "locations": [
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "India"
+        }
+      ],
+      "url": "https://himalayas.app/companies/frank-darling/jobs/software-engineer-business-systems-integrations-7088943742",
+      "apply_url": "https://himalayas.app/companies/frank-darling/jobs/software-engineer-business-systems-integrations-7088943742?utm_source=api",
+      "published": "2026-12-14T06:12:13+00:00",
+      "valid_through": "2027-02-12T06:12:12+00:00",
+      "observed_at": "2026-12-18T16:54:22.062017+00:00",
+      "employer": "aggregator:frank-darling",
+      "employer_name": "Frank Darling",
+      "freshness": "cached_from_last_check",
+      "salary": {
+        "currency": "USD",
+        "max": 2000,
+        "min": 2000,
+        "provenance": "Himalayas listing (aggregator, not employer-confirmed)",
+        "unit": "monthly"
+      },
+      "stage": "aggregator_listing_provisional",
+      "discovery": {
+        "channel": "himalayas",
+        "method": "role_search",
+        "query": "business systems",
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
+      },
+      "checked_at": "2026-12-18T16:54:22.062017+00:00",
+      "responsibility_signals": [
+        "crm-implementation",
+        "business-systems-automation"
+      ],
+      "signal_strength": "weak",
+      "signal_notes": [
+        "specialist software title"
+      ],
+      "signal_basis": "public title keywords only",
+      "geographic_evidence": {
+        "class": "india_explicit",
+        "india_terms": [
+          "india"
+        ]
+      },
+      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
+      "same_title_elsewhere": []
+    },
+    {
+      "key": "himalayas:global/jobs/senior-electrical-solutions-engineer",
+      "title": "Senior Electrical Solutions Engineer",
+      "locations": [
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "India"
+        }
+      ],
+      "url": "https://himalayas.app/companies/global/jobs/senior-electrical-solutions-engineer",
+      "apply_url": "https://himalayas.app/companies/global/jobs/senior-electrical-solutions-engineer?utm_source=api",
+      "published": "2026-12-16T20:28:37+00:00",
+      "valid_through": "2027-02-14T20:28:36+00:00",
+      "observed_at": "2026-12-19T00:53:32.483919+00:00",
+      "employer": "aggregator:global",
+      "employer_name": "NTT DATA",
+      "freshness": "cached_from_last_check",
+      "stage": "aggregator_listing_provisional",
+      "discovery": {
+        "channel": "himalayas",
+        "method": "role_search",
+        "query": "electrical engineer",
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
+      },
+      "checked_at": "2026-12-19T00:53:32.483919+00:00",
+      "responsibility_signals": [
+        "asset-reliability-maintenance"
+      ],
+      "signal_strength": "strong",
+      "signal_notes": [
+        "title keywords only; fit not assessed"
+      ],
+      "signal_basis": "public title keywords only",
+      "geographic_evidence": {
+        "class": "india_explicit",
+        "india_terms": [
+          "india"
+        ]
+      },
+      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
+      "same_title_elsewhere": []
+    },
+    {
+      "key": "himalayas:holistic-ai/jobs/forward-deployed-engineer-bangalore-india-7884264484",
+      "req_id": null,
+      "title": "Forward Deployed Engineer – Bangalore, India",
+      "locations": [
+        {
+          "text": "India",
+          "source": "himalayas.locationRestrictions"
+        }
+      ],
+      "url": "https://himalayas.app/companies/holistic-ai/jobs/forward-deployed-engineer-bangalore-india-7884264484",
+      "apply_url": "https://himalayas.app/companies/holistic-ai/jobs/forward-deployed-engineer-bangalore-india-7884264484?utm_source=api",
+      "published": "2026-11-19T17:05:58+00:00",
+      "valid_through": "2026-12-23T12:48:31+00:00",
+      "observed_at": "2026-12-19T16:01:49.652863+00:00",
+      "employer": "aggregator:holistic-ai",
+      "employer_name": "Holistic AI",
+      "salary": {
+        "min": 50000,
+        "max": 50000,
+        "currency": "USD",
+        "unit": "annual",
+        "provenance": "Himalayas listing (aggregator, not employer-confirmed)"
+      },
+      "stage": "aggregator_listing_provisional",
+      "discovery": {
+        "method": "role_search",
+        "channel": "himalayas",
+        "query": "AI implementation",
+        "country_filter": "India",
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink.",
+        "families_sought": [
+          "ai-implementation"
+        ]
+      },
+      "official_evidence": null,
+      "categories": [
+        "Forward-Deployed-Engineer",
+        "Solutions-Engineer",
+        "Implementation-Engineer",
+        "Deployment-Engineer",
+        "Customer-Facing-Engineering",
+        "Forward-Deployment-Engineer",
+        "Forward-Deploy-Engineer"
+      ],
+      "responsibility_signals": [
+        "ai-implementation"
+      ],
+      "signal_strength": "weak",
+      "signal_notes": [
+        "specialist software title"
+      ],
+      "signal_basis": "public title keywords only",
+      "geographic_evidence": {
+        "class": "india_explicit",
+        "india_terms": [
+          "india"
+        ]
+      },
+      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
+      "same_title_elsewhere": []
+    },
+    {
+      "key": "himalayas:insidea/jobs/hubspot-specialist-3505807669",
+      "title": "HubSpot Specialist",
+      "locations": [
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "India"
+        }
+      ],
+      "url": "https://himalayas.app/companies/insidea/jobs/hubspot-specialist-3505807669",
+      "apply_url": "https://himalayas.app/companies/insidea/jobs/hubspot-specialist-3505807669?utm_source=api",
+      "published": "2026-11-19T16:49:10+00:00",
+      "valid_through": "2027-01-09T02:17:53+00:00",
+      "observed_at": "2026-12-19T00:53:32.483919+00:00",
+      "employer": "aggregator:insidea",
+      "employer_name": "Insidea",
+      "freshness": "cached_from_last_check",
+      "stage": "aggregator_listing_provisional",
+      "discovery": {
+        "channel": "himalayas",
+        "method": "role_search",
+        "query": "HubSpot",
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
+      },
+      "checked_at": "2026-12-19T00:53:32.483919+00:00",
+      "responsibility_signals": [
+        "crm-implementation"
+      ],
+      "signal_strength": "strong",
+      "signal_notes": [
+        "title keywords only; fit not assessed"
+      ],
+      "signal_basis": "public title keywords only",
+      "geographic_evidence": {
+        "class": "india_explicit",
+        "india_terms": [
+          "india"
+        ]
+      },
+      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
+      "same_title_elsewhere": []
+    },
+    {
+      "key": "himalayas:inv/jobs/implementations-operations-agent-3910240196",
+      "title": "Implementations Operations Agent",
+      "locations": [
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Australia"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "India"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Japan"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "New Zealand"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Singapore"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "South Korea"
+        }
+      ],
+      "url": "https://himalayas.app/companies/inv/jobs/implementations-operations-agent-3910240196",
+      "apply_url": "https://himalayas.app/companies/inv/jobs/implementations-operations-agent-3910240196?utm_source=api",
+      "published": "2026-12-14T16:40:05+00:00",
+      "valid_through": "2027-02-12T16:40:05+00:00",
+      "observed_at": "2026-12-19T00:53:32.483919+00:00",
+      "employer": "aggregator:inv",
+      "employer_name": "Invisible Technologies",
+      "freshness": "cached_from_last_check",
+      "salary": {
+        "currency": "USD",
+        "max": 5,
+        "min": 5,
+        "provenance": "Himalayas listing (aggregator, not employer-confirmed)",
+        "unit": "hourly"
+      },
+      "stage": "aggregator_listing_provisional",
+      "discovery": {
+        "channel": "himalayas",
+        "method": "role_search",
+        "query": "CRM implementation",
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
+      },
+      "checked_at": "2026-12-19T00:53:32.483919+00:00",
+      "responsibility_signals": [
+        "crm-implementation"
+      ],
+      "signal_strength": "strong",
+      "signal_notes": [
+        "title keywords only; fit not assessed"
+      ],
+      "signal_basis": "public title keywords only",
+      "geographic_evidence": {
+        "class": "india_explicit",
+        "india_terms": [
+          "india"
+        ]
+      },
+      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
+      "same_title_elsewhere": []
+    },
+    {
+      "key": "himalayas:ithr-technologies-consulting-llc/jobs/senior-automation-test-specialist",
+      "req_id": null,
+      "title": "Senior Automation Test Specialist",
+      "locations": [
+        {
+          "text": "India",
+          "source": "himalayas.locationRestrictions"
+        }
+      ],
+      "url": "https://himalayas.app/companies/ithr-technologies-consulting-llc/jobs/senior-automation-test-specialist",
+      "apply_url": "https://himalayas.app/companies/ithr-technologies-consulting-llc/jobs/senior-automation-test-specialist?utm_source=api",
+      "published": "2026-12-09T16:53:45+00:00",
+      "valid_through": "2027-02-07T16:53:45+00:00",
+      "observed_at": "2026-12-19T16:01:49.652863+00:00",
+      "employer": "aggregator:ithr-technologies-consulting-llc",
+      "employer_name": "ITHR Technologies Consulting LLC",
+      "salary": null,
+      "stage": "aggregator_listing_provisional",
+      "discovery": {
+        "method": "role_search",
+        "channel": "himalayas",
+        "query": "automation specialist",
+        "country_filter": "India",
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink.",
+        "families_sought": [
+          "business-systems-automation"
+        ]
+      },
+      "official_evidence": null,
+      "categories": [
+        "QA-Automation-Tester",
+        "Automation-Testing",
+        "QA-Engineer",
+        "QA-Automation-Engineer",
+        "Software-Test-Engineer",
+        "Senior-Automation-Test-Engineer",
+        "Test-Automation-Specialist",
+        "Automation-QA",
+        "Quality-Assurance-Automation-Specialist",
+        "QA-Automation",
+        "Automation-Specialist"
+      ],
+      "responsibility_signals": [
+        "business-systems-automation"
+      ],
+      "signal_strength": "weak",
+      "signal_notes": [
+        "specialist software title"
+      ],
+      "signal_basis": "public title keywords only",
+      "geographic_evidence": {
+        "class": "india_explicit",
+        "india_terms": [
+          "india"
+        ]
+      },
+      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
+      "same_title_elsewhere": []
+    },
+    {
+      "key": "himalayas:jobskeyconsultancy/jobs/permanent-remote-salesforce-technical-lead-architect",
+      "title": "Permanent Remote Salesforce Technical Lead/Architect",
+      "locations": [
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "India"
+        }
+      ],
+      "url": "https://himalayas.app/companies/jobskeyconsultancy/jobs/permanent-remote-salesforce-technical-lead-architect",
+      "apply_url": "https://himalayas.app/companies/jobskeyconsultancy/jobs/permanent-remote-salesforce-technical-lead-architect?utm_source=api",
+      "published": "2026-12-03T16:50:25+00:00",
+      "valid_through": "2027-02-01T16:50:25+00:00",
+      "observed_at": "2026-12-18T16:54:22.062017+00:00",
+      "employer": "aggregator:jobskeyconsultancy",
+      "employer_name": "Jobskey Consultancy",
+      "freshness": "cached_from_last_check",
+      "salary": {
+        "currency": "INR",
+        "max": 2900000,
+        "min": 2000000,
+        "provenance": "Himalayas listing (aggregator, not employer-confirmed)",
+        "unit": "annual"
+      },
+      "stage": "aggregator_listing_provisional",
+      "discovery": {
+        "channel": "himalayas",
+        "method": "role_search",
+        "query": "Salesforce administrator",
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
+      },
+      "checked_at": "2026-12-18T16:54:22.062017+00:00",
+      "responsibility_signals": [
+        "crm-implementation"
+      ],
+      "signal_strength": "strong",
+      "signal_notes": [
+        "title keywords only; fit not assessed"
+      ],
+      "signal_basis": "public title keywords only",
+      "geographic_evidence": {
+        "class": "india_explicit",
+        "india_terms": [
+          "india"
+        ]
+      },
+      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
+      "same_title_elsewhere": []
+    },
+    {
+      "key": "himalayas:jonas-software/jobs/salesforce-administrator",
+      "title": "Salesforce Administrator",
+      "locations": [
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "India"
+        }
+      ],
+      "url": "https://himalayas.app/companies/jonas-software/jobs/salesforce-administrator",
+      "apply_url": "https://himalayas.app/companies/jonas-software/jobs/salesforce-administrator?utm_source=api",
+      "published": "2026-12-09T06:45:46+00:00",
+      "valid_through": "2027-02-07T05:50:49+00:00",
+      "observed_at": "2026-12-18T16:54:22.062017+00:00",
+      "employer": "aggregator:jonas-software",
+      "employer_name": "Jonas Software",
+      "freshness": "cached_from_last_check",
+      "stage": "aggregator_listing_provisional",
+      "discovery": {
+        "channel": "himalayas",
+        "method": "role_search",
+        "query": "Salesforce administrator",
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
+      },
+      "checked_at": "2026-12-18T16:54:22.062017+00:00",
+      "responsibility_signals": [
+        "crm-implementation"
+      ],
+      "signal_strength": "strong",
+      "signal_notes": [
+        "title keywords only; fit not assessed"
+      ],
+      "signal_basis": "public title keywords only",
+      "geographic_evidence": {
+        "class": "india_explicit",
+        "india_terms": [
+          "india"
+        ]
+      },
+      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
+      "same_title_elsewhere": []
+    },
+    {
+      "key": "himalayas:mercor/jobs/integration-engineer-fully-remote-up-to-120-hr-3302660972",
+      "title": "Integration Engineer - Fully Remote | Up to $120/hr",
+      "locations": [
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Albania"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Algeria"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Angola"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Antigua and Barbuda"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
           "text": "Argentina"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Australia"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Austria"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Bahrain"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Bangladesh"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Belgium"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Benin"
         },
         {
           "source": "himalayas.locationRestrictions",
@@ -7747,7 +8593,27 @@
         },
         {
           "source": "himalayas.locationRestrictions",
+          "text": "Bosnia and Herzegovina"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Botswana"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
           "text": "Brazil"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Brunei Darussalam"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Bulgaria"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Canada"
         },
         {
           "source": "himalayas.locationRestrictions",
@@ -7763,6 +8629,26 @@
         },
         {
           "source": "himalayas.locationRestrictions",
+          "text": "Croatia"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Cyprus"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Czechia"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Côte d'Ivoire"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Denmark"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
           "text": "Dominican Republic"
         },
         {
@@ -7771,7 +8657,43 @@
         },
         {
           "source": "himalayas.locationRestrictions",
+          "text": "Egypt"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
           "text": "El Salvador"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Estonia"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Finland"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "France"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Gabon"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Gambia"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Germany"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Ghana"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Greece"
         },
         {
           "source": "himalayas.locationRestrictions",
@@ -7779,7 +8701,15 @@
         },
         {
           "source": "himalayas.locationRestrictions",
-          "text": "Honduras"
+          "text": "Guyana"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Hungary"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Iceland"
         },
         {
           "source": "himalayas.locationRestrictions",
@@ -7787,15 +8717,119 @@
         },
         {
           "source": "himalayas.locationRestrictions",
+          "text": "Indonesia"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Ireland"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Israel"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Italy"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Jamaica"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Japan"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Jordan"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Kuwait"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Lao People's Democratic Republic"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Latvia"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Lithuania"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Luxembourg"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Madagascar"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Malaysia"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Malta"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Mauritius"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
           "text": "Mexico"
         },
         {
           "source": "himalayas.locationRestrictions",
-          "text": "Nicaragua"
+          "text": "Monaco"
         },
         {
           "source": "himalayas.locationRestrictions",
-          "text": "Pakistan"
+          "text": "Mongolia"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Morocco"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Mozambique"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Namibia"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Nepal"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Netherlands"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "New Zealand"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Nigeria"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "North Macedonia"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Norway"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Oman"
         },
         {
           "source": "himalayas.locationRestrictions",
@@ -7811,557 +8845,159 @@
         },
         {
           "source": "himalayas.locationRestrictions",
+          "text": "Philippines"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Poland"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Portugal"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Qatar"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Romania"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Rwanda"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Saint Lucia"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "San Marino"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Saudi Arabia"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Senegal"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Serbia"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Singapore"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Slovakia"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Slovenia"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "South Africa"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "South Korea"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Spain"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Sri Lanka"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Sweden"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Switzerland"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Taiwan"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Tanzania"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Thailand"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Trinidad and Tobago"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Tunisia"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Turkey"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "United Arab Emirates"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "United Kingdom"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "United States"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
           "text": "Uruguay"
         },
         {
           "source": "himalayas.locationRestrictions",
-          "text": "Venezuela"
-        }
-      ],
-      "url": "https://himalayas.app/companies/allshore-talent/jobs/principal-program-manager-generative-ai-implementation-100-remote",
-      "apply_url": "https://himalayas.app/companies/allshore-talent/jobs/principal-program-manager-generative-ai-implementation-100-remote?utm_source=api",
-      "published": "2026-11-19T17:08:50+00:00",
-      "valid_through": "2026-12-22T03:09:55+00:00",
-      "observed_at": "2026-12-18T07:08:07.425214+00:00",
-      "employer": "aggregator:allshore-talent",
-      "employer_name": "Allshore Talent",
-      "freshness": "cached_from_last_check",
-      "stage": "aggregator_listing_provisional",
-      "discovery": {
-        "channel": "himalayas",
-        "method": "role_search",
-        "query": "AI implementation",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
-      },
-      "checked_at": "2026-12-18T07:08:07.425214+00:00",
-      "responsibility_signals": [
-        "crm-implementation",
-        "ai-implementation",
-        "delivery-coordination"
-      ],
-      "signal_strength": "strong",
-      "signal_notes": [
-        "title keywords only; fit not assessed"
-      ],
-      "signal_basis": "public title keywords only",
-      "geographic_evidence": {
-        "class": "india_explicit",
-        "india_terms": [
-          "india"
-        ]
-      },
-      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
-    },
-    {
-      "key": "himalayas:arcturus-consulting-services/jobs/automation-intern",
-      "title": "Automation Intern",
-      "locations": [
+          "text": "Uzbekistan"
+        },
         {
           "source": "himalayas.locationRestrictions",
-          "text": "India"
+          "text": "Vietnam"
         }
       ],
-      "url": "https://himalayas.app/companies/arcturus-consulting-services/jobs/automation-intern",
-      "apply_url": "https://himalayas.app/companies/arcturus-consulting-services/jobs/automation-intern?utm_source=api",
-      "published": "2026-12-14T23:43:27+00:00",
-      "valid_through": "2027-02-12T23:43:27+00:00",
-      "observed_at": "2026-12-18T07:08:07.425214+00:00",
-      "employer": "aggregator:arcturus-consulting-services",
-      "employer_name": "Arcturus Consulting Services",
+      "url": "https://himalayas.app/companies/mercor/jobs/integration-engineer-fully-remote-up-to-120-hr-3302660972",
+      "apply_url": "https://himalayas.app/companies/mercor/jobs/integration-engineer-fully-remote-up-to-120-hr-3302660972?utm_source=api",
+      "published": "2026-12-01T01:27:56+00:00",
+      "valid_through": "2027-01-29T17:10:31+00:00",
+      "observed_at": "2026-12-18T16:54:22.062017+00:00",
+      "employer": "aggregator:mercor",
+      "employer_name": "Mercor",
       "freshness": "cached_from_last_check",
       "salary": {
-        "currency": "INR",
-        "max": 5000,
-        "min": 5000,
+        "currency": "USD",
+        "max": 120,
+        "min": 100,
         "provenance": "Himalayas listing (aggregator, not employer-confirmed)",
-        "unit": "monthly"
+        "unit": "hourly"
       },
       "stage": "aggregator_listing_provisional",
       "discovery": {
         "channel": "himalayas",
         "method": "role_search",
-        "query": "automation specialist",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
-      },
-      "checked_at": "2026-12-18T07:08:07.425214+00:00",
-      "responsibility_signals": [
-        "business-systems-automation"
-      ],
-      "signal_strength": "weak",
-      "signal_notes": [
-        "no concrete role noun"
-      ],
-      "signal_basis": "public title keywords only",
-      "geographic_evidence": {
-        "class": "india_explicit",
-        "india_terms": [
-          "india"
-        ]
-      },
-      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
-    },
-    {
-      "key": "himalayas:arthan/jobs/fellow-energy-transitions",
-      "req_id": null,
-      "title": "Fellow - Energy Transitions",
-      "locations": [
-        {
-          "text": "India",
-          "source": "himalayas.locationRestrictions"
-        }
-      ],
-      "url": "https://himalayas.app/companies/arthan/jobs/fellow-energy-transitions",
-      "apply_url": "https://himalayas.app/companies/arthan/jobs/fellow-energy-transitions?utm_source=api",
-      "published": "2026-12-11T16:42:34+00:00",
-      "valid_through": "2027-02-09T16:42:34+00:00",
-      "observed_at": "2026-12-19T06:54:25.162221+00:00",
-      "employer": "aggregator:arthan",
-      "employer_name": "Arthan",
-      "salary": null,
-      "stage": "aggregator_listing_provisional",
-      "discovery": {
-        "method": "role_search",
-        "channel": "himalayas",
-        "query": "energy",
-        "country_filter": "India",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink.",
-        "families_sought": [
-          "power-utilities-energy"
-        ]
-      },
-      "official_evidence": null,
-      "categories": [
-        "Research-Fellow",
-        "Policy-Researcher",
-        "Energy-Policy-Analyst",
-        "Policy-Consultant",
-        "Energy-Transition",
-        "Energy-Transition-Research",
-        "Climate-and-Energy-Transition",
-        "Clean-Energy-Transition"
-      ],
-      "responsibility_signals": [
-        "power-utilities-energy"
-      ],
-      "signal_strength": "weak",
-      "signal_notes": [
-        "no concrete role noun"
-      ],
-      "signal_basis": "public title keywords only",
-      "geographic_evidence": {
-        "class": "india_explicit",
-        "india_terms": [
-          "india"
-        ]
-      },
-      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
-    },
-    {
-      "key": "himalayas:aviso-ai/jobs/implementation-engineer-python-6244376074",
-      "title": "Implementation Engineer - Python",
-      "locations": [
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "India"
-        }
-      ],
-      "url": "https://himalayas.app/companies/aviso-ai/jobs/implementation-engineer-python-6244376074",
-      "apply_url": "https://himalayas.app/companies/aviso-ai/jobs/implementation-engineer-python-6244376074?utm_source=api",
-      "published": "2026-11-22T16:59:13+00:00",
-      "valid_through": "2027-01-21T16:59:13+00:00",
-      "observed_at": "2026-12-18T07:08:07.425214+00:00",
-      "employer": "aggregator:aviso-ai",
-      "employer_name": "Aviso AI",
-      "freshness": "cached_from_last_check",
-      "stage": "aggregator_listing_provisional",
-      "discovery": {
-        "channel": "himalayas",
-        "method": "role_search",
-        "query": "AI implementation",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
-      },
-      "checked_at": "2026-12-18T07:08:07.425214+00:00",
-      "responsibility_signals": [
-        "crm-implementation"
-      ],
-      "signal_strength": "weak",
-      "signal_notes": [
-        "specialist software title"
-      ],
-      "signal_basis": "public title keywords only",
-      "geographic_evidence": {
-        "class": "india_explicit",
-        "india_terms": [
-          "india"
-        ]
-      },
-      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
-    },
-    {
-      "key": "himalayas:axiomlaw/jobs/legal-consultant-energy-oil-gas",
-      "req_id": null,
-      "title": "Legal Consultant - Energy / Oil & Gas",
-      "locations": [
-        {
-          "text": "American Samoa",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Australia",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Bangladesh",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Bhutan",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "British Indian Ocean Territory",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Brunei Darussalam",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Cambodia",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "China",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Christmas Island",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Cocos (Keeling) Islands",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Fiji",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "French Polynesia",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Guam",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Hong Kong",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "India",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Indonesia",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Japan",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Kiribati",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Lao People's Democratic Republic",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Macao",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Malaysia",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Maldives",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Marshall Islands",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Micronesia, Federated States of",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Mongolia",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Myanmar",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Nauru",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Nepal",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "New Caledonia",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "New Zealand",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Niue",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Norfolk Island",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Northern Mariana Islands",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Pakistan",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Palau",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Papua New Guinea",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Philippines",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Pitcairn",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Russian Federation",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Samoa",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Singapore",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Solomon Islands",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "South Korea",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Sri Lanka",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Taiwan",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Thailand",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Timor-Leste",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Tokelau",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Tonga",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Tuvalu",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "United States Minor Outlying Islands",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Vanuatu",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Vietnam",
-          "source": "himalayas.locationRestrictions"
-        },
-        {
-          "text": "Wallis and Futuna",
-          "source": "himalayas.locationRestrictions"
-        }
-      ],
-      "url": "https://himalayas.app/companies/axiomlaw/jobs/legal-consultant-energy-oil-gas",
-      "apply_url": "https://himalayas.app/companies/axiomlaw/jobs/legal-consultant-energy-oil-gas?utm_source=api",
-      "published": "2026-12-01T17:04:57+00:00",
-      "valid_through": "2027-01-30T17:04:57+00:00",
-      "observed_at": "2026-12-19T06:54:25.162221+00:00",
-      "employer": "aggregator:axiomlaw",
-      "employer_name": "Axiom",
-      "salary": null,
-      "stage": "aggregator_listing_provisional",
-      "discovery": {
-        "method": "role_search",
-        "channel": "himalayas",
-        "query": "energy",
-        "country_filter": "India",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink.",
-        "families_sought": [
-          "power-utilities-energy"
-        ]
-      },
-      "official_evidence": null,
-      "categories": [
-        "Legal-Consultant",
-        "Energy-Law",
-        "Oil-And-Gas-Law",
-        "Corporate-Law",
-        "Contract-Law",
-        "Energy-Legal-Counsel",
-        "Oil-and-Gas-Lawyer",
-        "Energy-Lawyer",
-        "Energy-Law-Attorney",
-        "Energy-Attorney",
-        "Oil-And-Gas-Attorney",
-        "Energy-Infrastructure-Legal-Advisory"
-      ],
-      "responsibility_signals": [
-        "power-utilities-energy"
-      ],
-      "signal_strength": "strong",
-      "signal_notes": [
-        "title keywords only; fit not assessed"
-      ],
-      "signal_basis": "public title keywords only",
-      "geographic_evidence": {
-        "class": "india_explicit",
-        "india_terms": [
-          "india"
-        ]
-      },
-      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
-    },
-    {
-      "key": "himalayas:bayapps-inc/jobs/salesforce-developer-5-8-years-of-experience-location-work-from-home",
-      "title": "Salesforce  Developer 5-8 years of experience Location Work From Home",
-      "locations": [
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "India"
-        }
-      ],
-      "url": "https://himalayas.app/companies/bayapps-inc/jobs/salesforce-developer-5-8-years-of-experience-location-work-from-home",
-      "apply_url": "https://himalayas.app/companies/bayapps-inc/jobs/salesforce-developer-5-8-years-of-experience-location-work-from-home?utm_source=api",
-      "published": "2026-11-29T12:27:42+00:00",
-      "valid_through": "2027-01-28T12:27:42+00:00",
-      "observed_at": "2026-12-18T16:54:22.062017+00:00",
-      "employer": "aggregator:bayapps-inc",
-      "employer_name": "BayApps, Inc.",
-      "freshness": "cached_from_last_check",
-      "stage": "aggregator_listing_provisional",
-      "discovery": {
-        "channel": "himalayas",
-        "method": "role_search",
-        "query": "Salesforce administrator",
+        "query": "reliability engineer",
         "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
       },
       "checked_at": "2026-12-18T16:54:22.062017+00:00",
       "responsibility_signals": [
         "crm-implementation"
       ],
-      "signal_strength": "weak",
-      "signal_notes": [
-        "specialist software title"
-      ],
-      "signal_basis": "public title keywords only",
-      "geographic_evidence": {
-        "class": "india_explicit",
-        "india_terms": [
-          "india"
-        ]
-      },
-      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
-    },
-    {
-      "key": "himalayas:berry-virtual-medvirtual-ai-virtual/jobs/ai-researcher-implementation-coordinator",
-      "title": "AI Researcher & Implementation Coordinator",
-      "locations": [
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "Argentina"
-        },
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "Colombia"
-        },
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "India"
-        },
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "Mexico"
-        },
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "Philippines"
-        }
-      ],
-      "url": "https://himalayas.app/companies/berry-virtual-medvirtual-ai-virtual/jobs/ai-researcher-implementation-coordinator",
-      "apply_url": "https://himalayas.app/companies/berry-virtual-medvirtual-ai-virtual/jobs/ai-researcher-implementation-coordinator?utm_source=api",
-      "published": "2026-11-28T10:07:20+00:00",
-      "valid_through": "2027-01-27T10:07:19+00:00",
-      "observed_at": "2026-12-19T00:53:32.483919+00:00",
-      "employer": "aggregator:berry-virtual-medvirtual-ai-virtual",
-      "employer_name": "Berry Virtual | MedVirtual | AI Virtual",
-      "freshness": "cached_from_last_check",
-      "stage": "aggregator_listing_provisional",
-      "discovery": {
-        "channel": "himalayas",
-        "method": "role_search",
-        "query": "CRM implementation",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
-      },
-      "checked_at": "2026-12-19T00:53:32.483919+00:00",
-      "responsibility_signals": [
-        "crm-implementation",
-        "ai-implementation",
-        "delivery-coordination"
-      ],
       "signal_strength": "strong",
       "signal_notes": [
         "title keywords only; fit not assessed"
@@ -8377,168 +9013,56 @@
       "same_title_elsewhere": []
     },
     {
-      "key": "himalayas:boogie-consulting-projects/jobs/go-high-level-specialist-remote-pacific-time",
-      "title": "Go High Level Specialist — Remote | Pacific Time",
+      "key": "himalayas:neuron7/jobs/architect-forward-deployment-ai-field-services-solution-architecture-usa",
+      "req_id": null,
+      "title": "Architect – Forward Deployment (AI Field Services/ Solution Architecture) | USA ",
       "locations": [
         {
-          "source": "himalayas.locationRestrictions",
-          "text": "United States"
-        }
-      ],
-      "url": "https://himalayas.app/companies/boogie-consulting-projects/jobs/go-high-level-specialist-remote-pacific-time",
-      "apply_url": "https://himalayas.app/companies/boogie-consulting-projects/jobs/go-high-level-specialist-remote-pacific-time?utm_source=api",
-      "published": "2026-11-26T08:03:33+00:00",
-      "valid_through": "2027-01-25T08:03:33+00:00",
-      "observed_at": "2026-12-18T07:08:07.425214+00:00",
-      "employer": "aggregator:boogie-consulting-projects",
-      "employer_name": "Boogie Consulting & Projects",
-      "freshness": "cached_from_last_check",
-      "stage": "aggregator_listing_provisional",
-      "discovery": {
-        "channel": "himalayas",
-        "method": "role_search",
-        "query": "GoHighLevel",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
-      },
-      "checked_at": "2026-12-18T07:08:07.425214+00:00",
-      "responsibility_signals": [
-        "crm-implementation"
-      ],
-      "signal_strength": "strong",
-      "signal_notes": [
-        "title keywords only; fit not assessed"
-      ],
-      "signal_basis": "public title keywords only",
-      "geographic_evidence": {
-        "class": "other_locations",
-        "india_terms": []
-      },
-      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
-    },
-    {
-      "key": "himalayas:burhani/jobs/zoho-development-implementation-engineer",
-      "title": "Zoho Development & Implementation Engineer",
-      "locations": [
+          "text": "India",
+          "source": "himalayas.locationRestrictions"
+        },
         {
-          "source": "himalayas.locationRestrictions",
-          "text": "India"
+          "text": "United States",
+          "source": "himalayas.locationRestrictions"
         }
       ],
-      "url": "https://himalayas.app/companies/burhani/jobs/zoho-development-implementation-engineer",
-      "apply_url": "https://himalayas.app/companies/burhani/jobs/zoho-development-implementation-engineer?utm_source=api",
-      "published": "2026-12-01T16:58:10+00:00",
-      "valid_through": "2027-01-30T16:58:10+00:00",
-      "observed_at": "2026-12-19T00:53:32.483919+00:00",
-      "employer": "aggregator:burhani",
-      "employer_name": "Burhani",
-      "freshness": "cached_from_last_check",
-      "salary": {
-        "currency": "INR",
-        "max": 40000,
-        "min": 25000,
-        "provenance": "Himalayas listing (aggregator, not employer-confirmed)",
-        "unit": "monthly"
-      },
+      "url": "https://himalayas.app/companies/neuron7/jobs/architect-forward-deployment-ai-field-services-solution-architecture-usa",
+      "apply_url": "https://himalayas.app/companies/neuron7/jobs/architect-forward-deployment-ai-field-services-solution-architecture-usa?utm_source=api",
+      "published": "2026-11-21T19:30:17+00:00",
+      "valid_through": "2026-12-21T01:21:33+00:00",
+      "observed_at": "2026-12-19T16:01:49.652863+00:00",
+      "employer": "aggregator:neuron7",
+      "employer_name": "Neuron7",
+      "salary": null,
       "stage": "aggregator_listing_provisional",
       "discovery": {
-        "channel": "himalayas",
         "method": "role_search",
-        "query": "CRM implementation",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
-      },
-      "checked_at": "2026-12-19T00:53:32.483919+00:00",
-      "responsibility_signals": [
-        "crm-implementation"
-      ],
-      "signal_strength": "strong",
-      "signal_notes": [
-        "title keywords only; fit not assessed"
-      ],
-      "signal_basis": "public title keywords only",
-      "geographic_evidence": {
-        "class": "india_explicit",
-        "india_terms": [
-          "india"
+        "channel": "himalayas",
+        "query": "AI implementation",
+        "country_filter": "India",
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink.",
+        "families_sought": [
+          "ai-implementation"
         ]
       },
-      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
-    },
-    {
-      "key": "himalayas:business-financial-group/jobs/ai-powered-b2b-lead-generation-cold-email-automation-specialist",
-      "title": "AI-Powered B2B Lead Generation & Cold Email Automation Specialist",
-      "locations": [
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "India"
-        }
+      "official_evidence": null,
+      "categories": [
+        "Solutions-Architect",
+        "AI-Field-Services",
+        "Enterprise-Architecture",
+        "Technical-Consulting",
+        "AI-ML-Consulting",
+        "AI-Solution-Architecture",
+        "Enterprise-AI-Implementation",
+        "Field-Service-Management",
+        "AI-Solutions-Architect",
+        "AI-Solution-Architect",
+        "Field-Solutions-Architect",
+        "Enterprise-AI-Solutions-Architect",
+        "AI-ML-Solutions-Architect",
+        "Field-Solution-Architect",
+        "AI-Architect"
       ],
-      "url": "https://himalayas.app/companies/business-financial-group/jobs/ai-powered-b2b-lead-generation-cold-email-automation-specialist",
-      "apply_url": "https://himalayas.app/companies/business-financial-group/jobs/ai-powered-b2b-lead-generation-cold-email-automation-specialist?utm_source=api",
-      "published": "2026-12-02T07:39:02+00:00",
-      "valid_through": "2027-01-31T07:39:01+00:00",
-      "observed_at": "2026-12-18T07:08:07.425214+00:00",
-      "employer": "aggregator:business-financial-group",
-      "employer_name": "Business Financial Group",
-      "freshness": "cached_from_last_check",
-      "stage": "aggregator_listing_provisional",
-      "discovery": {
-        "channel": "himalayas",
-        "method": "role_search",
-        "query": "automation specialist",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
-      },
-      "checked_at": "2026-12-18T07:08:07.425214+00:00",
-      "responsibility_signals": [
-        "business-systems-automation"
-      ],
-      "signal_strength": "strong",
-      "signal_notes": [
-        "title keywords only; fit not assessed"
-      ],
-      "signal_basis": "public title keywords only",
-      "geographic_evidence": {
-        "class": "india_explicit",
-        "india_terms": [
-          "india"
-        ]
-      },
-      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
-    },
-    {
-      "key": "himalayas:clean-energy-associates/jobs/electrical-team-leader",
-      "title": "Electrical Team Leader",
-      "locations": [
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "India"
-        }
-      ],
-      "url": "https://himalayas.app/companies/clean-energy-associates/jobs/electrical-team-leader",
-      "apply_url": "https://himalayas.app/companies/clean-energy-associates/jobs/electrical-team-leader?utm_source=api",
-      "published": "2026-11-19T17:04:47+00:00",
-      "valid_through": "2026-12-24T03:41:13+00:00",
-      "observed_at": "2026-12-19T00:53:32.483919+00:00",
-      "employer": "aggregator:clean-energy-associates",
-      "employer_name": "Clean Energy Associates",
-      "freshness": "cached_from_last_check",
-      "salary": {
-        "currency": "USD",
-        "max": 2300,
-        "min": 1800,
-        "provenance": "Himalayas listing (aggregator, not employer-confirmed)",
-        "unit": "monthly"
-      },
-      "stage": "aggregator_listing_provisional",
-      "discovery": {
-        "channel": "himalayas",
-        "method": "role_search",
-        "query": "electrical engineer",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
-      },
-      "checked_at": "2026-12-19T00:53:32.483919+00:00",
       "responsibility_signals": [
         "asset-reliability-maintenance"
       ],
@@ -8557,37 +9081,91 @@
       "same_title_elsewhere": []
     },
     {
-      "key": "himalayas:coinbase/jobs/senior-it-automation-engineer",
-      "title": "Senior IT Automation Engineer",
+      "key": "himalayas:northbay-solutions/jobs/functional-lead-microsoft-dynamics-365-4527417365",
+      "title": "Functional Lead - Microsoft Dynamics 365",
       "locations": [
         {
           "source": "himalayas.locationRestrictions",
           "text": "India"
         }
       ],
-      "url": "https://himalayas.app/companies/coinbase/jobs/senior-it-automation-engineer",
-      "apply_url": "https://himalayas.app/companies/coinbase/jobs/senior-it-automation-engineer?utm_source=api",
-      "published": "2026-12-05T19:30:24+00:00",
-      "valid_through": "2027-01-04T08:21:26+00:00",
-      "observed_at": "2026-12-18T07:08:07.425214+00:00",
-      "employer": "aggregator:coinbase",
-      "employer_name": "Coinbase",
+      "url": "https://himalayas.app/companies/northbay-solutions/jobs/functional-lead-microsoft-dynamics-365-4527417365",
+      "apply_url": "https://himalayas.app/companies/northbay-solutions/jobs/functional-lead-microsoft-dynamics-365-4527417365?utm_source=api",
+      "published": "2026-12-17T19:31:39+00:00",
+      "valid_through": "2027-01-15T09:33:08+00:00",
+      "observed_at": "2026-12-19T00:53:32.483919+00:00",
+      "employer": "aggregator:northbay-solutions",
+      "employer_name": "NorthBay Solutions",
       "freshness": "cached_from_last_check",
-      "salary": {
-        "currency": "INR",
-        "max": 3419600,
-        "min": 3419600,
-        "provenance": "Himalayas listing (aggregator, not employer-confirmed)",
-        "unit": "annual"
-      },
       "stage": "aggregator_listing_provisional",
       "discovery": {
         "channel": "himalayas",
         "method": "role_search",
-        "query": "automation specialist",
+        "query": "CRM implementation",
         "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
       },
-      "checked_at": "2026-12-18T07:08:07.425214+00:00",
+      "checked_at": "2026-12-19T00:53:32.483919+00:00",
+      "responsibility_signals": [
+        "crm-implementation"
+      ],
+      "signal_strength": "strong",
+      "signal_notes": [
+        "title keywords only; fit not assessed"
+      ],
+      "signal_basis": "public title keywords only",
+      "geographic_evidence": {
+        "class": "india_explicit",
+        "india_terms": [
+          "india"
+        ]
+      },
+      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
+      "same_title_elsewhere": []
+    },
+    {
+      "key": "himalayas:nttdata/jobs/devops-automation-specialist",
+      "req_id": null,
+      "title": "DevOps Automation Specialist",
+      "locations": [
+        {
+          "text": "India",
+          "source": "himalayas.locationRestrictions"
+        }
+      ],
+      "url": "https://himalayas.app/companies/nttdata/jobs/devops-automation-specialist",
+      "apply_url": "https://himalayas.app/companies/nttdata/jobs/devops-automation-specialist?utm_source=api",
+      "published": "2026-12-12T16:51:36+00:00",
+      "valid_through": "2027-02-10T16:51:36+00:00",
+      "observed_at": "2026-12-19T16:01:49.652863+00:00",
+      "employer": "aggregator:nttdata",
+      "employer_name": "NTT DATA",
+      "salary": null,
+      "stage": "aggregator_listing_provisional",
+      "discovery": {
+        "method": "role_search",
+        "channel": "himalayas",
+        "query": "automation specialist",
+        "country_filter": "India",
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink.",
+        "families_sought": [
+          "business-systems-automation"
+        ]
+      },
+      "official_evidence": null,
+      "categories": [
+        "DevOps-Engineer",
+        "Automation-Engineer",
+        "CI-CD-Engineer",
+        "Cloud-Engineer",
+        "Site-Reliability-Engineer",
+        "DevOps-Automation-Engineer",
+        "DevOps-Specialist",
+        "Cloud-Automation-Specialist",
+        "Infrastructure-Automation-Specialist",
+        "Cloud-DevOps-Specialist",
+        "Tools-and-Automation-Specialist",
+        "DevOps-Automation"
+      ],
       "responsibility_signals": [
         "business-systems-automation"
       ],
@@ -8606,331 +9184,21 @@
       "same_title_elsewhere": []
     },
     {
-      "key": "himalayas:cprime/jobs/salesforce-operations-data-quality-specialist",
-      "title": "Salesforce Operations & Data Quality Specialist",
+      "key": "himalayas:ovation-law-firm/jobs/business-systems-implementation-manager-remote-india",
+      "title": "Business Systems & Implementation Manager (Remote - India)",
       "locations": [
         {
           "source": "himalayas.locationRestrictions",
           "text": "India"
         }
       ],
-      "url": "https://himalayas.app/companies/cprime/jobs/salesforce-operations-data-quality-specialist",
-      "apply_url": "https://himalayas.app/companies/cprime/jobs/salesforce-operations-data-quality-specialist?utm_source=api",
-      "published": "2026-11-19T17:04:05+00:00",
-      "valid_through": "2026-12-24T05:15:34+00:00",
-      "observed_at": "2026-12-18T16:54:22.062017+00:00",
-      "employer": "aggregator:cprime",
-      "employer_name": "Cprime",
-      "freshness": "cached_from_last_check",
-      "stage": "aggregator_listing_provisional",
-      "discovery": {
-        "channel": "himalayas",
-        "method": "role_search",
-        "query": "Salesforce administrator",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
-      },
-      "checked_at": "2026-12-18T16:54:22.062017+00:00",
-      "responsibility_signals": [
-        "crm-implementation"
-      ],
-      "signal_strength": "strong",
-      "signal_notes": [
-        "title keywords only; fit not assessed"
-      ],
-      "signal_basis": "public title keywords only",
-      "geographic_evidence": {
-        "class": "india_explicit",
-        "india_terms": [
-          "india"
-        ]
-      },
-      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
-    },
-    {
-      "key": "himalayas:efficiently/jobs/bim-electrical-engineer-1045886155",
-      "title": "BIM Electrical Engineer",
-      "locations": [
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "India"
-        }
-      ],
-      "url": "https://himalayas.app/companies/efficiently/jobs/bim-electrical-engineer-1045886155",
-      "apply_url": "https://himalayas.app/companies/efficiently/jobs/bim-electrical-engineer-1045886155?utm_source=api",
-      "published": "2026-12-09T17:06:43+00:00",
-      "valid_through": "2027-02-07T17:06:42+00:00",
+      "url": "https://himalayas.app/companies/ovation-law-firm/jobs/business-systems-implementation-manager-remote-india",
+      "apply_url": "https://himalayas.app/companies/ovation-law-firm/jobs/business-systems-implementation-manager-remote-india?utm_source=api",
+      "published": "2026-11-26T19:30:24+00:00",
+      "valid_through": "2026-12-26T00:56:33+00:00",
       "observed_at": "2026-12-19T00:53:32.483919+00:00",
-      "employer": "aggregator:efficiently",
-      "employer_name": "efficiently",
-      "freshness": "cached_from_last_check",
-      "stage": "aggregator_listing_provisional",
-      "discovery": {
-        "channel": "himalayas",
-        "method": "role_search",
-        "query": "electrical engineer",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
-      },
-      "checked_at": "2026-12-19T00:53:32.483919+00:00",
-      "responsibility_signals": [
-        "asset-reliability-maintenance"
-      ],
-      "signal_strength": "strong",
-      "signal_notes": [
-        "title keywords only; fit not assessed"
-      ],
-      "signal_basis": "public title keywords only",
-      "geographic_evidence": {
-        "class": "india_explicit",
-        "india_terms": [
-          "india"
-        ]
-      },
-      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
-    },
-    {
-      "key": "himalayas:eupd-group/jobs/renewable-energy-market-research-analyst-he-she-they-5712559614",
-      "req_id": null,
-      "title": "Renewable Energy Market Research Analyst (he/she/they)",
-      "locations": [
-        {
-          "text": "India",
-          "source": "himalayas.locationRestrictions"
-        }
-      ],
-      "url": "https://himalayas.app/companies/eupd-group/jobs/renewable-energy-market-research-analyst-he-she-they-5712559614",
-      "apply_url": "https://himalayas.app/companies/eupd-group/jobs/renewable-energy-market-research-analyst-he-she-they-5712559614?utm_source=api",
-      "published": "2026-12-07T09:42:57+00:00",
-      "valid_through": "2027-02-05T09:42:56+00:00",
-      "observed_at": "2026-12-19T06:54:25.162221+00:00",
-      "employer": "aggregator:eupd-group",
-      "employer_name": "EUPD Group",
-      "salary": null,
-      "stage": "aggregator_listing_provisional",
-      "discovery": {
-        "method": "role_search",
-        "channel": "himalayas",
-        "query": "energy",
-        "country_filter": "India",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink.",
-        "families_sought": [
-          "power-utilities-energy"
-        ]
-      },
-      "official_evidence": null,
-      "categories": [
-        "Renewable-Energy-Market-Analyst",
-        "Market-Research-Analyst",
-        "Market-Intelligence-Analyst",
-        "Energy-Analyst",
-        "Research-Analyst"
-      ],
-      "responsibility_signals": [
-        "power-utilities-energy"
-      ],
-      "signal_strength": "strong",
-      "signal_notes": [
-        "title keywords only; fit not assessed"
-      ],
-      "signal_basis": "public title keywords only",
-      "geographic_evidence": {
-        "class": "india_explicit",
-        "india_terms": [
-          "india"
-        ]
-      },
-      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
-    },
-    {
-      "key": "himalayas:first-advantage/jobs/salesforce-administrator",
-      "title": "Salesforce Administrator",
-      "locations": [
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "India"
-        }
-      ],
-      "url": "https://himalayas.app/companies/first-advantage/jobs/salesforce-administrator",
-      "apply_url": "https://himalayas.app/companies/first-advantage/jobs/salesforce-administrator?utm_source=api",
-      "published": "2026-11-24T18:49:48+00:00",
-      "valid_through": "2027-01-23T18:49:42+00:00",
-      "observed_at": "2026-12-18T16:54:22.062017+00:00",
-      "employer": "aggregator:first-advantage",
-      "employer_name": "First Advantage",
-      "freshness": "cached_from_last_check",
-      "stage": "aggregator_listing_provisional",
-      "discovery": {
-        "channel": "himalayas",
-        "method": "role_search",
-        "query": "Salesforce administrator",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
-      },
-      "checked_at": "2026-12-18T16:54:22.062017+00:00",
-      "responsibility_signals": [
-        "crm-implementation"
-      ],
-      "signal_strength": "strong",
-      "signal_notes": [
-        "title keywords only; fit not assessed"
-      ],
-      "signal_basis": "public title keywords only",
-      "geographic_evidence": {
-        "class": "india_explicit",
-        "india_terms": [
-          "india"
-        ]
-      },
-      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
-    },
-    {
-      "key": "himalayas:hyre/jobs/operations-automation-specialist",
-      "title": "Operations Automation Specialist",
-      "locations": [
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "Argentina"
-        },
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "Brazil"
-        },
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "Cameroon"
-        },
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "Colombia"
-        },
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "Guatemala"
-        },
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "India"
-        },
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "Kenya"
-        },
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "Mexico"
-        },
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "Pakistan"
-        },
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "Peru"
-        },
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "Philippines"
-        },
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "South Africa"
-        },
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "Venezuela"
-        }
-      ],
-      "url": "https://himalayas.app/companies/hyre/jobs/operations-automation-specialist",
-      "apply_url": "https://himalayas.app/companies/hyre/jobs/operations-automation-specialist?utm_source=api",
-      "published": "2026-11-19T17:02:23+00:00",
-      "valid_through": "2026-12-27T22:44:47+00:00",
-      "observed_at": "2026-12-18T07:08:07.425214+00:00",
-      "employer": "aggregator:hyre",
-      "employer_name": "Hyre",
-      "freshness": "cached_from_last_check",
-      "stage": "aggregator_listing_provisional",
-      "discovery": {
-        "channel": "himalayas",
-        "method": "role_search",
-        "query": "automation specialist",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
-      },
-      "checked_at": "2026-12-18T07:08:07.425214+00:00",
-      "responsibility_signals": [
-        "business-systems-automation"
-      ],
-      "signal_strength": "strong",
-      "signal_notes": [
-        "title keywords only; fit not assessed"
-      ],
-      "signal_basis": "public title keywords only",
-      "geographic_evidence": {
-        "class": "india_explicit",
-        "india_terms": [
-          "india"
-        ]
-      },
-      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
-    },
-    {
-      "key": "himalayas:ironbrij/jobs/go-high-level-expert-va",
-      "title": "Go High Level Expert VA",
-      "locations": [
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "Philippines"
-        }
-      ],
-      "url": "https://himalayas.app/companies/ironbrij/jobs/go-high-level-expert-va",
-      "apply_url": "https://himalayas.app/companies/ironbrij/jobs/go-high-level-expert-va?utm_source=api",
-      "published": "2026-10-31T10:37:38+00:00",
-      "valid_through": "2026-12-30T10:37:37+00:00",
-      "observed_at": "2026-12-18T07:08:07.425214+00:00",
-      "employer": "aggregator:ironbrij",
-      "employer_name": "Ironbrij",
-      "freshness": "cached_from_last_check",
-      "stage": "aggregator_listing_provisional",
-      "discovery": {
-        "channel": "himalayas",
-        "method": "role_search",
-        "query": "GoHighLevel",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
-      },
-      "checked_at": "2026-12-18T07:08:07.425214+00:00",
-      "responsibility_signals": [
-        "crm-implementation"
-      ],
-      "signal_strength": "weak",
-      "signal_notes": [
-        "no concrete role noun"
-      ],
-      "signal_basis": "public title keywords only",
-      "geographic_evidence": {
-        "class": "other_locations",
-        "india_terms": []
-      },
-      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
-    },
-    {
-      "key": "himalayas:itc-worldwide/jobs/dynamics-365-crm-erp-jira-it-technical-project-manager-azure-devops",
-      "title": "Dynamics 365 CRM & ERP + Jira IT Technical Project Manager (Azure DevOps)",
-      "locations": [
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "India"
-        }
-      ],
-      "url": "https://himalayas.app/companies/itc-worldwide/jobs/dynamics-365-crm-erp-jira-it-technical-project-manager-azure-devops",
-      "apply_url": "https://himalayas.app/companies/itc-worldwide/jobs/dynamics-365-crm-erp-jira-it-technical-project-manager-azure-devops?utm_source=api",
-      "published": "2026-11-20T16:56:03+00:00",
-      "valid_through": "2027-01-19T16:56:03+00:00",
-      "observed_at": "2026-12-19T00:53:32.483919+00:00",
-      "employer": "aggregator:itc-worldwide",
-      "employer_name": "ITC WORLDWIDE",
+      "employer": "aggregator:ovation-law-firm",
+      "employer_name": "Ovation Law Firm",
       "freshness": "cached_from_last_check",
       "stage": "aggregator_listing_provisional",
       "discovery": {
@@ -8942,7 +9210,103 @@
       "checked_at": "2026-12-19T00:53:32.483919+00:00",
       "responsibility_signals": [
         "crm-implementation",
-        "delivery-coordination"
+        "business-systems-automation"
+      ],
+      "signal_strength": "strong",
+      "signal_notes": [
+        "title keywords only; fit not assessed"
+      ],
+      "signal_basis": "public title keywords only",
+      "geographic_evidence": {
+        "class": "india_explicit",
+        "india_terms": [
+          "india"
+        ]
+      },
+      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
+      "same_title_elsewhere": []
+    },
+    {
+      "key": "himalayas:parexel/jobs/senior-salesforce-functional-analyst-ba",
+      "title": "Senior Salesforce Functional Analyst(BA)",
+      "locations": [
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "India"
+        }
+      ],
+      "url": "https://himalayas.app/companies/parexel/jobs/senior-salesforce-functional-analyst-ba",
+      "apply_url": "https://himalayas.app/companies/parexel/jobs/senior-salesforce-functional-analyst-ba?utm_source=api",
+      "published": "2026-11-19T14:27:29+00:00",
+      "valid_through": "2027-01-18T14:27:29+00:00",
+      "observed_at": "2026-12-18T16:54:22.062017+00:00",
+      "employer": "aggregator:parexel",
+      "employer_name": "Parexel",
+      "freshness": "cached_from_last_check",
+      "stage": "aggregator_listing_provisional",
+      "discovery": {
+        "channel": "himalayas",
+        "method": "role_search",
+        "query": "Salesforce administrator",
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
+      },
+      "checked_at": "2026-12-18T16:54:22.062017+00:00",
+      "responsibility_signals": [
+        "crm-implementation"
+      ],
+      "signal_strength": "strong",
+      "signal_notes": [
+        "title keywords only; fit not assessed"
+      ],
+      "signal_basis": "public title keywords only",
+      "geographic_evidence": {
+        "class": "india_explicit",
+        "india_terms": [
+          "india"
+        ]
+      },
+      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
+      "same_title_elsewhere": []
+    },
+    {
+      "key": "himalayas:pavago/jobs/ai-engineer-ai-automation-specialist",
+      "req_id": null,
+      "title": "AI Engineer / AI Automation Specialist",
+      "locations": [
+        {
+          "text": "India",
+          "source": "himalayas.locationRestrictions"
+        }
+      ],
+      "url": "https://himalayas.app/companies/pavago/jobs/ai-engineer-ai-automation-specialist",
+      "apply_url": "https://himalayas.app/companies/pavago/jobs/ai-engineer-ai-automation-specialist?utm_source=api",
+      "published": "2026-11-20T08:53:49+00:00",
+      "valid_through": "2027-01-19T08:53:48+00:00",
+      "observed_at": "2026-12-19T16:01:49.652863+00:00",
+      "employer": "aggregator:pavago",
+      "employer_name": "Pavago",
+      "salary": null,
+      "stage": "aggregator_listing_provisional",
+      "discovery": {
+        "method": "role_search",
+        "channel": "himalayas",
+        "query": "automation specialist",
+        "country_filter": "India",
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink.",
+        "families_sought": [
+          "business-systems-automation"
+        ]
+      },
+      "official_evidence": null,
+      "categories": [
+        "AI-Engineer",
+        "Automation-Engineer",
+        "AI-Automation-Specialist",
+        "Machine-Learning-Engineer",
+        "Software-Engineer"
+      ],
+      "responsibility_signals": [
+        "business-systems-automation"
       ],
       "signal_strength": "weak",
       "signal_notes": [
@@ -8959,99 +9323,36 @@
       "same_title_elsewhere": []
     },
     {
-      "key": "himalayas:jobrack/jobs/maidthis-senior-support-systems-specialist-gohighlevel-zapier-ai",
-      "title": "MaidThis - Senior Support & Systems Specialist (GoHighLevel, Zapier, AI)",
+      "key": "himalayas:pradeepit-consulting-services-pvt-ltd/jobs/sap-for-utilities-energy-data-management-device-management-application-developer",
+      "title": "SAP for Utilities Energy Data Management Device Management Application Developer",
       "locations": [
         {
           "source": "himalayas.locationRestrictions",
-          "text": "South Africa"
+          "text": "India"
         }
       ],
-      "url": "https://himalayas.app/companies/jobrack/jobs/maidthis-senior-support-systems-specialist-gohighlevel-zapier-ai",
-      "apply_url": "https://himalayas.app/companies/jobrack/jobs/maidthis-senior-support-systems-specialist-gohighlevel-zapier-ai?utm_source=api",
-      "published": "2026-12-13T03:27:23+00:00",
-      "valid_through": "2027-02-11T03:27:23+00:00",
-      "observed_at": "2026-12-18T07:08:07.425214+00:00",
-      "employer": "aggregator:jobrack",
-      "employer_name": "JobRack",
+      "url": "https://himalayas.app/companies/pradeepit-consulting-services-pvt-ltd/jobs/sap-for-utilities-energy-data-management-device-management-application-developer",
+      "apply_url": "https://himalayas.app/companies/pradeepit-consulting-services-pvt-ltd/jobs/sap-for-utilities-energy-data-management-device-management-application-developer?utm_source=api",
+      "published": "2026-11-30T17:08:55+00:00",
+      "valid_through": "2027-01-29T17:08:55+00:00",
+      "observed_at": "2026-12-19T06:54:25.162221+00:00",
+      "employer": "aggregator:pradeepit-consulting-services-pvt-ltd",
+      "employer_name": "PradeepIT Consulting Services Pvt Ltd",
       "freshness": "cached_from_last_check",
-      "salary": {
-        "currency": "USD",
-        "max": 3000,
-        "min": 3000,
-        "provenance": "Himalayas listing (aggregator, not employer-confirmed)",
-        "unit": "monthly"
-      },
       "stage": "aggregator_listing_provisional",
       "discovery": {
         "channel": "himalayas",
         "method": "role_search",
-        "query": "GoHighLevel",
+        "query": "energy",
         "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
       },
-      "checked_at": "2026-12-18T07:08:07.425214+00:00",
-      "responsibility_signals": [
-        "crm-implementation",
-        "business-systems-automation"
-      ],
-      "signal_strength": "strong",
-      "signal_notes": [
-        "title keywords only; fit not assessed"
-      ],
-      "signal_basis": "public title keywords only",
-      "geographic_evidence": {
-        "class": "other_locations",
-        "india_terms": []
-      },
-      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
-    },
-    {
-      "key": "himalayas:kline-company/jobs/senior-consultant-energy",
-      "req_id": null,
-      "title": "Senior Consultant - Energy",
-      "locations": [
-        {
-          "text": "India",
-          "source": "himalayas.locationRestrictions"
-        }
-      ],
-      "url": "https://himalayas.app/companies/kline-company/jobs/senior-consultant-energy",
-      "apply_url": "https://himalayas.app/companies/kline-company/jobs/senior-consultant-energy?utm_source=api",
-      "published": "2026-11-26T16:52:16+00:00",
-      "valid_through": "2027-01-25T16:52:16+00:00",
-      "observed_at": "2026-12-19T06:54:25.162221+00:00",
-      "employer": "aggregator:kline-company",
-      "employer_name": "Kline & Company",
-      "salary": null,
-      "stage": "aggregator_listing_provisional",
-      "discovery": {
-        "method": "role_search",
-        "channel": "himalayas",
-        "query": "energy",
-        "country_filter": "India",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink.",
-        "families_sought": [
-          "power-utilities-energy"
-        ]
-      },
-      "official_evidence": null,
-      "categories": [
-        "Energy-Consultant",
-        "Management-Consultant",
-        "Energy-Analyst",
-        "Strategic-Consultant",
-        "Market-Research-Analyst",
-        "Energy-Industry-Consultant",
-        "Energy-Strategy-Consultant",
-        "Consultant"
-      ],
+      "checked_at": "2026-12-19T06:54:25.162221+00:00",
       "responsibility_signals": [
         "power-utilities-energy"
       ],
-      "signal_strength": "strong",
+      "signal_strength": "weak",
       "signal_notes": [
-        "title keywords only; fit not assessed"
+        "specialist software title"
       ],
       "signal_basis": "public title keywords only",
       "geographic_evidence": {
@@ -9064,52 +9365,49 @@
       "same_title_elsewhere": []
     },
     {
-      "key": "himalayas:micro1/jobs/rocket-directed-energy-and-advanced-defense-sme",
+      "key": "himalayas:rise-data-labs/jobs/ai-training-implementation-specialist",
       "req_id": null,
-      "title": "Rocket, Directed Energy and Advanced Defense SME",
+      "title": "AI Training Implementation Specialist",
       "locations": [
         {
           "text": "no location restriction stated",
           "source": "himalayas.locationRestrictions"
         }
       ],
-      "url": "https://himalayas.app/companies/micro1/jobs/rocket-directed-energy-and-advanced-defense-sme",
-      "apply_url": "https://himalayas.app/companies/micro1/jobs/rocket-directed-energy-and-advanced-defense-sme?utm_source=api",
-      "published": "2026-12-17T18:44:05+00:00",
-      "valid_through": "2027-02-15T18:44:05+00:00",
-      "observed_at": "2026-12-19T06:54:25.162221+00:00",
-      "employer": "aggregator:micro1",
-      "employer_name": "micro1",
-      "salary": {
-        "min": 80,
-        "max": 250,
-        "currency": "USD",
-        "unit": "hourly",
-        "provenance": "Himalayas listing (aggregator, not employer-confirmed)"
-      },
+      "url": "https://himalayas.app/companies/rise-data-labs/jobs/ai-training-implementation-specialist",
+      "apply_url": "https://himalayas.app/companies/rise-data-labs/jobs/ai-training-implementation-specialist?utm_source=api",
+      "published": "2026-11-30T06:41:27+00:00",
+      "valid_through": "2027-01-29T06:41:18+00:00",
+      "observed_at": "2026-12-19T16:01:49.652863+00:00",
+      "employer": "aggregator:rise-data-labs",
+      "employer_name": "Rise Data Labs",
+      "salary": null,
       "stage": "aggregator_listing_provisional",
       "discovery": {
         "method": "role_search",
         "channel": "himalayas",
-        "query": "energy",
+        "query": "AI implementation",
         "country_filter": "India",
         "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink.",
         "families_sought": [
-          "power-utilities-energy"
+          "ai-implementation"
         ]
       },
       "official_evidence": null,
       "categories": [
-        "Defense-Contractor-SME",
-        "Directed-Energy-Systems-Engineer",
-        "R&D-Engineer"
+        "AI-Training-and-Implementation-Specialist",
+        "AI-Training-Specialist",
+        "Data-Annotator",
+        "Data-Labeling-Specialist",
+        "Machine-Learning-Data-Specialist"
       ],
       "responsibility_signals": [
-        "power-utilities-energy"
+        "crm-implementation",
+        "ai-implementation"
       ],
-      "signal_strength": "weak",
+      "signal_strength": "strong",
       "signal_notes": [
-        "no concrete role noun"
+        "title keywords only; fit not assessed"
       ],
       "signal_basis": "public title keywords only",
       "geographic_evidence": {
@@ -9120,32 +9418,52 @@
       "same_title_elsewhere": []
     },
     {
-      "key": "himalayas:mintskill-hr-solutions-llp/jobs/software-engineer-zoho-applications",
-      "title": "Software Engineer - Zoho Applications",
+      "key": "himalayas:rxcloud/jobs/automation-tester",
+      "req_id": null,
+      "title": "Automation Tester",
       "locations": [
         {
-          "source": "himalayas.locationRestrictions",
-          "text": "India"
+          "text": "India",
+          "source": "himalayas.locationRestrictions"
         }
       ],
-      "url": "https://himalayas.app/companies/mintskill-hr-solutions-llp/jobs/software-engineer-zoho-applications",
-      "apply_url": "https://himalayas.app/companies/mintskill-hr-solutions-llp/jobs/software-engineer-zoho-applications?utm_source=api",
-      "published": "2026-12-14T00:52:35+00:00",
-      "valid_through": "2027-02-12T00:52:35+00:00",
-      "observed_at": "2026-12-19T00:53:32.483919+00:00",
-      "employer": "aggregator:mintskill-hr-solutions-llp",
-      "employer_name": "Mintskill HR Solutions LLP",
-      "freshness": "cached_from_last_check",
+      "url": "https://himalayas.app/companies/rxcloud/jobs/automation-tester",
+      "apply_url": "https://himalayas.app/companies/rxcloud/jobs/automation-tester?utm_source=api",
+      "published": "2026-11-30T17:08:08+00:00",
+      "valid_through": "2027-01-29T17:08:08+00:00",
+      "observed_at": "2026-12-19T16:01:49.652863+00:00",
+      "employer": "aggregator:rxcloud",
+      "employer_name": "RxCloud",
+      "salary": null,
       "stage": "aggregator_listing_provisional",
       "discovery": {
-        "channel": "himalayas",
         "method": "role_search",
-        "query": "CRM implementation",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
+        "channel": "himalayas",
+        "query": "automation specialist",
+        "country_filter": "India",
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink.",
+        "families_sought": [
+          "business-systems-automation"
+        ]
       },
-      "checked_at": "2026-12-19T00:53:32.483919+00:00",
+      "official_evidence": null,
+      "categories": [
+        "Automation-Tester",
+        "QA-Automation-Engineer",
+        "Automation-Testing",
+        "Software-Tester",
+        "Selenium-Test-Engineer",
+        "QA-Automation-Tester",
+        "Quality-Assurance-Automation-Tester",
+        "Automation-Testing-Engineer",
+        "Test-Automation-Developer",
+        "Test-Automation-Specialist",
+        "Automation-Test-Analyst",
+        "Automated-Testing-Engineer",
+        "Automation-Test-Engineering"
+      ],
       "responsibility_signals": [
-        "crm-implementation"
+        "business-systems-automation"
       ],
       "signal_strength": "weak",
       "signal_notes": [
@@ -9162,37 +9480,90 @@
       "same_title_elsewhere": []
     },
     {
-      "key": "himalayas:nexcess-com/jobs/reliability-operations-specialist",
-      "title": "Reliability Operations Specialist",
+      "key": "himalayas:sme-careers/jobs/electrical-engineer",
+      "title": "Electrical Engineer",
       "locations": [
         {
           "source": "himalayas.locationRestrictions",
+          "text": "Bangladesh"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Bhutan"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Brazil"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Cambodia"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Germany"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
           "text": "India"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Indonesia"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Malaysia"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Nepal"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Pakistan"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Philippines"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Singapore"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Sri Lanka"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Thailand"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "United States"
+        },
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "Vietnam"
         }
       ],
-      "url": "https://himalayas.app/companies/nexcess-com/jobs/reliability-operations-specialist",
-      "apply_url": "https://himalayas.app/companies/nexcess-com/jobs/reliability-operations-specialist?utm_source=api",
-      "published": "2026-11-26T16:51:35+00:00",
-      "valid_through": "2027-01-25T16:51:35+00:00",
-      "observed_at": "2026-12-18T16:54:22.062017+00:00",
-      "employer": "aggregator:nexcess-com",
-      "employer_name": "Nexcess",
+      "url": "https://himalayas.app/companies/sme-careers/jobs/electrical-engineer",
+      "apply_url": "https://himalayas.app/companies/sme-careers/jobs/electrical-engineer?utm_source=api",
+      "published": "2026-12-03T10:55:12+00:00",
+      "valid_through": "2027-02-01T10:55:12+00:00",
+      "observed_at": "2026-12-19T00:53:32.483919+00:00",
+      "employer": "aggregator:sme-careers",
+      "employer_name": "SME Careers",
       "freshness": "cached_from_last_check",
-      "salary": {
-        "currency": "USD",
-        "max": 100000,
-        "min": 85000,
-        "provenance": "Himalayas listing (aggregator, not employer-confirmed)",
-        "unit": "annual"
-      },
       "stage": "aggregator_listing_provisional",
       "discovery": {
         "channel": "himalayas",
         "method": "role_search",
-        "query": "reliability engineer",
+        "query": "electrical engineer",
         "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
       },
-      "checked_at": "2026-12-18T16:54:22.062017+00:00",
+      "checked_at": "2026-12-19T00:53:32.483919+00:00",
       "responsibility_signals": [
         "asset-reliability-maintenance"
       ],
@@ -9211,21 +9582,21 @@
       "same_title_elsewhere": []
     },
     {
-      "key": "himalayas:onesolve/jobs/salesforce-developer",
-      "title": "Salesforce Developer",
+      "key": "himalayas:snapscale/jobs/senior-salesforce-admin-india-remote",
+      "title": "Senior Salesforce Admin (India- Remote)",
       "locations": [
         {
           "source": "himalayas.locationRestrictions",
           "text": "India"
         }
       ],
-      "url": "https://himalayas.app/companies/onesolve/jobs/salesforce-developer",
-      "apply_url": "https://himalayas.app/companies/onesolve/jobs/salesforce-developer?utm_source=api",
-      "published": "2026-12-17T19:32:43+00:00",
-      "valid_through": "2027-01-16T08:29:26+00:00",
+      "url": "https://himalayas.app/companies/snapscale/jobs/senior-salesforce-admin-india-remote",
+      "apply_url": "https://himalayas.app/companies/snapscale/jobs/senior-salesforce-admin-india-remote?utm_source=api",
+      "published": "2026-10-25T18:22:35+00:00",
+      "valid_through": "2026-12-24T18:22:35+00:00",
       "observed_at": "2026-12-18T16:54:22.062017+00:00",
-      "employer": "aggregator:onesolve",
-      "employer_name": "OneSolve",
+      "employer": "aggregator:snapscale",
+      "employer_name": "Snapscale",
       "freshness": "cached_from_last_check",
       "stage": "aggregator_listing_provisional",
       "discovery": {
@@ -9240,7 +9611,7 @@
       ],
       "signal_strength": "weak",
       "signal_notes": [
-        "specialist software title"
+        "no concrete role noun"
       ],
       "signal_basis": "public title keywords only",
       "geographic_evidence": {
@@ -9253,72 +9624,32 @@
       "same_title_elsewhere": []
     },
     {
-      "key": "himalayas:purpleglow/jobs/go-high-level-specialist",
-      "title": "Go High Level Specialist",
-      "locations": [
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "South Africa"
-        }
-      ],
-      "url": "https://himalayas.app/companies/purpleglow/jobs/go-high-level-specialist",
-      "apply_url": "https://himalayas.app/companies/purpleglow/jobs/go-high-level-specialist?utm_source=api",
-      "published": "2026-11-19T16:59:17+00:00",
-      "valid_through": "2027-01-01T23:20:55+00:00",
-      "observed_at": "2026-12-18T07:08:07.425214+00:00",
-      "employer": "aggregator:purpleglow",
-      "employer_name": "Purpleglow",
-      "freshness": "cached_from_last_check",
-      "stage": "aggregator_listing_provisional",
-      "discovery": {
-        "channel": "himalayas",
-        "method": "role_search",
-        "query": "GoHighLevel",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
-      },
-      "checked_at": "2026-12-18T07:08:07.425214+00:00",
-      "responsibility_signals": [
-        "crm-implementation"
-      ],
-      "signal_strength": "strong",
-      "signal_notes": [
-        "title keywords only; fit not assessed"
-      ],
-      "signal_basis": "public title keywords only",
-      "geographic_evidence": {
-        "class": "other_locations",
-        "india_terms": []
-      },
-      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
-    },
-    {
-      "key": "himalayas:quantumloopai/jobs/hubspot-crm-implementation-assistant-india-remote",
-      "title": "HubSpot CRM Implementation Assistant - India Remote",
+      "key": "himalayas:speedcast/jobs/project-engineer",
+      "title": "Project Engineer",
       "locations": [
         {
           "source": "himalayas.locationRestrictions",
           "text": "India"
         }
       ],
-      "url": "https://himalayas.app/companies/quantumloopai/jobs/hubspot-crm-implementation-assistant-india-remote",
-      "apply_url": "https://himalayas.app/companies/quantumloopai/jobs/hubspot-crm-implementation-assistant-india-remote?utm_source=api",
-      "published": "2026-11-19T16:53:26+00:00",
-      "valid_through": "2027-01-05T05:05:40+00:00",
+      "url": "https://himalayas.app/companies/speedcast/jobs/project-engineer",
+      "apply_url": "https://himalayas.app/companies/speedcast/jobs/project-engineer?utm_source=api",
+      "published": "2026-11-16T17:08:07+00:00",
+      "valid_through": "2027-01-15T17:08:07+00:00",
       "observed_at": "2026-12-19T00:53:32.483919+00:00",
-      "employer": "aggregator:quantumloopai",
-      "employer_name": "QuantumLoopAI",
+      "employer": "aggregator:speedcast",
+      "employer_name": "Speedcast",
       "freshness": "cached_from_last_check",
       "stage": "aggregator_listing_provisional",
       "discovery": {
         "channel": "himalayas",
         "method": "role_search",
-        "query": "HubSpot",
+        "query": "electrical engineer",
         "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
       },
       "checked_at": "2026-12-19T00:53:32.483919+00:00",
       "responsibility_signals": [
-        "crm-implementation"
+        "delivery-coordination"
       ],
       "signal_strength": "strong",
       "signal_notes": [
@@ -9335,199 +9666,21 @@
       "same_title_elsewhere": []
     },
     {
-      "key": "himalayas:remote-raven/jobs/highlevel-automation-and-integrations-specialist",
-      "title": "HighLevel Automation and Integrations Specialist",
-      "locations": [
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "Philippines"
-        }
-      ],
-      "url": "https://himalayas.app/companies/remote-raven/jobs/highlevel-automation-and-integrations-specialist",
-      "apply_url": "https://himalayas.app/companies/remote-raven/jobs/highlevel-automation-and-integrations-specialist?utm_source=api",
-      "published": "2026-11-28T00:25:34+00:00",
-      "valid_through": "2026-12-27T15:14:20+00:00",
-      "observed_at": "2026-12-18T07:08:07.425214+00:00",
-      "employer": "aggregator:remote-raven",
-      "employer_name": "Remote Raven",
-      "freshness": "cached_from_last_check",
-      "salary": {
-        "currency": "USD",
-        "max": 10,
-        "min": 10,
-        "provenance": "Himalayas listing (aggregator, not employer-confirmed)",
-        "unit": "hourly"
-      },
-      "stage": "aggregator_listing_provisional",
-      "discovery": {
-        "channel": "himalayas",
-        "method": "role_search",
-        "query": "GoHighLevel",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
-      },
-      "checked_at": "2026-12-18T07:08:07.425214+00:00",
-      "responsibility_signals": [
-        "crm-implementation",
-        "business-systems-automation"
-      ],
-      "signal_strength": "strong",
-      "signal_notes": [
-        "title keywords only; fit not assessed"
-      ],
-      "signal_basis": "public title keywords only",
-      "geographic_evidence": {
-        "class": "other_locations",
-        "india_terms": []
-      },
-      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
-    },
-    {
-      "key": "himalayas:resideo/jobs/sr-systems-integration-analyst",
-      "title": "Sr Systems Integration Analyst",
+      "key": "himalayas:ssoe-group/jobs/electrical-engineer",
+      "title": "Electrical Engineer",
       "locations": [
         {
           "source": "himalayas.locationRestrictions",
           "text": "India"
         }
       ],
-      "url": "https://himalayas.app/companies/resideo/jobs/sr-systems-integration-analyst",
-      "apply_url": "https://himalayas.app/companies/resideo/jobs/sr-systems-integration-analyst?utm_source=api",
-      "published": "2026-11-27T15:27:28+00:00",
-      "valid_through": "2027-01-26T15:27:28+00:00",
-      "observed_at": "2026-12-18T16:54:22.062017+00:00",
-      "employer": "aggregator:resideo",
-      "employer_name": "Resideo",
-      "freshness": "cached_from_last_check",
-      "stage": "aggregator_listing_provisional",
-      "discovery": {
-        "channel": "himalayas",
-        "method": "role_search",
-        "query": "business systems",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
-      },
-      "checked_at": "2026-12-18T16:54:22.062017+00:00",
-      "responsibility_signals": [
-        "crm-implementation"
-      ],
-      "signal_strength": "strong",
-      "signal_notes": [
-        "title keywords only; fit not assessed"
-      ],
-      "signal_basis": "public title keywords only",
-      "geographic_evidence": {
-        "class": "india_explicit",
-        "india_terms": [
-          "india"
-        ]
-      },
-      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
-    },
-    {
-      "key": "himalayas:scale-ir/jobs/hubspot-business-analyst",
-      "title": "HubSpot Business Analyst",
-      "locations": [
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "India"
-        }
-      ],
-      "url": "https://himalayas.app/companies/scale-ir/jobs/hubspot-business-analyst",
-      "apply_url": "https://himalayas.app/companies/scale-ir/jobs/hubspot-business-analyst?utm_source=api",
-      "published": "2026-11-02T03:34:20+00:00",
-      "valid_through": "2027-01-01T03:34:19+00:00",
+      "url": "https://himalayas.app/companies/ssoe-group/jobs/electrical-engineer",
+      "apply_url": "https://himalayas.app/companies/ssoe-group/jobs/electrical-engineer?utm_source=api",
+      "published": "2026-12-18T19:56:01+00:00",
+      "valid_through": "2027-02-16T19:56:00+00:00",
       "observed_at": "2026-12-19T00:53:32.483919+00:00",
-      "employer": "aggregator:scale-ir",
-      "employer_name": "Scale IR",
-      "freshness": "cached_from_last_check",
-      "stage": "aggregator_listing_provisional",
-      "discovery": {
-        "channel": "himalayas",
-        "method": "role_search",
-        "query": "HubSpot",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
-      },
-      "checked_at": "2026-12-19T00:53:32.483919+00:00",
-      "responsibility_signals": [
-        "crm-implementation"
-      ],
-      "signal_strength": "strong",
-      "signal_notes": [
-        "title keywords only; fit not assessed"
-      ],
-      "signal_basis": "public title keywords only",
-      "geographic_evidence": {
-        "class": "india_explicit",
-        "india_terms": [
-          "india"
-        ]
-      },
-      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
-    },
-    {
-      "key": "himalayas:technopals-pte-ltd/jobs/ai-reliability-red-teaming-engineer",
-      "title": "AI Reliability & Red Teaming Engineer",
-      "locations": [
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "India"
-        }
-      ],
-      "url": "https://himalayas.app/companies/technopals-pte-ltd/jobs/ai-reliability-red-teaming-engineer",
-      "apply_url": "https://himalayas.app/companies/technopals-pte-ltd/jobs/ai-reliability-red-teaming-engineer?utm_source=api",
-      "published": "2026-12-11T16:43:22+00:00",
-      "valid_through": "2027-02-09T16:43:22+00:00",
-      "observed_at": "2026-12-18T16:54:22.062017+00:00",
-      "employer": "aggregator:technopals-pte-ltd",
-      "employer_name": "Technopals Pte.Ltd.",
-      "freshness": "cached_from_last_check",
-      "stage": "aggregator_listing_provisional",
-      "discovery": {
-        "channel": "himalayas",
-        "method": "role_search",
-        "query": "reliability engineer",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
-      },
-      "checked_at": "2026-12-18T16:54:22.062017+00:00",
-      "responsibility_signals": [
-        "asset-reliability-maintenance"
-      ],
-      "signal_strength": "strong",
-      "signal_notes": [
-        "title keywords only; fit not assessed"
-      ],
-      "signal_basis": "public title keywords only",
-      "geographic_evidence": {
-        "class": "india_explicit",
-        "india_terms": [
-          "india"
-        ]
-      },
-      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
-    },
-    {
-      "key": "himalayas:tejjy-inc/jobs/electrical-bim-modeler",
-      "title": "Electrical BIM Modeler",
-      "locations": [
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "India"
-        },
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "United States"
-        }
-      ],
-      "url": "https://himalayas.app/companies/tejjy-inc/jobs/electrical-bim-modeler",
-      "apply_url": "https://himalayas.app/companies/tejjy-inc/jobs/electrical-bim-modeler?utm_source=api",
-      "published": "2026-11-19T18:04:48+00:00",
-      "valid_through": "2027-01-17T17:00:39+00:00",
-      "observed_at": "2026-12-19T00:53:32.483919+00:00",
-      "employer": "aggregator:tejjy-inc",
-      "employer_name": "Tejjy Inc.",
+      "employer": "aggregator:ssoe-group",
+      "employer_name": "SSOE Group",
       "freshness": "cached_from_last_check",
       "stage": "aggregator_listing_provisional",
       "discovery": {
@@ -9540,52 +9693,6 @@
       "responsibility_signals": [
         "asset-reliability-maintenance"
       ],
-      "signal_strength": "weak",
-      "signal_notes": [
-        "no concrete role noun"
-      ],
-      "signal_basis": "public title keywords only",
-      "geographic_evidence": {
-        "class": "india_explicit",
-        "india_terms": [
-          "india"
-        ]
-      },
-      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
-    },
-    {
-      "key": "himalayas:transaction-network-services/jobs/senior-business-systems-analyst-billing-quote-to-cash",
-      "title": "Senior Business Systems Analyst – Billing & Quote to Cash",
-      "locations": [
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "Brazil"
-        },
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "India"
-        }
-      ],
-      "url": "https://himalayas.app/companies/transaction-network-services/jobs/senior-business-systems-analyst-billing-quote-to-cash",
-      "apply_url": "https://himalayas.app/companies/transaction-network-services/jobs/senior-business-systems-analyst-billing-quote-to-cash?utm_source=api",
-      "published": "2026-11-19T16:55:29+00:00",
-      "valid_through": "2027-01-05T04:02:30+00:00",
-      "observed_at": "2026-12-18T16:54:22.062017+00:00",
-      "employer": "aggregator:transaction-network-services",
-      "employer_name": "Transaction Network Services",
-      "freshness": "cached_from_last_check",
-      "stage": "aggregator_listing_provisional",
-      "discovery": {
-        "channel": "himalayas",
-        "method": "role_search",
-        "query": "business systems",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
-      },
-      "checked_at": "2026-12-18T16:54:22.062017+00:00",
-      "responsibility_signals": [
-        "business-systems-automation"
-      ],
       "signal_strength": "strong",
       "signal_notes": [
         "title keywords only; fit not assessed"
@@ -9601,72 +9708,30 @@
       "same_title_elsewhere": []
     },
     {
-      "key": "himalayas:varex-imaging-corporation/jobs/sr-business-systems-analyst",
-      "title": "Sr Business Systems Analyst",
+      "key": "himalayas:td-synnex/jobs/salesforce-platform-team-lead",
+      "title": "Salesforce Platform Team Lead",
       "locations": [
         {
           "source": "himalayas.locationRestrictions",
           "text": "India"
         }
       ],
-      "url": "https://himalayas.app/companies/varex-imaging-corporation/jobs/sr-business-systems-analyst",
-      "apply_url": "https://himalayas.app/companies/varex-imaging-corporation/jobs/sr-business-systems-analyst?utm_source=api",
-      "published": "2026-12-16T19:44:45+00:00",
-      "valid_through": "2027-02-14T19:44:45+00:00",
+      "url": "https://himalayas.app/companies/td-synnex/jobs/salesforce-platform-team-lead",
+      "apply_url": "https://himalayas.app/companies/td-synnex/jobs/salesforce-platform-team-lead?utm_source=api",
+      "published": "2026-12-01T22:59:35+00:00",
+      "valid_through": "2027-01-30T22:59:35+00:00",
       "observed_at": "2026-12-18T16:54:22.062017+00:00",
-      "employer": "aggregator:varex-imaging-corporation",
-      "employer_name": "Varex Imaging Corporation",
+      "employer": "aggregator:td-synnex",
+      "employer_name": "TD SYNNEX",
       "freshness": "cached_from_last_check",
       "stage": "aggregator_listing_provisional",
       "discovery": {
         "channel": "himalayas",
         "method": "role_search",
-        "query": "business systems",
+        "query": "Salesforce administrator",
         "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
       },
       "checked_at": "2026-12-18T16:54:22.062017+00:00",
-      "responsibility_signals": [
-        "business-systems-automation"
-      ],
-      "signal_strength": "strong",
-      "signal_notes": [
-        "title keywords only; fit not assessed"
-      ],
-      "signal_basis": "public title keywords only",
-      "geographic_evidence": {
-        "class": "india_explicit",
-        "india_terms": [
-          "india"
-        ]
-      },
-      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
-      "same_title_elsewhere": []
-    },
-    {
-      "key": "himalayas:virtual-assist/jobs/gohighlevel-specialist-virtual-assistant",
-      "title": "GoHighLevel Specialist - Virtual Assistant",
-      "locations": [
-        {
-          "source": "himalayas.locationRestrictions",
-          "text": "Philippines"
-        }
-      ],
-      "url": "https://himalayas.app/companies/virtual-assist/jobs/gohighlevel-specialist-virtual-assistant",
-      "apply_url": "https://himalayas.app/companies/virtual-assist/jobs/gohighlevel-specialist-virtual-assistant?utm_source=api",
-      "published": "2026-11-20T16:52:38+00:00",
-      "valid_through": "2027-01-19T16:52:38+00:00",
-      "observed_at": "2026-12-18T07:08:07.425214+00:00",
-      "employer": "aggregator:virtual-assist",
-      "employer_name": "Virtual Assist",
-      "freshness": "cached_from_last_check",
-      "stage": "aggregator_listing_provisional",
-      "discovery": {
-        "channel": "himalayas",
-        "method": "role_search",
-        "query": "GoHighLevel",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
-      },
-      "checked_at": "2026-12-18T07:08:07.425214+00:00",
       "responsibility_signals": [
         "crm-implementation"
       ],
@@ -9676,63 +9741,303 @@
       ],
       "signal_basis": "public title keywords only",
       "geographic_evidence": {
-        "class": "other_locations",
-        "india_terms": []
+        "class": "india_explicit",
+        "india_terms": [
+          "india"
+        ]
       },
       "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
       "same_title_elsewhere": []
     },
     {
-      "key": "himalayas:ycp/jobs/india-management-services-division-renewable-energy",
+      "key": "himalayas:the-hershey-company/jobs/general-manager-automation-ai-mumbai-remote-in",
       "req_id": null,
-      "title": "INDIA - Management Services Division- Renewable Energy",
+      "title": "General Manager Automation & AI (Mumbai, Remote, IN)",
       "locations": [
         {
           "text": "India",
           "source": "himalayas.locationRestrictions"
         }
       ],
-      "url": "https://himalayas.app/companies/ycp/jobs/india-management-services-division-renewable-energy",
-      "apply_url": "https://himalayas.app/companies/ycp/jobs/india-management-services-division-renewable-energy?utm_source=api",
-      "published": "2026-11-01T11:45:14+00:00",
-      "valid_through": "2026-12-25T10:52:13+00:00",
-      "observed_at": "2026-12-19T06:54:25.162221+00:00",
-      "employer": "aggregator:ycp",
-      "employer_name": "YCP",
+      "url": "https://himalayas.app/companies/the-hershey-company/jobs/general-manager-automation-ai-mumbai-remote-in",
+      "apply_url": "https://himalayas.app/companies/the-hershey-company/jobs/general-manager-automation-ai-mumbai-remote-in?utm_source=api",
+      "published": "2026-12-09T12:30:51+00:00",
+      "valid_through": "2027-02-07T12:30:50+00:00",
+      "observed_at": "2026-12-19T16:01:49.652863+00:00",
+      "employer": "aggregator:the-hershey-company",
+      "employer_name": "The Hershey Company",
       "salary": null,
       "stage": "aggregator_listing_provisional",
       "discovery": {
         "method": "role_search",
         "channel": "himalayas",
-        "query": "energy",
+        "query": "AI implementation",
         "country_filter": "India",
         "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink.",
         "families_sought": [
-          "power-utilities-energy"
+          "ai-implementation"
         ]
       },
       "official_evidence": null,
       "categories": [
-        "Management-Consultant",
-        "Strategy-Consultant",
-        "Energy-Consultant",
-        "Renewable-Energy-Services",
-        "Renewable-Energy-Management",
-        "Renewable-Energy-Manager",
-        "Renewable-Energy-Project-Management",
-        "Renewable-Energy-Consulting",
-        "Renewable-Energy-Asset-Management",
-        "Renewables-Asset-Management",
-        "Renewable-Energy-Asset-Manager",
-        "Project-Management-In-Renewable-Energy",
-        "Consultant"
+        "General-Manager",
+        "AI-Automation-Manager",
+        "HR-Technology-Manager",
+        "Enterprise-Systems-Manager"
       ],
       "responsibility_signals": [
-        "power-utilities-energy"
+        "business-systems-automation"
+      ],
+      "signal_strength": "strong",
+      "signal_notes": [
+        "title keywords only; fit not assessed"
+      ],
+      "signal_basis": "public title keywords only",
+      "geographic_evidence": {
+        "class": "india_explicit",
+        "india_terms": [
+          "india"
+        ]
+      },
+      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
+      "same_title_elsewhere": []
+    },
+    {
+      "key": "himalayas:tort-experts/jobs/salesforce-weekend-administrator",
+      "title": "Salesforce Weekend Administrator",
+      "locations": [
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "India"
+        }
+      ],
+      "url": "https://himalayas.app/companies/tort-experts/jobs/salesforce-weekend-administrator",
+      "apply_url": "https://himalayas.app/companies/tort-experts/jobs/salesforce-weekend-administrator?utm_source=api",
+      "published": "2026-12-07T13:03:16+00:00",
+      "valid_through": "2027-02-05T13:03:16+00:00",
+      "observed_at": "2026-12-18T16:54:22.062017+00:00",
+      "employer": "aggregator:tort-experts",
+      "employer_name": "Tort Experts",
+      "freshness": "cached_from_last_check",
+      "stage": "aggregator_listing_provisional",
+      "discovery": {
+        "channel": "himalayas",
+        "method": "role_search",
+        "query": "Salesforce administrator",
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
+      },
+      "checked_at": "2026-12-18T16:54:22.062017+00:00",
+      "responsibility_signals": [
+        "crm-implementation"
+      ],
+      "signal_strength": "strong",
+      "signal_notes": [
+        "title keywords only; fit not assessed"
+      ],
+      "signal_basis": "public title keywords only",
+      "geographic_evidence": {
+        "class": "india_explicit",
+        "india_terms": [
+          "india"
+        ]
+      },
+      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
+      "same_title_elsewhere": []
+    },
+    {
+      "key": "himalayas:vertex-inc/jobs/delivery-director",
+      "req_id": null,
+      "title": "Delivery Director",
+      "locations": [
+        {
+          "text": "India",
+          "source": "himalayas.locationRestrictions"
+        }
+      ],
+      "url": "https://himalayas.app/companies/vertex-inc/jobs/delivery-director",
+      "apply_url": "https://himalayas.app/companies/vertex-inc/jobs/delivery-director?utm_source=api",
+      "published": "2026-11-27T23:45:37+00:00",
+      "valid_through": "2027-01-26T23:45:36+00:00",
+      "observed_at": "2026-12-19T16:01:49.652863+00:00",
+      "employer": "aggregator:vertex-inc",
+      "employer_name": "Vertex Inc.",
+      "salary": {
+        "min": 2805495,
+        "max": 3667440,
+        "currency": "INR",
+        "unit": "monthly",
+        "provenance": "Himalayas listing (aggregator, not employer-confirmed)"
+      },
+      "stage": "aggregator_listing_provisional",
+      "discovery": {
+        "method": "role_search",
+        "channel": "himalayas",
+        "query": "AI implementation",
+        "country_filter": "India",
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink.",
+        "families_sought": [
+          "ai-implementation"
+        ]
+      },
+      "official_evidence": null,
+      "categories": [
+        "Delivery-Director",
+        "Implementation-Director",
+        "Professional-Services-Director",
+        "Program-Director",
+        "Delivery-Manager"
+      ],
+      "responsibility_signals": [
+        "delivery-coordination"
       ],
       "signal_strength": "weak",
       "signal_notes": [
         "no concrete role noun"
+      ],
+      "signal_basis": "public title keywords only",
+      "geographic_evidence": {
+        "class": "india_explicit",
+        "india_terms": [
+          "india"
+        ]
+      },
+      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
+      "same_title_elsewhere": []
+    },
+    {
+      "key": "himalayas:wendt-partners/jobs/technical-project-lead-manager-hubspot-integrations-migrations",
+      "title": "Technical Project Lead Manager, HubSpot Integrations & Migrations",
+      "locations": [
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "no location restriction stated"
+        }
+      ],
+      "url": "https://himalayas.app/companies/wendt-partners/jobs/technical-project-lead-manager-hubspot-integrations-migrations",
+      "apply_url": "https://himalayas.app/companies/wendt-partners/jobs/technical-project-lead-manager-hubspot-integrations-migrations?utm_source=api",
+      "published": "2026-12-17T00:38:21+00:00",
+      "valid_through": "2026-12-20T05:00:00+00:00",
+      "observed_at": "2026-12-19T00:53:32.483919+00:00",
+      "employer": "aggregator:wendt-partners",
+      "employer_name": "Wendt Partners ",
+      "freshness": "cached_from_last_check",
+      "salary": {
+        "currency": "USD",
+        "max": 72000,
+        "min": 62000,
+        "provenance": "Himalayas listing (aggregator, not employer-confirmed)",
+        "unit": "annual"
+      },
+      "stage": "aggregator_listing_provisional",
+      "discovery": {
+        "channel": "himalayas",
+        "method": "role_search",
+        "query": "HubSpot",
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
+      },
+      "checked_at": "2026-12-19T00:53:32.483919+00:00",
+      "responsibility_signals": [
+        "crm-implementation",
+        "delivery-coordination"
+      ],
+      "signal_strength": "strong",
+      "signal_notes": [
+        "title keywords only; fit not assessed"
+      ],
+      "signal_basis": "public title keywords only",
+      "geographic_evidence": {
+        "class": "remote_or_region_only",
+        "india_terms": []
+      },
+      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
+      "same_title_elsewhere": []
+    },
+    {
+      "key": "himalayas:workera/jobs/customer-success-associate-technical-implementation-india",
+      "req_id": null,
+      "title": "Customer Success Associate (Technical Implementation) - India",
+      "locations": [
+        {
+          "text": "India",
+          "source": "himalayas.locationRestrictions"
+        }
+      ],
+      "url": "https://himalayas.app/companies/workera/jobs/customer-success-associate-technical-implementation-india",
+      "apply_url": "https://himalayas.app/companies/workera/jobs/customer-success-associate-technical-implementation-india?utm_source=api",
+      "published": "2026-12-09T08:49:27+00:00",
+      "valid_through": "2027-02-07T08:49:27+00:00",
+      "observed_at": "2026-12-19T16:01:49.652863+00:00",
+      "employer": "aggregator:workera",
+      "employer_name": "Workera",
+      "salary": null,
+      "stage": "aggregator_listing_provisional",
+      "discovery": {
+        "method": "role_search",
+        "channel": "himalayas",
+        "query": "AI implementation",
+        "country_filter": "India",
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink.",
+        "families_sought": [
+          "ai-implementation"
+        ]
+      },
+      "official_evidence": null,
+      "categories": [
+        "Customer-Success-Associate",
+        "Technical-Implementation-Specialist",
+        "Customer-Success-Manager",
+        "Implementation-Consultant",
+        "Solutions-Engineer"
+      ],
+      "responsibility_signals": [
+        "crm-implementation"
+      ],
+      "signal_strength": "strong",
+      "signal_notes": [
+        "title keywords only; fit not assessed"
+      ],
+      "signal_basis": "public title keywords only",
+      "geographic_evidence": {
+        "class": "india_explicit",
+        "india_terms": [
+          "india"
+        ]
+      },
+      "eligibility": "not_assessed (private review only; remote/APAC wording is not India eligibility)",
+      "same_title_elsewhere": []
+    },
+    {
+      "key": "himalayas:wsp-africa/jobs/senior-engineer-offshore-substation-electrical",
+      "title": "Senior Engineer - Offshore Substation (Electrical)",
+      "locations": [
+        {
+          "source": "himalayas.locationRestrictions",
+          "text": "India"
+        }
+      ],
+      "url": "https://himalayas.app/companies/wsp-africa/jobs/senior-engineer-offshore-substation-electrical",
+      "apply_url": "https://himalayas.app/companies/wsp-africa/jobs/senior-engineer-offshore-substation-electrical?utm_source=api",
+      "published": "2026-12-09T08:03:22+00:00",
+      "valid_through": "2027-02-07T08:03:22+00:00",
+      "observed_at": "2026-12-19T00:53:32.483919+00:00",
+      "employer": "aggregator:wsp-africa",
+      "employer_name": "WSP Africa",
+      "freshness": "cached_from_last_check",
+      "stage": "aggregator_listing_provisional",
+      "discovery": {
+        "channel": "himalayas",
+        "method": "role_search",
+        "query": "electrical engineer",
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
+      },
+      "checked_at": "2026-12-19T00:53:32.483919+00:00",
+      "responsibility_signals": [
+        "power-utilities-energy",
+        "asset-reliability-maintenance"
+      ],
+      "signal_strength": "strong",
+      "signal_notes": [
+        "title keywords only; fit not assessed"
       ],
       "signal_basis": "public title keywords only",
       "geographic_evidence": {
@@ -9746,29 +10051,42 @@
     },
     {
       "key": "himalayas:20four7va/jobs/s-cpt-0044-gohighlevel-ghl-systems-auditor-optimization-specialist",
+      "req_id": null,
       "title": "S-CPT-0044 GoHighLevel (GHL) Systems Auditor & Optimization Specialist",
       "locations": [
         {
-          "source": "himalayas.locationRestrictions",
-          "text": "Philippines"
+          "text": "Philippines",
+          "source": "himalayas.locationRestrictions"
         }
       ],
       "url": "https://himalayas.app/companies/20four7va/jobs/s-cpt-0044-gohighlevel-ghl-systems-auditor-optimization-specialist",
       "apply_url": "https://himalayas.app/companies/20four7va/jobs/s-cpt-0044-gohighlevel-ghl-systems-auditor-optimization-specialist?utm_source=api",
       "published": "2026-11-30T17:08:41+00:00",
       "valid_through": "2027-01-29T17:08:41+00:00",
-      "observed_at": "2026-12-18T07:08:07.425214+00:00",
+      "observed_at": "2026-12-19T16:01:49.652863+00:00",
       "employer": "aggregator:20four7va",
       "employer_name": "20four7VA",
-      "freshness": "cached_from_last_check",
+      "salary": null,
       "stage": "aggregator_listing_provisional",
       "discovery": {
-        "channel": "himalayas",
         "method": "role_search",
+        "channel": "himalayas",
         "query": "GoHighLevel",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
+        "country_filter": null,
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink.",
+        "families_sought": [
+          "crm-implementation"
+        ]
       },
-      "checked_at": "2026-12-18T07:08:07.425214+00:00",
+      "official_evidence": null,
+      "categories": [
+        "GHL-Specialist",
+        "Marketing-Automation-Specialist",
+        "CRM-Specialist",
+        "Systems-Auditor",
+        "Platform-Optimization",
+        "GoHighLevel-Specialist"
+      ],
       "responsibility_signals": [
         "crm-implementation"
       ],
@@ -9786,36 +10104,53 @@
     },
     {
       "key": "himalayas:321-the-agency/jobs/go-high-level-crm-specialist-7618262915",
+      "req_id": null,
       "title": "Go High Level CRM Specialist",
       "locations": [
         {
-          "source": "himalayas.locationRestrictions",
-          "text": "United States"
+          "text": "United States",
+          "source": "himalayas.locationRestrictions"
         }
       ],
       "url": "https://himalayas.app/companies/321-the-agency/jobs/go-high-level-crm-specialist-7618262915",
       "apply_url": "https://himalayas.app/companies/321-the-agency/jobs/go-high-level-crm-specialist-7618262915?utm_source=api",
       "published": "2026-11-19T17:04:40+00:00",
       "valid_through": "2026-12-24T06:02:32+00:00",
-      "observed_at": "2026-12-18T07:08:07.425214+00:00",
+      "observed_at": "2026-12-19T16:01:49.652863+00:00",
       "employer": "aggregator:321-the-agency",
       "employer_name": "321 The Agency",
-      "freshness": "cached_from_last_check",
       "salary": {
-        "currency": "USD",
-        "max": 70000,
         "min": 70000,
-        "provenance": "Himalayas listing (aggregator, not employer-confirmed)",
-        "unit": "annual"
+        "max": 70000,
+        "currency": "USD",
+        "unit": "annual",
+        "provenance": "Himalayas listing (aggregator, not employer-confirmed)"
       },
       "stage": "aggregator_listing_provisional",
       "discovery": {
-        "channel": "himalayas",
         "method": "role_search",
+        "channel": "himalayas",
         "query": "GoHighLevel",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
+        "country_filter": null,
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink.",
+        "families_sought": [
+          "crm-implementation"
+        ]
       },
-      "checked_at": "2026-12-18T07:08:07.425214+00:00",
+      "official_evidence": null,
+      "categories": [
+        "CRM-Specialist",
+        "CRM-Administrator",
+        "Marketing-Automation-Specialist",
+        "Salesforce-Administrator",
+        "Marketing-Operations-Specialist",
+        "GoHighLevel-CRM-Expert",
+        "GoHighLevel-Specialist",
+        "Go-High-Level-Integration-Specialist",
+        "CRM-Marketing-Specialist",
+        "Go-High-Level-Implementation-Expert",
+        "GoHighLevel-Expert"
+      ],
       "responsibility_signals": [
         "crm-implementation"
       ],
@@ -9882,12 +10217,11 @@
     },
     {
       "key": "himalayas:accurant-international/jobs/engineering-lead-grid-devices-iot-energy-systems",
-      "req_id": null,
       "title": "Engineering Lead - Grid & Devices (IoT / Energy Systems)",
       "locations": [
         {
-          "text": "India",
-          "source": "himalayas.locationRestrictions"
+          "source": "himalayas.locationRestrictions",
+          "text": "India"
         }
       ],
       "url": "https://himalayas.app/companies/accurant-international/jobs/engineering-lead-grid-devices-iot-energy-systems",
@@ -9897,32 +10231,22 @@
       "observed_at": "2026-12-19T06:54:25.162221+00:00",
       "employer": "aggregator:accurant-international",
       "employer_name": "Accurant International",
+      "freshness": "cached_from_last_check",
       "salary": {
-        "min": 3700000,
-        "max": 5500000,
         "currency": "INR",
-        "unit": "annual",
-        "provenance": "Himalayas listing (aggregator, not employer-confirmed)"
+        "max": 5500000,
+        "min": 3700000,
+        "provenance": "Himalayas listing (aggregator, not employer-confirmed)",
+        "unit": "annual"
       },
       "stage": "aggregator_listing_provisional",
       "discovery": {
-        "method": "role_search",
         "channel": "himalayas",
+        "method": "role_search",
         "query": "energy",
-        "country_filter": "India",
-        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink.",
-        "families_sought": [
-          "power-utilities-energy"
-        ]
+        "attribution": "Listing from Himalayas (https://himalayas.app); apply only through the supplied Himalayas applicationLink."
       },
-      "official_evidence": null,
-      "categories": [
-        "Engineering-Lead",
-        "Software-Engineer",
-        "Technical-Lead",
-        "Principal-Software-Engineer",
-        "IoT-Engineer"
-      ],
+      "checked_at": "2026-12-19T06:54:25.162221+00:00",
       "responsibility_signals": [
         "power-utilities-energy"
       ],
@@ -9942,20 +10266,20 @@
     }
   ],
   "metrics": {
-    "exact_identities": 814,
+    "exact_identities": 815,
     "plausible_title_identities": 124,
-    "fresh_feed_identities": 774,
+    "fresh_feed_identities": 775,
     "stale_or_unreported_identities": 40,
-    "cached_identities": 210,
+    "cached_identities": 174,
     "provisional_identities": 189,
-    "new_identities_since_last_run": 0,
-    "repeated_identities": 1003,
+    "new_identities_since_last_run": 2,
+    "repeated_identities": 1002,
     "review_batch": 33,
     "review_employers": 14,
     "largest_employer_share": 0.091,
     "provisional_batch": 40,
     "provisional_employers": 40,
-    "cards_never_shown_before": 0,
+    "cards_never_shown_before": 1,
     "new_source_exact_identities": 40,
     "exact": {
       "strong_by_family": {
@@ -9967,35 +10291,35 @@
         "business-systems-automation": 3
       },
       "signal_strength": {
-        "none": 690,
+        "none": 691,
         "weak": 26,
         "strong": 95,
         "excluded": 3
       },
       "geography": {
         "other_locations": 606,
-        "india_explicit": 157,
+        "india_explicit": 158,
         "remote_or_region_only": 16,
         "unstated": 35
       },
       "by_method": {
-        "configured_feed": 774,
+        "configured_feed": 775,
         "career_rss": 40
       }
     },
     "provisional": {
       "strong_by_family": {
-        "crm-implementation": 44,
-        "delivery-coordination": 7,
+        "crm-implementation": 45,
+        "delivery-coordination": 8,
         "ai-implementation": 8,
         "business-systems-automation": 14,
-        "asset-reliability-maintenance": 14,
-        "power-utilities-energy": 7
+        "power-utilities-energy": 7,
+        "asset-reliability-maintenance": 14
       },
       "signal_strength": {
-        "strong": 75,
+        "strong": 76,
         "none": 71,
-        "excluded": 22,
+        "excluded": 21,
         "weak": 32
       },
       "geography": {
@@ -10025,9 +10349,10 @@
     "provisional_employer_links": 500,
     "leads_validated_this_run": 2,
     "lead_validation_results": {
-      "no_board_found": 12,
-      "not_validated": 480,
-      "blocked_or_failed": 8
+      "no_board_found": 13,
+      "unsupported_ats": 1,
+      "blocked_or_failed": 8,
+      "not_validated": 478
     },
     "role_queries": {
       "ai-implementation-india": {
@@ -10081,9 +10406,9 @@
       "gohighlevel": {
         "status": "ok",
         "results": 20,
-        "strong": 7,
+        "strong": 8,
         "india_explicit": 1,
-        "strong_rate": 0.35,
+        "strong_rate": 0.4,
         "consecutive_failures": 0
       },
       "hubspot-india": {
@@ -10112,8 +10437,8 @@
       }
     },
     "cost": {
-      "requests": 7,
-      "seconds": 6.71,
+      "requests": 9,
+      "seconds": 8.56,
       "by_method": {
         "directories": {
           "requests": 0,
@@ -10124,8 +10449,8 @@
           "seconds": 0.0
         },
         "role_search": {
-          "requests": 2,
-          "seconds": 1.26
+          "requests": 4,
+          "seconds": 3.83
         },
         "career_pages": {
           "requests": 0,
@@ -10137,7 +10462,7 @@
         },
         "lead_validation": {
           "requests": 5,
-          "seconds": 5.24
+          "seconds": 4.49
         }
       }
     },
