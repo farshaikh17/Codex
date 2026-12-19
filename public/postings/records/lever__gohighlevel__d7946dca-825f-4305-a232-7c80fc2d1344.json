@@ -5,7 +5,17 @@
   "state": "listed"
  },
  "board": "gohighlevel",
- "changes": [],
+ "changes": [
+  {
+   "changed_at": "2026-12-19T00:52:52.216022+00:00",
+   "fields": [
+    "title"
+   ],
+   "from_hash": "23af6f206f7ea07c29151e76c5660c295c4341a3aa4224763b0ba9b856a0d589",
+   "kind": "content_changed",
+   "to_hash": "c214144470a7eea43562fab77c81f6351a4b46b47c9825e894fd69db58cd36be"
+  }
+ ],
  "content": {
   "compensation_raw": null,
   "description": "About HighLevelHighLevel is the AI-powered business operating system that has served about 1 million businesses worldwide. We started in 2018 with one conviction: help small businesses get more customers and make more money. That conviction hasn’t changed. What has changed is the scale at which we’re doing it.\nWhat started as an agency platform grew into a full operating system with AI at the core, one that now powers how businesses attract leads, close deals, retain customers and operate more efficiently, all from a single platform.\nToday, more than 150,000 total customers run on HighLevel. And the AI built into the platform isn’t decorative. On an annualized basis, it’s booking more than 3.5 million appointments, generating more than 6.2 million reviews, completing more than 22 million calls and sending more than 318 million messages.* Ask AI logs more than 4.7 million sessions and AI Studio sees more than 1.3 million projects created annually.* These aren’t pilot numbers. This is AI at work, in the wild, for real businesses every day.\nBehind the platform, HighLevel powers more than 4 billion API hits and 2.5 billion message events daily. With 250 terabytes of distributed data, 250+ microservices and over 1 million domain names supported, our architecture is built for performance, resilience and long-term scalability.\n*Annualized using Q2'26 actual agentic actions.\n\nOur PeopleWe’re a global, remote-first team of 2,000+ across 10+ countries. We move fast, we own outcomes and we build things that ship. With nearly a third of our team dedicated to R&D, there’s no shortage of hard problems to work on or sharp people to work alongside. Innovation isn’t a department here. It’s just how we operate.\n\nOur ImpactEvery quarter, HighLevel AI takes about 90 million agentic actions** on behalf of businesses. Our community includes more than 60,000 Growth Partners as of Q2'26 and customers across over 165 countries. Behind every one of those actions is a business owner trying to grow something real, and behind every feature that makes it possible is someone on this team.\nThat’s what working at HighLevel feels like. The impact isn’t abstract. Every problem solved, every feature shipped and every system improved connects directly to a business somewhere that needed it to work. And it did.\n\n**Metric as of Q2'26. An agentic action represents work performed by HighLevel AI on behalf of a business, such as sending a message, handling a call or responding to a review.\n\nSound like something you want to be a part of? Learn more about us on our YouTube Channel or Blog Posts\nAbout the Role:\nAgents only create value when they work in a real business. As a Forward Deployed Engineer on Managed Agents, you own that outcome end to end - from a customer's workflow to a production agent to measurable results. You operate as a Team of One, working directly with agencies, affiliates and enterprise customers.\nYou also act as the Applied AI engineer for our Digital Natives segment: AI-first companies building on HighLevel who need a peer engineer, not an account manager. You are not handing off tickets. When an agent needs a fix or a new feature, you ship it.\nWhat You'll Do:\nCustomer & Affiliate Deployments:\n\nTranslate customer workflows (lead qualification, booking, follow-up, support, reactivation) into production Managed Agents\n\nOwn each deployment end to end: scoping, build, evaluation, integration and go-live\n\nGive affiliate partners reference builds, technical demos and fast answers so they can sell and deploy agents with confidence\n\nApplied AI - Digital Natives:\n\nBe the technical partner for AI-first customers: discovery, architecture reviews and advanced agent patterns (multi-agent flows, custom tools, evals at scale)\n\nGo deep with their engineers on model choice, agent design, cost and latency\n\nFix & Extend Agents:\n\nDebug, patch and add features to required agents and the platform underneath them - shipped through engineering review, not workarounds\n\nBuild the prompts, tools and integrations each deployment needs across HighLevel APIs, webhooks, CRMs, calendars, telephony and messaging channels\n\nDesign for Scale, Cost & Performance:\n\nReason through token consumption, inference cost, latency and reliability for every agent you ship. The goal: agents that work efficiently at customer scale.\n\nOperational Excellence:\n\nInstrument agents with monitoring and telemetry, and triage incidents as volumes grow\n\nBuild evaluation loops with agreed success metrics for continuous quality improvement\n\nTurn repeated field work into reusable templates, tooling and product feedback\n\nMaintain clear, repeatable playbooks so agencies, affiliates and partners can deploy without you\nMinimum Qualifications:\n4-7 years of experience in software engineering, application development or building production-grade systems.\n\nDemonstrated track record of shipping production systems\n\nHands-on experience building LLM applications: prompting, tool calling, RAG, agent orchestration and evaluation\n\nStrong API and integration skills: REST, webhooks, OAuth and debugging across systems you don't own\n\nComfortable in front of customers - able to run discovery and explain trade-offs to technical and non-technical audiences\n\nHigh ownership mindset; operates well with minimal supervision\n\nComfortable with ambiguity and fast iteration cycles\nPreferred Qualifications:\nPrior forward-deployed, solutions engineering or technical consulting experience\n\nExperience working with AI-first or digital-native engineering teams\n\nVoice AI experience: telephony, speech-to-text, text-to-speech and latency tuning\n\nBackground in CRM, marketing automation or agency/SMB SaaS, ideally on HighLevel\n\nPortfolio or GitHub showcasing deployed agents or systems\n\nStack: Node.js / TypeScript · Python\nWhat Success Looks Like\nConsistently reduces time from customer kickoff to an agent in production\n\nShips production-grade agents, not demos\n\nBalances quality, latency and cost in every deployment\n\nField learnings turn into shipped product improvements and reusable templates\nWhy You'll Love Working Here:\nMassive Impact: Your work directly affects millions of businesses worldwide\n\nHigh Autonomy: We trust builders to own outcomes, not just tasks\n\nRemote-First: Work from anywhere; we measure results, not hours\n\nAI-Native Stack: Latest tooling to accelerate building and experimentation\n\nBuilder Culture: We value speed, ownership, clarity of thought, and execution\nEEO Statement:\nThe company is an Equal Opportunity Employer. As an employer subject to affirmative action regulations, we invite you to voluntarily provide the following demographic information. This information is used solely for compliance with government recordkeeping, reporting, and other legal requirements. Providing this information is voluntary and refusal to do so will not affect your application status. This data will be kept separate from your application and will not be used in the hiring decision.\n\nWe encourage you to review our Privacy Policy before submitting your application",
@@ -20,11 +30,11 @@
    }
   ],
   "published": "2026-12-17T06:34:57.444000+00:00",
-  "title": "Sr. SDE (Forward Deployment Engineer)",
+  "title": "Forward Deployed Engineer(Managed Agents)",
   "workplace_type": "remote"
  },
- "content_changed_at": "2026-12-17T20:44:16.486153+00:00",
- "content_hash": "23af6f206f7ea07c29151e76c5660c295c4341a3aa4224763b0ba9b856a0d589",
+ "content_changed_at": "2026-12-19T00:52:52.216022+00:00",
+ "content_hash": "c214144470a7eea43562fab77c81f6351a4b46b47c9825e894fd69db58cd36be",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -43,7 +53,7 @@
       "interpretation": null,
       "method": "ats_field:categories.location",
       "quote": "India",
-      "retrieved_at": "2026-12-17T20:44:16.486153+00:00",
+      "retrieved_at": "2026-12-19T00:52:52.216022+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/d7946dca-825f-4305-a232-7c80fc2d1344"
      }
@@ -56,7 +66,7 @@
       "interpretation": null,
       "method": "description_section:Minimum Qualifications:",
       "quote": "4-7 years of experience in software engineering, application development or building production-grade systems.\nDemonstrated track record of shipping production systems\nHands-on experience building LLM applications: prompting, tool calling, RAG, agent orchestration and evaluation\nStrong API and integration skills: REST, webhooks, OAuth and debugging across systems you don't own\nComfortable in front of customers - able to run discovery and explain trade-offs to technical and non-technical audiences\nHigh ownership mindset; operates well with minimal supervision\nComfortable with ambiguity and fast iteration cycles",
-      "retrieved_at": "2026-12-17T20:44:16.486153+00:00",
+      "retrieved_at": "2026-12-19T00:52:52.216022+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/d7946dca-825f-4305-a232-7c80fc2d1344"
      }
@@ -69,7 +79,7 @@
       "interpretation": null,
       "method": "description_section:Preferred Qualifications:",
       "quote": "Prior forward-deployed, solutions engineering or technical consulting experience\nExperience working with AI-first or digital-native engineering teams\nVoice AI experience: telephony, speech-to-text, text-to-speech and latency tuning\nBackground in CRM, marketing automation or agency/SMB SaaS, ideally on HighLevel\nPortfolio or GitHub showcasing deployed agents or systems\nStack: Node.js / TypeScript · Python",
-      "retrieved_at": "2026-12-17T20:44:16.486153+00:00",
+      "retrieved_at": "2026-12-19T00:52:52.216022+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/d7946dca-825f-4305-a232-7c80fc2d1344"
      }
@@ -82,7 +92,7 @@
       "interpretation": "remote",
       "method": "ats_field:workplace_type",
       "quote": "remote",
-      "retrieved_at": "2026-12-17T20:44:16.486153+00:00",
+      "retrieved_at": "2026-12-19T00:52:52.216022+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/d7946dca-825f-4305-a232-7c80fc2d1344"
      }
