@@ -78,7 +78,20 @@
     }
   }
 
-  async function runAutoFill(profile, autoSubmit = false) {
+  function matchCustomAnswer(descriptor, customAnswers) {
+    if (!customAnswers || typeof customAnswers !== 'object') return null;
+    const desc = String(descriptor || '').toLowerCase();
+    if (!desc.trim()) return null;
+    for (const [k, v] of Object.entries(customAnswers)) {
+      const needle = String(k || '').toLowerCase().trim();
+      if (needle && desc.includes(needle) && String(v || '').trim()) {
+        return String(v).trim();
+      }
+    }
+    return null;
+  }
+
+  async function runAutoFill(profile, autoSubmit = false, customAnswers = {}) {
     if (!matchFieldKey || !buildProfileValues) return { ok: false, error: 'Field matcher unavailable' };
     const vals = buildProfileValues(profile);
     let filled = 0;
@@ -95,9 +108,11 @@
       }
       if (!isVisible(el) || ['checkbox', 'radio', 'submit', 'button'].includes(el.type)) continue;
       if (String(el.value || '').trim()) continue;
-      const key = matchFieldKey(fieldDescriptor(el));
-      if (!key || !vals[key]) continue;
-      setNativeValue(el, vals[key]);
+      const desc = fieldDescriptor(el);
+      const key = matchFieldKey(desc);
+      const valueToSet = (key && vals[key]) || matchCustomAnswer(desc, customAnswers);
+      if (!valueToSet) continue;
+      setNativeValue(el, valueToSet);
       filled++;
     }
 
@@ -134,7 +149,7 @@
 
   chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     if (msg?.type === 'CJE_AUTOFILL') {
-      runAutoFill(msg.profile, Boolean(msg.autoSubmit))
+      runAutoFill(msg.profile, Boolean(msg.autoSubmit), msg.customAnswers || {})
         .then((res) => sendResponse(res))
         .catch((err) => sendResponse({ ok: false, error: String(err?.message || err) }));
       return true;

@@ -18,8 +18,8 @@ async function getActiveTab() {
   return tabs[0] || null;
 }
 
-async function sendAutofillMessage(tabId, profile, autoSubmit) {
-  const payload = { type: 'CJE_AUTOFILL', profile, autoSubmit };
+async function sendAutofillMessage(tabId, profile, autoSubmit, customAnswers = {}) {
+  const payload = { type: 'CJE_AUTOFILL', profile, autoSubmit, customAnswers };
   try {
     return await chrome.tabs.sendMessage(tabId, payload);
   } catch {
@@ -31,7 +31,7 @@ async function sendAutofillMessage(tabId, profile, autoSubmit) {
   }
 }
 
-async function runAutofill(autoSubmit) {
+async function runAutofill(autoSubmit, customAnswers = {}, queueItem = null) {
   const profile = profiles[activeCandidate];
   if (!profile || (!profile.full_name && !profile.email)) {
     setStatus('No local profile saved for this candidate yet. Open Profile & Resume Settings first.');
@@ -46,12 +46,39 @@ async function runAutofill(autoSubmit) {
 
   setStatus(autoSubmit ? 'Filling form and checking readiness...' : 'Filling form...');
   try {
-    const res = await sendAutofillMessage(tab.id, profile, autoSubmit);
+    const res = await sendAutofillMessage(tab.id, profile, autoSubmit, customAnswers);
     if (!res || !res.ok) {
       setStatus((res && res.error) || 'Could not fill this page.');
       return;
     }
     setStatus(res.message || `Filled ${res.filled || 0} field(s).`);
+
+    if (queueItem) {
+      const nextStatus = res.submitted ? 'SUBMITTED' : res.hasChallenge || res.missingRequired > 0 ? 'NEEDS_USER' : 'FILLED';
+      await fetch(`${WORKER_BASE_URL}/api/apply-queue/${encodeURIComponent(queueItem.id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          candidate_id: activeCandidate,
+          status: nextStatus,
+          last_message: res.message || '',
+        }),
+      }).catch(() => {});
+
+      if (res.submitted && queueItem.job_id) {
+        await fetch(`${WORKER_BASE_URL}/api/applications`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            candidate_id: activeCandidate,
+            job_id: queueItem.job_id,
+            status: 'APPLIED',
+            notes: 'Applied via Extension + MCP Apply Queue',
+          }),
+        }).catch(() => {});
+      }
+      loadApplyQueue();
+    }
   } catch (err) {
     setStatus(`Unable to access this tab: ${err && err.message ? err.message : 'restricted page'}`);
   }
@@ -141,6 +168,59 @@ async function markAppliedInDashboard() {
   }
 }
 
+async function loadApplyQueue() {
+  const section = document.getElementById('queue-section');
+  const listEl = document.getElementById('queue-list');
+  if (!section || !listEl) return;
+  try {
+    const res = await fetch(
+      `${WORKER_BASE_URL}/api/apply-queue?candidate_id=${encodeURIComponent(activeCandidate)}&status=QUEUED`
+    );
+    if (!res.ok) {
+      section.style.display = 'none';
+      return;
+    }
+    const data = await res.json();
+    const items = Array.isArray(data.items) ? data.items : [];
+    if (!items.length) {
+      section.style.display = 'none';
+      listEl.innerHTML = '';
+      return;
+    }
+    section.style.display = 'flex';
+    listEl.innerHTML = '';
+    const tab = await getActiveTab();
+    const tabNorm = tab && tab.url ? normalizeUrlForMatch(tab.url) : '';
+
+    for (const item of items.slice(0, 4)) {
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;';
+      const label = document.createElement('span');
+      label.textContent = item.job_title || item.job_id;
+      label.style.cssText = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-primary';
+      btn.style.cssText = 'width:auto;padding:5px 8px;font-size:11px;';
+      const itemNorm = item.posting_url ? normalizeUrlForMatch(item.posting_url) : '';
+      const onTab = Boolean(tabNorm && itemNorm && (tabNorm.startsWith(itemNorm) || itemNorm.startsWith(tabNorm)));
+      btn.textContent = onTab ? 'Fill Queued' : 'Open';
+      btn.addEventListener('click', () => {
+        if (onTab) {
+          runAutofill(item.mode === 'assisted_submit', item.answers || {}, item);
+        } else if (item.posting_url) {
+          chrome.tabs.create({ url: item.posting_url, active: true });
+        }
+      });
+      row.appendChild(label);
+      row.appendChild(btn);
+      listEl.appendChild(row);
+    }
+  } catch {
+    section.style.display = 'none';
+  }
+}
+
 async function init() {
   const stored = await chrome.storage.local.get(['cjeProfiles', 'cjeActiveCandidate']);
   profiles = stored.cjeProfiles || {};
@@ -148,6 +228,7 @@ async function init() {
     activeCandidate = stored.cjeActiveCandidate;
   }
   updateCandidateUI();
+  loadApplyQueue();
 
   document.querySelectorAll('.pill').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -155,6 +236,7 @@ async function init() {
       updateCandidateUI();
       await chrome.storage.local.set({ cjeActiveCandidate: activeCandidate });
       setStatus(`Switched candidate to ${btn.textContent}.`);
+      loadApplyQueue();
     });
   });
 
