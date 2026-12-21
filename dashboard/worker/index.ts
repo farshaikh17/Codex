@@ -11,6 +11,7 @@ import { collapseTwins, sectionsWithoutTwins, employerTwinKey, onsiteCity, urlHa
 import { seekerSnapshot, seekerTouched, SNAPSHOT_VERSION, byScore, byDate, byScoreId, cmpBin, twinRows, type Snapshot } from './snapshot';
 import { BUILTIN_IDS, loadRegistry, forgetRegistry, referencedCandidates, viewTokenCandidate, newViewToken, sha256Hex, parseClient, slugId, CLIENT_ID, csvRow } from './clients';
 import { FIT_VALUES, FIT_SQL, PAY_SQL, SORTS, UNCLASSIFIED, ROLE_FAMILIES, fitOf, parsePay, roleFamilyOf, validRoleFamily, assessmentConflict, listIndiaRemote, type LightRow } from './listing';
+import { handleMcpRequest, listApplyQueue, upsertApplyQueueItem, updateApplyQueueItem } from './mcp';
 
 export interface Env {
   DB: D1Database;
@@ -161,6 +162,7 @@ const TRACKER_ROUTES: [string, RegExp][] = [
   ['PUT', /^\/api\/applications\/[^/]+\/follow-up$/], ['GET', /^\/api\/follow-ups$/],
   ['DELETE', /^\/api\/applications\/[^/]+$/], ['GET', /^\/api\/applications\/[^/]+\/history$/],
   ['POST', /^\/api\/jobs\/[^/]+\/qualification-override$/], ['GET', /^\/api\/jobs\/[^/]+\/qualification-audit$/],
+  ['GET', /^\/api\/apply-queue$/], ['POST', /^\/api\/apply-queue$/], ['PATCH', /^\/api\/apply-queue\/[^/]+$/],
 ];
 const TRACKER_KEYS = new Set(['notes', 'application_notes', 'app_notes', 'rejection_notes', 'manual_override_reason', 'feedback', 'rejection_stage', 'rejection_reason_category', 'application_channel', 'resume_version']);
 // A refused keyless tracker request keeps its explanation (the app shows it: "This changed elsewhere; reload.", "The note is empty ...").
@@ -735,6 +737,7 @@ class WorkerRouter {
   get(path: string, handler: RouteHandler) { this.add('GET', path, handler); }
   post(path: string, handler: RouteHandler) { this.add('POST', path, handler); }
   put(path: string, handler: RouteHandler) { this.add('PUT', path, handler); }
+  patch(path: string, handler: RouteHandler) { this.add('PATCH', path, handler); }
   delete(path: string, handler: RouteHandler) { this.add('DELETE', path, handler); }
 
   // Last step for every API response: a 500 never echoes internal error text, and a public response is stripped of
@@ -2638,6 +2641,45 @@ router.get('/api/applications/:id/history', async (request, env, params, url) =>
 // 6. India Remote Summaries
 // -------------------------------------------------------------
 
+router.get('/api/apply-queue', async (request, env, _params, url) => {
+  const candidateId = knownCandidate(url?.searchParams?.get('candidate_id'));
+  if (!candidateId) return badCandidate(request, env, url?.searchParams?.get('candidate_id'));
+  const status = url?.searchParams?.get('status');
+  const items = await listApplyQueue(env.DB, candidateId, status);
+  return jsonResponse({ candidate_id: candidateId, count: items.length, items }, 200, corsHeaders(request, env));
+});
+
+router.post('/api/apply-queue', async (request, env) => {
+  const body = await request.json<any>().catch(() => null);
+  const candidateId = knownCandidate(body?.candidate_id);
+  if (!candidateId) return badCandidate(request, env, body?.candidate_id);
+  const jobId = String(body?.job_id || '').trim();
+  if (!jobId) return jsonResponse({ error: 'job_id is required' }, 400, corsHeaders(request, env));
+  const item = await upsertApplyQueueItem(env.DB, {
+    candidate_id: candidateId,
+    job_id: jobId,
+    posting_url: body?.posting_url,
+    mode: body?.mode,
+    answers: body?.answers,
+    status: body?.status,
+    last_message: body?.last_message,
+  });
+  return jsonResponse({ ok: true, item }, 200, corsHeaders(request, env));
+});
+
+router.patch('/api/apply-queue/:id', async (request, env, params) => {
+  const body = await request.json<any>().catch(() => null);
+  const candidateId = knownCandidate(body?.candidate_id);
+  if (!candidateId) return badCandidate(request, env, body?.candidate_id);
+  const updated = await updateApplyQueueItem(env.DB, params.id, candidateId, {
+    status: body?.status,
+    last_message: body?.last_message,
+    answers: body?.answers,
+  });
+  if (!updated) return jsonResponse({ error: 'Apply queue item not found' }, 404, corsHeaders(request, env));
+  return jsonResponse({ ok: true, item: updated }, 200, corsHeaders(request, env));
+});
+
 router.get('/api/india-remote/summary', async (request, env, _params, url) => {
   const candidateId = knownCandidate(url?.searchParams?.get('candidate_id'));
   if (!candidateId) return badCandidate(request, env, url?.searchParams?.get('candidate_id'));
@@ -3880,7 +3922,17 @@ export default {
 };
 
 async function handleRequest(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-    if (isBot(request) && new URL(request.url).pathname !== '/robots.txt') return new Response('Not available', { status: 403, headers: { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' } });
+    const reqUrl = new URL(request.url);
+    if (reqUrl.pathname === '/mcp') {
+      return handleMcpRequest(request, env, {
+        callApi: (subReq) => router.handle(subReq, env),
+        isBuiltinCandidate: (cid) => BUILTIN_IDS.includes(cid) && !PRIVATE_IDS.has(cid),
+        isOperator: async (req) => !(await checkOperatorAuth(req, env)),
+        openTrackerEnabled: () => openTracker(env),
+        corsHeaders: (req) => corsHeaders(req, env),
+      });
+    }
+    if (isBot(request) && reqUrl.pathname !== '/robots.txt') return new Response('Not available', { status: 403, headers: { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' } });
     try {
       const u = new URL(request.url);
       if (!u.pathname.startsWith('/api/')) {
