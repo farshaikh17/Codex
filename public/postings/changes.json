@@ -1,6 +1,6 @@
 {
  "cursor_from": null,
- "cursor_to": "pc1|2026-10-31T00:48:39.757986+00:00|greenhouse:avathon:4745069005",
+ "cursor_to": "pc1|2026-10-31T00:48:39.757986+00:00|greenhouse:avathon:4745071005",
  "entries": [
   {
    "availability": "listed",
@@ -249,14 +249,6 @@
    "posting_id": "greenhouse:gitlab:8887322002",
    "record": "records/greenhouse__gitlab__8887322002.json",
    "record_sha256": "86a578de62d5d9b50cfef4f0f31b34d9d5b1a04b8c4a3ccff5dbe45e2963b0fb"
-  },
-  {
-   "availability": "listed",
-   "content_hash": "cdbb040119edce3a71987cba7d4f318b890db14913cd2cfea55e2fb443dd5095",
-   "last_change": "2026-10-25T21:53:38.150524+00:00",
-   "posting_id": "greenhouse:gitlab:8890389002",
-   "record": "records/greenhouse__gitlab__8890389002.json",
-   "record_sha256": "c40a4fe0807f56622159dc1fbe02c6bdad1c8951c24e476aefdd794412c25053"
   },
   {
    "availability": "listed",
@@ -1601,6 +1593,14 @@
    "posting_id": "greenhouse:avathon:4745069005",
    "record": "records/greenhouse__avathon__4745069005.json",
    "record_sha256": "8d60145c4187e1d46ce1676b3608dfacbe68976160220e371fe46691466f0c3a"
+  },
+  {
+   "availability": "listed",
+   "content_hash": "aa3317eca6f4a9cea3e94127a2d15c75c3a2b7d3188002ed053409437e8eb164",
+   "last_change": "2026-10-31T00:48:39.757986+00:00",
+   "posting_id": "greenhouse:avathon:4745071005",
+   "record": "records/greenhouse__avathon__4745071005.json",
+   "record_sha256": "7078009ecc86ee89830139c7c8a88c7b40cfe71abd6b87e66cae4072ab4d8aab"
   }
  ],
  "has_more": true,
