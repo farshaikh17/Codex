@@ -1,8 +1,8 @@
 {
  "availability": {
-  "at": "2026-12-21T20:25:00.710805+00:00",
-  "reason": "listed again after missing",
-  "state": "listed"
+  "at": "2026-12-22T21:39:23.396045+00:00",
+  "reason": "absent from successful retrieval",
+  "state": "missing"
  },
  "board": "weave",
  "changes": [
