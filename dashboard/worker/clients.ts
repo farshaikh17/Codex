@@ -1,5 +1,5 @@
 // Client registry, visibility and read-only share links for resold client profiles.
-// The two original candidates are built in (public, built-in screening rules). Every other client is created by the operator,
+// The two original candidates are built in (built-in screening rules; private like everyone unless PUBLIC_PEOPLE = 'on'). Every other client is created by the operator,
 // is private by default, and is readable without the operator key only with a share link made for that client.
 import { parseProfile, type SearchProfile } from './discovery';
 
@@ -9,22 +9,23 @@ const REGISTRY_TTL_MS = 60_000;
 const registries = new WeakMap<object, Registry>();
 
 /** Candidates and their visibility, read at most once a minute per database binding. A candidate without a profile row is
- *  private unless it is one of the two built-in ones (so a row added by hand is never exposed by accident). */
+ *  private (so a row added by hand is never exposed by accident). The two built-in ones are private too unless builtinsPublic (PUBLIC_PEOPLE = 'on'). */
 // Every operator change bumps the cache generation (index.ts), so a registry read under an older generation is reloaded at once: a
 // client made private is never served as public by another isolate, nor re-cached as public.
-export async function loadRegistry(db: D1Database, force = false, now = Date.now()): Promise<Registry> {
+export async function loadRegistry(db: D1Database, force = false, now = Date.now(), builtinsPublic = false): Promise<Registry> {
   const key = db as unknown as object;
   const cur = registries.get(key);
   let generation: number | null = null;
   try { generation = (await db.prepare('SELECT generation FROM cache_state WHERE id = 1').first<any>())?.generation ?? null; } catch {}
   if (cur && !force && now - cur.at < REGISTRY_TTL_MS && cur.generation === generation) return cur;
-  const reg: Registry = { at: now, generation, ids: new Set(BUILTIN_IDS), privateIds: new Set(), titles: new Map() };
+  const reg: Registry = { at: now, generation, ids: new Set(BUILTIN_IDS), privateIds: new Set(builtinsPublic ? [] : BUILTIN_IDS), titles: new Map() };
   try {
     const { results } = await db.prepare(`SELECT c.id, p.visibility, p.display_title FROM candidates c LEFT JOIN client_profiles p ON p.candidate_id = c.id`).all<any>();
     for (const r of results || []) {
       reg.ids.add(r.id);
       reg.titles.set(r.id, r.display_title ?? null);
-      if (r.visibility === 'private' || (r.visibility == null && !BUILTIN_IDS.includes(r.id))) reg.privateIds.add(r.id);
+      // Migration 0011 stored 'public' for the two built-in people, so their row can make them private but never public: only the switch does that.
+      if (BUILTIN_IDS.includes(r.id) ? r.visibility === 'private' : r.visibility !== 'public') reg.privateIds.add(r.id);
     }
   } catch {
     // client_profiles not migrated yet: the built-in candidates only, as before
@@ -58,30 +59,21 @@ export function newViewToken(): string {
   return 'v1_' + [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
 }
 const TOKEN_SHAPE = /^v1_[0-9a-f]{48}$/;
-/** The client a share token grants read access to, or null (unknown, revoked or malformed). */
+/** The client a read-only share token grants read access to, or null (unknown, revoked or malformed). A personal link is not one: it needs a PIN (sessions.ts). */
 export async function viewTokenCandidate(db: D1Database, token: string | null): Promise<string | null> {
   if (!token || !TOKEN_SHAPE.test(token)) return null;
   try {
-    const row = await db.prepare('SELECT candidate_id FROM client_view_tokens WHERE token_hash = ? AND revoked_at IS NULL').bind(await sha256Hex(token)).first<any>();
+    const row = await db.prepare('SELECT candidate_id FROM client_view_tokens WHERE token_hash = ? AND revoked_at IS NULL AND token_hash NOT IN (SELECT token_hash FROM client_track_links)').bind(await sha256Hex(token)).first<any>();
     return row?.candidate_id ?? null;
   } catch { return null; }
 }
 
-/** The client a TRACKING link lets its holder record actions for (migration 0030), or null: any other link is read-only. */
-export async function trackTokenCandidate(db: D1Database, token: string | null): Promise<string | null> {
-  if (!token || !TOKEN_SHAPE.test(token)) return null;
-  try {
-    const row = await db.prepare(`SELECT v.candidate_id FROM client_view_tokens v JOIN client_track_links t ON t.token_hash = v.token_hash AND t.candidate_id = v.candidate_id
-      WHERE v.token_hash = ? AND v.revoked_at IS NULL`).bind(await sha256Hex(token)).first<any>();
-    return row?.candidate_id ?? null;
-  } catch { return null; }   // table not there yet: read-only
-}
-
 // ---- Client input validation -----------------------------------------------------------------------------------------------
 export const CLIENT_ID = /^[a-z][a-z0-9_]{2,39}$/;
-export function slugId(name: string): string {
-  const s = String(name || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 36);
-  return /^[a-z]/.test(s) ? s : 'client_' + s;
+/** A new client's id says nothing about the person: ids appear in addresses and in the public run logs of the daily search. */
+export function newClientId(): string {
+  const b = new Uint8Array(6); crypto.getRandomValues(b);
+  return 'p_' + [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
 }
 const text = (v: any, max: number) => (typeof v === 'string' ? v.trim().replace(/\s+/g, ' ').slice(0, max) : '');
 const words = (v: any) => (Array.isArray(v) ? v : typeof v === 'string' ? v.split(',') : []).map((w: any) => text(String(w), 60)).filter((w: string) => w.length >= 2).slice(0, 40);

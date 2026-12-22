@@ -161,6 +161,6 @@ jobs:
           {
             echo '### Watchlist'
             for f in work/more_sources_report.json work/boards_report.json work/apply.report.json; do
-              [ -f "$f" ] && { echo "**$f**"; echo '```'; python -c "import json,sys;d=json.load(open(sys.argv[1]));[d.pop(k,None) for k in ('log','keys','yc')];print(json.dumps(d,indent=1))" "$f"; echo '```'; }
+              [ -f "$f" ] && { echo "**$f**"; echo '```'; python engine/ci/public_report.py "$f"; echo '```'; }
             done
           } >> "$GITHUB_STEP_SUMMARY"

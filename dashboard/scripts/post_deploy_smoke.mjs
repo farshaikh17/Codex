@@ -45,8 +45,22 @@ if (OPEN) { console.log('INFO  open tracker: tracker actions answer without a ke
 if (process.env.SMOKE_EXPECT_COMMIT) check(`the live Worker reports the commit being released (${process.env.SMOKE_EXPECT_COMMIT.slice(0, 10)})`, v.commit === process.env.SMOKE_EXPECT_COMMIT, `live commit ${v.commit}`);
 console.log(`INFO  live version ${v.version} commit ${v.commit} deployed_at ${v.deployed_at}`);
 
-// public viewing works for both candidates and exposes nothing private
 const counts = {};
+if (v.private_people === true) {
+  // everyone's page is private: without a sign-in every read about people is refused, and the refusal says nothing about who exists
+  const refusals = new Set();
+  for (const p of ['/api/candidates', '/api/dashboard/overview', '/api/discovery/daily', '/api/sources', ...['farhan_shaikh', 'sana_ansari', 'nobody_here'].flatMap((c) =>
+    ['jobs', 'today', 'profile', 'applications', 'analytics', 'export', 'india-remote/summary'].map((x) => `/api/${x}?candidate_id=${c}`).concat(`/api/candidates/${c}/jobs`, `/api/jobs/none?candidate_id=${c}`))]) {
+    const r = await get(p); refusals.add(await r.text());
+    check(`anonymous GET ${p} is refused`, r.status === 401 && !/public/i.test(r.headers.get('cache-control') || ''), `status ${r.status}`);
+  }
+  check('every refusal is the same answer', refusals.size === 1, `${refusals.size} different answers`);
+  const s = await get('/api/session'); check('nobody is signed in without a cookie', s.status === 200 && (await s.json()).signed_in === false);
+  const bad = await fetch(BASE + '/api/session/sign-in', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: BASE }, body: JSON.stringify({ token: 'v1_' + '0'.repeat(48), pin: '000000' }) });
+  check('a made-up link signs nobody in', bad.status === 404 && !bad.headers.get('set-cookie'), `status ${bad.status}`);
+  const page = await fetch(BASE + '/app'); check('the app page has its security policy', /script-src 'self'/.test(page.headers.get('content-security-policy') || ''));
+} else {
+// public viewing works for both candidates and exposes nothing private
 for (const c of ['farhan_shaikh', 'sana_ansari']) {
   for (const p of [`/api/jobs?candidate_id=${c}&limit=25`, `/api/profile?candidate_id=${c}`, `/api/applications?candidate_id=${c}`, `/api/analytics?candidate_id=${c}`,
     `/api/analytics/discovery?candidate_id=${c}`, `/api/analytics/sources-effectiveness?candidate_id=${c}`, `/api/qualification/metrics?candidate_id=${c}`, `/api/cohorts/metrics?candidate_id=${c}`, `/api/india-remote/summary?candidate_id=${c}`, `/api/today?candidate_id=${c}`]) {
@@ -67,6 +81,8 @@ console.log(`INFO  application records visible: ${JSON.stringify(counts)}`);
 if (process.env.SMOKE_EXPECT_APPLICATIONS) check(`Farhan's application records preserved (${process.env.SMOKE_EXPECT_APPLICATIONS})`, String(counts.farhan_shaikh) === process.env.SMOKE_EXPECT_APPLICATIONS, `found ${counts.farhan_shaikh}`);
 const sc = await (await get('/api/analytics/sources-effectiveness?candidate_id=farhan_shaikh')).text();
 check('source scorecard has no placeholder feeds', !sc.includes('example.com'));
+
+}
 
 // protected surface
 for (const p of ['/api/applications/none/history?candidate_id=farhan_shaikh', '/api/jobs/none/qualification-audit?candidate_id=farhan_shaikh', '/api/automation/runs', '/api/meta', '/api/backups', '/api/sync/activity-logs']) {

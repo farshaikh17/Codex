@@ -411,7 +411,7 @@ jobs:
           {
             echo '### Daily discovery'
             for f in work/report.json work/collect_parts.json work/jobsite_report.json work/boards_report.json work/more_sources_report.json work/prescreen_report.json work/global_hirers.json work/apply.report.json work/liveness_report.json work/shortlist.report.json; do
-              [ -f "$f" ] && { echo "**$f**"; echo '```'; python -c "import json,sys;d=json.load(open(sys.argv[1]));[d.pop(k,None) for k in ('log','keys','yc')];print(json.dumps(d,indent=1))" "$f"; echo '```'; }
+              [ -f "$f" ] && { echo "**$f**"; echo '```'; python engine/ci/public_report.py "$f"; echo '```'; }
             done
           } >> "$GITHUB_STEP_SUMMARY"
 

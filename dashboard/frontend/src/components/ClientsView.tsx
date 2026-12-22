@@ -3,8 +3,8 @@ import { UserPlus, Link2, Download, RefreshCw, Eye, EyeOff, Trash2 } from 'lucid
 import { SiteSettingsPanel } from './SiteSettingsPanel';
 import {
   ClientRequest, fetchClientRequests, updateClientRequest, deleteClientRequest,
-  ClientRecord, ShareLink, fetchClients, createClient, updateClient, backfillClient, fetchShareLinks, createShareLink, revokeShareLink, downloadExport,
-} from '../api';
+  ClientRecord, ShareLink, fetchClients, createClient, updateClient, backfillClient, fetchShareLinks, createShareLink, revokeShareLink, downloadExport, resetPin, fetchAccess, signOutClient, type AccessSummary } from '../api';
+import { eventText } from '../seeker/access';
 
 // Operator page: onboard a client, screen the existing jobs for them, share a read-only link, export their list.
 // A new client is private until made public; the built-in two keep their own rules and visibility.
@@ -18,6 +18,7 @@ export const ClientsView: React.FC<{ onOpenClient: (id: string) => void; onClien
   const [notice, setNotice] = useState<string | null>(null);
   const [form, setForm] = useState({ ...EMPTY });
   const [busy, setBusy] = useState<string | null>(null);
+  const [access, setAccess] = useState<Record<string, AccessSummary>>({});
   const [links, setLinks] = useState<Record<string, ShareLink[]>>({});
   const [newLink, setNewLink] = useState<{ id: string; url: string; track: boolean } | null>(null);
   const [requests, setRequests] = useState<ClientRequest[] | null>(null);
@@ -164,7 +165,7 @@ export const ClientsView: React.FC<{ onOpenClient: (id: string) => void; onClien
             <button className="px-2 py-1 rounded bg-amber-600 text-white text-xs" onClick={() => navigator.clipboard?.writeText(newLink.url)}>Copy</button>
             <button className="px-2 py-1 rounded border border-amber-400 text-xs" onClick={() => setNewLink(null)}>Done</button>
           </div>
-          <div className="text-xs mt-1">{newLink.track ? "Send this to the client only. Whoever has it can read their jobs and notes, and save, apply and add notes for them, until you revoke it." : "Anyone with this link can read this client's dashboard (read-only) until you revoke it."}</div>
+          <div className="text-xs mt-1">{newLink.track ? "Send this to that person only, in a private message. They choose a PIN the first time they open it; after that the link does not open without the PIN. Ask them to open it soon." : "Anyone with this link can read this client's dashboard (read-only) until you revoke it."}</div>
         </div>
       )}
 
@@ -196,15 +197,24 @@ export const ClientsView: React.FC<{ onOpenClient: (id: string) => void; onClien
                       <button disabled={!!busy} onClick={() => run('link-' + c.id, async () => { const l = await createShareLink(c.id, 'shared ' + new Date().toISOString().slice(0, 10)); setNewLink({ id: c.id, url: window.location.origin + l.path, track: false }); await load(); await showLinks(c.id); })}
                         className="px-2 py-1 rounded border border-slate-300 hover:bg-slate-50 inline-flex items-center gap-1"><Link2 className="w-3 h-3" /> New share link</button>
                       <button disabled={!!busy} onClick={() => showLinks(c.id)} className="px-2 py-1 rounded border border-slate-300 hover:bg-slate-50">Links</button>
+                      <button disabled={!!busy} onClick={() => run('acc-' + c.id, async () => { const a = await fetchAccess(c.id); setAccess((m) => ({ ...m, [c.id]: a })); })} className="px-2 py-1 rounded border border-slate-300 hover:bg-slate-50">Sign-ins</button>
                       <button disabled={!!busy} onClick={() => run('csv-' + c.id, () => downloadExport(c.id))} className="px-2 py-1 rounded border border-slate-300 hover:bg-slate-50 inline-flex items-center gap-1"><Download className="w-3 h-3" /> CSV</button>
                     </div>
                   </td>
                 </tr>
+                {access[c.id] && (
+                  <tr className="bg-slate-50/60" data-testid="client-access"><td colSpan={6} className="px-3 pb-3 text-xs space-y-1">
+                    <div className="flex items-center gap-3"><b>{access[c.id].devices.length ? `Signed in on ${access[c.id].devices.length} device${access[c.id].devices.length > 1 ? 's' : ''}` : 'Not signed in anywhere'}</b>
+                      {access[c.id].devices.length > 0 && <button className="text-rose-700 hover:underline" onClick={() => run('out-' + c.id, async () => { await signOutClient(c.id); const a = await fetchAccess(c.id); setAccess((m) => ({ ...m, [c.id]: a })); })}>Sign out everywhere</button>}</div>
+                    {access[c.id].events.map((e, i) => <div key={i} className="text-slate-600">{new Date(e.at * 1000).toLocaleString()} · {eventText(e.event)}{e.device ? ` · ${e.device}` : ''}</div>)}
+                  </td></tr>
+                )}
                 {links[c.id] && (
                   <tr className="bg-slate-50/60"><td colSpan={6} className="px-3 pb-3 text-xs">
                     {links[c.id].length === 0 ? <span className="text-slate-500">No share links.</span> : links[c.id].map((l) => (
                       <div key={l.link_id} className="flex items-center gap-3 py-0.5" data-link-id={l.link_id}>
-                        <span className="font-mono">{l.link_id}</span><span>{l.label || ''}</span><span>{l.can_track ? 'personal (can save)' : 'read-only'}</span><span className="text-slate-500">created {l.created_at}</span>
+                        <span className="font-mono">{l.link_id}</span><span>{l.label || ''}</span><span>{l.can_track ? (l.pin_set ? 'personal, PIN set' : 'personal, not opened yet') : 'read-only'}</span><span className="text-slate-500">created {l.created_at}</span>
+                        {!l.revoked_at && !!l.pin_set && <button className="text-slate-700 hover:underline" onClick={() => { if (window.confirm('Reset the PIN? They choose a new one the next time they open the same link, and all their devices on it are signed out.')) run('pin-' + l.link_id, async () => { await resetPin(c.id, l.link_id); await showLinks(c.id); setNotice('PIN reset.'); }); }}>Reset PIN</button>}
                         {l.revoked_at ? <span className="text-rose-600">revoked {l.revoked_at}</span> :
                           <button className="text-rose-700 inline-flex items-center gap-1 hover:underline" onClick={() => run('rev-' + l.link_id, async () => { await revokeShareLink(c.id, l.link_id); await showLinks(c.id); await load(); })}><Trash2 className="w-3 h-3" /> Revoke</button>}
                       </div>))}

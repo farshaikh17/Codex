@@ -84,7 +84,7 @@ if (await row2.count()) {
 }
 const after = await (await fetch(BASE + '/api/applications?candidate_id=farhan_shaikh', { headers: { Authorization: `Bearer ${KEY}` } })).json();
 await page.keyboard.press('Escape'); await page.evaluate(() => document.querySelector('[aria-label="Close"]')?.click()); await page.waitForTimeout(500);
-await tab('SETTINGS');
+await tab('Profile');
 const opInputs = await page.locator('input').evaluateAll((els) => els.map((e) => e.value));
 check('B3b public -> operator on Settings: the full editable record replaces the public summary', opInputs.some((v) => /PRIVATECITY-7f3/.test(v)), opInputs.slice(0, 5).join('|'));
 check(OPEN ? 'B4 the operator sees stored records (open tracker: a visitor sees the notes too)' : 'B4 the operator sees stored records; a visitor still sees none of the notes', after.count >= 2 && (OPEN || !JSON.stringify(await apiPublic('/applications?candidate_id=farhan_shaikh')).includes('PRIVATE-')));

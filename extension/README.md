@@ -9,6 +9,10 @@ A lightweight Manifest V3 Chrome / Microsoft Edge extension that fills job appli
 3. Click **Load unpacked** and select this `extension/` folder.
 4. Click the extension icon → **Profile & Resume Settings**, enter Farhan's and Sana's details + upload their PDF resumes, and click **Save Local Profile**.
 
+## Signing in
+
+The job queue and **Mark applied** use the dashboard sign-in of the same browser: open your personal link there and enter your PIN once. The extension stores no key or PIN, and works only for the person signed in. Filling forms works without signing in.
+
 ## Privacy & Safety
 
 - All personal details and PDFs are stored strictly in your browser's `chrome.storage.local` — never in GitHub or public Workers.

@@ -9,7 +9,8 @@ import { seed } from './fixtures.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const worker = await loadWorker();
 const fresh = (extra) => { const { sqlite, d1 } = createDb(); seed(sqlite); return { sqlite, env: makeEnv(d1, extra) }; };
-const PUBLIC = new Set(['/api/health', '/api/version', '/api/auth/verify', '/api/brand']);
+// the /api/session routes are the sign-in itself; test/sessions.test.mjs checks what each refuses
+const PUBLIC = new Set(['/api/health', '/api/version', '/api/auth/verify', '/api/brand', '/api/session', '/api/session/start', '/api/session/sign-in', '/api/session/activity', '/api/session/export']);
 
 // Every route registered in worker/index.ts, with path parameters filled in.
 function routes() {

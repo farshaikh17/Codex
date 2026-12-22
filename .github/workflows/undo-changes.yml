@@ -1,15 +1,16 @@
 name: Undo tracker changes from one network
-# Plan U1 (phase 5). The open tracker lets anyone with the link change Farhan's and Sana's tracker without a key. Each such change is tagged
+# Plan U1 (phase 5). While the open tracker is on (OPEN_TRACKER, off since the sign-in of migration 0031), anyone can change the built-in people's tracker. Each such change is tagged
 # with a hash of the network it came from (never the address). Run this by hand from the Actions tab:
 #   1. mode = list, since = the time trouble started (UTC): lists the networks that changed something, with counts.
-#   2. mode = preview with candidate, since and the network hash from step 1: shows the reverse statements; nothing is changed.
+#   2. mode = preview with candidate, since and the network hash from step 1: says how many changes would be reversed; nothing is changed.
+#      The statements themselves are never printed: they hold the person's notes, and this repository's run pages are public.
 #   3. mode = apply with the same inputs: runs them. Each statement applies only if nobody changed that job afterwards.
 # See dashboard/scripts/undo_since.mjs. Only the repository owner can run it; never triggered by a push or a schedule.
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'list (networks), preview (show the undo) or apply (run it)'
+        description: 'list (networks), preview (count the undo) or apply (run it)'
         type: choice
         options: [list, preview, apply]
         default: list
@@ -65,7 +66,6 @@ jobs:
           NETWORK: ${{ inputs.network }}
         run: |
           node scripts/undo_since.mjs --candidate "$CANDIDATE" --since "$SINCE" --network "$NETWORK" --out undo.sql --remote | tee -a "$GITHUB_STEP_SUMMARY"
-          { echo '```sql'; head -c 60000 undo.sql; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Apply
         if: ${{ inputs.mode == 'apply' }}
         env:

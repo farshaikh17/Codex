@@ -1,5 +1,7 @@
 const WORKER_BASE_URL = 'https://career-job-engine.farshaikh17.workers.dev';
 
+// Every request uses the dashboard sign-in of this browser (personal link and PIN), so the popup works only for the person signed in there.
+const api = (path, init = {}) => fetch(`${WORKER_BASE_URL}${path}`, { ...init, credentials: 'include' });
 let activeCandidate = 'farhan_shaikh';
 let profiles = {};
 
@@ -55,7 +57,7 @@ async function runAutofill(autoSubmit, customAnswers = {}, queueItem = null) {
 
     if (queueItem) {
       const nextStatus = res.submitted ? 'SUBMITTED' : res.hasChallenge || res.missingRequired > 0 ? 'NEEDS_USER' : 'FILLED';
-      await fetch(`${WORKER_BASE_URL}/api/apply-queue/${encodeURIComponent(queueItem.id)}`, {
+      await api(`/api/apply-queue/${encodeURIComponent(queueItem.id)}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -66,7 +68,7 @@ async function runAutofill(autoSubmit, customAnswers = {}, queueItem = null) {
       }).catch(() => {});
 
       if (res.submitted && queueItem.job_id) {
-        await fetch(`${WORKER_BASE_URL}/api/applications`, {
+        await api(`/api/applications`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -116,8 +118,16 @@ async function markAppliedInDashboard() {
 
   setStatus('Matching this tab against your dashboard shortlist...');
   try {
-    const todayRes = await fetch(
-      `${WORKER_BASE_URL}/api/today?candidate_id=${encodeURIComponent(activeCandidate)}`
+    const session = await (await api('/api/session')).json();
+    if (!session.signed_in) {
+      setStatus('Sign in to your dashboard in this browser first (your personal link and PIN), then try again.');
+      return;
+    }
+    if (session.candidate_id !== activeCandidate) {
+      setStatus('This browser is signed in as someone else. Pick the right name above, or sign in with the other link.');
+      return;
+    }
+    const todayRes = await api(`/api/today?candidate_id=${encodeURIComponent(activeCandidate)}`
     );
     let matchedJob = null;
     if (todayRes.ok) {
@@ -132,8 +142,7 @@ async function markAppliedInDashboard() {
 
     if (!matchedJob) {
       const host = new URL(tab.url).hostname.replace(/^www\./, '');
-      const jobsRes = await fetch(
-        `${WORKER_BASE_URL}/api/jobs?candidate_id=${encodeURIComponent(activeCandidate)}&exclude_applied=true&limit=25&compact=1&search=${encodeURIComponent(host)}`
+      const jobsRes = await api(`/api/jobs?candidate_id=${encodeURIComponent(activeCandidate)}&exclude_applied=true&limit=25&compact=1&search=${encodeURIComponent(host)}`
       );
       if (jobsRes.ok) {
         const jobsData = await jobsRes.json();
@@ -147,7 +156,7 @@ async function markAppliedInDashboard() {
     }
 
     const jobId = matchedJob.id || matchedJob.job_id;
-    const applyRes = await fetch(`${WORKER_BASE_URL}/api/applications`, {
+    const applyRes = await api(`/api/applications`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -173,8 +182,7 @@ async function loadApplyQueue() {
   const listEl = document.getElementById('queue-list');
   if (!section || !listEl) return;
   try {
-    const res = await fetch(
-      `${WORKER_BASE_URL}/api/apply-queue?candidate_id=${encodeURIComponent(activeCandidate)}&status=QUEUED`
+    const res = await api(`/api/apply-queue?candidate_id=${encodeURIComponent(activeCandidate)}&status=QUEUED`
     );
     if (!res.ok) {
       section.style.display = 'none';

@@ -1,25 +1,17 @@
 # Career Job Engine dashboard
 
-The public dashboard for the career job engine: a React/Vite frontend and a Cloudflare Worker API (`worker/index.ts`) on
+The dashboard for the career job engine: a React/Vite frontend and a Cloudflare Worker API (`worker/index.ts`) on
 Cloudflare D1, for two candidates (Farhan Shaikh and Sana Ansari). This folder lives inside the collector repository
 (`farshaikh17/Codex`); the collector, the matching engine and the sync into D1 are in the repository root.
 
 ## Who can do what
 
-| | Anyone with the URL | Operator (holds `ADMIN_API_KEY`) |
-|---|---|---|
-| Jobs, search, filters, candidate switching, Analytics, application tracker (status only), profile summary | yes | yes |
-| Application notes, resume versions, application history, qualification audit, run logs, sync and backup surfaces | no | yes |
-| Pay floors, notice period, employers, city, location preferences | no | yes |
-| Save or change an application, dismiss, override, edit a profile, import a resume, start or pause automation | **no** | yes |
+Nobody's page is public. Each person signs in to their own with a personal link and a PIN; the operator holds `ADMIN_API_KEY` and opens
+`/app?operator=1`. The full table, the layers and the operator's steps are in [docs/SECURITY.md](docs/SECURITY.md).
 
-Reading is open: anything on a public page can be read by anyone with the URL. Writing is not: every non-GET request
-and every sensitive read needs `Authorization: Bearer <ADMIN_API_KEY>`. The router uses an explicit allowlist of public
-read routes (`PUBLIC_READ_PATTERNS` in `worker/index.ts`); a new route is protected until it is added there on purpose.
-Public responses use explicitly selected fields and are passed through a second filter that removes private keys.
-
-The operator sign-in is the lock icon in the top bar. It opens only when you choose it or when you try to change something;
-loading and browsing never open it. Viewing the dashboard sends no credentials.
+A new route needs the operator key until it is listed on purpose: `PUBLIC_READ_PATTERNS` (reads a signed-in person or a read-only link may ask for,
+about the person they belong to) and `LINK_ROUTES` (a signed-in person's own changes), both in `worker/index.ts`. Answers use explicitly selected
+fields and pass a second filter that removes private keys.
 
 ## Layout
 

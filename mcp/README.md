@@ -35,7 +35,7 @@ Add this entry to your `mcp_config.json` (zero extra npm installs required):
 }
 ```
 
-> Optional: If you want operator-level access to private clients, add `"CJE_OPERATOR_KEY": "<your-admin-key>"` inside `"env"`.
+> Required: everyone's data is private, so add `"CJE_OPERATOR_KEY": "<your-admin-key>"` inside `"env"`. Keep that file on your own computer; the key opens everything.
 
 ## 3. Codex CLI (`~/.codex/config.toml`)
 

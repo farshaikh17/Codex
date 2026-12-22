@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Job, ApplicationStatus } from '../types';
 import { loadAccessMode, isTrackerOpen, fetchToday, TodayData, fetchJobDetail, fetchProfile, fetchDiscoveryDaily, saveApplication, markJob, unsaveJob, WriteError } from '../api';
+import { PrivacyView } from './PrivacyView';
 import { PEOPLE, CANDIDATE, NAME, whose, employerName } from './format';
 import { Route, View, parseRoute, routeHash, rememberedPerson, rememberPerson, lastVisitBaseline } from './route';
 import { TodayView, AllView, HiddenView, CardActions } from './Lists';
@@ -337,6 +338,8 @@ export const SeekerApp: React.FC = () => {
         <p className="text-sm text-slate-600">Your choice is remembered on this device.</p>
       </div>
     );
+  } else if (route.view === 'privacy') {
+    body = <PrivacyView />;
   } else if (loadError && !data) {
     body = <div role="alert" className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-base space-y-3"><p>{loadError}</p><button type="button" className={btnPlain} onClick={reload}>Try again</button></div>;
   } else if (route.view === 'applications') {
@@ -363,7 +366,7 @@ export const SeekerApp: React.FC = () => {
           </p>
         )}
         {body}
-        {person === 'me' && <p className="mt-8 text-sm text-slate-600">Keep the link you were sent: it is how you open this page again. Anyone who has it can see and change what is here.</p>}
+        {person === 'me' && route.view !== 'privacy' && <p className="mt-8"><button type="button" className={btnPlain} onClick={() => go({ person, view: 'privacy', jobId: null })}>Privacy and sign out</button></p>}
       </main>
       {panelJob && person && (
         <JobPanel job={panelJob} profileSkills={skills[candidateId!]} descriptionLoading={panelLoading} onClose={closeJob} onPosting={onPosting} onHide={hide} onGoodMatch={goodMatch}

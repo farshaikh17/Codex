@@ -1,4 +1,5 @@
-// A tester's personal link (migration 0030), in a real browser against a LOCAL `wrangler dev` with the general seed (test/seed-sql.mjs):
+// A person's private page: personal link, PIN, session, privacy page (migrations 0030 and 0031), in a real browser against a LOCAL `wrangler dev` with the general seed (test/seed-sql.mjs)
+// and everyone private, as in production (no PUBLIC_PEOPLE):
 //   E2E_BASE=http://localhost:8787 E2E_KEY=<local test key> node test/e2e/tester.e2e.mjs [desktop|mobile]
 // The operator makes a private client and a personal link; the tester opens it, sees only their own page, saves and applies, writes a note, reloads
 // and finds it all; Farhan's and Sana's pages are not reachable from it; revoking ends it with a plain message.
@@ -22,7 +23,20 @@ const page = await ctx.newPage(); const errors = [], calls = [];
 page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 page.on('request', (r) => { if (r.url().includes('/api/')) calls.push(r.url()); });
 const body = async () => (await page.innerText('body')).replace(/\s+/g, ' ');
+const shot = async (n) => { if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/${mode}-${n}.png` }); };
+await page.goto(BASE + '/app', { waitUntil: 'networkidle' });
+check('S1 without a sign-in the page shows nobody and says what to do', /Open your personal link/.test(await body()) && !/Farhan|Sana/.test(await body()), await body());
+await shot('locked');
 await page.goto(BASE + link.path, { waitUntil: 'networkidle' });
+await page.getByRole('heading', { name: 'Choose your PIN' }).waitFor();
+check('S2 a first visit asks for a new PIN and shows no job', (await page.locator('[data-testid="job-card"]').count()) === 0 && !page.url().includes('view='));
+await shot('choose-pin');
+await page.getByLabel('New PIN').fill('123456'); await page.getByLabel('Same PIN again').fill('123456'); await page.getByRole('button', { name: 'Save PIN and open' }).click();
+await page.getByText('That PIN is easy to guess').waitFor();
+await page.getByLabel('New PIN').fill('204816'); await page.getByLabel('Same PIN again').fill('204817'); await page.getByRole('button', { name: 'Save PIN and open' }).click();
+await page.getByText('The two PINs are not the same').waitFor();
+await page.getByLabel('Same PIN again').fill('204816'); await page.getByRole('button', { name: 'Save PIN and open' }).click();
+await page.getByText('Your jobs').first().waitFor(); await page.waitForLoadState('networkidle');
 check('T1 the link opens the job seeker page, on their own Today screen', (await page.evaluate(() => location.hash)) === '#me/today' && /Your jobs/.test(await body()), page.url());
 check('T2 nobody else is on the page or asked for', !/Farhan|Sana/.test(await body()) && !calls.some((u) => /farhan|sana/i.test(u)), calls.find((u) => /farhan|sana/i.test(u)));
 check('T3 the link is no longer in the address bar', !page.url().includes('view='));
@@ -46,10 +60,53 @@ await page.evaluate(() => { location.hash = '#farhan/today'; }); await page.wait
 check('T6 typing another person\'s address stays on their own page', !/Farhan/.test(await body()) && !calls.some((u) => /farhan/i.test(u)));
 check('T7 no sideways scrolling', (await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0);
 if (process.env.E2E_SHOT) { await page.evaluate(() => { location.hash = '#me/all'; }); await page.waitForSelector('[data-testid="job-card"]'); await page.screenshot({ path: process.env.E2E_SHOT }); }
-check('T8 no console errors', errors.length === 0, errors.join(' | '));
+// the privacy page
+await page.getByRole('button', { name: 'Privacy and sign out' }).click();
+await page.locator('[data-testid="privacy-view"]').getByText('(this device)').waitFor();
+check('S3 the privacy page shows this device and the sign-in', /PIN chosen/.test(await body()) && /Signed in/.test(await body()), await body());
+check('S4 the privacy page does not scroll sideways', (await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0);
+await shot('privacy');
+const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Download my data' }).click()]);
+const { readFileSync } = await import('node:fs'); const mine = readFileSync(await file.path(), 'utf8');
+check('S5 the download holds their note and nobody else', mine.includes('rang them on Monday') && !/farhan|sana_/i.test(mine), mine.slice(0, 200));
+// a stranger with the forwarded link gets the PIN question only
+const other = await (await browser.newContext()).newPage();
+await other.goto(BASE + link.path, { waitUntil: 'networkidle' });
+await other.getByLabel('PIN', { exact: true }).fill('999111'); await other.getByRole('button', { name: 'Open my jobs' }).click();
+await other.getByText('That PIN is not right').waitFor();
+check('S6 a forwarded link without the PIN opens nothing', (await other.locator('[data-testid="job-card"]').count()) === 0);
+check('T8 no console errors', errors.filter((e) => !/status of 400/.test(e)).length === 0, errors.join(' | '));
+page.on('dialog', (d) => d.accept());
+await page.getByRole('button', { name: 'Sign out', exact: true }).click();
+await page.getByText('Open your personal link').waitFor();
+check('S7 signing out closes the page', (await page.locator('[data-testid="job-card"]').count()) === 0);
+await page.goto(BASE + link.path, { waitUntil: 'networkidle' });
+await page.getByLabel('PIN', { exact: true }).fill('204816'); await page.getByRole('button', { name: 'Open my jobs' }).click();
+await page.getByText('Your jobs').first().waitFor(); check('S8 the link and the PIN sign in again', true);
+// the operator's side: every person, the built-in two included, can get a link; sign-ins show; a forgotten PIN can be reset
+const desk = await (await browser.newContext({ viewport: { width: 1366, height: 900 } })).newPage();
+desk.on('dialog', (d) => d.accept());
+await desk.addInitScript((k) => window.sessionStorage.setItem('admin_session_key', k), KEY);
+await desk.goto(BASE + '/app?operator=1');
+await desk.getByRole('button', { name: 'Manage clients' }).click();
+await desk.locator('tr[data-client-id="farhan_shaikh"]').getByRole('button', { name: 'New personal link' }).click();
+await desk.waitForSelector('[data-testid="new-share-link"] input');
+const forFarhan = await desk.inputValue('[data-testid="new-share-link"] input');
+check('S9 the operator makes a personal link for a built-in person', /#view=v1_[0-9a-f]{48}&candidate=farhan_shaikh&mode=track$/.test(forFarhan), forFarhan);
+const row = desk.locator(`tr[data-client-id="${ID}"]`);
+await row.getByRole('button', { name: 'Sign-ins' }).click();
+await desk.locator('[data-testid="client-access"]').getByText('Signed in on 1 device').waitFor();
+if (process.env.E2E_SHOTS) await desk.screenshot({ path: `${process.env.E2E_SHOTS}/${mode}-operator.png` });
+await row.getByRole('button', { name: 'Links' }).click();
+await desk.getByRole('button', { name: 'Reset PIN' }).click();
+await desk.getByText('PIN reset.').waitFor();
+await page.reload({ waitUntil: 'networkidle' });
+await page.getByRole('heading', { name: 'Choose your PIN' }).waitFor();
+check('S10 after a PIN reset the person is signed out and chooses a new one', true);
+for (const l of (await op('/clients/farhan_shaikh/share-links')).share_links.filter((x) => !x.revoked_at)) await op(`/clients/farhan_shaikh/share-links/${l.link_id}`, 'DELETE');
 await op(`/clients/${ID}/share-links/${link.link_id}`, 'DELETE');
-await page.goto(BASE + '/app#me/today'); await page.reload({ waitUntil: 'networkidle' });
-check('T9 a revoked link says so plainly', /This link no longer works/.test(await body()), await body());
+await page.goto(BASE + '/app#me/today'); await page.reload({ waitUntil: 'networkidle' }); await page.getByText('Open your personal link').waitFor();
+check('T9 a revoked link signs its devices out and says so plainly', /This link no longer works/.test(await body()), await body());
 await op('/clients/' + ID, 'DELETE');
 await browser.close();
 console.log(`${mode}: ${total - failed}/${total} passed`);
