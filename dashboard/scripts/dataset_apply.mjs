@@ -13,6 +13,7 @@ import { evaluate, RULE_VERSION, RULES_MARKER, companyKey, remoteFlagTrusted } f
 import { safeApplicationUrl } from './posting_urls.mjs';
 import { buildMarks, tasteAdjust, withTasteSentence } from './taste_rules.mjs';
 import { posting as postingOf } from './prescore.mjs';
+import { scoreCandidate, registerCandidates } from '../worker/profiles/dispatch.ts';   // profile-config people: their packs (MULTI_CANDIDATE.md)
 
 const args = process.argv.slice(2);
 const opt = (name, dflt) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : dflt; };
@@ -35,6 +36,7 @@ const num = (v) => (v === null || v === undefined || v === '' || !Number.isFinit
 
 const candidates = JSON.parse(fs.readFileSync(opt('--candidates'), 'utf8'));   // [{ id, primary_skills, search_profile }]
 const byId = new Map(candidates.map((c) => [c.id, c]));
+registerCandidates(candidates);   // a profile person's role families for the taste rules
 // Daily-discovery context: employers listed publicly as hiring worldwide (engine/global_hirers.py, no credentials) and, per
 // candidate, employers that rejected them before (dashboard applications marked REJECTED and past applications entered by hand).
 const hirersFile = opt('--global-hirers');
@@ -76,7 +78,7 @@ for (const file of many('--in')) {
     for (const cid of j.candidates || []) {
       const cand = byId.get(cid);
       if (!cand) continue;
-      const r = evaluate(cand, posting, ctxFor.get(cid));
+      const r = scoreCandidate(cand, posting, ctxFor.get(cid));
       // A board posting whose own text rules the candidate out (not remote, US only, clearance...) is not stored. Only a
       // positive eligibility claim is never taken from a board.
       if (board && r.status === 'INELIGIBLE') { report.skipped_ineligible++; continue; }
@@ -176,6 +178,13 @@ if (atsCounts) out.push(`INSERT INTO discovery_state(key, value, updated_at) VAL
 // job-site reports are never re-checked, so they expire after 30 days (unless someone applied or decided)
 const monthAgo = new Date(Date.now() - 30 * 86400000).toISOString();
 out.push(`UPDATE jobs SET is_active = 0, expired_at = ${q(now)} WHERE source_channel = 'JOB_SITES' AND is_active = 1 AND discovered_at < ${q(monthAgo)} ${guarded};`);
+// QA round 2 (Dec): the first import (direct_ats) and the Worker's own feeds had no closer, so about 1,000 postings from October were still open in To
+// review. A feed posting is never re-checked and expires after 30 days, like a job-site report; an employer-board posting expires when nothing has seen
+// it open for 45 days (the Worker's poll and the still-open check both renew last_verified_at).
+out.push(`UPDATE jobs SET is_active = 0, expired_at = ${q(now)} WHERE source_channel = 'PUBLIC_JOB_BOARD' AND is_active = 1 AND discovered_at < ${q(monthAgo)} ${guarded};`);
+const unseenSince = new Date(Date.now() - 45 * 86400000).toISOString();
+out.push(`UPDATE jobs SET is_active = 0, expired_at = ${q(now)} WHERE source_channel IN ('direct_ats', 'PUBLIC_ATS') AND is_active = 1 AND discovered_at < ${q(unseenSince)}
+  AND COALESCE(last_verified_at, discovered_at) < ${q(unseenSince)} ${guarded};`);
 // storage: the text of jobs closed for more than 30 days is dropped (title, company and links stay), unless someone applied or decided
 out.push(`UPDATE jobs SET description = NULL WHERE source_channel IN ('ATS_DATASET', 'JOB_SITES') AND is_active = 0 AND expired_at < ${q(monthAgo)} AND description IS NOT NULL ${guarded};`);
 // Plan B3: a new posting that is a stored active job in another city (same employer, title and text) was not inserted; its city is added to the
@@ -283,7 +292,7 @@ if (rescoreFile && fs.existsSync(rescoreFile)) {
     if (!cand || !hasSkills(cand)) continue;   // nothing to re-score with yet
     const posting = { id: row.job_id, title: row.title || '', company: row.company || '', url: '', source: row.source_adapter || '', location: row.location || '', description: plain(row.description), remote: storedRemote(row), workplace: row.workplace_type || undefined, board: row.provenance === 'PUBLIC_FEED_UNVERIFIED',
       salary: { min: row.salary_min, max: row.salary_max, currency: row.salary_currency, period: row.salary_period } };
-    const r = evaluate(cand, posting, ctxFor.get(row.candidate_id));
+    const r = scoreCandidate(cand, posting, ctxFor.get(row.candidate_id));
     if (row.legacy) { rescreenLegacy(row, r); continue; }
     let bd = {}; try { bd = JSON.parse(row.score_breakdown || '{}') || {}; } catch {}
     // The re-scored base plus the current taste (stored as taste_adj, so the taste pass below never adds it twice).

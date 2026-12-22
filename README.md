@@ -39,8 +39,8 @@ Manual Crawl4AI fallback for allowlisted career pages without feeds: crawl_pages
 
 ## How the pieces fit
 
-A free, manual-apply job-hunting engine for two candidates. It finds postings, screens and ranks them with one shared rule set, and shows the best ones on a public
-dashboard. **Nothing is ever applied to automatically.**
+A free, manual-apply job-hunting engine for two candidates. It finds postings, screens and ranks them with one shared rule set, and shows the best ones on each
+person's private page. **Nothing is ever applied to automatically.**
 
 | Piece | Where | What it does |
 |---|---|---|
@@ -48,7 +48,7 @@ dashboard. **Nothing is ever applied to automatically.**
 | Daily discovery | `engine/dataset_discovery.py`, `engine/more_sources.py`, `engine/remote_boards.py`, `.github/workflows/discovery.yml` | An open dataset of ~5M live ATS postings plus employer sites (SuccessFactors, SmartRecruiters, Workday, Oracle, Eightfold, ...) and remote boards; scored with the Worker's own screen; written to D1 in capped batches; still-open check |
 | Watchlist | `.github/workflows/watchlist.yml` | The priority employers and boards, every two hours |
 | Screen | `dashboard/worker/discovery.ts` (`evaluate`) | The single scoring and eligibility function, used by the Worker and the GitHub scripts |
-| Worker + dashboard | `dashboard/` | Cloudflare Worker, D1, React; public job lists, candidate tracking and operator tools |
+| Worker + dashboard | `dashboard/` | Cloudflare Worker, D1, React; each person's private job lists and tracking, and operator tools |
 | Guards | `dashboard/scripts/budget_guard.mjs`, `recent_run_guard.mjs` | Keep the free D1 limits (5M reads, 100k writes a day) and catch dropped GitHub schedules |
 | Release | `.github/workflows/dashboard-release.yml` | The only way production changes: manual, from `main`, with its own tests, smoke test and real-browser check |
 
@@ -83,6 +83,6 @@ privacy boundary and live acceptance requirements.
 
 ## Dashboard
 
-The public career dashboard (React frontend, Cloudflare Worker API, D1 migrations, release workflow and its tests) lives in
-[`dashboard/`](dashboard/README.md). Viewing is public. With the open tracker enabled, tracker actions can update real candidate records without an operator key. Use local fixtures when testing changes. See the [tracker permissions](dashboard/docs/RELEASE.md#open-tracker-limits-and-undo).
+The career dashboard (React frontend, Cloudflare Worker API, D1 migrations, release workflow and its tests) lives in
+[`dashboard/`](dashboard/README.md). Each person's page is private: they sign in with a personal link and a PIN. Use local fixtures when testing changes. See [privacy and sign-in](dashboard/docs/SECURITY.md).
 [`dashboard/docs/REPOSITORIES.md`](dashboard/docs/REPOSITORIES.md) explains how it connects to this collector.

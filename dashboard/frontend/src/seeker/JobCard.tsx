@@ -33,7 +33,9 @@ export const JobCard: React.FC<Props> = ({ job, onOpen, onPosting, onSave, onApp
   const url = postingUrl(job);
   const stage = job.application?.status;
   const saved = stage === 'SAVED' || stage === 'REVIEWING';
-  const meta = [employerName(job.company, job.original_posting_url || job.source_url), placeText(job), foundText(job.discovered_at)].filter(Boolean).join(' · ');
+  const employer = employerName(job.company, job.original_posting_url || job.source_url);
+  const spoken = employer ? `${job.title} at ${employer}` : job.title;   // two employers often post the same title
+  const meta = [employer, placeText(job), foundText(job.discovered_at)].filter(Boolean).join(' · ');
   const score = Math.round(job.score?.overall_score || 0);
   const scoreTone = score >= 80 ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
     : score >= 60 ? 'bg-amber-50 text-amber-900 border-amber-200'
@@ -66,21 +68,32 @@ export const JobCard: React.FC<Props> = ({ job, onOpen, onPosting, onSave, onApp
       {job.why_line && <p className="text-sm text-slate-800 mt-3 bg-stone-50 border-l-2 border-emerald-600 pl-3 py-1.5 rounded-r-lg" data-testid="why-line">{job.why_line}</p>}
       {!!job.more_places && <p className="text-sm text-slate-600 mt-2 break-words" data-testid="more-places">+{job.more_places} more place{job.more_places === 1 ? '' : 's'}{job.other_places?.length ? `: ${job.other_places.join(' · ')}` : ''}</p>}
       {stage && <p className="text-sm font-semibold mt-2 text-emerald-800" data-testid="card-state">{saved ? (stage === 'REVIEWING' ? 'Saved · preparing' : 'Saved') : stageWord(stage)}</p>}
-      <div className="mt-4 flex flex-wrap gap-3">
+      <div className="mt-4 flex flex-wrap gap-3" data-testid="card-buttons">
         {url
-          ? <a href={url} target="_blank" rel="noopener noreferrer" onClick={() => onPosting(job)} aria-label={`Open posting: ${job.title}`} className={btnPrimary}>Open posting</a>
+          ? <a href={url} target="_blank" rel="noopener noreferrer" onClick={() => onPosting(job)} aria-label={`Open posting: ${spoken}`} className={btnPrimary}>Open posting</a>
           : <span className={`${btnPlain} text-slate-500 cursor-default`}>No link available</span>}
         {onSave && (
-          <button type="button" onClick={() => onSave(job)} aria-pressed={saved} aria-label={`${saved ? 'Saved' : 'Save'}: ${job.title}`} className={saved ? `${btn} bg-emerald-50 text-emerald-900 border border-emerald-300` : btnPlain}>
+          <button type="button" onClick={() => onSave(job)} aria-pressed={saved} aria-label={`${saved ? 'Saved' : 'Save'}: ${spoken}`} className={saved ? `${btn} bg-emerald-50 text-emerald-900 border border-emerald-300` : btnPlain}>
             {saved ? 'Saved ✓' : 'Save'}
           </button>
         )}
         {onApply && (!stage || saved) && (
-          <button type="button" onClick={() => onApply(job)} aria-label={`I applied: ${job.title}`} className={btnPlain}>I applied</button>
+          <button type="button" onClick={() => onApply(job)} aria-label={`I applied: ${spoken}`} className={btnPlain}>I applied</button>
         )}
-        {onHide && <button type="button" onClick={() => onHide(job)} aria-label={`Not for me: ${job.title}`} className={btnPlain}>Not for me</button>}
-        {onRestore && <button type="button" onClick={() => onRestore(job)} aria-label={`Restore: ${job.title}`} className={btnPlain}>Restore</button>}
+        {onHide && <button type="button" onClick={() => onHide(job)} aria-label={`Not for me: ${spoken}`} className={btnPlain}>Not for me</button>}
+        {onRestore && <button type="button" onClick={() => onRestore(job)} aria-label={`Restore: ${spoken}`} className={btnPlain}>Restore</button>}
       </div>
     </article>
   );
 };
+
+/** The shape of the list while it loads. The words "Loading…" are said by the screen's own status line. */
+export const LoadingCards: React.FC = () => (
+  <div aria-hidden="true" data-testid="loading-cards" className="space-y-4">
+    {[0, 1, 2].map((i) => (
+      <div key={i} className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm space-y-3 motion-safe:animate-pulse">
+        <div className="h-5 w-3/4 rounded bg-stone-200" /><div className="h-4 w-1/2 rounded bg-stone-100" /><div className="h-11 w-36 rounded-xl bg-stone-100" />
+      </div>
+    ))}
+  </div>
+);

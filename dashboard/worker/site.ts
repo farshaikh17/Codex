@@ -182,7 +182,14 @@ textarea.in{min-height:110px;resize:vertical}
 @media(max-width:520px){.ftr .cols{grid-template-columns:1fr}h1{font-size:33px}.stat b{font-size:28px}}
 `;
 
-const NAV: [string, string][] = [['/how-it-works', 'How it works'], ['/pricing', 'Pricing'], ['/faq', 'FAQ'], ['/about', 'About'], ['/app', 'Live dashboard']];
+/** Every inline script the site uses. The Content-Security-Policy (index.ts) allows exactly these, so a page needs no other inline script or on... attribute. */
+export const SCRIPTS = [
+  "if(/[#&]view=v1_/.test(location.hash))location.replace('/app'+location.hash);",
+  "document.getElementById('portal').addEventListener('submit',function(e){e.preventDefault();var v=(document.getElementById('link').value||'').trim();var t=/(v1_[0-9a-f]{48})/.exec(v),c=/candidate=([a-z][a-z0-9_]{2,39})/.exec(v);if(!t||!c){document.getElementById('perr').style.display='block';return}location.href='/app#view='+t[1]+'&candidate='+c[1]+(/mode=track/.test(v)?'&mode=track':'')});",
+  // the connect page (oauth.ts): with a link saved on this device only the PIN is asked
+  "var k=null;try{k=localStorage.getItem('personal_link')}catch(e){}if(k&&!document.getElementById('link').value){document.getElementById('link').value=k;var d=document.getElementById('linkbox');d.open=false;d.querySelector('summary').textContent='Using the link saved on this device (change)'}",
+];
+const NAV: [string, string][] = [['/how-it-works', 'How it works'], ['/pricing', 'Pricing'], ['/faq', 'FAQ'], ['/about', 'About']];
 
 export function layout(s: Record<string, string>, opts: { title: string; description: string; path: string; body: string; stats?: Stats; origin: string; noindex?: boolean }): string {
   const brand = esc(s.brand_name);
@@ -196,7 +203,7 @@ export function layout(s: Record<string, string>, opts: { title: string; descrip
 <meta name="theme-color" content="#12263F">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23E4572E'/%3E%3C/svg%3E">
 <style>${CSS}</style>
-<script>if(/[#&]view=v1_/.test(location.hash))location.replace('/app'+location.hash);</script>
+<script>${SCRIPTS[0]}</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="topbar" role="region" aria-label="Site announcement">${announce}</div>
@@ -209,7 +216,7 @@ export function layout(s: Record<string, string>, opts: { title: string; descrip
 <main id="main">${opts.body}</main>
 <footer class="ftr"><div class="wrap"><div class="cols">
 <div><a class="logo" href="/"><i></i><span><b>${brand}</b><small>${esc(s.brand_sub)}</small></span></a><p>${esc(s.tagline)} Postings are read straight from employers' own hiring systems and screened against your profile, with the evidence quoted.</p></div>
-<div><h3>Product</h3><a href="/how-it-works">How it works</a><a href="/pricing">Pricing</a><a href="/app">Live dashboard</a><a href="/faq">FAQ</a></div>
+<div><h3>Product</h3><a href="/how-it-works">How it works</a><a href="/pricing">Pricing</a><a href="/faq">FAQ</a></div>
 <div><h3>Clients</h3><a href="/apply">Apply</a><a href="/portal">Client login</a>${contact}</div>
 <div><h3>Company</h3><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/app?operator=1">Operator sign-in</a></div>
 </div><div class="base"><span>© ${new Date().getUTCFullYear()} ${brand}</span><span>Screening is automated and conservative; final decisions are always made by people.</span></div></div></footer>
@@ -229,7 +236,7 @@ export function homePage(s: Record<string, string>, st: Stats | null): string {
 <span class="pill">Job search, done daily</span>
 <h1>Stop scrolling job boards. <span>Get a shortlist.</span></h1>
 <p class="sub">${esc(s.brand_name)} reads new postings straight from employers' own hiring systems every day, screens each one against your profile, and shows you only the roles worth your time, with the reason quoted from the posting.</p>
-<div class="ctas"><a class="btn btn-coral btn-lg" href="/apply">Apply for a dashboard</a><a class="btn btn-ghost btn-lg" href="/app">See a live dashboard</a></div>
+<div class="ctas"><a class="btn btn-coral btn-lg" href="/apply">Apply for a dashboard</a><a class="btn btn-ghost btn-lg" href="/how-it-works">See how it works</a></div>
 <div class="trust"><span>Private dashboard</span><span>Evidence for every match</span><span>Export any time</span></div>
 </div>
 <div class="mock" role="region" aria-label="Latest postings the engine found"><div class="mock-h">Latest postings found <em>live from the engine</em></div>${rows}</div>
@@ -301,11 +308,11 @@ export function faqPage(): string {
     ['How do you decide whether I am eligible?', 'Only from what the posting says. A role counts as eligible for "fully remote from your country" only if the posting says that work from your country is supported. Requirements such as a security clearance, specific citizenship or export-control eligibility exclude it. If the posting is silent, it stays "unknown".'],
     ['Will the engine apply to jobs for me?', 'No. It finds and screens roles and tracks your applications. You decide and apply.'],
     ['What does "ready", "stretch" and "needs review" mean?', 'New matches start as "needs review". After a person has checked them, they become "ready" (a strong fit), "stretch" (worth a try) or are set aside. The screen never promotes a role on its own.'],
-    ['Who can see my dashboard?', 'Only you, anyone you share your private link with, and your advisor. Client dashboards are not listed anywhere.'],
-    ['Can I update my applications myself?', 'Your link is read-only, so nothing can be changed by accident or by anyone you share it with. Tell your advisor what you applied to and they update your tracker.'],
-    ['What is the dashboard at /app?', 'The two built-in household dashboards. Unlike client dashboards they are public: anyone can open them, and their application tracker can be changed without signing in.'],
-    ['Can I download my matches?', 'Yes. Every dashboard has an export button that downloads your list as a spreadsheet file.'],
-    ['What if I lose my link?', 'Ask your advisor for a new one; the old link can be switched off at the same time.'],
+    ['Who can see my dashboard?', 'Only you and your advisor. It opens with your private link and the PIN you choose, so a forwarded link alone shows nothing. If you ask, we can make a view-only link for someone else; it never shows your notes. Client dashboards are not listed anywhere.'],
+    ['Can I update my applications myself?', 'Yes. Signed in, you save jobs, mark what you applied to, set follow-up dates and keep notes; they are there on every device you sign in on.'],
+    ['What is the dashboard at /app?', 'Where clients open their own dashboard, with the private link we send and the PIN they choose. Without them it shows nothing: nobody\'s dashboard is public.'],
+    ['Can I download my matches?', 'Yes. The Privacy page of your dashboard downloads your profile, applications and notes in one file, and your advisor can send you your list as a spreadsheet.'],
+    ['What if I lose my link?', 'Ask your advisor for a new one; the old link can be switched off at the same time. If you only forgot your PIN, they can reset it.'],
     ['Which roles and countries do you cover?', 'The engine is strongest for roles posted on employers’ own hiring systems, which covers most technology, operations and many engineering roles. Tell us your target in the application and we will say honestly how well we can cover it.'],
   ];
   return `<section class="page-h"><div class="wrap"><span class="kicker">FAQ</span><h1>Questions, answered plainly</h1></div></section>
@@ -349,21 +356,20 @@ ${errors.length ? `<div class="err" role="alert"><b>Please check:</b> ${errors.m
 }
 export function thanksPage(s: Record<string, string>): string {
   return `<section class="page-h"><div class="wrap"><span class="kicker">Application received</span><h1>Thank you, we have it</h1><p>We read every application and will reply with next steps${s.contact_email ? ` from ${esc(s.contact_email)}` : ''}. In the meantime you can look around a live dashboard.</p>
-<p style="margin-top:26px"><a class="btn btn-coral" href="/app">See a live dashboard</a> <a class="btn btn-ghost" href="/how-it-works">How it works</a></p></div></section><div style="height:60px"></div>`;
+<p style="margin-top:26px"><a class="btn btn-coral" href="/how-it-works">How it works</a></p></div></section><div style="height:60px"></div>`;
 }
 
 export function portalPage(): string {
   return `<section class="page-h"><div class="wrap"><span class="kicker">Client login</span><h1>Open your dashboard</h1><p>Use the private link your advisor sent you. You can paste the whole link below.</p></div></section>
 <section class="sec" style="padding-top:26px"><div class="wrap">
-<form class="f" id="portal" style="max-width:620px" onsubmit="return go(event)">
+<form class="f" id="portal" style="max-width:620px">
 <div id="perr" class="err" role="alert" style="display:none">That does not look like a dashboard link. Paste the whole link you received, or ask your advisor for a new one.</div>
 <label class="l" for="link">Your private link</label><input class="in" id="link" name="link" autocomplete="off" placeholder="https://…#view=v1_…&amp;candidate=…">
 <div class="hint">Your link stays in this browser. It is never sent to our server in a page address and is removed from the address bar once opened.</div>
 <p style="margin:22px 0 0"><button class="btn btn-coral btn-lg" type="submit">Open my dashboard</button></p>
 <p style="margin:18px 0 0;font-size:14px;color:var(--muted)">No link yet? <a href="/apply">Apply</a>. Lost it? Ask your advisor for a new one.</p>
 </form></div></section>
-<script>function go(e){e.preventDefault();var v=(document.getElementById('link').value||'').trim();var t=/(v1_[0-9a-f]{48})/.exec(v),c=/candidate=([a-z][a-z0-9_]{2,39})/.exec(v);
-if(!t||!c){document.getElementById('perr').style.display='block';return false}location.href='/app#view='+t[1]+'&candidate='+c[1];return false}</script>`;
+<script>${SCRIPTS[1]}</script>`;
 }
 
 export function privacyPage(s: Record<string, string>): string {
@@ -371,12 +377,12 @@ export function privacyPage(s: Record<string, string>): string {
   return `<section class="page-h"><div class="wrap"><span class="kicker">Privacy</span><h1>Privacy notice</h1><p>Plain language: what we keep, why, and how to have it removed.</p></div></section>
 <section class="prose">
 <h2>What we collect</h2><p>When you apply: your name, email, optional phone number, location, the roles you are looking for, your work preferences, experience range, an optional profile link and anything you write in the message box. To protect the form from abuse we keep a keyed fingerprint of your network for at most a day, then erase it; we do not store your IP address.</p>
-<p>When you are a client: your search profile, the postings screened for you, the statuses decided for them and the applications you track.</p>
+<p>When you are a client: your search profile, the postings screened for you, the statuses decided for them, the applications you track and your notes. For your security we keep a list of sign-ins (the time and the kind of device, such as "Chrome on Android", never an IP address) for 180 days.</p>
 <h2>Why</h2><p>Only to set up and run your job search and to contact you about it. We do not sell your data and do not use it for advertising.</p>
-<h2>Who can see it</h2><p>${brand} staff who run your search. A client dashboard is visible only to you and anyone you share your private link with, and it is not listed. The two built-in household dashboards at /app are public, and their tracker can be changed without signing in. Job postings themselves are public information from employers.</p>
+<h2>Who can see it</h2><p>${brand} staff who run your search. Your dashboard opens only with your private link and the PIN you choose; nobody's dashboard is public or listed. We can also give someone a read-only link to it if you ask; it never shows your notes. Job postings themselves are public information from employers.</p>
 <h2>Where it is stored</h2><p>On Cloudflare's infrastructure (Workers and the D1 database). Pages load their typefaces from Google Fonts, which receives your IP address when it serves them.</p>
-<h2>Keeping and deleting</h2><p>We keep your details while you are a client and for as long as needed to answer your application. Ask us at ${mail} to receive a copy or to have everything deleted; we delete it from our database.</p>
-<h2>Cookies</h2><p>This site does not set tracking cookies. Your dashboard link is kept in your browser tab's own storage until you close it.</p>
+<h2>Keeping and deleting</h2><p>We keep your details while you are a client and for as long as needed to answer your application. You can download your data yourself from the Privacy page of your dashboard. Ask us at ${mail} to have everything deleted; we delete it from our database.</p>
+<h2>Cookies</h2><p>This site does not set tracking cookies. Signing in to your dashboard sets one cookie that keeps that device signed in; it ends 30 days after your last visit or when you sign out. Your browser also remembers your private link, so you need only your PIN next time; signing out removes it.</p>
 <p style="color:var(--muted);font-size:13px">Last updated ${new Date().toISOString().slice(0, 10)}.</p></section>`;
 }
 export function termsPage(s: Record<string, string>): string {
@@ -385,7 +391,7 @@ export function termsPage(s: Record<string, string>): string {
 <section class="prose">
 <h2>The service</h2><p>${brand} finds and screens job postings against the search profile agreed with you, and gives you a private dashboard to review them and track applications. The plan you choose sets how much human review is included.</p>
 <h2>What it is not</h2><p>We do not apply for jobs on your behalf, do not represent you to employers and cannot guarantee interviews or offers. Automated screening is conservative and can miss or misjudge a posting; always read the posting before applying.</p>
-<h2>Your link</h2><p>Your client dashboard link is private and read-only. Anyone who has it can view your dashboard, so share it only with people you trust; we can switch it off and issue a new one at any time.</p>
+<h2>Your link</h2><p>Your dashboard link is private, and the PIN you choose protects it. Do not share either; we never ask for your PIN. We can switch a link off, sign out your devices or issue a new link at any time.</p>
 <h2>Payment and cancellation</h2><p>Plans run month to month unless agreed otherwise in writing. You can cancel at any time; access ends at the end of the paid period, and you can export your list before then.</p>
 <h2>Postings</h2><p>Job postings belong to the employers that published them. Links on your dashboard go to the employer's own page; apply there.</p>
 <p style="color:var(--muted);font-size:13px">Last updated ${new Date().toISOString().slice(0, 10)}.</p></section>`;

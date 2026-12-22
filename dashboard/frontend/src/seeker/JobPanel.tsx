@@ -6,11 +6,13 @@ import { Job, ApplicationStatus } from '../types';
 import { fetchJobFeedback } from '../api';
 import { jobPayText, peopleSearchLinks, skillGaps, withoutAutoMark, buildApplicationBrief, buildOutreachNote } from '../jobHelpers';
 import { whyText } from '../components/JobTable';
-import { placeText, foundText, STAGES, indiaWords, sourceText, employerName } from './format';
+import { placeText, foundText, STAGES, indiaWords, sourceText, employerName, skillLabel } from './format';
+import { DraftsPanel } from './DraftsPanel';
 import { postingUrl, btn, btnPlain, btnPrimary } from './JobCard';
 
 interface Props {
   job: Job;
+  mine?: boolean;   // a signed-in person on their own page: their drafts are shown
   profileSkills?: string[];
   descriptionLoading?: boolean;
   onClose: () => void;
@@ -33,7 +35,7 @@ const levelText = (job: Job) => {
 
 // Tenth-man review: the stage saves the moment it is chosen (as in My applications; choosing "I applied" and closing used to save nothing),
 // an unsaved job says "Not saved yet", and a note being typed is never replaced by a reload.
-export const JobPanel: React.FC<Props> = ({ job, profileSkills, descriptionLoading = false, onClose, onPosting, onHide, onGoodMatch, onStage, busy = false }) => {
+export const JobPanel: React.FC<Props> = ({ job, mine = false, profileSkills, descriptionLoading = false, onClose, onPosting, onHide, onGoodMatch, onStage, busy = false }) => {
   const ref = useDialogFocus<HTMLDivElement>(onClose);   // Tab / Shift+Tab stay inside; Escape closes
   const [good, setGood] = useState(false);
   const saved = (job.application?.status as ApplicationStatus) || '';
@@ -98,7 +100,7 @@ export const JobPanel: React.FC<Props> = ({ job, profileSkills, descriptionLoadi
             <div className="mt-4 flex flex-wrap gap-3">
               {url ? <a href={url} target="_blank" rel="noopener noreferrer" onClick={() => onPosting(job)} className={btnPrimary}>Open the posting</a>
                 : <span className={`${btnPlain} text-slate-500`}>No link available</span>}
-              {canApply && <button type="button" disabled={busy} onClick={() => chooseStage('APPLIED')} className={btnPlain}>Mark as applied</button>}
+              {canApply && <button type="button" disabled={busy} onClick={() => chooseStage('APPLIED')} className={btnPlain}>I applied</button>}
               <button type="button" aria-pressed={good} title="Thumbs Up: a good match. Similar jobs move a little higher."
                 onClick={async () => { const next = !good; setGood(next); try { await onGoodMatch(job, next); } catch { setGood(!next); } }}
                 className={good ? `${btn} bg-emerald-50 text-emerald-900 border border-emerald-300` : btnPlain}>Good match{good ? ' ✓' : ''}</button>
@@ -114,15 +116,15 @@ export const JobPanel: React.FC<Props> = ({ job, profileSkills, descriptionLoadi
                 <div className="space-y-1.5">
                   <p className="text-sm font-medium text-emerald-900">On your profile ({gaps.have.length})</p>
                   <div className="flex flex-wrap gap-2">
-                    {gaps.have.map((s) => <span key={s} className="text-sm bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-full px-3 py-0.5">{s}</span>)}
+                    {gaps.have.map((s) => <span key={s} className="text-sm bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-full px-3 py-0.5">{skillLabel(s)}</span>)}
                   </div>
                 </div>
               )}
               {gaps.missing.length > 0 && (
                 <div className="space-y-1.5">
-                  <p className="text-sm font-medium text-amber-950">Not on the profile ({gaps.missing.length} — worth a look if you have them)</p>
+                  <p className="text-sm font-medium text-amber-950">Also asked for, not on your profile ({gaps.missing.length})</p>
                   <div className="flex flex-wrap gap-2">
-                    {gaps.missing.map((s) => <span key={s} className="text-sm bg-amber-50 text-amber-950 border border-amber-200 rounded-full px-3 py-0.5">{s}</span>)}
+                    {gaps.missing.map((s) => <span key={s} className="text-sm bg-amber-50 text-amber-950 border border-amber-200 rounded-full px-3 py-0.5">{skillLabel(s)}</span>)}
                   </div>
                 </div>
               )}
@@ -131,15 +133,15 @@ export const JobPanel: React.FC<Props> = ({ job, profileSkills, descriptionLoadi
 
           <section data-testid="application-prep" className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm space-y-3" aria-label="Application prep">
             <h3 className="text-base font-bold text-slate-900">Prepare your application</h3>
-            <p className="text-sm text-slate-700">Copy tailored talking points or a short outreach message before you apply — nothing is sent automatically.</p>
-            <div className="flex flex-wrap gap-3">
+            <p className="text-sm text-slate-700">{mine ? 'Write, save and copy what this job needs. Nothing is sent from here.' : 'Copy tailored talking points or a short outreach message before you apply — nothing is sent automatically.'}</p>
+            {mine ? <DraftsPanel job={job} company={companyName} have={matchedList} missing={gaps.missing} /> : <div className="flex flex-wrap gap-3">
               <button type="button" onClick={() => copyText('brief', buildApplicationBrief(job, companyName, matchedList, gaps.missing))} className={btnPlain}>
                 {copied === 'brief' ? 'Talking points copied ✓' : 'Copy talking points'}
               </button>
               <button type="button" onClick={() => copyText('outreach', buildOutreachNote(job, companyName, matchedList))} className={btnPlain}>
                 {copied === 'outreach' ? 'Outreach note copied ✓' : 'Copy outreach note'}
               </button>
-            </div>
+            </div>}
           </section>
 
           <section className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm space-y-3" aria-label="Your progress on this job">
@@ -162,7 +164,7 @@ export const JobPanel: React.FC<Props> = ({ job, profileSkills, descriptionLoadi
               {hadNote && <button type="button" disabled={busy} className={btnPlain}
                 onClick={async () => { if (await onStage(job, (saved || 'SAVED') as ApplicationStatus, '', true)) { setNotes(''); setTyped(false); } }}>Clear note</button>}
             </div>
-            <p className="text-sm text-slate-600">This is your own record; the employer isn't told.</p>
+            <p className="text-sm text-slate-600">This is your own record; the employer isn't told. Anyone who can open this page can read your note, so leave out private details.</p>
           </section>
 
           <details className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm group" data-testid="how-scored">

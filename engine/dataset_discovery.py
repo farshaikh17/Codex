@@ -36,9 +36,11 @@ from pathlib import Path
 try:   # run as a script (engine/ on sys.path) or as part of the engine package (tests)
     from company_names import display_company, http_fetch, name_jobs
     from multi_place import from_count, merge_places, place_listed
+    import profile_plan
 except ImportError:   # pragma: no cover
     from engine.company_names import display_company, http_fetch, name_jobs
     from engine.multi_place import from_count, merge_places, place_listed
+    from engine import profile_plan
 
 # 20 Nov 2026: the dataset's manifest names jobs/v1 as its canonical prefix and lists jobhive/v1 as deprecated (replaced_by jobs/v1); both served the
 # same 3.9 GB file (7.9 million postings, 173,000 employers, 92 hiring systems and public job boards such as EURES and the Bundesagentur).
@@ -65,7 +67,7 @@ HEALTHY_RATIO = 0.9   # an ATS whose row count fell more than 10% since the prev
 BUILTIN = {
     'farhan_shaikh': {
         # builder roles, any industry (owner rules 2026-11-07); roles needing hands-on Salesforce/HubSpot/Zoho work are excluded
-        'role': r'implementation|integration|automation|business systems|(^|[^a-z])crm([^a-z]|$)|revops|sales ops|marketing ops|systems architect|customer onboarding|onboarding (manager|specialist|lead)|business operations|revenue operations|sales operations|marketing operations|gtm operations|go-to-market operations|gtm engineer|go-to-market engineer|solutions (engineer|consultant|architect|specialist|manager|lead)|technical (operations|delivery)|tech ops|platform operations|business operations (manager|lead)|operations (engineer|manager|lead)|chief of staff|founder.?s? (office|associate)|founding (operations|ops|generalist)|ai (ops|operations|workflow|implementation)',
+        'role': r'implementation|integration|automation|business systems|(^|[^a-z])crm([^a-z]|$)|revops|sales ops|marketing ops|systems architect|customer onboarding|onboarding (manager|specialist|lead)|business operations|revenue operations|sales operations|marketing operations|gtm operations|go-to-market operations|gtm engineer|go-to-market engineer|solutions (engineer|consultant|architect|specialist|manager|lead)|technical (operations|delivery)|tech ops|platform operations|business operations (manager|lead)|operations (engineer|manager|lead)|chief of staff|founder.?s? (office|associate)|founding (operations|ops|generalist)|ai (ops|operations|workflow|implementation)|(gtm|revenue) systems|go[- ]?high[- ]?level|highlevel|workflow (engineer|specialist|manager|lead|consultant)|n8n|zapier|make\.com|no[- ]?code|low[- ]?code|deployment strategist|forward[- ]deployed (engineer|strategist)|business process (analyst|manager|specialist|lead|consultant)',
         'exclude': r'power bi|software (engineer|developer)|devops|site reliability|data scientist|data engineer|machine learning|security engineer|sdet|qa engineer|qa automation|automation (test|qa)|test automation|firewall|warehouse|driver|nurse|clinical|intern([^a-z]|$)|internship|junior|business analyst|deal desk|account executive|sales (development|representative)|(salesforce|hubspot|zoho|netsuite) (admin|administrator|developer|engineer)|administrative assistant',
         'countries': ['IN'], 'mode': 'REMOTE_FROM_HOME', 'home': 'india', 'keywords': [], 'public': True, 'remote_anywhere': True,
     },
@@ -190,9 +192,23 @@ def builtin_profiles():
 
 
 def profiles(local=None):
-    rows = d1("SELECT c.id, c.primary_skills, p.search_profile, p.visibility FROM candidates c LEFT JOIN client_profiles p ON p.candidate_id = c.id", local)
+    rows = d1("SELECT c.id, c.primary_skills, c.target_roles, c.qualification_threshold, p.search_profile, p.visibility FROM candidates c LEFT JOIN client_profiles p ON p.candidate_id = c.id", local)
+    configs = profile_configs(local)
     out = {}
     for r in rows:
+        cfg = profile_plan.engine_config(configs.get(r['id']), r['id'])
+        if cfg and r['id'] not in BUILTIN:   # a profile config (MULTI_CANDIDATE.md section 6): searches from the config; the built-in people keep their tables
+            try:
+                entry = profile_plan.plan(cfg, r, BUILTIN)
+            except Exception as e:   # noqa: BLE001 - one person's config never stops the run for the others
+                entry, why = None, f'{type(e).__name__}: {str(e)[:120]}'
+            else:
+                why = 'no role rule (no families, title words or target roles)'
+            if not entry:
+                print(f"::warning::Profile config of {r['id']} skipped: {why}", file=sys.stderr)
+                continue
+            out[r['id']] = {**entry, 'public': r.get('visibility') == 'public'}
+            continue
         if r['id'] in BUILTIN:
             out[r['id']] = dict(BUILTIN[r['id']])
             continue
@@ -347,7 +363,9 @@ def _intake_params(p, max_days, src):
 
 def candidate_batches(con, src, p, max_days, size=None):
     """Every row whose title passes the person's role rule, in any place, posted in the last max_days or undated, in batches."""
-    cur = con.execute(f"SELECT {BASE_COLS} FROM read_parquet($src) WHERE {COMMON}", _intake_params(p, max_days, src))
+    # a profile-config person's pre-score is bounded (max_rows, newest first); the built-in people and clients read every match as before
+    limit = f" ORDER BY posted_at DESC NULLS LAST LIMIT {int(p['max_rows'])}" if p.get('max_rows') else ''
+    cur = con.execute(f"SELECT {BASE_COLS} FROM read_parquet($src) WHERE {COMMON}{limit}", _intake_params(p, max_days, src))
     cols = [d[0] for d in cur.description]
     while True:
         part = cur.fetchmany(size or PRESCORE_BATCH)
@@ -429,7 +447,7 @@ def select_wide(con, src, profs, cands, max_days, read_budget=SELECT_READ_BUDGET
     per_person = cap_total // max(1, len(profs))
     out = {}
     for cid, p in profs.items():
-        t = thresholds.get(cid) or (70 if cid == 'farhan_shaikh' else 60)
+        t = p.get('threshold') or thresholds.get(cid) or (70 if cid == 'farhan_shaikh' else 60)   # a profile config's own cut-off first
         floor = fit_floor(t)
         read, ok, pending = 0, [], set()
 
@@ -450,7 +468,7 @@ def select_wide(con, src, profs, cands, max_days, read_budget=SELECT_READ_BUDGET
                         keep(f)
             for f in pending:
                 keep(f)
-        out[cid] = pick(ok, per_person, PLACE_SETS.get(cid, ()))
+        out[cid] = pick(ok, min(per_person, int(p.get('max_selected') or per_person)), PLACE_SETS.get(cid, ()))
         if stats is not None:
             bands = {}
             for r in out[cid]:
@@ -1021,10 +1039,25 @@ def with_names(rows):
     return rows
 
 
+def profile_configs(local=None):
+    """{candidate_id: config text} from candidate_profile_configs (migration 0029). A database without the table yet (the release that adds it
+    has not run) reads as no configs, so the daily run never fails on it."""
+    try:
+        rows = d1('SELECT candidate_id, config FROM candidate_profile_configs', local)
+        return {r['candidate_id']: r['config'] for r in rows if isinstance(r, dict) and r.get('candidate_id') and r.get('config')}
+    except D1Error as e:
+        if 'no such table' in str(e).lower():
+            return {}
+        raise
+
+
 def candidates_rows(local=None):
-    """CANDIDATES_SQL, with each rejected employer read through the known-names table."""
+    """CANDIDATES_SQL, with each rejected employer read through the known-names table, and the person's profile config (profile_config)."""
     rows = d1(CANDIDATES_SQL, local)
+    configs = profile_configs(local)
     for r in rows:
+        if r.get('id') in configs:
+            r['profile_config'] = configs[r['id']]
         try:
             rej = json.loads(r.get('rejected_companies') or '[]')
         except ValueError:

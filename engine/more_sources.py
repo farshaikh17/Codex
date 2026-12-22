@@ -58,7 +58,9 @@ QUERIES = {
                       # 16 of 20); onboarding (HR onboarding), technical account manager, customer engineer and business systems returned few and were left out
                       'implementation', 'solutions consultant',
                       # 19 Nov: a live read returned 14 of his titles in 39 postings and 3 new rows at or above his threshold
-                      'marketing operations', 'technical delivery', 'technical project manager'],
+                      'marketing operations', 'technical delivery', 'technical project manager',
+                      # QA round 2 (Dec): title families his role rule now reads
+                      'gtm systems', 'revenue systems', 'workflow automation'],
     'sana_ansari': ['power plant', 'reliability engineer', 'maintenance engineer', 'electrical engineer', 'energy efficiency',
                     'commissioning engineer', 'operations engineer', 'decarbonization', 'utilities engineer',
                     # plan D1 (13 Nov): her non-maintenance roles, kept where a live Workable read returned mostly her field (utilities engineer 17 of 20,
@@ -80,11 +82,7 @@ WORKABLE_PLACES = {
 }
 # Seconds between two requests to one host when longer than PAUSE: jobs.workable.com answered 429 (too many requests) to about one request
 # in fifteen at PAUSE in a live read on 19 Nov.
-HOST_PAUSE = {'jobs.workable.com': 1.2}
-# Owner default 14 Nov: engineering facilities roles (plant-room and utilities work in buildings and campuses) are searched on JLL's
-# Workday board (FM_TERMS) and accepted at the source by FM_ROLE below. They are not Workable search terms yet: the Worker's role rule
-# (dashboard/worker/discovery.ts, test S2) does not name "chief engineer" or "technical supervisor", so that rule must learn them first.
-FM_TERMS = ['shift engineer', 'chief engineer', 'facility manager engineering', 'technical supervisor', 'MEP engineer']
+HOST_PAUSE = {'jobs.workable.com': 2.5}   # QA round 2: 1.2 s drew 429s when two readers ran back to back
 # Owner default 14 Nov (Sana): engineering facilities titles count as her field at the source, next to her profile's role rule (which
 # lives in dataset_discovery.py and does not name them). Office, admin and soft-services facilities roles stay out.
 FM_ROLE = re.compile(r'shift (?:engineer|in.?charge|charge engineer)|chief engineer|facilit(?:y|ies) manager\W{0,5}(?:technical|engineering)|'
@@ -104,7 +102,7 @@ def title_candidates(title, rules):
         if role.search(t) or (cid in FM_CANDIDATES and FM_ROLE.search(t) and not FM_EXCLUDE.search(t)):
             out.append(cid)
     return out
-EIGHTFOLD = [('Fluor', 'careers.fluor.com', 'fluor.com'), ('NEOM', 'careers.neom.com', 'neom.com'), ('TAQA', 'careers.taqa.com', 'taqa.com')]
+EIGHTFOLD = [('Fluor', 'careers.fluor.com', 'fluor.com'), ('NEOM', 'careers.neom.com', 'neom.com')]   # QA round 2: TAQA left the list (robots.txt disallows it)
 # (display name, host, options): iso=True maps a trailing two-letter country ("Riyadh, SA") to its name on sites outside the US.
 # 19 Nov: read in this order, smallest and India / Gulf first. The source stops at its time cap, and ENGIE (about 1,700 postings worldwide)
 # used to be read first and fill it, so ReNew, last in the list, was never read (14 rows at or above Sana's threshold in a live read on
@@ -117,17 +115,12 @@ SUCCESSFACTORS = [# 14 Nov: ReNew (wind and solar O&M in India); its /search/ pa
                   # jobs.doosan.com serves the whole Doosan group; Bobcat (vehicles) postings are skipped, Enerbility / Skoda Power / Fuel Cell are kept
                   ('Doosan', 'jobs.doosan.com', {'skip': ('/bobcat/', 'Bobcat')}),
                   ('Black & Veatch', 'careers.bv.com', {}), ('ENGIE', 'jobs.engie.com', {})]
-# Workday public career-site JSON (no key). (display name, tenant, data-centre prefix, site id); all three answered on a live read.
-WORKDAY = [('KBR', 'kbr', 'wd5', 'KBR_Careers'), ('GE Vernova', 'gevernova', 'wd5', 'Vernova_ExternalSite'), ('Hitachi', 'hitachi', 'wd1', 'hitachi'),
-           # Added 2026-11-12 (Sana: plant, utilities and energy employers with large India and Gulf operations); each answered a live read that day.
-           ('Yokogawa', 'yokogawa', 'wd3', 'yokogawa-career-site', {'terms': ['electrical', 'commissioning'], 'pages': 1}),
-           ('Johnson Controls', 'jci', 'wd5', 'JCI'), ('Baker Hughes', 'bakerhughes', 'wd5', 'BakerHughes'), ('Shell', 'shell', 'wd3', 'ShellCareers'),
-           ('Unilever', 'unilever', 'wd3', 'Unilever_Experienced_Professionals'), ('Dow', 'dow', 'wd1', 'ExternalCareers'), ('3M', '3m', 'wd1', 'Search'),
-           # 14 Nov (Sana): KBR's Gulf postings by place (the newest-first term reads above rarely reach them), and JLL's engineering
-           # facilities roles (shift engineer, chief engineer, technical facility manager) in India and the Gulf
-           ('KBR', 'kbr', 'wd5', 'KBR_Careers', {'terms': ['Abu Dhabi', 'Jubail', 'Dhahran', 'Riyadh', 'Doha', 'Kuwait', 'Muscat'], 'gulf': True, 'pages': 2}),
-           ('JLL', 'jll', 'wd1', 'jllcareers', {'terms': ['shift engineer', 'chief engineer', 'facility manager engineering', 'technical supervisor', 'MEP engineer',
-                                                         'maintenance engineer'], 'pages': 3})]   # the first five are FM_TERMS
+# Workday public career-site JSON (no key). (display name, tenant, data-centre prefix, site id).
+# QA round 2 (Dec): GE Vernova, Hitachi, Yokogawa, Johnson Controls, Baker Hughes, Shell, Unilever, Dow, 3M and JLL left the list. Their robots.txt
+# refuses this path, so every read since at least 19 Nov was turned away. GE Vernova and Hitachi still arrive through the open ATS dataset.
+WORKDAY = [('KBR', 'kbr', 'wd5', 'KBR_Careers'),
+           # 14 Nov (Sana): KBR's Gulf postings by place (the newest-first term reads above rarely reach them)
+           ('KBR', 'kbr', 'wd5', 'KBR_Careers', {'terms': ['Abu Dhabi', 'Jubail', 'Dhahran', 'Riyadh', 'Doha', 'Kuwait', 'Muscat'], 'gulf': True, 'pages': 2})]
 # SmartRecruiters public postings API (no key). (display name, company identifier). Statkraft's identifier is 'Statkraft1'.
 # 14 Nov: Bosch and Vattenfall left the list: their SmartRecruiters career pages now forward to their own sites (jobs.bosch.com,
 # careers.vattenfall.com), and the SmartRecruiters API that still served them is disallowed by robots.txt.
@@ -186,11 +179,42 @@ def http(url, data=None, headers=None, timeout=40, robots_ok=False):
         REQUESTS[0] += 1
 
 
+RETRY_AFTER_MAX = 60   # seconds: the longest wait a 429 answer may ask for
+
+
+def retry_wait(error):
+    """Seconds to wait before one retry: what a 429 or 503 answer asks for in Retry-After (capped), 20 s when it does not say, else a short pause."""
+    if getattr(error, 'code', None) not in (429, 503):
+        return PAUSE * 5
+    try:
+        return min(RETRY_AFTER_MAX, max(1.0, float((error.headers or {}).get('Retry-After'))))
+    except (TypeError, ValueError):
+        return 20.0
+
+
+SITES = {}   # source -> employer -> {'read': n, 'error': reason}: what each employer site gave this run (a dead site used to be invisible)
+
+
+def read_site(source, company, rows):
+    """Yields one employer's postings and records how many there were, and why it failed when it did."""
+    rec = SITES.setdefault(source, {}).setdefault(company, {'read': 0})
+    try:
+        for j in rows:
+            rec['read'] += 1
+            yield j
+    except Exception as e:
+        rec['error'] = f'{type(e).__name__}: {str(e)[:80]}'
+        raise
+
+
 def workable(queries, pages=2):
     """Workable's job search. queries: (term, remote only) or (term, remote only, place); `pages` pages of 20 a query."""
     seen = set()
-    failed, last_error = 0, None
+    failed, last_error, refused = 0, None, 0
     for q, remote_only, *where in queries:
+        if refused >= 3:   # QA round 2: three terms in a row refused with 429 after waiting: stop asking, keep what was read
+            print('workable: rate limited, the remaining search terms are left for the next run', file=sys.stderr)
+            break
         token = None
         for _ in range(pages):
             url = 'https://jobs.workable.com/api/v1/jobs?' + urllib.parse.urlencode({'query': q, **({'location': where[0]} if where else {}),
@@ -205,9 +229,12 @@ def workable(queries, pages=2):
                 except Exception as e:   # noqa: BLE001 - network, HTTP or JSON error: retried once, then this term is skipped
                     last_error = e
                     if attempt == 0:
-                        time.sleep(PAUSE * 5)
-            if d is None:
+                        time.sleep(retry_wait(e))
+            if d is not None:
+                refused = 0
+            else:
                 failed += 1
+                refused = refused + 1 if getattr(last_error, 'code', None) == 429 else 0
                 print(f'workable: search term skipped after an error ({type(last_error).__name__})', file=sys.stderr)
                 break
             for r in d.get('jobs') or []:
@@ -225,7 +252,7 @@ def workable(queries, pages=2):
             token = d.get('nextPageToken')
             if not token:
                 break
-    if queries and failed == len(queries):
+    if queries and not seen and failed and (failed == len(queries) or refused >= 3):
         raise last_error
 
 
@@ -242,7 +269,7 @@ def eightfold():
     failed = 0
     for company, host, domain in EIGHTFOLD:
         try:
-            yield from eightfold_site(company, host, domain)
+            yield from read_site('eightfold', company, eightfold_site(company, host, domain))
         except Exception as e:   # one employer's site down never loses the others
             failed += 1
             print(f'eightfold {company}: {type(e).__name__}', file=sys.stderr)
@@ -399,7 +426,7 @@ def successfactors():
     for company, host, *opts in SUCCESSFACTORS:
         o = opts[0] if opts else {}
         try:
-            yield from sf_site(company, host, o.get('skip', ()), o.get('iso', False))
+            yield from read_site('successfactors', company, sf_site(company, host, o.get('skip', ()), o.get('iso', False)))
         except Exception as e:   # one employer's site down (or its robots.txt refusing) never loses the others
             failed += 1
             print(f'successfactors {company}: {type(e).__name__}: {str(e)[:100]}', file=sys.stderr)
@@ -465,7 +492,7 @@ def smartrecruiters():
     failed = 0
     for company, ident in SMARTRECRUITERS:
         try:
-            yield from smartrecruiters_site(company, ident)
+            yield from read_site('smartrecruiters', company, smartrecruiters_site(company, ident))
         except Exception as e:   # one employer down never loses the others
             failed += 1
             print(f'smartrecruiters {company}: {type(e).__name__}', file=sys.stderr)
@@ -886,11 +913,15 @@ def main():
     profs = json.loads(Path(a.profiles).read_text())
     rules = {cid: (re.compile(p['role'], re.I), re.compile(p['exclude'], re.I) if p.get('exclude') else None) for cid, p in profs.items()}
     SF_ROLE_FILTER[:] = list(rules.values()) + ([(FM_ROLE, FM_EXCLUDE)] if any(c in rules for c in FM_CANDIDATES) else [])
-    wq = [(q, cid == 'farhan_shaikh') for cid in profs for q in QUERIES.get(cid, [])]
-    pq = [q for cid in profs for q in WORKABLE_PLACES.get(cid, [])]
+    # a profile config's own terms (engine/profile_plan.py: bounded per person) when the person has no table entry here
+    wq = [(q, cid == 'farhan_shaikh' or bool(p.get('remote_only'))) for cid, p in profs.items() for q in (QUERIES.get(cid) or p.get('workable') or [])]
+    pq = [tuple(q) for cid, p in profs.items() for q in (WORKABLE_PLACES.get(cid) or p.get('workable_places') or [])]
+    eures_terms = {c: EURES_TERMS.get(c) or profs[c].get('eures') for c in profs if EURES_TERMS.get(c) or profs[c].get('eures')}
+    adzuna_terms = {c: ADZUNA.get(c) or [tuple(x) for x in profs[c].get('adzuna') or []] for c in profs if ADZUNA.get(c) or profs[c].get('adzuna')}
+    WATCH.extend((b['slug'], b['kind'], b['slug']) for p in profs.values() for b in p.get('boards') or [] if (b['slug'], b['kind'], b['slug']) not in WATCH)
     sources = {'workable': lambda: workable(wq), 'workable_places': lambda: workable(pq, pages=3), 'eightfold': eightfold, 'siemens_energy': siemens_energy, 'successfactors': successfactors, 'smartrecruiters': smartrecruiters, 'workday': workday, 'oracle_hcm': oracle_hcm, 'jibe': jibe, 'watch_boards': watch_boards,
                'arbeitnow': arbeitnow, 'uncareers': un_careers,
-               'eures': lambda: eures({c: t for c, t in EURES_TERMS.items() if c in profs}), 'adzuna': lambda: adzuna({c: t for c, t in ADZUNA.items() if c in profs})}
+               'eures': lambda: eures(eures_terms), 'adzuna': lambda: adzuna(adzuna_terms)}
     if not pq:   # no profile has place searches (Farhan alone): the source is not listed, rather than reported as an empty read
         del sources['workable_places']
     if a.fast:   # watchlist runs: the employer sites and the big aggregator only
@@ -957,6 +988,8 @@ def main():
                     close()
                 except Exception:
                     pass
+        if SITES.get(name):
+            report[name]['sites'] = SITES[name]
         write_json(raw_path, merged)   # after every source: a step stopped at its time limit keeps what it fetched
         write_json(out / 'more_sources_report.json', report, indent=1)
     write_json(raw_path, merged)

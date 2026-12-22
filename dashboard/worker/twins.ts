@@ -8,7 +8,7 @@ const MODE_SEG = /^\s*(?:remote|hybrid|on-?site|onsite|wfh|work from home|anywhe
 const placeSeg = (seg: string) => MODE_SEG.test(seg) || indianPlace(seg) || gulfPlace(seg) || foreignLocation(seg);
 /** A title compared without bracketed parts and trailing place or work-mode parts ("Solutions Engineer (Remote)", "Maintenance Engineer - Jamnagar"). */
 export function titleKey(title: string | null | undefined) {
-  const parts = String(title || '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').split(/\s+[-–—|]\s+|,\s*/).filter((x) => x.trim());
+  const parts = String(title || '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/&(?:amp;)?/g, ' and ').split(/\s+[-–—|]\s+|,\s*/).filter((x) => x.trim());
   while (parts.length > 1 && placeSeg(parts[parts.length - 1])) parts.pop();
   return parts.join(' ').toLowerCase().replace(/\b(?:remote|hybrid|on-?site|onsite|wfh)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
 }

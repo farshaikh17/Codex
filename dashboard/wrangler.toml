@@ -6,9 +6,10 @@ compatibility_flags = ["nodejs_compat"]
 
 [vars]
 ENVIRONMENT = "production"
-# Owner decision 2026-11-12: tracker actions (save, status, notes, follow-ups, Good match / Not for me, bucket override) work without
-# the operator key for the non-private candidates. Set to "off" to require the key again. See TRACKER_ROUTES in worker/index.ts.
-OPEN_TRACKER = "on"
+# Everyone's page is private: each person signs in with their own link and PIN (worker/sessions.ts, docs/SECURITY.md). Both are off when not set.
+# PUBLIC_PEOPLE = "on" shows the two built-in people to anyone; OPEN_TRACKER = "on" also lets anyone change their tracker.
+PUBLIC_PEOPLE = "off"
+OPEN_TRACKER = "off"
 
 [[d1_databases]]
 binding = "DB"
@@ -19,7 +20,7 @@ migrations_dir = "migrations"
 [assets]
 directory = "./frontend/dist"
 not_found_handling = "single-page-application"
-run_worker_first = ["/api/*", "/mcp", "/", "/how-it-works", "/pricing", "/faq", "/about", "/apply", "/apply/*", "/portal", "/privacy", "/terms", "/robots.txt", "/sitemap.xml"]
+run_worker_first = ["/api/*", "/mcp", "/oauth/*", "/.well-known/*", "/", "/how-it-works", "/pricing", "/faq", "/about", "/apply", "/apply/*", "/portal", "/privacy", "/terms", "/robots.txt", "/sitemap.xml"]
 
 [triggers]
 crons = ['*/2 * * * *']

@@ -4,7 +4,7 @@ export const RULE_VERSION = 'cloud-conservative-review-1';
 // The rules marker (plan R9): a score breakdown carrying {"<RULES_MARKER>": true} was scored under the current rules. The ONLY place it is written;
 // scripts/dataset_apply.mjs imports it and engine/dataset_discovery.py reads it from this line. Bump it once per phase that changes evaluate()
 // or a scoring rule (every stored row is then re-scored over the next runs). This module is not the Worker entry (worker/index.ts), so exporting is safe.
-export const RULES_MARKER = 'profile_v29';
+export const RULES_MARKER = 'profile_v30';
 const PAGE = 10, MAX_BYTES = 512 * 1024, DAY_JOBS = 120, DAY_SOURCES = 48;
 type DB = D1Database;
 type Source = {id:string;kind:string;slug:string;name:string;cursor:number;failures:number;cursor_token?:string;cursor_started_at?:number};
@@ -81,7 +81,7 @@ const FARHAN_TARGET_WORDS=/\b(implementation|solutions?|onboarding|integrations?
 // solar, hydro, substation, switchgear, energy manager, operations engineer, transmission and renewables for Sana; jobs QA 8: a manager, engineer or
 // executive of a plant discipline, 'Deputy Manager - Mechanical', 'Sr. Manager (C&I)', 'Instrumentation Executive'). test/discovery.test.mjs checks
 // every search term against these rules.
-export const FARHAN_ROLE=/operations|implementation|integration|automation|business systems|crm|revops|sales ops|marketing ops|systems architect|onboarding|solutions|technical delivery|chief of staff|founder'?s? (?:office|associate)|founding (?:operations|ops|generalist)|gtm engineer|go[- ]to[- ]market engineer|ai (?:ops|operations|workflow|implementation)|(?:technical )?(?:delivery|program|project) manager|professional services|technical account manager|customer engineer|gohighlevel|tech ops/i;
+export const FARHAN_ROLE=/operations|implementation|integration|automation|business systems|crm|revops|sales ops|marketing ops|systems architect|onboarding|solutions|technical delivery|chief of staff|founder'?s? (?:office|associate)|founding (?:operations|ops|generalist)|gtm engineer|go[- ]to[- ]market engineer|ai (?:ops|operations|workflow|implementation)|(?:technical )?(?:delivery|program|project) manager|professional services|technical account manager|customer engineer|go[- ]?high[- ]?level|highlevel|tech ops|gtm systems|revenue systems|workflow (?:engineer|specialist|manager|lead|consultant)|n8n|zapier|make\.com|no[- ]?code|low[- ]?code|deployment strategist|forward[- ]deployed (?:engineer|strategist)|business process (?:analyst|manager|specialist|lead|consultant)/i;
 export const SANA_ROLE=/electrical|power|energy|turbine|boiler|(?:power|energy|turbine|hvdc|wind|solar|grid|substation|generator|boiler|plant)\W+(?:\w+\W+){0,3}field service|field service engineer\W+(?:\w+\W+){0,3}(?:power|energy|turbine|hvdc|wind|solar|grid|substation|generator|boiler|plant)|plant operator|control room|instandhaltung|wartung|kraftwerk|elektro|betriebsingenieur|zuverl.ssigkeit|anlagen|ing.nieur|centrale|onderhoud|elektrotechnisch|energiebesparing|energieeffizienz|reliability|maintenance|plant|commissioning|utilities|asset performance|decarboni[sz]|sustainab|clean ?tech|efficiency|net[- ]zero|emissions|(?:technical|engineering) consult|o ?& ?m\b|operations (?:and|&) maintenance|shift (?:in[- ]?charge|engineer)|rotating (?:equipment|machinery)|static equipment|mechanical (?:engineer|maintenance)|thermal (?:power|plant|station)|\(thermal\)|solar|\bhydro(?:gen|power|electric)?\b|substation|switchgear|energy manager|operations engineer|transmission (?:line|engineer|system|network|project)|renewable|(?:manager|engineer|executive)\W+(?:mechanical|\bc ?& ?i\b|instrumentation)|(?:mechanical|\bc ?& ?i|instrumentation)\W+(?:manager|executive|in[- ]?charge)/i;
 // Jobs QA 8: the plant-discipline branch above ('Deputy Manager - Mechanical', 'Sr. Manager (C&I)') is not hers when the title also says sales, design,
 // procurement or HVAC ('Manager - Instrumentation Sales', 'Engineer - Mechanical (HVAC Design)'). SANA_ROLE stays one plain alternation (the dataset
@@ -150,7 +150,7 @@ const FAMILIES:Record<string,[string,RegExp][]>={
  ],
 };
 export function familyOf(candidateId:string,title:string):string{
- for(const [key,re] of FAMILIES[candidateId]||[])if(re.test(title||''))return key;
+ for(const [key,re] of FAMILIES[candidateId]||EXTRA_FAMILIES.get(candidateId)||[])if(re.test(title||''))return key;   // EXTRA_FAMILIES: a profile config's families (worker/profiles)
  return 'unclassified';
 }
 // Plan A6: place bands for the shortlist's variety rules (scripts/shortlist_select.mjs), built on S1 (Indian places), S5 (worldwide wording) and S9
@@ -216,7 +216,7 @@ const INDIA_PLACE=new RegExp('\\b(?:'+[
  'kudankulam','kakinada','krishnapatnam','vizag','visakhapatnam','ramagundam','kothagudem','bellary','ballari','toranagallu','udupi','mangaluru','mangalore',
  'baddi','haridwar','pantnagar','sricity','sri city',
 ].join('|')+')\\b','i');
-const FOREIGN_NAME=/\b(latin america|south america|central america|caribbean|africa|balkans|nordics|scandinavia|dach|benelux|north macedonia|macedonia|kosovo|montenegro|nicaragua|mozambique|namibia|malawi|mongolia|fiji|türkiye|brasil|espana|osterreich|nederlands?|deutschland|españa|italia|österreich|schweiz|san jose|san diego|port harcourt|abuja|houston|phoenix|charlotte|united states|usa|united kingdom|uk|japan|tokyo|stockholm|sweden|philippines|manila|london|germany|berlin|munich|france|paris|spain|madrid|barcelona|netherlands|amsterdam|ireland|dublin|poland|warsaw|canada|toronto|vancouver|australia|sydney|melbourne|new york|san francisco|seattle|austin|boston|chicago|denver|atlanta|los angeles|dallas|miami|emea|europe|latam|north america|americas|mexico|brazil|singapore|dubai|uae|united arab emirates|afghanistan|albania|algeria|andorra|angola|argentina|armenia|austria|azerbaijan|bahrain|bangladesh|belarus|belgium|bolivia|bosnia|botswana|bulgaria|cambodia|cameroon|chile|china|colombia|costa rica|croatia|cuba|cyprus|czechia|czech republic|denmark|dominican republic|ecuador|egypt|el salvador|estonia|ethiopia|finland|georgia|ghana|greece|guatemala|honduras|hong kong|hungary|iceland|indonesia|iran|iraq|israel|italy|ivory coast|jamaica|jordan|kazakhstan|kenya|korea|kuwait|latvia|lebanon|lithuania|luxembourg|malaysia|malta|mauritius|moldova|morocco|nepal|new zealand|nigeria|norway|oman|pakistan|panama|paraguay|peru|portugal|puerto rico|qatar|romania|russia|rwanda|saudi arabia|senegal|serbia|slovakia|slovenia|south africa|sri lanka|switzerland|taiwan|tanzania|thailand|tunisia|turkey|turkiye|uganda|ukraine|uruguay|uzbekistan|venezuela|vietnam|zambia|zimbabwe|athens|lisbon|porto|prague|budapest|bucharest|vienna|zurich|geneva|brussels|copenhagen|oslo|helsinki|cairo|lagos|nairobi|cape town|johannesburg|tel aviv|istanbul|riyadh|doha|bogota|buenos aires|santiago|lima|sao paulo|mexico city|kyiv|sofia|belgrade|zagreb|tallinn|riga|vilnius|krakow|abu dhabi|shanghai|beijing|seoul|taipei|bangkok|jakarta|kuala lumpur|hanoi|ho chi minh|auckland|wellington|brisbane|perth|adelaide|darwin|hobart|pretoria|durban|calgary|ottawa|montreal|cologne|hamburg|frankfurt|milan|rome|lyon|rotterdam|gothenburg|malmo|edinburgh|glasgow|manchester|birmingham|cardiff|belfast|bristol)\b/i;   // every country except India, and the main hiring cities: a posting whose only stated place is one of them is for that place
+const FOREIGN_NAME=/\b(latin america|south america|central america|caribbean|africa|balkans|nordics|scandinavia|dach|benelux|north macedonia|macedonia|kosovo|montenegro|nicaragua|mozambique|namibia|malawi|mongolia|fiji|türkiye|brasil|espana|osterreich|nederlands?|deutschland|españa|italia|österreich|schweiz|san jose|san diego|port harcourt|abuja|houston|phoenix|charlotte|united states|usa|united kingdom|uk|japan|tokyo|stockholm|sweden|philippines|manila|london|germany|berlin|munich|france|paris|spain|madrid|barcelona|netherlands|amsterdam|ireland|dublin|poland|warsaw|canada|toronto|vancouver|australia|sydney|melbourne|new york|san francisco|seattle|austin|boston|chicago|denver|atlanta|los angeles|dallas|miami|emea|europe|latam|north america|americas|mexico|brazil|singapore|dubai|uae|united arab emirates|afghanistan|albania|algeria|andorra|angola|argentina|armenia|austria|azerbaijan|bahrain|bangladesh|belarus|belgium|bolivia|bosnia|botswana|bulgaria|cambodia|cameroon|chile|china|colombia|costa rica|croatia|cuba|cyprus|czechia|czech republic|denmark|dominican republic|ecuador|egypt|el salvador|estonia|ethiopia|finland|georgia|ghana|greece|guatemala|honduras|hong kong|hungary|iceland|indonesia|iran|iraq|israel|italy|ivory coast|jamaica|jordan|kazakhstan|kenya|korea|kuwait|latvia|lebanon|lithuania|luxembourg|malaysia|malta|mauritius|moldova|morocco|nepal|new zealand|nigeria|norway|oman|pakistan|panama|paraguay|peru|portugal|puerto rico|qatar|romania|russia|rwanda|saudi arabia|senegal|serbia|slovakia|slovenia|south africa|sri lanka|switzerland|taiwan|tanzania|thailand|tunisia|turkey|turkiye|uganda|ukraine|uruguay|uzbekistan|venezuela|vietnam|zambia|zimbabwe|athens|lisbon|porto|prague|budapest|bucharest|vienna|zurich|geneva|brussels|copenhagen|oslo|helsinki|cairo|lagos|nairobi|cape town|johannesburg|tel aviv|istanbul|riyadh|doha|bogota|buenos aires|santiago|lima|sao paulo|mexico city|kyiv|sofia|belgrade|zagreb|tallinn|riga|vilnius|krakow|abu dhabi|shanghai|beijing|seoul|taipei|bangkok|jakarta|kuala lumpur|hanoi|ho chi minh|auckland|wellington|brisbane|perth|adelaide|darwin|hobart|pretoria|durban|calgary|ottawa|montreal|cologne|hamburg|frankfurt|milan|rome|lyon|rotterdam|gothenburg|malmo|edinburgh|glasgow|manchester|birmingham|cardiff|belfast|bristol|maldives|seychelles|bhutan|myanmar|scotland|england|wales|northern ireland|lahore|karachi|islamabad|rawalpindi|faisalabad|multan|peshawar|quetta|sialkot|gujranwala|dhaka|khulna|chattogram|chittagong|sylhet|colombo|kandy|kathmandu|pokhara|thimphu|kabul|tehran|baghdad|basra|erbil|yangon|tashkent|almaty|astana|baku|kampala|dar es salaam|maputo|aberdeen|teesside|stavanger|esbjerg|antwerp|sindh|balochistan|khyber pakhtunkhwa)\b/i;   // every country except India, and the main hiring cities: a posting whose only stated place is one of them is for that place
 const FOREIGN_US_DOTTED=/(?:^|[^A-Za-z0-9])u\.s\.(?![A-Za-z0-9])/i;
 const FOREIGN_US_BARE=/(?:^|[^A-Za-z0-9.])(?:US|EU|GB)(?![A-Za-z0-9.])/;          // 'Remote - US', 'US Remote' (upper case only, so the word "us" is not matched)
 const FOREIGN_STATE=/,\s*(?:AL|AK|AZ|AR|CA|CO|CT|DC|DE|FL|GA|HI|IA|ID|IL|KS|KY|LA|MA|MD|ME|MI|MN|MO|MS|MT|NC|ND|NE|NH|NJ|NM|NV|NY|OH|OK|PA|RI|SC|SD|TN|TX|UT|VA|VT|WA|WI|WV|WY)(?![A-Za-z])|^\s*(?:AL|AK|AZ|AR|CA|CO|CT|DC|DE|FL|GA|HI|IA|ID|IL|KS|KY|LA|MA|MD|ME|MI|MN|MO|MS|MT|NC|ND|NE|NH|NJ|NM|NV|NY|OH|OK|PA|RI|SC|SD|TN|TX|UT|VA|VT|WA|WI|WV|WY)\s*-\s+[A-Z]/;   // jobs QA 13 Nov: Workday's 'AR - Little Rock' (code first) as well   // US state codes (OR and IN are omitted: ambiguous with the word "or" and India's code; TN stays, with Tamil Nadu places in INDIA_PLACE so 'Coimbatore, TN' is not foreign)
@@ -226,14 +226,15 @@ const EXCLUSION_PHRASE=new RegExp('\\b(?:excl\\.|(?:excluding|excl|except|outsid
 // Alberta, Canada', 'Perth, Western Australia'). It must end the place: end of text, a separator, a ZIP / postcode or a country, so a street
 // ('12 Washington Street') or a name ('Indiana Jones') is not read as one. Georgia is already in FOREIGN_NAME (the country); Indore, Goa and other
 // Indian places never match a whole state name, and a location that also names an Indian place is never foreign (indianPlace below).
-const FOREIGN_STATE_NAME=new RegExp(',\\s*(?:'+[
+const FOREIGN_STATE_WORDS=[
  'alabama','alaska','arizona','arkansas','california','colorado','connecticut','delaware','florida','hawaii','idaho','illinois','indiana','iowa',
  'kansas','kentucky','louisiana','maine','maryland','massachusetts','michigan','minnesota','mississippi','missouri','montana','nebraska','nevada',
  'new hampshire','new jersey','new mexico','north carolina','north dakota','ohio','oklahoma','oregon','pennsylvania','rhode island',
  'south carolina','south dakota','tennessee','texas','utah','vermont','virginia','washington','west virginia','wisconsin','wyoming',
  'alberta','british columbia','manitoba','new brunswick','newfoundland(?: and labrador)?','nova scotia','ontario','prince edward island','quebec',
  'saskatchewan','new south wales','queensland','victoria','tasmania','western australia','south australia','northern territory',
-].join('|')+')(?=\\s*(?:$|[,;/|()]|-\\s|\\d{4,5}\\b|(?:usa|us|united states|canada|australia)\\b))','i');
+];
+const FOREIGN_STATE_NAME=new RegExp(',\\s*(?:'+FOREIGN_STATE_WORDS.join('|')+')(?=\\s*(?:$|[,;/|()]|-\\s|\\d{4,5}\\b|(?:usa|us|united states|canada|australia)\\b))','i');
 // Jobs QA 13 Nov: the job-site feed (SuccessFactors, EURES) gives a bare country code as the whole location ('SE', 'EG', 'UZ', 'SA'). Exactly two capital
 // letters are a country abroad, except India's own code and the Indian state and union-territory codes (so 'MH', 'KA', 'TN' or 'GJ' stay Indian; the
 // country codes they share, such as BR, NL, CH or TR, are left unread rather than risk reading an Indian state as abroad).
@@ -245,7 +246,7 @@ export function bareForeignCode(location:string|null|undefined){const m=BARE_COD
 // state code (so 'TR', 'BR', 'CH', 'NL' or 'AR' stay unread, as for the bare code above); 'IN' is India.
 const ABROAD_CODES=new Set(('AE AF AL AM AO AT AU AZ BA BD BE BG BH BO BW BY CA CD CL CM CN CO CR CU CY CZ DE DK DO DZ EC EE EG ES ET FI FJ FR GB GE GH GR GT HK HN HU ID IE IL IQ IR IS IT JM JO JP KE KG KH KR KW KZ LB LK LT LU LV LY MA MD ME MK MM MO MT MU MX MY NG NI NO NP NZ OM PA PE PG PH PK PL PR PT QA RO RS RU RW SA SE SG SI SN SV TH TT TW TZ UA UG US UY UZ VE VN ZA ZM ZW').split(' '));
 // Three-letter codes too ('Taber, AB, CAN (Plant)', 'Limerick, IRL'), read as their two-letter code.
-const ISO3:Record<string,string>={CAN:'CA',IRL:'IE',GBR:'GB',DEU:'DE',AUS:'AU',MEX:'MX',BRA:'BR',CHN:'CN',FRA:'FR',ESP:'ES',ITA:'IT',NLD:'NL',BEL:'BE',POL:'PL',SWE:'SE',NOR:'NO',DNK:'DK',FIN:'FI',AUT:'AT',CHE:'CH',PRT:'PT',CZE:'CZ',ROU:'RO',HUN:'HU',TUR:'TR',ZAF:'ZA',SGP:'SG',MYS:'MY',THA:'TH',IDN:'ID',PHL:'PH',VNM:'VN',JPN:'JP',KOR:'KR',NZL:'NZ',ARG:'AR',CHL:'CL',COL:'CO',PER:'PE',EGY:'EG',NGA:'NG',KEN:'KE',SAU:'SA',ARE:'AE',QAT:'QA',OMN:'OM',KWT:'KW',BHR:'BH',USA:'US'};
+const ISO3:Record<string,string>={CAN:'CA',IRL:'IE',GBR:'GB',DEU:'DE',AUS:'AU',MEX:'MX',BRA:'BR',CHN:'CN',FRA:'FR',ESP:'ES',ITA:'IT',NLD:'NL',BEL:'BE',POL:'PL',SWE:'SE',NOR:'NO',DNK:'DK',FIN:'FI',AUT:'AT',CHE:'CH',PRT:'PT',CZE:'CZ',ROU:'RO',HUN:'HU',TUR:'TR',ZAF:'ZA',SGP:'SG',MYS:'MY',THA:'TH',IDN:'ID',PHL:'PH',VNM:'VN',JPN:'JP',KOR:'KR',NZL:'NZ',ARG:'AR',CHL:'CL',COL:'CO',PER:'PE',EGY:'EG',NGA:'NG',KEN:'KE',SAU:'SA',ARE:'AE',QAT:'QA',OMN:'OM',KWT:'KW',BHR:'BH',USA:'US',PAK:'PK',BGD:'BD',LKA:'LK',NPL:'NP',CRI:'CR',GTM:'GT',URY:'UY',ECU:'EC',UKR:'UA',SRB:'RS',BGR:'BG',GRC:'GR',ISR:'IL',HKG:'HK',TWN:'TW',KHM:'KH',MMR:'MM',ETH:'ET',GHA:'GH',UGA:'UG',TZA:'TZ',MAR:'MA',TUN:'TN'};   // live list 17 Dec: 'Lahore, Punjab, PAK' was read as Indian Punjab
 const TRAILING_CODE=/,\s*([A-Za-z]{2,3})\s*(?:\([^)]*\))?\s*(?:,\s*\d[\dA-Za-z -]{2,9})?\s*$/;
 export function trailingCountryCode(location:string|null|undefined):string|null{const m=TRAILING_CODE.exec(location||'');if(!m)return null;const raw=m[1].toUpperCase(),c=raw.length===3?(ISO3[raw]||''):raw;return c&&(ABROAD_CODES.has(c)||(raw.length===3&&c!=='IN'))?c:null;}
 // A US site written 'City ST' with no comma, as Workday lists them ('Indianapolis IN', 'Cleburne TX', 'Waukesha WI; +1 more'): the whole place, or
@@ -294,10 +295,16 @@ export function roleScore(skills:number,eligible:boolean){return Math.min(90,40+
 // code ('Pithampur, IN', 'Patiala, IN' are Indian). A place that is only 'City, IN', with a city the rules do not know as Indian, is Indiana when the
 // posting's text reads American (Indiana, the United States, a 401(k), a dollar amount) or it comes from Workday (whose Indian sites are written
 // 'Pune, India' or 'IND - ...'; SuccessFactors writes the ISO code, 'Pithampur, IN'), and the text names no Indian place.
-const CITY_IN=/^[^,]+,\s*IN\s*$/;
+// QA 17 Dec: 'Portage, IN' (SMS Mill Services) reached Sana's Best matches and six 'Indianapolis, IN' postings were eligible, because their text
+// had no American clue and they did not come from Workday. A city the rules know as an Indiana city, or a five-digit US ZIP after the code
+// ('Portage, IN 46368'; Indian PIN codes have six digits), is now enough on its own. The text-names-India exception above still applies.
+const CITY_IN=/^[^,]+,\s*IN\s*(?:\d{5}(?:-\d{4})?\s*)?$/i, CITY_IN_UPPER=/^[^,]+,\s*IN\s*(?:\d{5}(?:-\d{4})?\s*)?$/, US_ZIP_IN=/,\s*IN\s*\d{5}(?:-\d{4})?\s*$/i;
+const INDIANA_CITY=/^\s*(?:indianapolis|fort wayne|ft\.? wayne|evansville|south bend|carmel|fishers|noblesville|westfield|zionsville|greenwood|lawrence|plainfield|brownsburg|avon|bloomington|lafayette|west lafayette|terre haute|muncie|anderson|kokomo|elkhart|goshen|mishawaka|gary|hammond|east chicago|whiting|merrillville|crown point|schererville|munster|highland|hobart|portage|chesterton|burns harbor|valparaiso|michigan city|la ?porte|jeffersonville|clarksville|new albany|columbus|seymour|richmond|marion|logansport|warsaw|plymouth|wabash|huntington|peru|vincennes|jasper|princeton|mount vernon|mt\.? vernon|petersburg|rockport|tell city|lawrenceburg|madison|bedford|martinsville|mooresville|greencastle|crawfordsville|frankfort|lebanon|shelbyville|greensburg|batesville|franklin|woodburn|auburn|angola|kendallville|decatur|bluffton|new castle|connersville|wheatfield|merom|whiteland|speedway|beech grove|cicero|tipton|elwood|lowell|cedar lake|dyer|st\.? john|griffith|lake station|new haven|garrett|butler|ligonier|nappanee|bremen|rochester|winamac|monticello|delphi|attica|covington|clinton|sullivan|linton|washington|loogootee|ferdinand|huntingburg|boonville|newburgh|oakland city|scottsburg|corydon|charlestown|sellersburg|north vernon|versailles|rising sun|aurora)\s*,/i;
 export function indianaPlace(location:string|null|undefined,description:string|null|undefined,source?:string|null,url?:string|null){
  const l=location||'',d=String(description||'');
  if(!CITY_IN.test(l)||indianPlace(l)||/\b(?:india|bharat)\b/i.test(d)||INDIA_PLACE.test(d))return false;
+ if(INDIANA_CITY.test(l)||US_ZIP_IN.test(l))return true;
+ if(!CITY_IN_UPPER.test(l))return false;   // a lower-case 'in' ('Pune, in') is SmartRecruiters' way of writing India
  return /^workday$/i.test(String(source||'').trim())||/\.myworkdayjobs\.com\b/i.test(String(url||''))||/\bindiana\b|\b(?:united states|usa)\b|\bu\.s\.|\b401\s?\(?k\)?(?![a-z])|\$\s?\d/i.test(d);
 }
 export function sanaIndiaCity(location:string|null|undefined){const l=location||'';return indianPlace(l)||/(?:^|, )in$/i.test(l)||sanaIndiaPin(l);}   // jobs QA 4: 'Bap, IN, 342301'
@@ -309,7 +316,19 @@ const INDIA_NAMESAKE=/\b(?:punjab|hyderabad|kochi|surat|kashmir|ncr)\b/gi;   // 
 export const INDIA_STATE_CODED=/,\s*(?:AN|AP|AR|AS|BR|CG|CH|CT|DD|DL|DN|GA|GJ|HP|HR|JH|JK|KA|KL|LA|LD|MH|ML|MN|MP|MZ|NL|OD|OR|PB|PY|RJ|SK|TG|TN|TR|TS|UK|UP|UT|WB)\s*,\s*IN\s*(?:,\s*\d{3}\s?\d{3})?\s*$/i;
 const LITTLE_INDIA=/\blittle\s+india\b/gi;
 export function indianPlace(location:string|null|undefined){const l=String(location||'').replace(LITTLE_INDIA,' ');if(INDIA_STATE_CODED.test(l))return true;if(!INDIA_PLACE.test(l))return false;if(!/\b(?:india|bharat)\b/i.test(l)&&(US_STATE_LAST.test(l)||PROVINCE_CODE.test(l)))return false;   // jobs QA 3: 'Delhi, NY'
- if(/\b(?:india|bharat)\b/i.test(l)||!FOREIGN_NAME.test(l))return true;return INDIA_PLACE.test(l.replace(INDIA_NAMESAKE,' '));}
+ if(/\b(?:india|bharat)\b/i.test(l))return true;
+ if(!l.split(PLACE_LIST_SEP).some(indianSegment))return false;   // QA 17 Dec: 'Delhi, Ontario, Canada', 'Madras, Oregon', 'Hyderabad (Sindh)'
+ if(!(FOREIGN_NAME.test(l)||trailingCountryCode(l)))return true;return INDIA_PLACE.test(l.replace(INDIA_NAMESAKE,' '));}
+// QA 17 Dec: an Indian name followed, in the same place, only by a foreign state, province or country ('Delhi, Ontario, Canada', 'Delhi, LA, US',
+// 'Madras, Oregon', 'Calcutta, Ohio', 'Bombay Beach, California', 'Hyderabad (Sindh)', 'Kerala, Australia') is that country's town of the same name.
+// Each place of a list is read on its own ('Bangalore / London' is still India); a tail that also names an Indian place ('Hyderabad, Telangana') is India.
+const PLACE_LIST_SEP=/\s*(?:[\/;|•]|\s+or\s+)\s*/i;
+const FOREIGN_REGION=new RegExp('\\b(?:'+FOREIGN_STATE_WORDS.join('|')+'|sindh|balochistan|baluchistan|khyber pakhtunkhwa|gilgit[- ]baltistan|azad (?:jammu and )?kashmir)\\b','i');
+function indianSegment(seg:string){
+ if(!INDIA_PLACE.test(seg))return false;
+ const parts=seg.replace(/[()]/g,',').split(',').map((x)=>x.trim()).filter(Boolean), i=parts.findIndex((x)=>INDIA_PLACE.test(x)), tail=parts.slice(i+1).join(', ');
+ return !(tail&&!INDIA_PLACE.test(tail)&&(FOREIGN_REGION.test(tail)||FOREIGN_NAME.test(tail)||FOREIGN_US_BARE.test(tail)||FOREIGN_US_DOTTED.test(tail)));
+}
 export const SANA_OLD_ACCESS_REASON='Posting is in an accessible Indian location.';
 export const SANA_INDIA_ONSITE_REASON='On-site or hybrid in India: workable for the candidate (owner decision 2026-11-12).';
 export const SANA_UNKNOWN_ACCESS_REASON='Located in an Indian city. Whether a commercial airport is within about 2 hours of where the candidate would be based is not verified, so accessibility is unknown.';
@@ -416,7 +435,7 @@ export function languageRequired(title: string, description: string): string | n
   if (score(NL_WORDS) > 0.08) return 'Dutch';
   return null;
 }
-const COMPANY_SUFFIX = /(incorporated|inc|llc|ltd|limited|gmbh|corp|corporation|company|co|hq|io|ai|labs|technologies|technology|software|group|pvt|plc|sa|ag|bv)$/;
+const COMPANY_SUFFIX = /(careersite|careers|incorporated|inc|llc|ltd|limited|gmbh|corp|corporation|company|co|hq|io|ai|labs|technologies|technology|software|group|pvt|plc|sa|ag|bv)$/;
 /** Employer name for matching across sources: 'Perion Network Ltd.' and the ATS slug 'perionnetworkltd' both give 'perionnetwork'. */
 export function companyKey(name: string | null | undefined) {
   let k = String(name || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '');
@@ -585,7 +604,11 @@ export function mixedTitle(title:string|null|undefined):[string,string]|null{
 // 'hybrid working with two days a week from our London office'). The posting's text wins over the flag. A sentence that also says remote, or a
 // denied mention, does not count. A bare 'hybrid working' is not read (phase 2 tenth-man review: 'we offer flexible hybrid working' is a company perk);
 // Xelix's 'hybrid working with two days a week from our London office' is read through its office days.
-const ONSITE_TEXT=/\bposition is based (?:in|at|out of)\b|#li[-_ ]?(?:onsite|on-site|hybrid)\b|\b(?:\d|one|two|three|four)\s*(?:-\s*(?:\d|two|three|four|five)\s*)?days?\s+(?:a|per|each)\s+week\s+(?:in|from|at)\s+(?:the|our)\s+(?:[\w-]+\s+){0,3}office/gi;
+// QA 17 Dec: also 'This position is office-based', 'Work mode: Work from office (5 days)', 'WFO', 'working on-site at our Bengaluru office',
+// 'This role is not remote' and 'Hybrid (2 days in office, Pune)'; a job board's remote flag on such a posting is wrong.
+// 'Sr AI Automation Engineer (Hybrid)', 'Project Manager - On-site', 'Analyst | Hybrid' (not 'Hybrid Cloud Engineer').
+export const OFFICE_TITLE=/(?:[(\[|,]|\s[-–]\s)\s*(?:hybrid|on[- ]?site|in[- ]office|work from office)\s*(?:[)\]|,]|\s[-–]\s|$)/i;
+const ONSITE_TEXT=/\b(?:position|role|job) is office[- ]based\b|\boffice[- ]based (?:role|position|job)\b|\bwork(?:ing)? from (?:the |our )?office\b|\bwfo\b|\b(?:work(?:ing)?|based) on[- ]?site at (?:our|the)\b|\b(?:this|the) (?:role|position|job) is not (?:a )?remote\b|\bnot a remote (?:role|position|job)\b|\bhybrid\s*\(\s*(?:\d|one|two|three|four)\s*days?\b|\bposition is based (?:in|at|out of)\b|#li[-_ ]?(?:onsite|on-site|hybrid)\b|\b(?:\d|one|two|three|four)\s*(?:-\s*(?:\d|two|three|four|five)\s*)?days?\s+(?:a|per|each)\s+week\s+(?:in|from|at)\s+(?:the|our)\s+(?:[\w-]+\s+){0,3}office/gi;
 // Jobs QA 2 (14 Nov): Oracle, Workday and SuccessFactors set the dataset's remote flag on on-site postings (Mashreq, Bengaluru: nothing in the text
 // says remote). For those sources the flag counts only when the text or the place also says remote.
 // Ashby also sets isRemote on Hybrid postings. Dataset rows carry only that boolean.
@@ -598,7 +621,7 @@ export function onsiteByText(description:string|null|undefined){
  const d=String(description||'').toLowerCase();ONSITE_TEXT.lastIndex=0;let m:RegExpExecArray|null;
  while((m=ONSITE_TEXT.exec(d))){
   const before=d.slice(Math.max(0,m.index-40),m.index), start=Math.max(d.lastIndexOf('.',m.index),d.lastIndexOf('\n',m.index))+1, end=d.slice(m.index).search(/[.!?\n]/), sentence=d.slice(start,end<0?d.length:m.index+end);
-  if(/\b(?:no|not|never|isn't|without)\b[^.!?]*$/.test(before)||(/^(?:position is based|#li)/.test(m[0])&&/\b(?:remote|remotely|work from home|home[- ]based)\b/.test(sentence)))continue;
+  if(/\b(?:no|not|never|isn't|without|don't|do not|doesn't|does not|needn't|won't)\b[^.!?]*$/.test(before)||/\bor (?:from )?(?:home|remote(?:ly)?)\b/.test(d.slice(m.index,m.index+m[0].length+25))||(/^(?:position is based|#li)/.test(m[0])&&/\b(?:remote|remotely|work from home|home[- ]based)\b/.test(sentence)))continue;
   return true;
  }
  return false;
@@ -724,6 +747,7 @@ export function sanaOffField(title:string|null|undefined,description:string|null
  const ti=String(title||'').replace(/_/g,' '),t=`${ti} ${String(description||'')}`;   // 'IN-Specialist 3_ESG _Climate & Energy_Advisory'
  if(SANA_OFF_FIELD_TITLE.test(ti)||(/\banalyst\b/i.test(ti)&&!/reliab|condition monitoring|performance|maintenance|vibration/i.test(ti)))return 'another job family';
  if(SANA_MARINE_LICENCE.test(t))return 'seagoing engineering';
+ const trade=sanaOtherTrade(ti,description);if(trade)return trade;   // QA round 2
  if(distinct(SANA_TELECOM_WORK,t)>=2)return 'telecom network';
  if(!/maintenance|o ?& ?m\b/i.test(ti)&&distinct(SANA_CIVIL_WORK,t)>=3)return 'civil and construction';
  const design=distinct(SANA_DESIGN_WORK,t);
@@ -755,6 +779,41 @@ const SANA_COMMISSION_PLANT=[/\bpower (?:plants?|stations?|generation)\b|\btherm
 // Strong plant evidence (a power plant, refinery, process or utility plant): what must clearly outweigh a strong exclusion in the text.
 const SANA_PLANT_STRONG=[/\bpower (?:plants?|stations?)\b|\bthermal power\b|\bccgt\b|\bcombined cycle\b/i,/\brefiner(?:y|ies)\b/i,/\bpetrochemical\b/i,/\bprocess plants?\b/i,/\bgas (?:plants?|processing)\b|\bLNG\b/i,
  /\bdesalination\b|\bwater treatment plants?\b/i,/\butility plants?\b|\butilities plant\b/i,/\bsolar (?:plants?|farms?|parks?)\b|\bwind farms?\b/i];
+
+// ---- QA round 2 (Dec): another trade behind her or his words ---------------------------------------------------------------------------------
+// A title can match exactly while the text describes another trade: 'Automation Specialist' on PLC and SCADA, 'Technical Operations Lead' on an A320
+// line, 'Maintenance Engineer' fixing Java bugs. Each trade has its own words; it wins when at least two kinds appear and they outnumber the words of
+// the person's own work, so a CRM rollout at a factory or a plant post that mentions AWS once keeps its score.
+const FARHAN_TOOL_WORK=[/\bcrm\b/i,/\bhubspot\b|\bsalesforce\b|\bzoho\b|\bpipedrive\b/i,/\bzapier\b|\bn8n\b|\bmake\.com\b|\bworkato\b/i,/\bgo[- ]?high[- ]?level\b/i,/\brevops\b|\brevenue operations\b/i,/\bmarketing automation\b|\bemail automation\b/i,
+ /\bworkflow automation\b|\bautomat\w+ workflows?\b/i,/\bsaas\b/i,/\bapi integrations?\b|\bwebhooks?\b/i,/\bcustomer onboarding\b|\bonboard(?:ing)? (?:new )?(?:customers|clients)\b/i,/\bno[- ]code\b|\blow[- ]code\b/i];
+const INDUSTRIAL_CONTROLS=[/\bPLCs?\b/,/\bSCADA\b/i,/\bDCS\b/,/\bHMIs?\b/,/\b(?:siemens (?:s7|tia)|tia portal|simatic|allen[- ]bradley|rockwell|control ?logix|wonderware)\b/i,/\b(?:field )?instrumentation\b/i,/\bVFDs?\b|\bservo\b/i,/\bladder logic\b/i,/\bshop ?floor\b|\bmanufacturing execution\b/i];
+const CONSTRUCTION_WORK=[/\bprimavera\b/i,/\bBOQs?\b|\bbills? of quantit/i,/\bRFIs?\b(?!\s*(?:\/|and|&|,)\s*RFPs?)/,/\bMEP\b/,/\bcivil (?:works?|engineering|construction)\b/i,/\bsub-?contractors?\b/i,/\bconstruction (?:site|project|manage|schedule|drawings|works?)/i,/\bsite (?:supervision|execution|engineers?)\b/i];
+const AVIATION_WORK=[/\bA3[1-8]0\b|\bA220\b|\bB7[0-9]7\b|\bboeing 7\d7\b|\bATR ?72\b/i,/\bAMOS\b/,/\bCAMO\b/,/\bairworthiness\b/i,/\baircrafts?\b|\bairframe\b|\bavionics\b/i,/\bB1(?:\.\d)?\s*(?:\/|and|or|,)\s*B2\b/,/\bpart[- ]?(?:145|66|M)\b/i,/\bhangar\b|\baircraft line maintenance\b/i];
+// the first four are billing itself; an EHR or a hospital customer alone is not (health-software onboarding is his work)
+const MEDICAL_BILLING_WORK=[/\brevenue cycle\b/i,/\bmedical (?:billing|coding|claims)\b/i,/\bICD-?10\b|\bCPT codes?\b/i,/\bclaims? (?:denials?|submission|processing|adjudication)\b|\bdenial management\b/i,/\bpayers?\b/i,/\bEHR\b|\bEMR\b|\bEpic\b|\bCerner\b/,/\bhospitals?\b|\bpatient access\b/i];
+const SOFTWARE_SUPPORT_WORK=[/\bkubernetes\b|\bdocker\b/i,/\bAWS\b|\bAzure\b|\bGCP\b|\bgoogle cloud\b/,/\bterraform\b|\bansible\b/i,/\b(?:java|javascript|typescript|python|c#|\.net|spring boot|react)\b/i,/\bmicro-?services\b/i,/\bobservability\b|\bprometheus\b|\bgrafana\b|\bdatadog\b/i,
+ /\bchaos engineering\b|\bSRE\b|\bSLOs?\b/,/\bbug fix(?:es|ing)?\b|\bsource code\b|\blegacy (?:code|application)/i,/\bCI\s?\/\s?CD\b/i,/\b(?:application|production) support\b|\bL[123] support\b|\bsupport tickets?\b|\bticket(?:ing)? (?:support|resolution|queue)\b/i,/\bABAP\b|\bSAP (?:PM|MM|S\/4|ECC) (?:module|consult|configuration|support|tickets?)/i,/\bSQL\b/];
+const MEDICAL_EQUIPMENT_WORK=[/\bMRI\b/,/\bCT (?:scan(?:ner)?s?|and MRI)\b|\bMRI\s*(?:\/|and|&|,)\s*CT\b/i,/\bbio-?medical\b/i,/\bventilators?\b.{0,60}\bpatient|\bpatient monitors?\b/i,/\bmedical (?:equipment|devices?|imaging)\b/i,/\bultrasound\b.{0,40}\b(?:imaging|machines?|systems?)\b|\bx-?ray (?:machines?|equipment)\b/i];
+const SOFTWARE_MAINTENANCE_TITLE=/\b(?:application|software|website|web|database|IT) (?:maintenance|reliability)\b|\bapplication support\b/i;
+const outweighs=(other:RegExp[],own:RegExp[],t:string)=>{const n=distinct(other,t);return n>=2&&n>distinct(own,t);};
+/** Farhan: the industrial, construction, aviation or hospital-billing trade a posting is really about, or null. */
+export function farhanOtherTrade(title:string|null|undefined,description:string|null|undefined):string|null{
+ const t=`${String(title||'')}. ${String(description||'')}`;
+ if(outweighs(INDUSTRIAL_CONTROLS,FARHAN_TOOL_WORK,t))return 'industrial automation (PLC, SCADA)';
+ if(outweighs(CONSTRUCTION_WORK,FARHAN_TOOL_WORK,t))return 'construction project management';
+ if(outweighs(AVIATION_WORK,FARHAN_TOOL_WORK,t))return 'aircraft maintenance';
+ if(distinct(MEDICAL_BILLING_WORK.slice(0,4),t)&&outweighs(MEDICAL_BILLING_WORK,FARHAN_TOOL_WORK,t))return 'hospital billing';
+ return null;
+}
+/** Sana: software, medical-equipment or aircraft maintenance behind a maintenance or reliability title, or null. */
+export function sanaOtherTrade(title:string|null|undefined,description:string|null|undefined):string|null{
+ const ti=String(title||''),t=`${ti}. ${String(description||'')}`;
+ if(SOFTWARE_MAINTENANCE_TITLE.test(ti))return 'software support';
+ if(/\b(?:medical equipment|bio-?medical)\b/i.test(ti)||distinct(MEDICAL_EQUIPMENT_WORK,t)>=2)return 'medical equipment';
+ if(/\baircraft\b/i.test(ti)||distinct(AVIATION_WORK,t)>=2)return 'aircraft maintenance';
+ if(outweighs(SOFTWARE_SUPPORT_WORK,[...SANA_HANDS_ON_WORK,...SANA_COMMISSION_PLANT],t))return 'software support';
+ return null;
+}
 
 /** Jobs QA 8: the commissioning / O&M skills a Sana posting earns (none unless the title is a commissioning or O&M title and the work is plant work). */
 export function sanaCommissioningSkills(title:string|null|undefined,description:string|null|undefined,have:string[]=[]):string[]{
@@ -944,6 +1003,7 @@ export function farhanEngineeringField(title:string|null|undefined,description:s
  if(ERP_ADMIN_YEARS.test(d))return 'finance ERP administration';
  if(farhanCrmDevelopment(title,d))return 'CRM development (CI/CD, custom code)';   // jobs QA 9
  if(farhanFinanceProductImplementation(title,d))return 'finance or ERP product implementation';   // jobs QA 9
+ const trade=farhanOtherTrade(title,d);if(trade)return trade;   // QA round 2
  const qa10=farhanOtherFieldQa10(title,d);if(qa10)return qa10;   // jobs QA 10
  const qa11=farhanOtherFieldQa11(title,d);if(qa11)return qa11;   // jobs QA 11
  const qa12=farhanOtherFieldQa12(title,d);if(qa12)return qa12;   // jobs QA 12
@@ -1297,7 +1357,44 @@ const LOCK_OPEN=/\b(?:india|indian|apac|asia|asia[- ]pacific|anywhere|worldwide|
 export function remoteLockedElsewhere(description:string|null|undefined):string|null{
  const d=String(description||'').replace(/[*_`#]+/g,' ').replace(/\s+/g,' ');COUNTRY_LOCK.lastIndex=0;let m:RegExpExecArray|null;
  while((m=COUNTRY_LOCK.exec(d))){if(deniedBefore(d,m.index))continue;const place=String(m[1]||m[2]||m[3]||'').replace(/\s+only\s*$/i,'').trim();if(!place||LOCK_OPEN.test(place))continue;return place;}
+ HIRE_LIMIT.lastIndex=0;
+ while((m=HIRE_LIMIT.exec(d))){if(deniedBefore(d,m.index))continue;const place=String(m[1]||m[2]||m[3]||'').replace(/\s+only\s*$/i,'').trim();if(!place||LOCK_OPEN.test(place)||!LOCK_FOREIGN.test(place))continue;return place;}
  return null;
+}
+// QA 17 Dec: more ways to say it ('Remote but must be in Canada', 'We can only hire in the US, UK and Canada', 'only able to hire in the following
+// countries: US, UK, Canada, Germany', 'This role is not open to candidates outside the US'). The place must name a country or place abroad.
+const HIRE_LIMIT=new RegExp(String.raw`\b(?:must|need to|needs to|required to|will need to) be (?:physically )?(?:in|within)\s+(?:the\s+)?${LOCK_PLACE}|\b(?:can|are|is)?\s*only (?:able to |currently )?(?:hire|hiring|employ|recruit|consider (?:candidates|applicants))(?: people| candidates| talent)? (?:in|from|based in|located in)\s+(?:the following (?:countries|locations|states)\s*:?\s*)?(?:the\s+)?${LOCK_PLACE}|\bnot open to (?:candidates|applicants|people|individuals|those) (?:based |located |living |residing )?outside (?:of )?(?:the\s+)?${LOCK_PLACE}`,'gi');
+const LOCK_FOREIGN=new RegExp(FOREIGN_NAME.source+String.raw`|(?<![A-Za-z])(?:US|USA|U\.S\.?|UK|EU|EEA)(?![A-Za-z])`,'i');
+// QA 17 Dec: a working-hours window that leaves India out ('must be located in UTC-5 to UTC+1 time zones', 'within ±3 hours of GMT', 'overlap of
+// at least 4 hours with CET' is not read: that can be met from India). India is UTC+5:30. Returns the window as written, or null.
+const TZ_ZONE:Record<string,number>={utc:0,gmt:0,cet:1,cest:2,eet:2,est:-5,edt:-4,cst:-6,cdt:-5,mst:-7,mdt:-6,pst:-8,pdt:-7,bst:1,et:-5,pt:-8,ct:-6};
+const TZ_RANGE=/\b(?:utc|gmt)\s*([+\-−–]\s*\d{1,2})(?::(\d\d))?\s*(?:to|through|and|-|–)\s*(?:utc|gmt)?\s*([+\-−–]?\s*\d{1,2})(?::(\d\d))?/gi;
+const TZ_WITHIN=/\bwithin\s*(?:\+\/-|±|\+-|plus or minus)?\s*(\d{1,2})\s*(?:hours?|hrs?|h)\s*(?:of|from)\s*(utc|gmt|cet|cest|eet|est|edt|cst|cdt|mst|mdt|pst|pdt|bst|et|pt|ct)\b/gi;
+const tzNum=(x:string)=>Number(String(x).replace(/\s+/g,'').replace(/[−–]/,'-'));
+export function timeZoneExcludesIndia(description:string|null|undefined):string|null{
+ const d=String(description||'').replace(/[*_`#]+/g,' ').replace(/\s+/g,' ');if(!d.trim()||/\b(?:india|ist|apac|asia)\b/i.test(d))return null;
+ let m:RegExpExecArray|null;TZ_RANGE.lastIndex=0;
+ while((m=TZ_RANGE.exec(d))){if(deniedBefore(d,m.index))continue;const a=tzNum(m[1])+(m[2]?Math.sign(tzNum(m[1])||1)*Number(m[2])/60:0),b=tzNum(m[3])+(m[4]?Math.sign(tzNum(m[3])||1)*Number(m[4])/60:0),lo=Math.min(a,b),hi=Math.max(a,b);if(hi-lo<=14&&(5.5<lo||5.5>hi))return m[0].trim();}
+ TZ_WITHIN.lastIndex=0;
+ while((m=TZ_WITHIN.exec(d))){if(deniedBefore(d,m.index))continue;const c=TZ_ZONE[m[2].toLowerCase()];if(c!==undefined&&Math.abs(5.5-c)>Number(m[1]))return m[0].trim();}
+ return null;
+}
+// QA 17 Dec (We Work Remotely: Keeper, Bitwarden, JFrog 'Headquarters: Remote, US'; Twilio 'Remote - Canada'; Grafana 'United States (Remote)';
+// GitLab 'Remote, United Kingdom'; Maven 'Remote, US (Hub cities)'; all tagged 'Anywhere in the World' by the board): a remote tag naming one country
+// abroad. The board's 'Headquarters:' line is the employer's own place for the job and wins over worldwide words elsewhere in the text (a company
+// blurb's 'millions of users worldwide'); the same tag elsewhere in the text ('Remote United States.') counts when the text says nothing of hiring
+// globally. Not when the text names India, APAC or Asia, or says it hires outside the US.
+const TAG_PLACE=FOREIGN_NAME.source.replace(/^\\b\(/,'(?:').replace(/\)\\b$/,')');
+const REMOTE_TAG=[new RegExp(String.raw`\bremote\s*(?:[-–,:(|]\s*)(?:the\s+)?${TAG_PLACE}(?![a-z])|\b${TAG_PLACE}\s*(?:[-–,|]\s*|\(\s*)remote\b`,'i'),
+ /\b[Rr]emote\s*(?:[-–,:(|]\s*)(?:US|USA|U\.S\.?)(?![A-Za-z])|(?<![A-Za-z.])(?:US|USA|U\.S\.?)\s*(?:[-–,|]\s*|\(\s*)[Rr]emote\b/];
+const REMOTE_TAG_BARE=new RegExp(String.raw`(?:^|[.:;|!?]\s*)remote\s+(?:${TAG_PLACE}|US|USA|U\.S\.?)\s*(?:[.;|!)]|$)`,'i');
+export function remoteTaggedElsewhere(description:string|null|undefined){
+ const d=String(description||'').replace(/[*_`#]+/g,' ').replace(/\s+/g,' ').replace(EXCLUSION_PHRASE,' ');
+ if(!d.trim()||US_TEXT_OPEN.test(d))return false;
+ const hq=/\bheadquarters\s*:\s*(.{0,70})/i.exec(d);
+ if(hq&&REMOTE_TAG.some((re)=>re.test(hq[1])))return true;
+ if(US_TEXT_GLOBAL.test(d))return false;
+ return REMOTE_TAG.some((re)=>anyNotDenied(re,d))||anyNotDenied(REMOTE_TAG_BARE,d);
 }
 // Sana, another profession (capped like an avoid-list title):
 //   control and instrumentation: an instrumentation title whose minimum qualification is an instrumentation degree ('Minimum qualification:
@@ -1576,7 +1673,7 @@ export function evaluate(candidate:any,p:Posting,ctx:EvalContext={}) {
  // office days rules a remote-only candidate out. Only wording tied to THIS job counts (tenth-man review: a company's "hybrid working model" for its office
  // staff, or a customer's hybrid schedules, are not the job); a denied mention ("this is not a hybrid role") does not count.
  // Jobs QA 10 (Orange: 'possibility to combine work from office and home (hybrid ways of working)'): that wording sets hybrid work too.
- const officeDays=onsiteText||(()=>{const re=/\b(?:this|the)\s+(?:role|position|job)\s+is\s+hybrid\b|\bhybrid\s+(?:role|position|job)\b|\(hybrid\)|\b\d\s*(?:-\s*\d\s*)?days?\s+(?:a|per)\s+week\s+in\s+(?:the|our)\s+(?:\w+\s+)?office|\bhybrid ways? of working\b|\bcombine work(?:ing)? from (?:the )?office and (?:from )?home\b/gi;const d=String(p.description||'').toLowerCase();let m:RegExpExecArray|null;while((m=re.exec(d))){const before=d.slice(Math.max(0,m.index-40),m.index);if(!/\b(?:no|not|never|isn't|without)\b[^.!?]*$/.test(before))return true;}return false;})();
+ const officeDays=onsiteText||OFFICE_TITLE.test(p.title||'')||(()=>{const re=/\b(?:this|the)\s+(?:role|position|job)\s+is\s+hybrid\b|\bhybrid\s+(?:role|position|job)\b|\(hybrid\)|\b\d\s*(?:-\s*\d\s*)?days?\s+(?:a|per)\s+week\s+in\s+(?:the|our)\s+(?:\w+\s+)?office|\bhybrid ways? of working\b|\bcombine work(?:ing)? from (?:the )?office and (?:from )?home\b/gi;const d=String(p.description||'').toLowerCase();let m:RegExpExecArray|null;while((m=re.exec(d))){const before=d.slice(Math.max(0,m.index-40),m.index);if(!/\b(?:no|not|never|isn't|without)\b[^.!?]*$/.test(before))return true;}return false;})();
  // Jobs QA 7: a posting open only to the employer's own staff is no job for either person.
  const internal=internalOnly(p.description);
  if(internal){eligibility='INELIGIBLE';reason='Internal posting: open only to the employer\'s own staff.';}
@@ -1597,21 +1694,23 @@ export function evaluate(candidate:any,p:Posting,ctx:EvalContext={}) {
  else if(candidate.id==='farhan_shaikh'){
   // Owner rules 2026-11-07: remote only (from anywhere; a role that is not remote is not shown), US-only remote is rejected.
   const remoteSignal=remote||explicitIndiaRemote||globalRemote||/\b(fully remote|100% remote|remote[- ]first|remote position|remote role|work from anywhere)\b/i.test(remoteDesc);
-  const lockedTo=remoteLockedElsewhere(p.description);   // jobs QA 10
+  const lockedTo=remoteLockedElsewhere(p.description), tzWindow=timeZoneExcludesIndia(p.description);   // jobs QA 10
   if(blocked){eligibility='INELIGIBLE';reason='Posting explicitly restricts work location outside India.';}
   else if(explicitNonRemote){eligibility='INELIGIBLE';reason='Not a remote role (posting workplace is on-site or hybrid).';}
   else if(FARHAN_SKIP_EMPLOYER.test(p.company||'')){eligibility='INELIGIBLE';reason='Employer the candidate asked to skip.';}
   // Jobs QA 10: the text locks the remote job to one other country ('This is a remote position open to candidates based in Mexico', 'can be worked
   // from any location in the United States'), whatever India entry the place string or an aggregator's worldwide tag carries.
   else if(lockedTo){eligibility='INELIGIBLE';reason=`Remote only for people based in ${lockedTo} (the posting says so), not from India.`;}
+  // QA 17 Dec: a working-hours window that leaves out India's UTC+5:30 ('UTC-5 to UTC+1', 'within ±3 hours of GMT').
+  else if(tzWindow&&!lineIndiaRemote&&!titleIndiaRemote){eligibility='INELIGIBLE';reason=`Working hours or time zone that leave out India (${tzWindow}, the posting says so).`;}
   // Jobs QA 7: the text keeps the job in the United States ('OR US Remote', 'Remote position within the United States', a US salary range or
   // benefits package, a 401(k)), whatever an aggregator's worldwide tag says. An employer's own place naming India wins (a job board's does not).
-  else if(usRemoteByText(p.description)&&!lineIndiaRemote&&!titleIndiaRemote&&!(indianPlace(p.location)&&!AGGREGATOR_SOURCE.test(String(p.source||'').trim()))){eligibility='INELIGIBLE';reason='Remote within another country only (the posting\'s text says so), not from India.';}
+  else if((usRemoteByText(p.description)||remoteTaggedElsewhere(p.description))&&!lineIndiaRemote&&!titleIndiaRemote&&!(indianPlace(p.location)&&!AGGREGATOR_SOURCE.test(String(p.source||'').trim()))){eligibility='INELIGIBLE';reason='Remote within another country only (the posting\'s text says so), not from India.';}
   // Jobs QA 7: a place written '<City> Office' ('Bengaluru Office') is an office, like hybrid or on-site.
   else if(!remoteSignal||officePlace(p.location)){eligibility='INELIGIBLE';reason='Not a remote role (candidate rule: remote only).';}
   // Jobs QA 7: the Location line says hybrid ('Location: Bangalore, Hybrid.'), or 'Work Location: Pune' with office working.
   else if(officeDays||officeByPlaceText(p.description)){eligibility='INELIGIBLE';reason='Hybrid or set office days (candidate rule: remote only).';}
-  else if(!explicitIndiaRemote&&!globalRemote&&usOnlyLocation(p.location)){eligibility='INELIGIBLE';reason='Remote within the United States only.';}
+  else if(!explicitIndiaRemote&&!globalRemote&&usOnlyLocation(p.location)){eligibility='INELIGIBLE';reason=/(?<![A-Za-z])(?:EU|EEA|GB)(?![A-Za-z])/.test(p.location||'')&&!/(?<![A-Za-z])(?:US|USA|U\.S\.?)(?![A-Za-z])|united states|,\s*[A-Z]{2}\s*$/i.test(p.location||'')?'Remote within another country or region only, not from India.':'Remote within the United States only.';}   // QA 17 Dec: 'Remote - EU'
   else if(!explicitIndiaRemote&&!globalRemote&&locationClass(p.description||'',p.location||'')==='eu_only'){eligibility='INELIGIBLE';reason='Must be based in the EU or EEA (the posting says so).';}
   // Jobs QA 13 Nov: the owner's US-only rule, extended to every other country: 'Remote (United Kingdom)', 'Remote (Mexico)', 'Remote - EMEA'. Not when the
   // place or the text names India, Asia or APAC, the place also says worldwide / anywhere / global, or the text says worldwide (S5's readings win).
@@ -1875,12 +1974,12 @@ export async function persist(db:DB,s:Source,p:Posting,now=iso()) {
    VALUES(?,?,?,?,?,?,'FULL_TIME',?,?,?,'[]',?,?,1,?,?,?,?)
    ON CONFLICT(id) DO UPDATE SET title=excluded.title,company=excluded.company,location_restrictions=excluded.location_restrictions,description=excluded.description,workplace_type=excluded.workplace_type,last_verified_at=excluded.last_verified_at,content_sha256=excluded.content_sha256,is_active=1,expired_at=NULL
    WHERE excluded.provenance='LIVE_PUBLIC' OR jobs.provenance='PUBLIC_FEED_UNVERIFIED'`).bind(jobId,p.title,p.company||s.name,s.kind,p.url,p.url,p.remote?'REMOTE_RESTRICTED':p.board?'UNKNOWN':'ONSITE',p.location,p.description,now,p.board?null:now,fingerprint,s.id,p.board?'PUBLIC_JOB_BOARD':'PUBLIC_ATS',p.board?'PUBLIC_FEED_UNVERIFIED':'LIVE_PUBLIC'));
-  const candidates=await db.prepare('SELECT c.*, p.search_profile FROM candidates c LEFT JOIN client_profiles p ON p.candidate_id = c.id').all<any>();
+  const candidates=await db.prepare('SELECT c.*, p.search_profile, pc.config AS profile_config FROM candidates c LEFT JOIN client_profiles p ON p.candidate_id = c.id LEFT JOIN candidate_profile_configs pc ON pc.candidate_id = c.id').all<any>();
   if(p.board&&p.salary){const min=Number.isFinite(p.salary.min)?p.salary.min:null,max=Number.isFinite(p.salary.max)?p.salary.max:null;
    statements.push(db.prepare(`UPDATE jobs SET salary_published=?,salary_min=?,salary_max=?,salary_currency=?,salary_period=?,salary_raw_text=? WHERE id=? AND provenance='PUBLIC_FEED_UNVERIFIED'`).bind(min!==null||max!==null||p.salary.text?1:0,min,max,p.salary.currency||null,p.salary.period||null,p.salary.text||null,jobId));
   }
   for(const candidate of candidates.results){
-   const result=evaluate(candidate,p);
+   const result=(PROFILE_SCORER||evaluate)(candidate,p);   // a profile-config person: worker/profiles (MULTI_CANDIDATE.md)
    if(p.board){result.eligibility='UNKNOWN';result.reason=`Reported by ${p.sourceLabel}; employer availability and eligibility are unverified.`;result.status=result.status==='HOLD'?'HOLD':'NEEDS_REVIEW';result.qualification_reason='Cloud discovery match. Public job-board/startup announcement; employer verification, full requirements and compensation review pending.';}
    // Existing candidate decisions are preserved; cloud refresh never demotes/promotes them silently.
    statements.push(db.prepare(`INSERT INTO candidate_qualifications(candidate_id,job_id,qualification_status,strategy_lane,eligibility_status,eligibility_reason,qualification_reason,last_reverified_at)
@@ -1951,8 +2050,22 @@ export const BACKFILL_SELECT = `SELECT j.rowid AS rid, j.id, j.title, j.location
   FROM jobs j WHERE j.rowid < ? AND j.is_active = 1 AND NOT EXISTS (SELECT 1 FROM candidate_qualifications q WHERE q.candidate_id = ? AND q.job_id = j.id)
    AND NOT EXISTS (SELECT 1 FROM applications a WHERE a.candidate_id = ? AND a.job_id = j.id)
   ORDER BY j.rowid DESC LIMIT ?`;
+/** One job screened for one person: the two inserts (a job with a row or an application is left alone) and the result. r: SCREEN_FIELDS. */
+export const SCREEN_FIELDS = 'j.id, j.title, j.location_restrictions AS location, j.description, j.workplace_type, j.provenance, j.source_adapter';
+export function screeningStatements(db:DB, cand:any, r:any, now:string, from:string) {
+ const out: D1PreparedStatement[] = [], cid = cand.id;
+  const posting: Posting = { id: r.id, title: r.title || '', url: '', location: r.location || '', description: plain(r.description), remote: /^REMOTE/i.test(r.workplace_type || '') };
+  const result = (PROFILE_SCORER || evaluate)(cand, posting);
+  if (r.provenance === 'PUBLIC_FEED_UNVERIFIED') { result.eligibility = 'UNKNOWN'; result.reason = `Reported by a public job board (${r.source_adapter || 'unknown'}); employer availability and eligibility are unverified.`; result.status = result.status === 'HOLD' ? 'HOLD' : 'NEEDS_REVIEW'; result.qualification_reason = 'Cloud discovery match. Public job-board/startup announcement; employer verification, full requirements and compensation review pending.'; }
+  out.push(db.prepare(`INSERT OR IGNORE INTO candidate_qualifications(candidate_id,job_id,qualification_status,strategy_lane,eligibility_status,eligibility_reason,qualification_reason,last_reverified_at)
+   SELECT ?,?,?,?,?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM applications WHERE candidate_id=? AND job_id=?)`).bind(cid, r.id, result.status, result.lane, result.eligibility, result.reason, result.qualification_reason, now, cid, r.id));
+  out.push(db.prepare(`INSERT OR IGNORE INTO candidate_job_scores(candidate_id,job_id,overall_score,skill_score,role_score,strategy_lane,score_breakdown,calculated_at)
+   SELECT ?,?,?,?,?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM applications WHERE candidate_id=? AND job_id=?)`)
+   .bind(cid, r.id, result.score, Math.min(100, result.skills.length * 20), result.lane === 'STRONGEST_FIT' ? 70 : 0, result.lane, JSON.stringify({ rule_version: RULE_VERSION, preliminary: true, ranking_v2: true, assessed_from: from, matched_skills: result.skills, missing_skills: [], note: 'Conservative discovery screen; full qualification review pending.' }), now, cid, r.id));
+ return { statements: out, result };
+}
 export async function backfillClient(db:DB, candidateId:string, limit=BACKFILL_MAX, now=iso(), cursor:number|null=null) {
- const cand = await db.prepare('SELECT c.*, p.search_profile FROM candidates c LEFT JOIN client_profiles p ON p.candidate_id = c.id WHERE c.id = ?').bind(candidateId).first<any>();
+ const cand = await db.prepare('SELECT c.*, p.search_profile, pc.config AS profile_config FROM candidates c LEFT JOIN client_profiles p ON p.candidate_id = c.id LEFT JOIN candidate_profile_configs pc ON pc.candidate_id = c.id WHERE c.id = ?').bind(candidateId).first<any>();
  if (!cand) return { inserted: 0, more: false, by_status: {} as Record<string, number>, next_cursor: null as number | null };
  const n = Math.max(1, Math.min(BACKFILL_MAX, limit));
  const before = cursor !== null && Number.isSafeInteger(cursor) && cursor > 0 ? cursor : Number.MAX_SAFE_INTEGER;   // no cursor: start from the newest job
@@ -1960,15 +2073,9 @@ export async function backfillClient(db:DB, candidateId:string, limit=BACKFILL_M
  const rows = (results || []).slice(0, n);
  const statements: D1PreparedStatement[] = []; const byStatus: Record<string, number> = {};
  for (const r of rows) {
-  const posting: Posting = { id: r.id, title: r.title || '', url: '', location: r.location || '', description: plain(r.description), remote: /^REMOTE/i.test(r.workplace_type || '') };
-  const result = evaluate(cand, posting);
-  if (r.provenance === 'PUBLIC_FEED_UNVERIFIED') { result.eligibility = 'UNKNOWN'; result.reason = `Reported by a public job board (${r.source_adapter || 'unknown'}); employer availability and eligibility are unverified.`; result.status = result.status === 'HOLD' ? 'HOLD' : 'NEEDS_REVIEW'; result.qualification_reason = 'Cloud discovery match. Public job-board/startup announcement; employer verification, full requirements and compensation review pending.'; }
-  byStatus[result.status] = (byStatus[result.status] || 0) + 1;
-  statements.push(db.prepare(`INSERT OR IGNORE INTO candidate_qualifications(candidate_id,job_id,qualification_status,strategy_lane,eligibility_status,eligibility_reason,qualification_reason,last_reverified_at)
-   SELECT ?,?,?,?,?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM applications WHERE candidate_id=? AND job_id=?)`).bind(candidateId, r.id, result.status, result.lane, result.eligibility, result.reason, result.qualification_reason, now, candidateId, r.id));
-  statements.push(db.prepare(`INSERT OR IGNORE INTO candidate_job_scores(candidate_id,job_id,overall_score,skill_score,role_score,strategy_lane,score_breakdown,calculated_at)
-   SELECT ?,?,?,?,?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM applications WHERE candidate_id=? AND job_id=?)`)
-   .bind(candidateId, r.id, result.score, Math.min(100, result.skills.length * 20), result.lane === 'STRONGEST_FIT' ? 70 : 0, result.lane, JSON.stringify({ rule_version: RULE_VERSION, preliminary: true, ranking_v2: true, assessed_from: 'client_backfill', matched_skills: result.skills, missing_skills: [], note: 'Conservative discovery screen; full qualification review pending.' }), now, candidateId, r.id));
+  const made = screeningStatements(db, cand, r, now, 'client_backfill');
+  byStatus[made.result.status] = (byStatus[made.result.status] || 0) + 1;
+  statements.push(...made.statements);
  }
  const done = statements.length ? await db.batch(statements) : [];
  // counted from what was actually written (every second statement is a qualification insert)
@@ -2065,3 +2172,15 @@ export async function automationStatus(db:DB) {
  return {coverage,config:{id:1,is_enabled:enabled,interval_seconds:120,verify_urls:false,reverify_inventory:false,last_run_at:latest?.started_at||null,next_run_at:enabled?new Date(Math.ceil(Date.now()/120000)*120000).toISOString():null,status:enabled?'ACTIVE':'PAUSED',updated_at:config?.updated_at||null},is_active:enabled,automation_state:enabled?'CLOUD DISCOVERY ACTIVE':'CLOUD DISCOVERY PAUSED',latest_run:latest,last_discovery_run:latest,last_successful_run:lastSuccess,next_scheduled_discovery:enabled?'Every 2 minutes; one bounded work unit per tick (UTC)':'Paused',last_weekly_refresh:null,current_run_status:latest?.status||'NEVER_RUN',last_error:config?.last_error||null,pending_jobs:pending?.count||0,source_count:sources?.count||0,daily_budgets:{posting_attempts:DAY_JOBS,source_pages:DAY_SOURCES},today:{day:config?.day,posting_attempts:config?.jobs_today||0,source_pages:config?.sources_today||0},qualification_mode:'conservative_review',schedules:{discovery:'Cloudflare cron: every 2 minutes',weekly_refresh:'Continuous rotating source refresh; no separate weekly bulk scan',server_startup:'Cloudflare managed; PC not required'}};
 }
 
+// ---- Multi-candidate base (dashboard/docs/MULTI_CANDIDATE.md) ------------------------------------------------------------------------
+// Role families of people scored from a profile config (worker/profiles/dispatch.ts registers them), read by familyOf() after FAMILIES.
+export const EXTRA_FAMILIES=new Map<string,[string,RegExp][]>();
+// The profile scorer (worker/profiles/dispatch.ts scoreCandidate, set when that module loads): persist() and backfillClient() use it, so a person
+// with a profile config is screened by their packs; with no config it is evaluate() itself. Set by registration, so this module imports nothing new.
+let PROFILE_SCORER:((candidate:any,p:Posting,ctx?:EvalContext)=>ReturnType<typeof evaluate>)|null=null;
+export function setProfileScorer(f:typeof PROFILE_SCORER){PROFILE_SCORER=f;}
+// The rule parts the profile packs (worker/profiles/*.ts) reuse, so a pack and evaluate() read a posting with the same expressions.
+// test/profiles_equivalence.test.mjs checks that the two built-in people's packs reproduce evaluate() exactly.
+export const RULE_PARTS={FARHAN_SKIP_EMPLOYER,OPEN_PLACE_WORDS,INDIA_HIRING_TEXT,HIRING_REACH,SANA_BELOW_LEVEL,SENIOR_TITLE,EXEC_TITLE,FARHAN_FAR_ABOVE,
+ ELECTRICAL_TITLE,NON_ELECTRICAL_FIT,DESIGN_TITLE,HANDS_ON_TITLE,NATIONALS_PREFERENCE,NATIONALS_TITLE,NATIONALS_TEXT,SANA_REMOTE_REACH,SKILL_ALIAS,
+ GULF_PLACE,INDIA_PLACE,FAMILIES,JUNIOR_TITLE,GENERIC_TITLE_WORDS,EMPTY_FORM_FIELD};

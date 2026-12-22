@@ -4,8 +4,13 @@
  * and browser auto-fill queueing at /mcp while delegating data & auth to the core router.
  */
 
+import { DRAFT_KINDS } from './workspace';
+
 export interface McpBridge {
   callApi: (request: Request) => Promise<Response>;
+  /** set when a person's connected app asks (oauth.ts): everything is about them, and only them */
+  person?: string | null;
+  writeAllowed?: () => Promise<boolean>;
   isBuiltinCandidate: (candidateId: string) => boolean;
   isOperator: (request: Request) => Promise<boolean>;
   openTrackerEnabled: () => boolean;
@@ -74,7 +79,7 @@ function jsonRpcError(
 
 function textToolResult(data: unknown, isError = false) {
   return {
-    content: [{ type: 'text', text: typeof data === 'string' ? data : JSON.stringify(data, null, 2) }],
+    content: [{ type: 'text', text: typeof data === 'string' ? data : JSON.stringify(data) }],
     ...(isError ? { isError: true } : {}),
   };
 }
@@ -87,7 +92,7 @@ export const MCP_TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        candidate_id: { type: 'string', description: "Candidate ID (e.g. 'farhan_shaikh' or 'sana_ansari')." },
+        candidate_id: { type: 'string', description: 'Candidate ID.' },
       },
       required: ['candidate_id'],
     },
@@ -209,6 +214,31 @@ export const MCP_TOOLS = [
   },
 ];
 
+// Only for a person's own connected app: their CV, answers and drafts are never read with the operator key.
+const PERSON_TOOLS = [
+  { name: 'get_my_profile', description: "The person's own profile: what they are looking for, their CV text and their usual answers. Read it before writing anything for them, and use only facts found here.",
+    inputSchema: { type: 'object', properties: {}, required: [] } },
+  { name: 'get_application_drafts', description: 'The drafts saved on one job: cover note, CV changes, answers, message, interview preparation.',
+    inputSchema: { type: 'object', properties: { job_id: { type: 'string' } }, required: ['job_id'] } },
+  { name: 'save_application_draft', description: 'Save one draft on a job, for the person to check, copy and send themselves. Replaces the draft of that kind. Nothing is sent to the employer. Never include a fact that is not in their profile.',
+    inputSchema: { type: 'object', properties: { job_id: { type: 'string' }, kind: { type: 'string', enum: Object.keys(DRAFT_KINDS) }, body: { type: 'string', description: 'Plain text, up to 12,000 characters.' } }, required: ['job_id', 'kind', 'body'] } },
+  { name: 'get_my_progress', description: 'How the job search is going: weekly goal, applications per week, replies, interviews, and applications with no news for a while.',
+    inputSchema: { type: 'object', properties: {}, required: [] } },
+];
+const PERSON_NAMES = new Set(PERSON_TOOLS.map((t) => t.name));
+
+const PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
+const WRITES = new Set(['update_application_status', 'queue_job_for_autofill', 'save_application_draft']);
+/** The tools as this caller sees them: which ones only read, and for a person's own app no question about whose data. */
+function toolsFor(bridge: McpBridge) {
+  return [...MCP_TOOLS, ...(bridge.person ? PERSON_TOOLS : [])].map((t: any) => {
+    const annotations = { readOnlyHint: !WRITES.has(t.name), destructiveHint: false, openWorldHint: false };
+    if (!bridge.person) return { ...t, annotations };
+    const { candidate_id: _own, ...properties } = t.inputSchema.properties;
+    return { ...t, annotations, inputSchema: { ...t.inputSchema, properties, required: (t.inputSchema.required || []).filter((x: string) => x !== 'candidate_id') } };
+  });
+}
+
 async function canAccessCandidate(
   request: Request,
   candidateId: string,
@@ -216,6 +246,7 @@ async function canAccessCandidate(
   write: boolean
 ): Promise<boolean> {
   if (!candidateId) return false;
+  if (bridge.person) return candidateId === bridge.person;
   if (await bridge.isOperator(request)) return true;
   if (!bridge.isBuiltinCandidate(candidateId)) return false;
   if (write && !bridge.openTrackerEnabled()) return false;
@@ -361,6 +392,19 @@ function buildPrepFromJob(job: any) {
   };
 }
 
+// A list for a chat: the fields a person would ask about, no empty ones. The full text of one job comes from get_job_details.
+const BRIEF = ['id', 'application_id', 'job_id', 'title', 'company', 'workplace_type', 'employment_type', 'location_restrictions', 'salary_raw_text', 'salary_min', 'salary_max', 'salary_currency', 'salary_period',
+  'why_line', 'qualification_status', 'qualification_reason', 'remote_from_india', 'application_state', 'app_status', 'applied_at', 'notes', 'discovered_at', 'is_active'];
+function briefJob(j: any) {
+  const all: Record<string, unknown> = { ...Object.fromEntries(BRIEF.map((k) => [k, j?.[k]])), url: j?.original_posting_url || j?.source_url, overall_score: j?.score?.overall_score ?? j?.overall_score };
+  if (!j?.app_status && j?.application) Object.assign(all, { app_status: j.application.status, notes: j.application.notes, applied_at: j.application.applied_at });
+  return Object.fromEntries(Object.entries(all).filter(([, v]) => v !== null && v !== undefined && v !== '' && v !== 'UNKNOWN'));
+}
+function brief(data: any): any {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return data;
+  return Object.fromEntries(Object.entries(data).map(([k, v]) => [k, Array.isArray(v) && v.some((x: any) => x?.title && x?.company) ? v.map(briefJob) : v]));
+}
+
 async function callJsonApi(
   bridge: McpBridge,
   baseUrl: URL,
@@ -370,9 +414,9 @@ async function callJsonApi(
 ): Promise<{ ok: boolean; status: number; data: any }> {
   const headers = new Headers(init?.headers || {});
   const auth = sourceReq.headers.get('Authorization');
-  if (auth && !headers.has('Authorization')) headers.set('Authorization', auth);
+  if (auth && !bridge.person && !headers.has('Authorization')) headers.set('Authorization', auth);
   const viewToken = sourceReq.headers.get('X-View-Token');
-  if (viewToken && !headers.has('X-View-Token')) headers.set('X-View-Token', viewToken);
+  if (viewToken && !bridge.person && !headers.has('X-View-Token')) headers.set('X-View-Token', viewToken);
   if (init?.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
 
   const req = new Request(`${baseUrl.origin}${pathAndQuery}`, {
@@ -398,17 +442,32 @@ async function executeMcpTool(
   bridge: McpBridge
 ) {
   const url = new URL(request.url);
-  const candidateId = String(args?.candidate_id || '').trim();
-  const isWrite = name === 'update_application_status' || name === 'queue_job_for_autofill';
+  const candidateId = String(args?.candidate_id || bridge.person || '').trim();
+  const isWrite = WRITES.has(name);
 
   if (!(await canAccessCandidate(request, candidateId, bridge, isWrite))) {
     return textToolResult({ error: `Unauthorized or unknown candidate_id: ${candidateId || '(missing)'}` }, true);
   }
 
+  if (name === 'queue_job_for_autofill' && bridge.writeAllowed && !(await bridge.writeAllowed())) return textToolResult({ error: 'Too many changes in the last hour. Please wait a while and try again.' }, true);
+
+  if (PERSON_NAMES.has(name)) {
+    if (!bridge.person) return textToolResult({ error: 'This works only when the person connects their own app.' }, true);
+    const ask = (path: string, init?: RequestInit) => callJsonApi(bridge, url, request, `/api/me/${path}`, init), jobId = encodeURIComponent(String(args.job_id || ''));
+    if (name === 'get_my_profile') {
+      const [search, kit] = await Promise.all([ask('search'), ask('kit')]), k = kit.data || {};
+      return textToolResult({ looking_for: search.data?.choices, cv_text: k.cv_text || null, answers: k.answers, ...(k.cv_text ? {} : { note: 'No CV text yet. The person adds it on the My profile page of the site.' }) }, !search.ok || !kit.ok);
+    }
+    const res = name === 'get_my_progress' ? await ask('progress') : name === 'get_application_drafts' ? await ask(`drafts?job_id=${jobId}`)
+      : await ask('drafts', { method: 'PUT', body: JSON.stringify({ job_id: String(args.job_id || ''), kind: args.kind, body: args.body }) });
+    const { assistant: _a, steps: _s, ...data } = res.data || {};
+    return textToolResult(data, !res.ok);
+  }
+
   switch (name) {
     case 'get_today_shortlist': {
       const res = await callJsonApi(bridge, url, request, `/api/today?candidate_id=${encodeURIComponent(candidateId)}`);
-      return textToolResult(res.data, !res.ok);
+      return textToolResult(brief(res.data), !res.ok);
     }
     case 'search_jobs': {
       const params = new URLSearchParams({
@@ -420,7 +479,7 @@ async function executeMcpTool(
       if (args.search) params.set('search', String(args.search));
       if (args.tier) params.set('tier', String(args.tier).toUpperCase());
       const res = await callJsonApi(bridge, url, request, `/api/jobs?${params.toString()}`);
-      return textToolResult(res.data, !res.ok);
+      return textToolResult(brief(res.data), !res.ok);
     }
     case 'get_job_details': {
       const jobId = String(args.job_id || '').trim();
@@ -449,13 +508,13 @@ async function executeMcpTool(
       const params = new URLSearchParams({ candidate_id: candidateId });
       if (args.status) params.set('status', String(args.status).toUpperCase());
       const res = await callJsonApi(bridge, url, request, `/api/applications?${params.toString()}`);
-      return textToolResult(res.data, !res.ok);
+      return textToolResult(brief(res.data), !res.ok);
     }
     case 'update_application_status': {
       const jobId = String(args.job_id || '').trim();
       const status = String(args.status || '').toUpperCase();
       if (!jobId || !VALID_APP_STATUSES.has(status)) {
-        return textToolResult({ error: 'Valid job_id and status (SAVED|APPLIED|INTERVIEW|OFFER|REJECTED) required' }, true);
+        return textToolResult({ error: `Valid job_id and status (${[...VALID_APP_STATUSES].join('|')}) required` }, true);
       }
       const res = await callJsonApi(bridge, url, request, `/api/applications`, {
         method: 'POST',
@@ -538,6 +597,8 @@ export async function handleMcpRequest(
   }
 
   if (request.method === 'GET') {
+    // this server sends nothing on its own, so there is no stream to open
+    if ((request.headers.get('Accept') || '').includes('text/event-stream')) return new Response(null, { status: 405, headers: { Allow: 'POST', ...headers } });
     return new Response(
       JSON.stringify({
         name: 'career-job-engine-cloud-mcp',
@@ -569,7 +630,7 @@ export async function handleMcpRequest(
     return jsonRpcResult(
       id,
       {
-        protocolVersion: params?.protocolVersion || '2024-11-05',
+        protocolVersion: PROTOCOLS.includes(params?.protocolVersion) ? params.protocolVersion : PROTOCOLS[0],
         serverInfo: { name: 'career-job-engine-cloud-mcp', version: '1.0.0' },
         capabilities: { tools: {}, resources: {} },
       },
@@ -577,7 +638,7 @@ export async function handleMcpRequest(
     );
   }
 
-  if (method === 'notifications/initialized' || method === 'initialized') {
+  if (method.startsWith('notifications/') || method === 'initialized') {
     return new Response(null, { status: 202, headers });
   }
 
@@ -586,7 +647,7 @@ export async function handleMcpRequest(
   }
 
   if (method === 'tools/list') {
-    return jsonRpcResult(id, { tools: MCP_TOOLS }, headers);
+    return jsonRpcResult(id, { tools: toolsFor(bridge) }, headers);
   }
 
   if (method === 'tools/call') {
@@ -600,7 +661,7 @@ export async function handleMcpRequest(
     return jsonRpcResult(
       id,
       {
-        resources: [
+        resources: bridge.person ? [{ uri: `cje://today/${bridge.person}`, name: 'My shortlist today', mimeType: 'application/json' }] : [
           {
             uri: 'cje://today/farhan_shaikh',
             name: 'Farhan Today Shortlist',
@@ -628,7 +689,7 @@ export async function handleMcpRequest(
     const res = await callJsonApi(bridge, new URL(request.url), request, `/api/today?candidate_id=${encodeURIComponent(cid)}`);
     return jsonRpcResult(
       id,
-      { contents: [{ uri, mimeType: 'application/json', text: JSON.stringify(res.data, null, 2) }] },
+      { contents: [{ uri, mimeType: 'application/json', text: JSON.stringify(brief(res.data)) }] },
       headers
     );
   }

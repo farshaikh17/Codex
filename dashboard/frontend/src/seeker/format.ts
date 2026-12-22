@@ -2,10 +2,14 @@
 import type { Job, ApplicationStatus } from '../types';
 import { isReposterName } from '../../../shared/reposters';
 
-export type Person = 'farhan' | 'sana';
+export type Person = 'farhan' | 'sana' | 'me';   // 'me': the one person signed in
 export const PEOPLE: Person[] = ['farhan', 'sana'];
-export const CANDIDATE: Record<Person, string> = { farhan: 'farhan_shaikh', sana: 'sana_ansari' };
-export const NAME: Record<Person, string> = { farhan: 'Farhan', sana: 'Sana' };
+export const CANDIDATE: Record<Person, string> = { farhan: 'farhan_shaikh', sana: 'sana_ansari', me: '' };
+export const NAME: Record<Person, string> = { farhan: 'Farhan', sana: 'Sana', me: 'You' };
+/** "Sana's", or "Your" when signed in. */
+export const whose = (p: Person): string => (p === 'me' ? 'Your' : `${NAME[p]}'s`);
+/** Called once, before the first render, for someone signed in: the page then knows that one person only. */
+export function openForLinkPerson(candidateId: string): void { PEOPLE.splice(0, PEOPLE.length, 'me'); CANDIDATE.me = candidateId; }
 
 const IST = 'Asia/Kolkata';
 const dayKey = (d: Date) => d.toLocaleDateString('en-CA', { timeZone: IST });   // YYYY-MM-DD in India time
@@ -101,4 +105,17 @@ export function sourceText(adapter?: string | null, provenance?: string | null, 
   if (provenance === 'PUBLIC_FEED_UNVERIFIED') return 'From a job board (the employer is not confirmed)';
   const boards = ['indeed', 'linkedin', 'naukri', 'glassdoor', 'bayt', 'adzuna', 'remoteok', 'weworkremotely', 'himalayas', 'workingnomads', 'hnhiring', 'hnjobs', 'jobicy', 'remotive', 'arbeitnow', 'getro', 'fourdayweek', 'realworkfromanywhere'];
   return boards.includes(String(adapter || '')) ? 'From a job board' : "From the employer's own site";
+}
+
+const SKILL_WORDS: Record<string, string> = {
+  salesforce: 'Salesforce', hubspot: 'HubSpot', zoho: 'Zoho', gohighlevel: 'GoHighLevel', zapier: 'Zapier', 'make.com': 'Make.com', workato: 'Workato', python: 'Python', javascript: 'JavaScript',
+  'rest api': 'REST API', 'api integration': 'API integration', revops: 'RevOps', 'power bi': 'Power BI', tableau: 'Tableau', excel: 'Excel', 'google sheets': 'Google Sheets', jira: 'Jira',
+  confluence: 'Confluence', airtable: 'Airtable', notion: 'Notion', 'six sigma': 'Six Sigma', 'ai automation': 'AI automation', maximo: 'Maximo', autocad: 'AutoCAD', 'p&id': 'P&ID', n8n: 'n8n',
+};
+const SKILL_CAPS = /^(?:sql|crm|etl|sop|llm|rca|fmea|rcm|cmms|sap pm|plc|scada|dcs|hvac|hvdc|iso \d+|osha|nebosh|hse|loto|bess)$/;
+/** A skill as people write it ("sql" -> "SQL", "salesforce" -> "Salesforce", "root cause analysis" -> "Root cause analysis"). Display only. */
+export function skillLabel(skill: string): string {
+  const s = String(skill || '').trim(), k = s.toLowerCase();
+  if (s !== k) return s;   // the profile already has it written properly
+  return SKILL_WORDS[k] || (SKILL_CAPS.test(k) ? k.toUpperCase() : k.charAt(0).toUpperCase() + k.slice(1));
 }

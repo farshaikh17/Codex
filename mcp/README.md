@@ -5,6 +5,10 @@ Career Job Engine exposes **both** a hosted **Cloud MCP** endpoint on Cloudflare
 ## 1. Cloud MCP (Streamable HTTP)
 
 - **Endpoint:** `https://career-job-engine.farshaikh17.workers.dev/mcp`
+- **Connect Claude (web, desktop or phone):** Settings → Connectors → add a custom connector → paste the endpoint → Connect. Our page opens: enter your
+  personal link and PIN. Claude then sees your own jobs and nobody else's. Open your personal link once first, to choose the PIN.
+- **Claude Code:** `claude mcp add --transport http career-jobs https://career-job-engine.farshaikh17.workers.dev/mcp`, then `/mcp` to sign in.
+- **Disconnect:** your page → Privacy.
 - **Discovery:** `GET https://career-job-engine.farshaikh17.workers.dev/mcp`
 - **Tools included:**
   - `get_today_shortlist` — Best matches, Worth a try, New today, and live counts
@@ -16,6 +20,10 @@ Career Job Engine exposes **both** a hosted **Cloud MCP** endpoint on Cloudflare
   - `get_pipeline_summary` — Stage totals, due follow-ups, and apply-queue counts
   - `queue_job_for_autofill` — Queue a job + drafted custom answers for the Chrome extension
   - `get_apply_queue` — Check status of queued browser applications
+- **Only when a person connects with their own sign-in:**
+  - `get_my_profile` — What they look for, their CV text and usual answers
+  - `get_application_drafts` / `save_application_draft` — Drafts kept on a job (cover note, CV changes, answers, message, interview). Nothing is sent
+  - `get_my_progress` — Weekly goal, replies, interviews, and applications with no news
 
 ## 2. Antigravity / Claude Desktop (`mcp_config.json`)
 
@@ -35,7 +43,7 @@ Add this entry to your `mcp_config.json` (zero extra npm installs required):
 }
 ```
 
-> Optional: If you want operator-level access to private clients, add `"CJE_OPERATOR_KEY": "<your-admin-key>"` inside `"env"`.
+> For the operator, who sees everyone. For one person, use the sign-in above instead. Required: everyone's data is private, so add `"CJE_OPERATOR_KEY": "<your-admin-key>"` inside `"env"`. Keep that file on your own computer; the key opens everything.
 
 ## 3. Codex CLI (`~/.codex/config.toml`)
 

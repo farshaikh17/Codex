@@ -1,6 +1,7 @@
 // The public site: pages render real figures and escape what they show, the apply form stores exactly one request (validated,
 // honeypot, per-source limit), the inbox and settings are operator-only, and settings change what the site shows.
 import test from 'node:test';
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { createDb, loadWorker, makeEnv, ADMIN_KEY } from './harness.mjs';
 import { forgetSettings, forgetStats } from '../worker/site.ts';
@@ -227,12 +228,17 @@ test('the cron refreshes the site figures only when they are older than an hour'
   assert.equal(await refreshSiteStats(w.d1, Date.now() + 2 * 3600_000), true, 'stale: recomputed');
 });
 
-test('QA 16 Nov: the wording matches reality: client links are private and read-only, the household dashboards at /app are public with an open tracker', async () => {
+test('QA 16 Nov: the wording matches reality: nobody\'s dashboard is public, and a client\'s link needs their PIN', async () => {
   const w = world();
   const faq = (await get(w.env, '/faq')).text, privacy = (await get(w.env, '/privacy')).text, terms = (await get(w.env, '/terms')).text;
   assert.match(faq, /Client dashboards are not listed anywhere/);
-  assert.match(faq, /built-in household dashboards[^<]*public[^<]*changed without signing in/);
-  assert.match(privacy, /household dashboards at \/app are public, and their tracker can be changed without signing in/);
-  assert.match(terms, /client dashboard link is private and read-only/);
+  for (const t of [faq, privacy]) assert.match(t, /nobody('|&#39;)s dashboard is public/);
+  assert.match(privacy, /private link and the PIN you choose/); assert.match(terms, /the PIN you choose protects it/);
+  // every inline script is one the security policy allows, and no page uses an inline handler
+  for (const p of ['/', '/portal', '/privacy', '/faq', '/apply']) {
+    const page = await get(w.env, p); const csp = page.headers.get('content-security-policy');
+    for (const [, code] of page.text.matchAll(/<script>([\s\S]*?)<\/script>/g)) assert.ok(csp.includes(createHash('sha256').update(code).digest('base64')), p);
+    assert.ok(!/<[^>]+\son[a-z]+=/i.test(page.text), p + ' has an inline handler');
+  }
   for (const t of [faq, privacy]) assert.ok(!/Your dashboard is (?:private to you|not listed publicly|visible only to you)/.test(t), 'no blanket "private" claim');
 });

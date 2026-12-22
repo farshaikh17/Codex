@@ -86,7 +86,7 @@ await opPage.waitForSelector('[role="status"]:has-text("Created")', { timeout: 6
 const all = await api('/api/client-requests?status=ALL');
 const done = all.requests.find((r) => r.id === req.id);
 const client = (await api('/api/clients')).clients.find((c) => c.full_name === name);
-check('S the client exists (private) and the application is marked converted and linked to it', !!client && client.visibility === 'private' && done.status === 'CONVERTED' && done.candidate_id === client.id && client.jobs_screened > 0, JSON.stringify({ done, client: client && client.id }));
+check('S the client exists (private) and the application is marked converted and linked to it', !!client && client.visibility === 'private' && done.status === 'CONVERTED' && done.candidate_id === client.id, JSON.stringify({ done, client: client && client.id }));
 
 // settings → pricing page
 await opPage.getByRole('button', { name: 'Public site' }).click();

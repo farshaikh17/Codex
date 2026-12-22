@@ -7,13 +7,20 @@ import { runDiscovery, automationStatus, sourceURL, assessBacklog, ASSESS_EVERY_
 import * as site from './site';
 import { whyLine } from './why';
 import { postingUrl } from './posting_url';
+import './profiles/dispatch';   // registers the profile scorer with discovery.ts (dashboard/docs/MULTI_CANDIDATE.md)
 import { collapseTwins, sectionsWithoutTwins, employerTwinKey, onsiteCity, urlHashKey, type Twins, type TwinRow } from './twins';
 import { seekerSnapshot, seekerTouched, SNAPSHOT_VERSION, byScore, byDate, byScoreId, cmpBin, twinRows, type Snapshot } from './snapshot';
-import { BUILTIN_IDS, loadRegistry, forgetRegistry, referencedCandidates, viewTokenCandidate, newViewToken, sha256Hex, parseClient, slugId, CLIENT_ID, csvRow } from './clients';
+import { BUILTIN_IDS, loadRegistry, forgetRegistry, referencedCandidates, viewTokenCandidate, newViewToken, sha256Hex, parseClient, newClientId, CLIENT_ID, csvRow } from './clients';
 import { FIT_VALUES, FIT_SQL, PAY_SQL, SORTS, UNCLASSIFIED, ROLE_FAMILIES, fitOf, parsePay, roleFamilyOf, validRoleFamily, assessmentConflict, listIndiaRemote, type LightRow } from './listing';
 import { handleMcpRequest, listApplyQueue, upsertApplyQueueItem, updateApplyQueueItem } from './mcp';
 
+import { sessionOf, hasSessionCookie, sameSite, startSignIn, signIn, signOut, accessSummary, personExport, logAccess, setCookie, actAs, isActing, type Answer, type Session } from './sessions';
+import * as oauth from './oauth';
+import * as space from './workspace';
+
 export interface Env {
+  /** 'on': the two built-in people can be read by anyone (local tests and rehearsals). Anything else, or not set: nobody's page opens without a sign-in. */
+  PUBLIC_PEOPLE?: string;
   DB: D1Database;
   OPEN_TRACKER?: string;   // 'on': tracker actions work without the operator key (owner decision 2026-11-12, see TRACKER_ROUTES)
   ENVIRONMENT?: string;
@@ -127,7 +134,9 @@ function jsonResponse(data: any, status = 200, headers: HeadersInit = {}): Respo
 }
 
 // Routes that carry no candidate data: liveness, build identity and the key check itself.
-const PUBLIC_API_PATHS = new Set(['/api/health', '/api/version', '/api/auth/verify', '/api/brand']);
+const SESSION_APPS = /^\/api\/(?:session\/apps|me)\/[^/]+$/;   // checks the session itself, like the /api/session paths below
+const PUBLIC_API_PATHS = new Set(['/api/health', '/api/version', '/api/auth/verify', '/api/brand',
+  '/api/session', '/api/session/start', '/api/session/sign-in', '/api/session/activity', '/api/session/export']);   // the sign-in itself: each handler checks the link, PIN or session
 
 // Read-only routes any visitor may call without a key (the dashboard is publicly viewable). This is an explicit
 // allowlist: a route that is not listed here, and every POST/PUT/DELETE, needs the operator key. Audit trails
@@ -172,19 +181,36 @@ const TRACKER_ERROR_KEYS = new Set([...TRACKER_KEYS, 'error']);
 // A person triaging a list stays far below it; a script is stopped after a handful of seconds. A D1 error never blocks a write.
 const TRACKER_WRITES_PER_HOUR = 60, NOTE_MAX_CHARS = 2000;
 async function trackerWriteAllowed(request: Request, env: Env): Promise<boolean> {
-  const key = 'tracker:' + (await clientKey(request)), now = Math.floor(Date.now() / 1000);
+  // a signed-in person has their own allowance, so two people in one home do not share it
+  const person = await sessionOf(env.DB, request);
+  const key = 'tracker:' + (person ? 'person:' + person.candidate_id : await clientKey(request)), limit = person ? 2 * TRACKER_WRITES_PER_HOUR : TRACKER_WRITES_PER_HOUR, now = Math.floor(Date.now() / 1000);
   try {
     const row = await env.DB.prepare(`INSERT INTO auth_failures(ip_hash, failures, window_start, updated_at) VALUES (?, 1, ?, ?)
       ON CONFLICT(ip_hash) DO UPDATE SET failures = CASE WHEN ? - auth_failures.window_start >= 3600 THEN 1 ELSE auth_failures.failures + 1 END,
         window_start = CASE WHEN ? - auth_failures.window_start >= 3600 THEN ? ELSE auth_failures.window_start END, updated_at = ?
       RETURNING failures`).bind(key, now, now, now, now, now, now).first<{ failures: number }>();
-    return !row || row.failures <= TRACKER_WRITES_PER_HOUR;
+    return !row || row.failures <= limit;
   } catch { return true; }
 }
+// What a signed-in person may do, for themselves only: the job seeker page's actions, and the browser extension's queue. Never an override or the audit trail.
+const LINK_ROUTES: [string, RegExp][] = [
+  ['POST', /^\/api\/jobs\/[^/]+\/feedback$/], ['GET', /^\/api\/jobs\/[^/]+\/feedback$/], ['POST', /^\/api\/applications$/],
+  ['PUT', /^\/api\/applications\/[^/]+\/follow-up$/], ['GET', /^\/api\/follow-ups$/], ['DELETE', /^\/api\/applications\/[^/]+$/],
+  ['GET', /^\/api\/apply-queue$/], ['PATCH', /^\/api\/apply-queue\/[^/]+$/],
+];
+const isLinkRoute = (method: string, pathname: string) => LINK_ROUTES.some(([m, re]) => m === method && re.test(pathname));
+// The person's own words, kept in the answers they read signed in (never the operator's override reasons or documents).
+const LINK_KEYS = new Set(['notes', 'application_notes', 'app_notes', 'feedback']);
+const publicPeople = (env: Env) => String(env.PUBLIC_PEOPLE || '').toLowerCase() === 'on';
 const openTracker = (env: Env) => String(env.OPEN_TRACKER || '').toLowerCase() === 'on';
 const isTrackerRoute = (method: string, pathname: string) => TRACKER_ROUTES.some(([m, re]) => m === method && re.test(pathname));
 /** The candidate an open-tracker request acts for: every id it names (query, path, JSON body) must be one known, non-private candidate. */
 async function openTrackerCandidate(request: Request, url: URL): Promise<string | null> {
+  const id = await namedCandidate(request, url);
+  return id && !PRIVATE_IDS.has(id) ? id : null;
+}
+/** The one known candidate a request names in its query, path and JSON body; null when it names none, two, or an unknown one. */
+async function namedCandidate(request: Request, url: URL): Promise<string | null> {
   const ids = new Set(referencedCandidates(url));
   if (request.method !== 'GET' && request.method !== 'DELETE') {
     const body = await request.clone().json<any>().catch(() => null);
@@ -192,7 +218,13 @@ async function openTrackerCandidate(request: Request, url: URL): Promise<string 
   }
   if (ids.size !== 1) return null;
   const [id] = [...ids];
-  return CANDIDATE_IDS.has(id) && !PRIVATE_IDS.has(id) ? id : null;
+  return CANDIDATE_IDS.has(id) ? id : null;
+}
+
+/** The private person a signed-in request acts for: themselves, and only when the request names them alone. */
+async function linkCandidate(request: Request, url: URL, env: Env): Promise<string | null> {
+  const own = (await sessionOf(env.DB, request))?.candidate_id;
+  return own && PRIVATE_IDS.has(own) && (await namedCandidate(request, url)) === own ? own : null;
 }
 
 /** Marks a tracker action's job in that person's stored list copy (worker/snapshot.ts). Retried once; if the mark still cannot be written, the
@@ -226,7 +258,7 @@ function isPublicRead(method: string, pathname: string): boolean {
 // * Bounds: public misses stop at PUBLIC_DAILY_READ_BUDGET rows read per UTC day (D1's own meta.rows_read), and at most
 //   CACHE_WRITES_PER_DAY entries are written per day, so visitors cannot spend the free read or write allowance.
 // A missing or failing cache table means no caching.
-const CACHE_TTL_SECONDS = { public: 1800, operator: 600 } as const;
+const CACHE_TTL_SECONDS = { public: 1800, operator: 600, person: 1800 } as const;
 const STALE_MAX_SECONDS = 86400;
 const CACHE_MAX_KEY = 512;
 const CACHE_MAX_BYTES = 900_000;
@@ -279,7 +311,7 @@ const CORE_PATHS = new Set(['/api/candidates', '/api/dashboard/overview', '/api/
 function canonicalPath(pathname: string): string | null {
   try { return pathname.split('/').map((seg) => encodeURIComponent(decodeURIComponent(seg))).join('/'); } catch { return null; }
 }
-function responseCacheKey(level: 'public' | 'operator', url: URL, namespace: string): { key: string; core: boolean; search: boolean } | null {
+function responseCacheKey(level: 'public' | 'operator' | 'person', url: URL, namespace: string): { key: string; core: boolean; search: boolean } | null {
   const path = canonicalPath(url.pathname);
   if (!path || NOT_CACHED.test(path)) return null;
   const inPath = path.match(/^\/api\/candidates\/([^/]+)\/(strategy|dashboard|jobs|applications)$/);
@@ -379,10 +411,10 @@ const edgeCacheStore = (): any => (globalThis as any).caches?.default || null;
 const EDGE_FRESH_REQUEST = /no-cache|no-store|max-age=0/i;
 /** The edge key for a request, or null when the request must not use the edge cache at all. */
 function edgeKey(request: Request, env: Env, url: URL): string | null {
-  if (env.RESPONSE_CACHE === 'off' || env.EDGE_CACHE === 'off' || request.method !== 'GET') return null;
+  if (!publicPeople(env) || env.RESPONSE_CACHE === 'off' || env.EDGE_CACHE === 'off' || request.method !== 'GET') return null;   // private people: nothing is ever kept outside the database
   if (!isPublicRead('GET', url.pathname) || PUBLIC_API_PATHS.has(url.pathname)) return null;
   const h = request.headers;
-  if (h.has('Authorization') || h.has('X-View-Token') || url.searchParams.has('include_test')) return null;
+  if (h.has('Authorization') || h.has('X-View-Token') || hasSessionCookie(request) || url.searchParams.has('include_test')) return null;
   if (EDGE_FRESH_REQUEST.test(h.get('Cache-Control') || '') || /no-cache/i.test(h.get('Pragma') || '')) return null;
   if (referencedCandidates(url).some((cid) => !BUILTIN_IDS.includes(cid) || PRIVATE_IDS.has(cid))) return null;
   return responseCacheKey('public', url, `${CACHE_SCHEMA}:${env.GIT_COMMIT || 'nocommit'}`)?.key ?? null;
@@ -685,7 +717,7 @@ const CANDIDATE_IDS = new Set<string>(BUILTIN_IDS);
 const PRIVATE_IDS = new Set<string>();
 const CLIENT_TITLES = new Map<string, string | null>();
 async function syncRegistry(env: Env, force = false) {
-  const reg = await loadRegistry(env.DB, force);
+  const reg = await loadRegistry(env.DB, force, Date.now(), publicPeople(env));
   CANDIDATE_IDS.clear(); reg.ids.forEach((id) => CANDIDATE_IDS.add(id));
   PRIVATE_IDS.clear(); reg.privateIds.forEach((id) => PRIVATE_IDS.add(id));
   CLIENT_TITLES.clear(); reg.titles.forEach((t, id) => CLIENT_TITLES.set(id, t));
@@ -698,6 +730,8 @@ const decidedUnder = new WeakMap<Request, number | null>();
 const hiddenFrom = new WeakMap<Request, string>();
 // The client a request's share link (X-View-Token) grants read access to. Set by the router; read-only, public field shape.
 const viewerOf = new WeakMap<Request, string>();
+// A person signed in to their own page: their own notes stay in what they read. A read-only link gets no notes at all.
+const trackingViewer = new WeakSet<Request>();
 /** Whether this request may see a candidate at all: operators see every client, others the public ones and their own share link's. */
 const visibleTo = (request: Request, id: string) => isOperatorRequest(request) || !PRIVATE_IDS.has(id) || viewerOf.get(request) === id;
 function knownCandidate(value: unknown): string | null {
@@ -762,7 +796,7 @@ class WorkerRouter {
       return new Response(JSON.stringify({ error: 'Internal error. The request was not completed.' }), { status: 500, headers });
     }
     const data = await res.json<any>();
-    const keep = trackerAnswer ? (res.status >= 400 ? TRACKER_ERROR_KEYS : TRACKER_KEYS) : env && openTracker(env) ? TRACKER_KEYS : undefined;
+    const keep = trackerAnswer ? (res.status >= 400 ? TRACKER_ERROR_KEYS : (await sessionOf(env!.DB, request)) ? LINK_KEYS : TRACKER_KEYS) : viewerOf.has(request) ? (trackingViewer.has(request) ? LINK_KEYS : undefined) : env && openTracker(env) ? TRACKER_KEYS : undefined;
     return new Response(JSON.stringify(stripPrivate(data, keep)), { status: res.status, headers });
   }
 
@@ -789,11 +823,12 @@ class WorkerRouter {
     // Every /api route except the public ones below requires the operator key (Authorization: Bearer <key>).
     // Fails closed: with no ADMIN_API_KEY configured, protected routes answer 503 instead of serving data.
     const isApi = pathname.startsWith('/api/');
-    if (isApi && !PUBLIC_API_PATHS.has(pathname)) {
+    if (isApi && !PUBLIC_API_PATHS.has(pathname) && !SESSION_APPS.test(pathname)) {
       const keyless = !/^Bearer\s+\S/i.test(request.headers.get('Authorization') || '');
       if (isPublicRead(request.method, pathname) && keyless) {
         accessLevel.set(request, 'public');
-      } else if (keyless && openTracker(env) && isTrackerRoute(request.method, pathname) && (await syncRegistry(env), await openTrackerCandidate(request, url))) {
+      } else if (keyless && ((openTracker(env) && isTrackerRoute(request.method, pathname) && (await syncRegistry(env), await openTrackerCandidate(request, url)))
+        || (hasSessionCookie(request) && isLinkRoute(request.method, pathname) && (await syncRegistry(env), await linkCandidate(request, url, env))))) {
         if (request.method !== 'GET' && !(await trackerWriteAllowed(request, env)))
           return jsonResponse({ error: 'Too many changes from this network in the last hour. Please wait a while and try again.' }, 429, { ...corsHeaders(request, env), 'Retry-After': '900' });
         if (request.method !== 'GET') writerOf.set(request, await clientKey(request));
@@ -811,8 +846,14 @@ class WorkerRouter {
       const reg = await syncRegistry(env);
       decidedUnder.set(request, reg.generation);
       if (accessLevel.get(request) === 'public') {
-        const viewer = await viewTokenCandidate(env.DB, request.headers.get('X-View-Token'));
-        if (viewer) viewerOf.set(request, viewer);
+        const session = await sessionOf(env.DB, request);
+        const viewer = session?.candidate_id ?? await viewTokenCandidate(env.DB, request.headers.get('X-View-Token'));
+        if (viewer) { viewerOf.set(request, viewer); if (session) trackingViewer.add(request); }
+        // Nobody's page opens without a sign-in, a share link or the key, unless the operator made that person public. The same answer for a private
+        // person and an id that does not exist.
+        const named = referencedCandidates(url);
+        if (!viewer && !publicPeople(env) && !(named.length && named.every((cid) => CANDIDATE_IDS.has(cid) && !PRIVATE_IDS.has(cid))))
+          return jsonResponse({ error: 'Sign in with your personal link.', sign_in: true }, 401, corsHeaders(request, env));
         for (const cid of referencedCandidates(url)) {
           if (CANDIDATE_IDS.has(cid) && !visibleTo(request, cid)) { hiddenFrom.set(request, cid); break; }
         }
@@ -832,16 +873,19 @@ class WorkerRouter {
         // Every public read is budgeted and metered, cached or not. A route that hands its work to another public route
         // (India Remote list) is metered by that inner call, so it is not counted twice.
         const metered = readRoute;
-        const keyInfo = readRoute && env.RESPONSE_CACHE !== 'off' && !viewerOf.has(request) && !hiddenFrom.has(request) ? responseCacheKey(level!, url, `${CACHE_SCHEMA}:${env.GIT_COMMIT || 'nocommit'}`) : null;
+        // A signed-in person's own answers are kept under their own level, only when the request names them (so the key holds their id); a share link's never are.
+        const own = trackingViewer.has(request) && referencedCandidates(url).join() === viewerOf.get(request);
+        const cacheLevel = own ? 'person' : level!;
+        const keyInfo = readRoute && env.RESPONSE_CACHE !== 'off' && (own || !viewerOf.has(request)) && !hiddenFrom.has(request) ? responseCacheKey(cacheLevel, url, `${CACHE_SCHEMA}:${env.GIT_COMMIT || 'nocommit'}`) : null;
         const cacheKey = keyInfo?.key ?? null;
         // The applications inbox, site settings and past applications feed no cached dashboard answer, so changing them keeps the public cache.
-        const operatorChange = level === 'operator' && request.method !== 'GET' && !/^\/api\/(client-requests|site-settings|past-applications)(\/|$)/.test(pathname);
+        const operatorChange = level === 'operator' && request.method !== 'GET' && !/^\/api\/(client-requests|site-settings|past-applications|feedback)(\/|$)/.test(pathname);
         let meter: { db: D1Database; rows: () => number } | null = null;
         let lookup: CacheLookup | null = null;
         const now = Math.floor(Date.now() / 1000);
         if (cacheKey) {
           lookup = await lookupResponseCache(env, cacheKey);
-          if (lookup?.body != null && lookup.generation === lookup.current && lookup.created_at! > now - CACHE_TTL_SECONDS[level!]) {
+          if (lookup?.body != null && lookup.generation === lookup.current && lookup.created_at! > now - CACHE_TTL_SECONDS[cacheLevel]) {
             if (edge && level === 'public' && edge === cacheKey) await edgePut(url, edge, edgeGen, lookup.body);
             return cachedResponse(lookup, request, env, 'HIT');
           }
@@ -857,7 +901,7 @@ class WorkerRouter {
           meter = meteredDb(env.DB);
         }
         // A tracker action for one known person clears only that person's answers (see invalidateCandidateCache).
-        const trackerFor = operatorChange && isTrackerRoute(request.method, pathname) ? await openTrackerCandidate(request, url) : null;
+        const trackerFor = operatorChange && isTrackerRoute(request.method, pathname) ? (keylessTracker.has(request) ? await namedCandidate(request, url) : await openTrackerCandidate(request, url)) : null;
         // ... and marks the job it changes in that person's stored list copy (worker/snapshot.ts), before the cached answers go, so the next read
         // re-reads that job; if the mark cannot be written, every answer and copy is dropped instead (the generation bump).
         const trackerJob = trackerFor ? await trackerJobOf(request, pathname) : null;
@@ -1045,7 +1089,8 @@ router.get('/api/version', async (request, env) => {
     deployed_at: env.DEPLOYED_AT || null,
     status: 'operational',
     architecture: 'cloudflare_workers_d1',
-    access: openTracker(env) ? 'public read; tracker actions open (no key); other changes require the operator key' : 'public read-only; changes require the operator key',
+    private_people: !publicPeople(env),
+    access: !publicPeople(env) ? 'private: each person signs in with their own link and PIN; everything else requires the operator key' : openTracker(env) ? 'public read; tracker actions open (no key); other changes require the operator key' : 'public read-only; changes require the operator key',
     open_tracker: openTracker(env),
   }, 200, corsHeaders(request, env));
 });
@@ -1057,7 +1102,7 @@ router.get('/api/health', async (request, env) => {
       for (const id of ['farhan_shaikh', 'sana_ansari']) {
         const feed = new URL('/api/today', request.url);
         feed.searchParams.set('candidate_id', id);
-        const response = await router.handle(new Request(feed), env);
+        const response = await router.handle(new Request(feed, { headers: { Authorization: `Bearer ${env.ADMIN_API_KEY || ''}` } }), env);   // only ok / not ok leaves here
         if (!response.ok) return jsonResponse({ status: 'degraded', component: 'today' }, 503, corsHeaders(request, env));
       }
     }
@@ -1326,7 +1371,7 @@ router.get('/api/dashboard/overview', async (request, env) => {
   try {
     // Every visible candidate's figures in four grouped queries, whatever the number of clients (Workers Free allows 50 queries
     // per request; one set of queries per client would run out at a handful of clients).
-    const visible = [...new Set([...BUILTIN_IDS, ...[...CANDIDATE_IDS].filter((x) => !BUILTIN_IDS.includes(x) && visibleTo(request, x)).sort()])];
+    const visible = [...BUILTIN_IDS.filter((x) => visibleTo(request, x)), ...[...CANDIDATE_IDS].filter((x) => !BUILTIN_IDS.includes(x) && visibleTo(request, x)).sort()];
     const idsJson = JSON.stringify(visible);
     const { results: candRows } = await env.DB.prepare(`SELECT c.*, s.strongest_fit_target_pct, s.bridge_target_pct, s.dream_target_pct
       FROM candidates c LEFT JOIN candidate_strategy s ON c.id = s.candidate_id WHERE c.id IN (SELECT value FROM json_each(?))`).bind(idsJson).all<any>();
@@ -1422,8 +1467,8 @@ router.get('/api/dashboard/overview', async (request, env) => {
       };
     };
 
-    const farhanCard = await getSummary('farhan_shaikh');
-    const sanaCard = await getSummary('sana_ansari');
+    const farhanCard = visibleTo(request, 'farhan_shaikh') ? await getSummary('farhan_shaikh') : null;
+    const sanaCard = visibleTo(request, 'sana_ansari') ? await getSummary('sana_ansari') : null;
     // every client this request may see, the built-in two first (the farhan/sana keys stay for the existing pages)
     const clientCards: any[] = [];
     for (const id of visible.filter((x) => !BUILTIN_IDS.includes(x))) clientCards.push(await getSummary(id));
@@ -1435,7 +1480,7 @@ router.get('/api/dashboard/overview', async (request, env) => {
     return jsonResponse({
       farhan: farhanCard,
       sana: sanaCard,
-      candidates: [farhanCard, sanaCard, ...clientCards],
+      candidates: [farhanCard, sanaCard, ...clientCards].filter(Boolean),
       total_jobs_tracked: totalJobs?.cnt ?? 0,
       active_jobs_count: activeJobs?.cnt ?? 0,
       automation_status: (await env.DB.prepare('SELECT enabled FROM cloud_automation WHERE id=1').first<{enabled:number}>())?.enabled ? 'ACTIVE' : 'PAUSED',
@@ -2863,7 +2908,7 @@ router.get('/api/discovery/daily', async (request, env) => {
       }
     }
   } catch (e: any) { if (isDatabaseFailure(e?.message)) throw e; /* no table yet: no days */ }
-  return jsonResponse({ days: [...days.values()].slice(0, 14), last_run_at: lastRunAt, last_skipped_at: lastSkippedAt, shortlist }, 200, corsHeaders(request, env));
+  return jsonResponse({ days: [...days.values()].slice(0, 14), last_run_at: lastRunAt, last_skipped_at: lastSkippedAt, ...(isOperatorRequest(request) || publicPeople(env) ? { shortlist } : {}) }, 200, corsHeaders(request, env));
 });
 
 router.get('/api/analytics/discovery', async (request, env, _params, url) => {
@@ -3101,7 +3146,8 @@ router.post('/api/jobs/:id/qualification-override', async (request, env, params)
     const body = await request.json<any>();
     const newStatus = body?.status;
     const reason = typeof body?.reason === 'string' ? body.reason.trim() : '';
-    const reviewer = typeof body?.reviewer === 'string' && body.reviewer.trim() ? body.reviewer.trim() : 'Candidate';
+    // a request without the operator key cannot sign the audit trail as someone else
+    const reviewer = !keylessTracker.has(request) && typeof body?.reviewer === 'string' && body.reviewer.trim() ? body.reviewer.trim() : 'Candidate';
     const candidateId = body?.candidate_id;
     if (!knownCandidate(candidateId) || !['READY','STRETCH_READY','NEEDS_REVIEW','INELIGIBLE','HOLD','CLOSED'].includes(newStatus) || reason.length < 3) {
       return jsonResponse({error:'Choose a valid candidate, qualification status and reason. Application status must be changed in the tracker.'},400,corsHeaders(request,env));
@@ -3550,7 +3596,7 @@ const clientRow = async (env: Env, id: string) => env.DB.prepare(`SELECT c.id, c
   (SELECT COUNT(*) FROM client_view_tokens t WHERE t.candidate_id = c.id AND t.revoked_at IS NULL) AS active_share_links
   FROM candidates c LEFT JOIN client_profiles p ON p.candidate_id = c.id WHERE c.id = ?`).bind(id).first<any>();
 const shapeClient = (r: any) => r && ({
-  ...r, builtin: BUILTIN_IDS.includes(r.id), visibility: r.visibility || (BUILTIN_IDS.includes(r.id) ? 'public' : 'private'),
+  ...r, builtin: BUILTIN_IDS.includes(r.id), visibility: PRIVATE_IDS.has(r.id) ? 'private' : 'public',
   primary_skills: (() => { try { return JSON.parse(r.primary_skills || '[]'); } catch { return []; } })(),
   search_profile: (() => { try { return r.search_profile ? JSON.parse(r.search_profile) : null; } catch { return null; } })(),
 });
@@ -3575,7 +3621,7 @@ router.post('/api/clients', async (request, env) => {
   const parsed = parseClient(body);
   if (!parsed.ok) return jsonResponse({ error: parsed.error, detail: parsed.error }, 400, corsHeaders(request, env));
   const v = parsed.value as any;
-  const id = body?.id ? String(body.id) : slugId(v.full_name);
+  const id = body?.id ? String(body.id) : newClientId();
   if (!CLIENT_ID.test(id)) return jsonResponse({ error: 'id must be 3-40 characters: lowercase letters, digits and _ , starting with a letter.' }, 400, corsHeaders(request, env));
   if (await env.DB.prepare('SELECT 1 FROM candidates WHERE id = ?').bind(id).first()) return jsonResponse({ error: `A client with id '${id}' already exists.` }, 409, corsHeaders(request, env));
   await env.DB.batch([
@@ -3608,7 +3654,7 @@ router.put('/api/clients/:id', async (request, env, params) => {
   const c = set(cand), pr = set(prof);
   if (c.length) stmts.push(env.DB.prepare(`UPDATE candidates SET ${c.map(([k]) => k + ' = ?').join(', ')}, updated_at = datetime('now') WHERE id = ?`).bind(...c.map(([, x]) => x), id));
   if (pr.length) {
-    stmts.push(env.DB.prepare(`INSERT OR IGNORE INTO client_profiles(candidate_id, visibility) VALUES (?, ?)`).bind(id, BUILTIN_IDS.includes(id) ? 'public' : 'private'));
+    stmts.push(env.DB.prepare(`INSERT OR IGNORE INTO client_profiles(candidate_id, visibility) VALUES (?, ?)`).bind(id, publicPeople(env) && BUILTIN_IDS.includes(id) ? 'public' : 'private'));
     stmts.push(env.DB.prepare(`UPDATE client_profiles SET ${pr.map(([k]) => k + ' = ?').join(', ')}, updated_at = datetime('now') WHERE candidate_id = ?`).bind(...pr.map(([, x]) => x), id));
   }
   if (!stmts.length) return jsonResponse({ error: 'Nothing to change.' }, 400, corsHeaders(request, env));
@@ -3632,7 +3678,8 @@ router.post('/api/clients/:id/backfill', async (request, env, params, url) => {
 router.get('/api/clients/:id/share-links', async (request, env, params) => {
   const id = knownCandidate(params.id);
   if (!id) return badCandidate(request, env, params.id);
-  const { results } = await env.DB.prepare(`SELECT substr(token_hash, 1, 12) AS link_id, label, created_at, revoked_at FROM client_view_tokens WHERE candidate_id = ? ORDER BY created_at DESC`).bind(id).all<any>();
+  const { results } = await env.DB.prepare(`SELECT substr(token_hash, 1, 12) AS link_id, label, created_at, revoked_at, EXISTS(SELECT 1 FROM client_track_links t WHERE t.token_hash = client_view_tokens.token_hash) AS can_track,
+    EXISTS(SELECT 1 FROM person_pins p WHERE p.token_hash = client_view_tokens.token_hash) AS pin_set FROM client_view_tokens WHERE candidate_id = ? ORDER BY created_at DESC`).bind(id).all<any>();
   return jsonResponse({ candidate_id: id, share_links: results || [] }, 200, corsHeaders(request, env));
 });
 
@@ -3641,11 +3688,15 @@ router.post('/api/clients/:id/share-links', async (request, env, params) => {
   if (!id) return badCandidate(request, env, params.id);
   const body = await readJson(request);
   const label = typeof body?.label === 'string' ? body.label.trim().slice(0, 60) : '';
+  // {"can_track": true}: the person may also record their own actions. Private clients only: a public profile must not take writes from a link.
+  const track = body?.can_track === true;
+  if (track && !PRIVATE_IDS.has(id)) return jsonResponse({ error: 'A personal link needs a private person.' }, 400, corsHeaders(request, env));
   const token = newViewToken(), hash = await sha256Hex(token);
-  await env.DB.prepare('INSERT INTO client_view_tokens(token_hash, candidate_id, label) VALUES (?, ?, ?)').bind(hash, id, label || null).run();
+  await env.DB.batch([env.DB.prepare('INSERT INTO client_view_tokens(token_hash, candidate_id, label) VALUES (?, ?, ?)').bind(hash, id, label || null),
+    ...(track ? [env.DB.prepare('INSERT INTO client_track_links(token_hash, candidate_id) VALUES (?, ?)').bind(hash, id), logAccess(env.DB, id, 'LINK_MADE')] : [])]);
   // The token is returned once and never stored in plain form. The link carries it after '#', so it is not sent in requests or logged.
-  return jsonResponse({ candidate_id: id, link_id: hash.slice(0, 12), label: label || null, token, path: `/app#view=${token}&candidate=${id}`,
-    note: 'Shown once. Anyone with this link can read this client’s dashboard (read-only) until it is revoked.' }, 201, corsHeaders(request, env));
+  return jsonResponse({ candidate_id: id, link_id: hash.slice(0, 12), label: label || null, token, can_track: track, path: `/app#view=${token}&candidate=${id}${track ? '&mode=track' : ''}`,
+    note: track ? 'Shown once. Send it to this person only. They choose a PIN the first time they open it; after that the link needs the PIN.' : 'Shown once. Anyone with this link can read this client’s dashboard (read-only) until it is revoked.' }, 201, corsHeaders(request, env));
 });
 
 router.delete('/api/clients/:id/share-links/:link', async (request, env, params) => {
@@ -3654,14 +3705,115 @@ router.delete('/api/clients/:id/share-links/:link', async (request, env, params)
   if (!/^[0-9a-f]{12}$/.test(params.link || '')) return jsonResponse({ error: 'Unknown share link.' }, 404, corsHeaders(request, env));
   const r = await env.DB.prepare(`UPDATE client_view_tokens SET revoked_at = datetime('now') WHERE candidate_id = ? AND substr(token_hash, 1, 12) = ? AND revoked_at IS NULL`).bind(id, params.link).run();
   if (!r.meta?.changes) return jsonResponse({ error: 'Unknown or already revoked share link.' }, 404, corsHeaders(request, env));
+  // the devices signed in with it are out at once (a session also needs its link to be live)
+  await env.DB.batch([env.DB.prepare('DELETE FROM person_sessions WHERE candidate_id = ? AND substr(token_hash, 1, 12) = ?').bind(id, params.link),
+    env.DB.prepare('DELETE FROM oauth_grants WHERE candidate_id = ? AND substr(token_hash, 1, 12) = ?').bind(id, params.link), logAccess(env.DB, id, 'LINK_REVOKED')]);
   return jsonResponse({ candidate_id: id, link_id: params.link, revoked: true }, 200, corsHeaders(request, env));
 });
+
+// A forgotten PIN: the person chooses a new one the next time they open the same link. Every device signed in with it is signed out.
+router.post('/api/clients/:id/share-links/:link/reset-pin', async (request, env, params) => {
+  const id = knownCandidate(params.id);
+  if (!id) return badCandidate(request, env, params.id);
+  if (!/^[0-9a-f]{12}$/.test(params.link || '')) return jsonResponse({ error: 'Unknown share link.' }, 404, corsHeaders(request, env));
+  const [r] = await env.DB.batch([env.DB.prepare('DELETE FROM person_pins WHERE candidate_id = ? AND substr(token_hash, 1, 12) = ?').bind(id, params.link),
+    env.DB.prepare('DELETE FROM person_sessions WHERE candidate_id = ? AND substr(token_hash, 1, 12) = ?').bind(id, params.link),
+    env.DB.prepare('DELETE FROM oauth_grants WHERE candidate_id = ? AND substr(token_hash, 1, 12) = ?').bind(id, params.link)]);
+  if (!r.meta?.changes) return jsonResponse({ error: 'That link has no PIN yet.' }, 404, corsHeaders(request, env));
+  await logAccess(env.DB, id, 'PIN_RESET').run();
+  return jsonResponse({ candidate_id: id, link_id: params.link, pin_reset: true }, 200, corsHeaders(request, env));
+});
+router.get('/api/clients/:id/access', async (request, env, params) => {
+  const id = knownCandidate(params.id);
+  if (!id) return badCandidate(request, env, params.id);
+  return jsonResponse({ candidate_id: id, ...(await accessSummary(env.DB, id)) }, 200, corsHeaders(request, env));
+});
+router.post('/api/clients/:id/sign-out', async (request, env, params) => {
+  const id = knownCandidate(params.id);
+  if (!id) return badCandidate(request, env, params.id);
+  const [r] = await env.DB.batch([env.DB.prepare('DELETE FROM person_sessions WHERE candidate_id = ?').bind(id), logAccess(env.DB, id, 'SIGNED_OUT_BY_OPERATOR'),
+    env.DB.prepare('DELETE FROM oauth_grants WHERE candidate_id = ?').bind(id)]);
+  return jsonResponse({ candidate_id: id, signed_out: Number(r.meta?.changes || 0) }, 200, corsHeaders(request, env));
+});
+
+// ---- A person's own sign-in (worker/sessions.ts) ----
+const answer = (a: Answer, request: Request, env: Env) => jsonResponse(a.body, a.status, { ...corsHeaders(request, env), 'Cache-Control': 'no-store', ...(a.cookie ? { 'Set-Cookie': a.cookie } : {}) });
+const notSignedIn = (request: Request, env: Env) => answer({ status: 401, body: { error: 'Sign in with your personal link.', sign_in: true }, ...(hasSessionCookie(request) ? { cookie: setCookie('', 0) } : {}) }, request, env);
+const crossSite = (request: Request, env: Env) => sameSite(request) || isActing(request) ? null : answer({ status: 403, body: { error: 'This request must come from the site itself.' } }, request, env);
+router.get('/api/session', async (request, env) => {
+  const s = await sessionOf(env.DB, request);
+  return answer({ status: 200, body: s ? { signed_in: true, candidate_id: s.candidate_id } : { signed_in: false } }, request, env);
+});
+router.post('/api/session/start', async (request, env) => crossSite(request, env) || answer(await startSignIn(env.DB, (await readJson(request))?.token), request, env));
+router.post('/api/session/sign-in', async (request, env) => {
+  const no = crossSite(request, env); if (no) return no;
+  const body = await readJson(request);
+  return answer(await signIn(env.DB, request, body?.token, body?.pin), request, env);
+});
+router.delete('/api/session', async (request, env, _p, url) => {
+  const no = crossSite(request, env); if (no) return no;
+  const s = await sessionOf(env.DB, request);
+  if (s) await signOut(env.DB, s, request, url.searchParams.get('everywhere') === '1');
+  return answer({ status: 200, body: { signed_in: false }, cookie: setCookie('', 0) }, request, env);
+});
+router.get('/api/session/activity', async (request, env) => {
+  const s = await sessionOf(env.DB, request);
+  return s ? answer({ status: 200, body: await accessSummary(env.DB, s.candidate_id, s.session_hash) }, request, env) : notSignedIn(request, env);
+});
+router.delete('/api/session/apps/:id', async (request, env, params) => {
+  const no = crossSite(request, env); if (no) return no;
+  const s = await sessionOf(env.DB, request);
+  if (!s) return notSignedIn(request, env);
+  const gone = await env.DB.prepare('DELETE FROM oauth_grants WHERE id = ? AND candidate_id = ? RETURNING app').bind(params.id, s.candidate_id).first<any>();
+  if (gone) await logAccess(env.DB, s.candidate_id, 'APP_DISCONNECTED', gone.app).run();
+  return answer({ status: gone ? 200 : 404, body: gone ? { disconnected: true } : { error: 'That app is not connected any more.' } }, request, env);
+});
+router.get('/api/session/export', async (request, env) => {
+  const s = await sessionOf(env.DB, request);
+  if (!s) return notSignedIn(request, env);
+  const data = await personExport(env.DB, s.candidate_id);
+  await logAccess(env.DB, s.candidate_id, 'DATA_DOWNLOADED').run();
+  return new Response(JSON.stringify(data, null, 2), { status: 200, headers: { ...corsHeaders(request, env), 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store',
+    'Content-Disposition': `attachment; filename="my-job-data-${new Date().toISOString().slice(0, 10)}.json"` } });
+});
+
+// ---- A signed-in person's own workspace (worker/workspace.ts): always about the person of the sign-in, whatever the request says ----
+type Mine = (cid: string, request: Request, env: Env, url: URL) => Promise<Answer>;
+const mine = (work: Mine, write = false) => async (request: Request, env: Env, _p: any, url: URL) => {
+  if (write) { const no = crossSite(request, env); if (no) return no; }
+  const s = await sessionOf(env.DB, request);
+  if (!s) return notSignedIn(request, env);
+  if (write && !(await trackerWriteAllowed(request, env))) return answer({ status: 429, body: { error: 'Too many changes in the last hour. Please wait a while and try again.' } }, request, env);
+  return answer(await work(s.candidate_id, request, env, url), request, env);
+};
+const got = (body: any): Answer => ({ status: 200, body });
+const screenCursor = (url: URL) => { const c = url.searchParams.get('cursor'); return c && /^\d{1,15}$/.test(c) ? Number(c) : null; };
+/** The stored list and the cached answers of one person are dropped after their matches changed. */
+const matchesChanged = async (env: Env, cid: string) => { await seekerTouched(env.DB, cid, null); await invalidateCandidateCache(env, cid); };
+router.get('/api/me/search', mine(async (cid, _r, env) => got(await space.readSearch(env.DB, cid))));
+router.put('/api/me/search', mine(async (cid, r, env) => { const a = await space.saveSearch(env.DB, cid, await readJson(r), true); if (a.body.changed) await matchesChanged(env, cid); return a; }, true));
+router.post('/api/me/screen', mine(async (cid, _r, env, url) => { const a = await space.screenNext(env.DB, cid, screenCursor(url)); if (a.status === 200) await matchesChanged(env, cid); return a; }, true));
+router.get('/api/me/kit', mine(async (cid, _r, env) => got({ ...(await space.readKit(env.DB, cid)), questions: space.STANDARD_QUESTIONS })));
+router.put('/api/me/kit', mine(async (cid, r, env) => space.saveKit(env.DB, cid, await readJson(r)), true));
+router.get('/api/me/drafts', mine(async (cid, _r, env, url) => got({ ...(await space.readDrafts(env.DB, cid, url.searchParams.get('job_id') || '')), assistant: space.assistantWords })));
+router.put('/api/me/drafts', mine(async (cid, r, env) => space.saveDraft(env.DB, cid, await readJson(r), isActing(r) ? 'assistant' : 'person'), true));
+router.get('/api/me/progress', mine(async (cid, _r, env) => got({ ...(await space.readProgress(env.DB, cid, realApp('a'))), steps: await space.readSteps(env.DB, cid) })));
+router.post('/api/me/feedback', mine(async (cid, r, env) => space.saveFeedback(env.DB, cid, await readJson(r)), true));
+// the operator's side
+router.get('/api/feedback', async (request, env) => jsonResponse({ feedback: await space.listFeedback(env.DB) }, 200, corsHeaders(request, env)));
+router.put('/api/feedback/:id', async (request, env, params) => {
+  const r = await env.DB.prepare('UPDATE person_feedback SET done_at = ? WHERE id = ?').bind((await readJson(request))?.done ? Math.floor(Date.now() / 1000) : null, params.id).run();
+  return jsonResponse(r.meta?.changes ? { saved: true } : { error: 'Unknown message.' }, r.meta?.changes ? 200 : 404, corsHeaders(request, env));
+});
+router.get('/api/clients/:id/search', async (request, env, params) => { const id = knownCandidate(params.id); return id ? jsonResponse(await space.readSearch(env.DB, id), 200, corsHeaders(request, env)) : badCandidate(request, env, params.id); });
+router.put('/api/clients/:id/search', async (request, env, params) => { const id = knownCandidate(params.id); return id ? answer(await space.saveSearch(env.DB, id, await readJson(request), false), request, env) : badCandidate(request, env, params.id); });
+router.post('/api/clients/:id/screen', async (request, env, params, url) => { const id = knownCandidate(params.id); return id ? answer(await space.screenNext(env.DB, id, screenCursor(url)), request, env) : badCandidate(request, env, params.id); });
 
 // Removes a client and everything held about them, in one atomic batch (the privacy notice promises deletion on request). Operator only. The two built-in
 // candidates cannot be removed. Shared job postings stay; what is removed is every row tied to this client, their application record (name, e-mail, phone)
 // and any cached answers that mention the client.
 const CLIENT_DATA_TABLES = ['candidate_job_scores', 'candidate_qualifications', 'qualification_history', 'application_history', 'application_followups', 'job_feedback', 'applications', 'past_applications',
-  'candidate_strategy', 'client_view_tokens', 'client_profiles', 'client_requests'] as const;
+  'candidate_strategy', 'apply_queue', 'seeker_snapshot', 'seeker_dirty', 'person_sessions', 'person_pins', 'person_search', 'person_kit', 'job_drafts', 'person_feedback', 'oauth_grants', 'access_log', 'client_track_links', 'client_view_tokens', 'client_profiles', 'client_requests', 'candidate_profile_configs'] as const;
 router.delete('/api/clients/:id', async (request, env, params) => {
   const id = knownCandidate(params.id);
   if (!id) return badCandidate(request, env, params.id);
@@ -3726,7 +3878,11 @@ async function readCapped(request: Request, max: number): Promise<string | null>
 const NO_INDEX = { 'X-Robots-Tag': 'noindex, nofollow, noarchive, nosnippet, noimageindex' };
 const BOT_UA = /(?:bot|crawler|spider)[\/;\s)]|slackbot|facebookexternalhit|facebookcatalog|whatsapp|telegrambot|linkedinbot|discordbot|pinterest|slurp|ia_archiver|archive\.org|gptbot|chatgpt|oai-searchbot|claudebot|claude-web|anthropic-ai|ccbot|perplexity|bytespider|amazonbot|applebot|google-extended|googleother|google-inspectiontool|yandex|baiduspider|duckduckbot|semrush|ahrefs|mj12bot|dotbot|petalbot|scrapy|headlesschrome.*\bbot\b/i;
 const isBot = (request: Request) => BOT_UA.test(request.headers.get('User-Agent') || '');
-const SITE_HEADERS = { ...NO_INDEX, 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Frame-Options': 'DENY' };
+const SITE_HEADERS = { ...NO_INDEX, 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Frame-Options': 'DENY', 'Strict-Transport-Security': 'max-age=31536000', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()' };
+// The site's pages run only the inline scripts written in site.ts (by hash), so text that found its way into a page could not run.
+let siteCsp: Promise<string> | null = null;
+const sitePolicy = () => (siteCsp ??= Promise.all(site.SCRIPTS.map(async (s) => "'sha256-" + btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))))) + "'"))
+  .then((h) => `default-src 'self'; script-src ${h.join(' ')}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`));
 async function handleSite(request: Request, env: Env, url: URL): Promise<Response | null> {
   const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, '') : url.pathname;
   if (!SITE_PATHS.has(path)) {
@@ -3873,7 +4029,8 @@ const BACKUP_SKIP = new Set(['/api/health', '/api/version']);
 const BACKUP_TTL_SECONDS = 3 * 24 * 3600, BACKUP_REFRESH_MS = 5 * 60 * 1000;
 const backupStamp = new Map<string, number>();
 const backupCache = (): any => (globalThis as any).caches?.default || null;
-function backupEligible(request: Request): boolean {
+function backupEligible(request: Request, env: Env): boolean {
+  if (!publicPeople(env)) return false;   // private people: no copy is kept or served outside the database
   // A request that carries a share link (X-View-Token) is "public" level but its answer can include the link's private client (the candidate list, the overview),
   // and the backup copy is keyed by URL alone: storing it would hand that client to the next anonymous visitor during an outage. Only answers produced for a
   // plain anonymous visitor are kept.
@@ -3899,7 +4056,7 @@ async function backupStore(request: Request, env: Env, body: string): Promise<vo
 }
 async function backupServe(request: Request, env: Env): Promise<Response | null> {
   try {
-    if (!backupEligible(request)) return null;
+    if (!backupEligible(request, env)) return null;
     const c = backupCache(); if (!c) return null;
     const hit = await c.match(backupKey(request, env));
     if (!hit) return null;
@@ -3921,32 +4078,83 @@ export default {
   },
 };
 
+// ---- Claude's connector and its sign-in (worker/mcp.ts, worker/oauth.ts) ----
+async function handleConnector(request: Request, env: Env, url: URL): Promise<Response> {
+  const cors = corsHeaders(request, env) as Record<string, string>, token = oauth.bearer(request);
+  let person: Session | null = null, operator = false;
+  if (request.method !== 'OPTIONS') {
+    if (oauth.isAppToken(token)) {   // never tried as an operator key, so an expired one cannot lock the operator out
+      person = await oauth.personOf(env.DB, token);
+      if (!person) return oauth.askToSignIn(url, cors, true);
+    } else if (token) {
+      const denied = await checkOperatorAuth(request, env);
+      if (denied) return denied.status === 403 ? oauth.askToSignIn(url, cors, true) : denied;
+      operator = true;
+    } else if (!publicPeople(env) && (request.method !== 'GET' || (request.headers.get('Accept') || '').includes('text/event-stream'))) return oauth.askToSignIn(url, cors, false);
+  }
+  const mine = (r: Request) => (person ? actAs(r, person) : r);
+  return handleMcpRequest(request, env, {
+    person: person?.candidate_id ?? null,
+    writeAllowed: () => trackerWriteAllowed(mine(new Request(url.origin + '/mcp')), env),
+    callApi: (subReq) => router.handle(mine(subReq), env),
+    isBuiltinCandidate: (cid) => publicPeople(env) && BUILTIN_IDS.includes(cid) && !PRIVATE_IDS.has(cid),
+    isOperator: async () => operator,
+    openTrackerEnabled: () => openTracker(env),
+    corsHeaders: () => cors,
+  });
+}
+const OAUTH_MAX_BYTES = 8192;
+async function handleOAuth(request: Request, env: Env, url: URL): Promise<Response> {
+  const path = url.pathname, plain = (body: string, status: number) => new Response(body, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
+  if (request.method === 'GET') { const doc = oauth.discovery(url); if (doc) return doc; }
+  if (path === '/oauth/authorize' ? !['GET', 'POST'].includes(request.method) : !['/oauth/register', '/oauth/token', '/oauth/revoke'].includes(path)) return plain('Not found', 404);
+  if (path !== '/oauth/authorize' && request.method !== 'POST') return plain('Use POST', 405);
+  const raw = request.method === 'POST' ? await readCapped(request, OAUTH_MAX_BYTES) : '';
+  if (raw === null) return plain('Too large', 413);
+  if (path === '/oauth/register') return oauth.register(raw);
+  if (path === '/oauth/token') return oauth.tokenEndpoint(env.DB, raw, url.origin);
+  if (path === '/oauth/revoke') return oauth.revokeEndpoint(env.DB, raw);
+  // the page the person sees
+  const s = await site.loadSettings(env.DB);
+  const page = async (body: string, status: number, returnTo = '') => new Response(site.layout(s, { title: `Connect Claude · ${s.brand_name}`, description: '', path, body, origin: url.origin, noindex: true })
+    .replace('</body>', () => `<script>${site.SCRIPTS[2]}</script></body>`), { status, headers: { ...SITE_HEADERS, 'Cache-Control': 'no-store',
+    // a browser applies form-action to the redirect after the form too, so the one return address of this request is allowed
+    'Content-Security-Policy': (await sitePolicy()).replace("form-action 'self'", `form-action 'self'${returnTo ? ' ' + new URL(returnTo).origin : ''}`) } });
+  const problem = (text: string) => page(`<section class="page-h"><div class="wrap"><h1>Cannot connect</h1><p>${site.esc(text)}</p></div></section>`, 400);
+  const form = request.method === 'POST' ? new URLSearchParams(raw) : url.searchParams;
+  if (request.method === 'POST' && request.headers.get('Origin') !== url.origin) return problem('This form must be sent from this page. Start again from Claude.');
+  const read = oauth.readAsk(form, url.origin);
+  if ('problem' in read) return problem(read.problem);
+  const go = (to: string) => new Response(null, { status: 303, headers: { Location: to, 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } });
+  if ('redirect' in read) return go(read.redirect);
+  if (request.method === 'GET') return page(oauth.consentPage(read.ask, url.origin), 200, read.ask.redirect_uri);
+  const done = await oauth.approve(env.DB, request, read.ask, url.origin, form.get('link') || '', form.get('pin') || '');
+  return 'redirect' in done ? go(done.redirect) : page(oauth.consentPage(read.ask, url.origin, done.error), done.status, read.ask.redirect_uri);
+}
+
 async function handleRequest(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const reqUrl = new URL(request.url);
-    if (reqUrl.pathname === '/mcp') {
-      return handleMcpRequest(request, env, {
-        callApi: (subReq) => router.handle(subReq, env),
-        isBuiltinCandidate: (cid) => BUILTIN_IDS.includes(cid) && !PRIVATE_IDS.has(cid),
-        isOperator: async (req) => !(await checkOperatorAuth(req, env)),
-        openTrackerEnabled: () => openTracker(env),
-        corsHeaders: (req) => corsHeaders(req, env),
-      });
+    if (reqUrl.pathname === '/mcp') return handleConnector(request, env, reqUrl);
+    if (reqUrl.pathname.startsWith('/oauth/') || reqUrl.pathname.startsWith('/.well-known/')) {
+      try { return await handleOAuth(request, env, reqUrl); }
+      catch (e: any) { logPrivately('oauth_error', reqUrl.pathname, e?.message || e); return jsonResponse({ error: 'temporarily_unavailable' }, 503, { 'Cache-Control': 'no-store', 'Retry-After': '300' }); }
     }
     if (isBot(request) && reqUrl.pathname !== '/robots.txt') return new Response('Not available', { status: 403, headers: { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' } });
     try {
       const u = new URL(request.url);
       if (!u.pathname.startsWith('/api/')) {
         const page = await handleSite(request, env, u);
-        if (page) return page;
+        if (page) { if ((page.headers.get('Content-Type') || '').includes('text/html')) page.headers.set('Content-Security-Policy', await sitePolicy()); return page; }
       }
       const res = await router.handle(request, env);
       if (!new URL(request.url).pathname.startsWith('/api/')) return res;
       // Every API answer names the commit that produced it, so post-deploy checks can tell this version from the previous one.
       const headers = new Headers(res.headers);
       headers.set('X-Worker-Commit', env.GIT_COMMIT || 'unknown');
+      if (!headers.has('Cache-Control')) headers.set('Cache-Control', 'no-store');
       headers.set('X-Content-Type-Options', 'nosniff'); headers.set('X-Frame-Options', 'DENY'); headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
       const out = new Response(res.body, { status: res.status, headers });
-      if (backupEligible(request)) {
+      if (backupEligible(request, env)) {
         if (res.status === 200 && (headers.get('Content-Type') || '').includes('json')) ctx.waitUntil(out.clone().text().then((t) => backupStore(request, env, t)));
         else if (res.status === 503) { const stale = await backupServe(request, env); if (stale) return stale; }
       }

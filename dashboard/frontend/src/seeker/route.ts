@@ -8,13 +8,13 @@
 //   /app                       the remembered person's Today, or the two names on a first visit
 import { Person, PEOPLE } from './format';
 
-export type View = 'home' | 'today' | 'applications' | 'all' | 'hidden' | 'best' | 'worth' | 'good';
+export type View = 'home' | 'today' | 'applications' | 'all' | 'hidden' | 'best' | 'worth' | 'good' | 'privacy' | 'profile';
 export interface Route { person: Person | null; view: View; jobId: string | null }
-const VIEWS: View[] = ['today', 'applications', 'all', 'hidden', 'best', 'worth', 'good'];
+const VIEWS: View[] = ['today', 'applications', 'all', 'hidden', 'best', 'worth', 'good', 'privacy', 'profile'];
 
 export function parseRoute(hash: string, underneath: View = 'today'): Route {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
-  const person = PEOPLE.includes(parts[0] as Person) ? (parts[0] as Person) : null;
+  const person = PEOPLE.includes(parts[0] as Person) ? (parts[0] as Person) : PEOPLE.length === 1 ? PEOPLE[0] : null;
   if (!person) return { person: null, view: 'home', jobId: null };
   if (parts[1] === 'job' && parts[2]) {
     let id = parts.slice(2).join('/');
@@ -35,7 +35,7 @@ const PERSON_KEY = 'seeker:person';
 export function rememberedPerson(): Person | null {
   try { const p = window.localStorage.getItem(PERSON_KEY); return PEOPLE.includes(p as Person) ? (p as Person) : null; } catch { return null; }
 }
-export function rememberPerson(p: Person): void { try { window.localStorage.setItem(PERSON_KEY, p); } catch { /* private window */ } }
+export function rememberPerson(p: Person): void { if (p === 'me') return; try { window.localStorage.setItem(PERSON_KEY, p); } catch { /* private window */ } }
 
 /** "New since your last visit" (plan U5) counts per device, not the server's "new today": the time of the previous visit is kept in this browser.
  *  The baseline stays fixed for the whole visit (this tab), so a reload does not empty the list; the next visit compares with this one. */

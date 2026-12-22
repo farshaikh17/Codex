@@ -3,8 +3,10 @@ import { UserPlus, Link2, Download, RefreshCw, Eye, EyeOff, Trash2 } from 'lucid
 import { SiteSettingsPanel } from './SiteSettingsPanel';
 import {
   ClientRequest, fetchClientRequests, updateClientRequest, deleteClientRequest,
-  ClientRecord, ShareLink, fetchClients, createClient, updateClient, backfillClient, fetchShareLinks, createShareLink, revokeShareLink, downloadExport,
-} from '../api';
+  ClientRecord, ShareLink, fetchClients, createClient, updateClient, backfillClient, fetchShareLinks, createShareLink, revokeShareLink, downloadExport, resetPin, fetchAccess, signOutClient, type AccessSummary } from '../api';
+import { eventText } from '../seeker/access';
+import { SearchForm } from '../seeker/SearchForm';
+import { FeedbackItem, fetchFeedback, markFeedback, fetchSearch, saveSearch, screenJobs } from '../workspaceApi';
 
 // Operator page: onboard a client, screen the existing jobs for them, share a read-only link, export their list.
 // A new client is private until made public; the built-in two keep their own rules and visibility.
@@ -18,12 +20,18 @@ export const ClientsView: React.FC<{ onOpenClient: (id: string) => void; onClien
   const [notice, setNotice] = useState<string | null>(null);
   const [form, setForm] = useState({ ...EMPTY });
   const [busy, setBusy] = useState<string | null>(null);
+  const [access, setAccess] = useState<Record<string, AccessSummary>>({});
   const [links, setLinks] = useState<Record<string, ShareLink[]>>({});
-  const [newLink, setNewLink] = useState<{ id: string; url: string } | null>(null);
+  const [newLink, setNewLink] = useState<{ id: string; url: string; track: boolean } | null>(null);
   const [requests, setRequests] = useState<ClientRequest[] | null>(null);
   const [requestCounts, setRequestCounts] = useState<Record<string, number>>({});
   const [fromRequest, setFromRequest] = useState<ClientRequest | null>(null);
-  const [tab, setTab] = useState<'clients' | 'requests' | 'site'>('clients');
+  const [tab, setTab] = useState<'clients' | 'requests' | 'messages' | 'site'>('clients');
+  const [messages, setMessages] = useState<FeedbackItem[] | null>(null);
+  const loadMessages = useCallback(async () => { try { setMessages(await fetchFeedback()); } catch (e: any) { setError(e.message); } }, []);
+  useEffect(() => { loadMessages(); }, [loadMessages]);
+  const openMessages = (messages || []).filter((m) => !m.done_at).length;
+  const [searchOf, setSearchOf] = useState<string | null>(null);
   const loadRequests = useCallback(async () => {
     try { const r = await fetchClientRequests('OPEN'); setRequests(r.requests); setRequestCounts(r.counts); } catch (e: any) { setError(e.message); }
   }, []);
@@ -45,6 +53,15 @@ export const ClientsView: React.FC<{ onOpenClient: (id: string) => void; onClien
     setBusy(label); setError(null); setNotice(null);
     try { await fn(); } catch (e: any) { setError(e.message); } finally { setBusy(null); }
   };
+  // A person with their own search gets the newest jobs that fit it; the built-in two and people set up before it are screened against every open job.
+  const screen = async (id: string) => ((clients || []).find((c) => c.id === id)?.builtin || !(await fetchSearch(id)).set ? screenAll(id) : screenJobs(() => {}, id));
+  const setUp = async (id: string) => {
+    const { choices, options } = await fetchSearch(id);
+    const home = options.countries.find((x) => x.name.toLowerCase() === form.home_country.trim().toLowerCase())?.code;
+    if (!home) return screenAll(id);   // a country the search rules do not know yet: the plain keyword match, as before
+    await saveSearch({ ...choices, home, work: form.location_mode === 'HOME_OR_RELOCATE' ? 'both' : 'remote', abroad: form.location_mode === 'HOME_OR_RELOCATE', level: form.total_years_experience === '' ? 'experienced' : choices.level }, id);
+    return screenJobs(() => {}, id);
+  };
   const screenAll = async (id: string) => {
     let total = 0, cursor: number | null = null;       // each call continues where the previous one stopped, so it reads about 40 jobs, not the whole catalogue
     for (let i = 0; i < 150; i++) {                      // batches of 40 (CPU limit per request), at most 6,000 jobs per click
@@ -65,9 +82,9 @@ export const ClientsView: React.FC<{ onOpenClient: (id: string) => void; onClien
         qualification_threshold: Number(form.qualification_threshold), primary_skills: split(form.primary_skills), visibility: form.visibility,
         search_profile: { role_keywords: split(form.role_keywords), avoid_keywords: split(form.avoid_keywords), location_mode: form.location_mode, home_country: form.home_country },
       });
-      const n = await screenAll(c.id);
+      const n = await setUp(c.id);
       if (fromRequest) { await updateClientRequest(fromRequest.id, 'CONVERTED', c.id); setFromRequest(null); await loadRequests(); }
-      setNotice(`Created ${c.full_name} (${c.id}) and screened ${n} active jobs for them.`);
+      setNotice(`Created ${c.full_name} (${c.id}) and added ${n} matching open jobs. Check "What they look for", then send a personal link.`);
       setForm({ ...EMPTY });
       await load(); onClientsChanged();
     });
@@ -88,9 +105,19 @@ export const ClientsView: React.FC<{ onOpenClient: (id: string) => void; onClien
   const newCount = requestCounts.NEW || 0;
   return (
     <div className="space-y-6" data-testid="clients-view">
-      <div className="flex flex-wrap gap-2">{tabBtn('clients', 'Clients')}{tabBtn('requests', `Applications${newCount ? ` (${newCount} new)` : ''}`)}{tabBtn('site', 'Public site')}</div>
+      <div className="flex flex-wrap gap-2">{tabBtn('clients', 'Clients')}{tabBtn('requests', `Applications${newCount ? ` (${newCount} new)` : ''}`)}{tabBtn('messages', `Messages${openMessages ? ` (${openMessages} new)` : ''}`)}{tabBtn('site', 'Public site')}</div>
       {tab !== 'clients' && error && <div role="alert" className="p-3 rounded-lg border border-rose-300 bg-rose-50 text-rose-900 text-sm">{error}</div>}
       {tab === 'site' && <SiteSettingsPanel />}
+      {tab === 'messages' && (
+        <div className="bg-white border border-slate-200 rounded-xl shadow-sm" data-testid="messages-view">
+          <div className="p-5 border-b border-slate-100"><h2 className="text-lg font-bold">Messages from people</h2><p className="text-xs text-slate-500 mt-1">What people sent from "Something wrong? Tell us" on their page.</p></div>
+          {messages === null ? <div className="p-5 text-sm text-slate-600">Loading…</div> : messages.length === 0 ? <div className="p-5 text-sm text-slate-600">No messages yet.</div> : (
+            <ul className="divide-y divide-slate-100">{messages.map((m) => (
+              <li key={m.id} className={`p-5 flex items-start justify-between gap-4 ${m.done_at ? 'text-slate-600' : ''}`}><div className="min-w-0"><b>{m.full_name || m.candidate_id}</b><span className="text-xs text-slate-600"> · {new Date(m.created_at * 1000).toLocaleString()}{m.page ? ` · on ${m.page}` : ''}</span><p className="text-sm mt-1 whitespace-pre-wrap break-words">{m.message}</p></div>
+                <button disabled={!!busy} onClick={() => run('msg-' + m.id, async () => { await markFeedback(m.id, !m.done_at); await loadMessages(); })} className="shrink-0 text-xs px-3 py-1.5 rounded-full border border-slate-300 hover:bg-slate-50">{m.done_at ? 'Open again' : 'Done'}</button></li>))}
+            </ul>)}
+        </div>
+      )}
       {tab === 'requests' && (
         <div className="bg-white border border-slate-200 rounded-xl shadow-sm" data-testid="requests-view">
           <div className="p-5 border-b border-slate-100"><h2 className="text-lg font-bold">Applications from the website</h2>
@@ -158,13 +185,13 @@ export const ClientsView: React.FC<{ onOpenClient: (id: string) => void; onClien
       {error && <div role="alert" className="p-3 rounded-lg border border-rose-300 bg-rose-50 text-rose-900 text-sm">{error}</div>}
       {newLink && (
         <div className="p-4 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 text-sm" data-testid="new-share-link">
-          <div className="font-semibold">Share link for {newLink.id} — shown once</div>
+          <div className="font-semibold">{newLink.track ? 'Personal link' : 'Share link'} for {newLink.id} — shown once</div>
           <div className="mt-2 flex gap-2 items-center">
             <input readOnly value={newLink.url} className="flex-1 font-mono text-xs border border-amber-300 rounded px-2 py-1 bg-white" onFocus={(e) => e.currentTarget.select()} />
             <button className="px-2 py-1 rounded bg-amber-600 text-white text-xs" onClick={() => navigator.clipboard?.writeText(newLink.url)}>Copy</button>
             <button className="px-2 py-1 rounded border border-amber-400 text-xs" onClick={() => setNewLink(null)}>Done</button>
           </div>
-          <div className="text-xs mt-1">Anyone with this link can read this client's dashboard (read-only) until you revoke it.</div>
+          <div className="text-xs mt-1">{newLink.track ? "Send this to that person only, in a private message. They choose a PIN the first time they open it; after that the link does not open without the PIN. Ask them to open it soon." : "Anyone with this link can read this client's dashboard (read-only) until you revoke it."}</div>
         </div>
       )}
 
@@ -189,20 +216,34 @@ export const ClientsView: React.FC<{ onOpenClient: (id: string) => void; onClien
                     <div className="flex flex-wrap gap-1.5 text-xs">
                       {!c.builtin && <button disabled={!!busy} onClick={() => run('vis-' + c.id, async () => { await updateClient(c.id, { visibility: c.visibility === 'private' ? 'public' : 'private' }); await load(); onClientsChanged(); })}
                         className="px-2 py-1 rounded border border-slate-300 hover:bg-slate-50">{c.visibility === 'private' ? 'Make public' : 'Make private'}</button>}
-                      <button disabled={!!busy} onClick={() => run('fill-' + c.id, async () => { const n = await screenAll(c.id); setNotice(`Screened ${n} more active jobs for ${c.full_name}.`); await load(); })}
+                      {!c.builtin && <button disabled={!!busy} aria-expanded={searchOf === c.id} onClick={() => setSearchOf(searchOf === c.id ? null : c.id)} className="px-2 py-1 rounded border border-slate-300 hover:bg-slate-50">What they look for</button>}
+                      <button disabled={!!busy} onClick={() => run('fill-' + c.id, async () => { const n = await screen(c.id); setNotice(`Added ${n} more jobs for ${c.full_name}.`); await load(); })}
                         className="px-2 py-1 rounded border border-slate-300 hover:bg-slate-50 inline-flex items-center gap-1"><RefreshCw className="w-3 h-3" /> Screen new jobs</button>
-                      <button disabled={!!busy} onClick={() => run('link-' + c.id, async () => { const l = await createShareLink(c.id, 'shared ' + new Date().toISOString().slice(0, 10)); setNewLink({ id: c.id, url: window.location.origin + l.path }); await load(); await showLinks(c.id); })}
+                      {c.visibility === 'private' && <button disabled={!!busy} onClick={() => run('track-' + c.id, async () => { const l = await createShareLink(c.id, 'personal ' + new Date().toISOString().slice(0, 10), true); setNewLink({ id: c.id, url: window.location.origin + l.path, track: true }); await load(); await showLinks(c.id); })}
+                        className="px-2 py-1 rounded border border-slate-300 hover:bg-slate-50 inline-flex items-center gap-1"><Link2 className="w-3 h-3" /> New personal link</button>}
+                      <button disabled={!!busy} onClick={() => run('link-' + c.id, async () => { const l = await createShareLink(c.id, 'shared ' + new Date().toISOString().slice(0, 10)); setNewLink({ id: c.id, url: window.location.origin + l.path, track: false }); await load(); await showLinks(c.id); })}
                         className="px-2 py-1 rounded border border-slate-300 hover:bg-slate-50 inline-flex items-center gap-1"><Link2 className="w-3 h-3" /> New share link</button>
                       <button disabled={!!busy} onClick={() => showLinks(c.id)} className="px-2 py-1 rounded border border-slate-300 hover:bg-slate-50">Links</button>
+                      <button disabled={!!busy} onClick={() => run('acc-' + c.id, async () => { const a = await fetchAccess(c.id); setAccess((m) => ({ ...m, [c.id]: a })); })} className="px-2 py-1 rounded border border-slate-300 hover:bg-slate-50">Sign-ins</button>
                       <button disabled={!!busy} onClick={() => run('csv-' + c.id, () => downloadExport(c.id))} className="px-2 py-1 rounded border border-slate-300 hover:bg-slate-50 inline-flex items-center gap-1"><Download className="w-3 h-3" /> CSV</button>
                     </div>
                   </td>
                 </tr>
+                {searchOf === c.id && <tr className="bg-slate-50/60"><td colSpan={6} className="p-4"><div className="max-w-2xl"><SearchForm clientId={c.id} onDone={async (n) => { setSearchOf(null); setNotice(`Saved what ${c.full_name} looks for. ${n} jobs added to their list.`); await load(); onClientsChanged(); }} /></div></td></tr>}
+                {access[c.id] && (
+                  <tr className="bg-slate-50/60" data-testid="client-access"><td colSpan={6} className="px-3 pb-3 text-xs space-y-1">
+                    <div className="flex items-center gap-3"><b>{access[c.id].devices.length ? `Signed in on ${access[c.id].devices.length} device${access[c.id].devices.length > 1 ? 's' : ''}` : 'Not signed in anywhere'}</b>
+                      {access[c.id].apps.length > 0 && <span>{access[c.id].apps.length} connected app{access[c.id].apps.length > 1 ? 's' : ''}</span>}
+                      {(access[c.id].devices.length > 0 || access[c.id].apps.length > 0) && <button className="text-rose-700 hover:underline" onClick={() => run('out-' + c.id, async () => { await signOutClient(c.id); const a = await fetchAccess(c.id); setAccess((m) => ({ ...m, [c.id]: a })); })}>Sign out everywhere</button>}</div>
+                    {access[c.id].events.map((e, i) => <div key={i} className="text-slate-600">{new Date(e.at * 1000).toLocaleString()} · {eventText(e.event)}{e.device ? ` · ${e.device}` : ''}</div>)}
+                  </td></tr>
+                )}
                 {links[c.id] && (
                   <tr className="bg-slate-50/60"><td colSpan={6} className="px-3 pb-3 text-xs">
                     {links[c.id].length === 0 ? <span className="text-slate-500">No share links.</span> : links[c.id].map((l) => (
                       <div key={l.link_id} className="flex items-center gap-3 py-0.5" data-link-id={l.link_id}>
-                        <span className="font-mono">{l.link_id}</span><span>{l.label || ''}</span><span className="text-slate-500">created {l.created_at}</span>
+                        <span className="font-mono">{l.link_id}</span><span>{l.label || ''}</span><span>{l.can_track ? (l.pin_set ? 'personal, PIN set' : 'personal, not opened yet') : 'read-only'}</span><span className="text-slate-500">created {l.created_at}</span>
+                        {!l.revoked_at && !!l.pin_set && <button className="text-slate-700 hover:underline" onClick={() => { if (window.confirm('Reset the PIN? They choose a new one the next time they open the same link, and all their devices on it are signed out.')) run('pin-' + l.link_id, async () => { await resetPin(c.id, l.link_id); await showLinks(c.id); setNotice('PIN reset.'); }); }}>Reset PIN</button>}
                         {l.revoked_at ? <span className="text-rose-600">revoked {l.revoked_at}</span> :
                           <button className="text-rose-700 inline-flex items-center gap-1 hover:underline" onClick={() => run('rev-' + l.link_id, async () => { await revokeShareLink(c.id, l.link_id); await showLinks(c.id); await load(); })}><Trash2 className="w-3 h-3" /> Revoke</button>}
                       </div>))}

@@ -187,7 +187,8 @@ def main():
     for cid, p in profs.items():
         # built-in candidates: the fixed searches above; a resold client: its own role keywords, in its home country
         home = p['home'].title()
-        queries = QUERIES.get(cid) or [(w, home, home, INDIA_SITES if home == 'India' else ['indeed', 'linkedin']) for w in p.get('keywords', [])]
+        # a profile config's own searches (engine/profile_plan.py, at most 5): [term, location, country, sites]
+        queries = QUERIES.get(cid) or [tuple(q) for q in p.get('jobspy') or []] or [(w, home, home, INDIA_SITES if home == 'India' else ['indeed', 'linkedin']) for w in p.get('keywords', [])]
         if cid not in QUERIES:
             queries = queries[:MAX_QUERIES]
         # the Worker's own role rule (wide_role, as the dataset intake uses) when the profile carries it; the search's own role rule otherwise

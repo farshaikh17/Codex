@@ -2,10 +2,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Job } from '../types';
 import { TodayData, fetchJobs, fetchHiddenJobs } from '../api';
-import { updatedNote } from '../jobHelpers';
+import { updatedNote, loadFailed } from '../jobHelpers';
 import { seekerLists } from './listFilters';
-import { JobCard, btnPlain, btnChosen } from './JobCard';
-import { todayLabel, listedAt, updatedText } from './format';
+import { JobCard, LoadingCards, btnPlain, btnChosen } from './JobCard';
+import { todayLabel, listedAt, updatedText, skillLabel } from './format';
 
 export interface CardActions {
   onOpen: (job: Job) => void;
@@ -28,6 +28,7 @@ export type ListView = 'all' | 'applications' | 'hidden' | 'best' | 'worth' | 'g
 export const TodayView: React.FC<{ name?: string; data: TodayData; baseline: number; lastRunAt: string | null | undefined; actions: CardActions; go: (view: ListView) => void }> = ({ name, data, baseline, lastRunAt, actions, go }) => {
   const [openWorth, setOpenWorth] = useState(false);
   const [allNew, setAllNew] = useState(false);
+  const [showFilter, setShowFilter] = useState(false);
   const [query, setQuery] = useState('');
   const [roleFilter, setRoleFilter] = useState('');
   const [modeFilter, setModeFilter] = useState<'ALL' | 'REMOTE' | 'ONSITE'>('ALL');
@@ -49,6 +50,8 @@ export const TodayView: React.FC<{ name?: string; data: TodayData; baseline: num
   const worth = data.worth_a_try.filter((j) => !isNew.has(j.id) && matchesFilter(j));
   const hasFilter = Boolean(query.trim() || roleFilter || modeFilter !== 'ALL');
   const c = data.counts;
+  const everythingElse = c.everything_else ?? c.everything - c.best - c.worth_a_try;
+  const nothingToday = !hasFilter && c.best + c.worth_a_try === 0;
   const note = updatedNote(lastRunAt);
   const card = (j: Job, fresh = false) => <JobCard key={j.id} job={j} isNew={fresh} {...actions} />;
 
@@ -58,7 +61,7 @@ export const TodayView: React.FC<{ name?: string; data: TodayData; baseline: num
       const k = j.role_family || 'Other';
       counts.set(k, (counts.get(k) || 0) + 1);
     }
-    return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+    return [...counts.entries()].sort((a, b) => Number(a[0] === 'Other') - Number(b[0] === 'Other') || b[1] - a[1]).slice(0, 5);
   }, [all]);
   const topSkills = useMemo(() => {
     const counts = new Map<string, number>();
@@ -73,70 +76,56 @@ export const TodayView: React.FC<{ name?: string; data: TodayData; baseline: num
   const pipeTotal = Math.max(1, c.applications.total);
 
   return (
-    <div className="space-y-6">
-      <div className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h2 className="text-2xl font-bold text-slate-900 tracking-tight">{name ? `${name}'s Job Dashboard` : "Today's Dashboard"}</h2>
-            <p className="text-sm text-slate-700 mt-1" data-testid="status-line">
-              <span>{todayLabel()}</span>
-              <span> · {newOnes.length} new since your last visit</span>
-              <span> · </span><button type="button" onClick={() => go('good')} className="underline underline-offset-2 min-h-[44px] -my-3 font-medium text-slate-900" data-testid="more-good">{c.more_good} more good match{c.more_good === 1 ? '' : 'es'}</button>
-              {note && (note.stale
-                ? <span> · <span role="status" className="rounded-full bg-amber-200 text-amber-950 px-2.5 py-0.5 font-medium" data-testid="updated-note">{note.label}</span></span>
-                : <span data-testid="updated-note"> · {updatedText(lastRunAt)}</span>)}
-            </p>
-          </div>
-          <button type="button" onClick={() => go('all')} className={btnPlain}>Browse all jobs</button>
+    <div className="space-y-3 sm:space-y-4">
+      {/* QA round 2: jobs first. One compact line, then the first job; the numbers sit beside the list (below it on a phone). */}
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h2 className="hidden sm:block text-xl font-bold text-slate-900 tracking-tight">{name ? `${name} jobs today` : "Today's jobs"}</h2>
+          <p className="text-sm text-slate-700" data-testid="status-line">
+            <span>{todayLabel()}</span>
+            <span> · {newOnes.length} new since your last visit</span>
+            {c.more_good > 0 && <><span> · </span><button type="button" onClick={() => go('good')} className="underline underline-offset-2 min-h-[44px] -my-3 font-medium text-slate-900" data-testid="more-good">{c.more_good} more good match{c.more_good === 1 ? '' : 'es'}</button></>}
+            {note && (note.stale
+              ? <span> · <span role="status" title={`${note.title} New jobs arrive with the next update.`} className="inline-block whitespace-nowrap rounded-full bg-amber-200 text-amber-950 px-2.5 font-medium" data-testid="updated-note">{note.label}</span></span>
+              : <span data-testid="updated-note"> · {updatedText(lastRunAt)}</span>)}
+          </p>
         </div>
-
-        {c.followups_due > 0 && (
-          <button type="button" onClick={() => go('applications')} data-testid="nudge" className="w-full min-h-[44px] rounded-xl bg-amber-100 text-amber-950 border border-amber-300 text-base font-semibold px-4 text-left hover:bg-amber-200/70 transition-colors">
-            {c.followups_due} follow-up{c.followups_due === 1 ? '' : 's'} due — review now →
-          </button>
-        )}
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-          <button type="button" onClick={() => go('best')} className="text-left rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5 hover:bg-emerald-50 transition-colors min-h-[44px]">
-            <p className="text-sm font-semibold text-emerald-900">Best matches</p>
-            <p className="text-2xl font-bold text-slate-900 mt-1">{c.best}</p>
-            <p className="text-sm text-emerald-800 mt-0.5">Ready to apply</p>
-          </button>
-          <button type="button" onClick={() => go('worth')} className="text-left rounded-xl border border-amber-200 bg-amber-50/50 p-3.5 hover:bg-amber-50 transition-colors min-h-[44px]">
-            <p className="text-sm font-semibold text-amber-950">Worth a try</p>
-            <p className="text-2xl font-bold text-slate-900 mt-1">{c.worth_a_try}</p>
-            <p className="text-sm text-amber-900 mt-0.5">{newOnes.length} new today</p>
-          </button>
-          <button type="button" onClick={() => go('applications')} className="text-left rounded-xl border border-stone-200 bg-stone-50/70 p-3.5 hover:bg-stone-100/70 transition-colors min-h-[44px]">
-            <p className="text-sm font-semibold text-slate-800">My applications</p>
-            <p className="text-2xl font-bold text-slate-900 mt-1">{c.applications.total}</p>
-            <p className="text-sm text-slate-600 mt-0.5">{c.applications.saved} saved · {c.applications.waiting} waiting</p>
-          </button>
-          <button type="button" onClick={() => go('good')} className="text-left rounded-xl border border-stone-200 bg-stone-50/70 p-3.5 hover:bg-stone-100/70 transition-colors min-h-[44px]">
-            <p className="text-sm font-semibold text-slate-800">More to review</p>
-            <p className="text-2xl font-bold text-slate-900 mt-1">{c.everything_else}</p>
-            <p className="text-sm text-slate-600 mt-0.5">{c.more_good} good · {c.says_india} remote/India</p>
-          </button>
-        </div>
+        <button type="button" aria-expanded={showFilter || hasFilter} onClick={() => setShowFilter((o) => !o)} className={`${showFilter || hasFilter ? btnChosen : btnPlain} shrink-0`}>Filter</button>
       </div>
+
+      {c.followups_due > 0 && (
+        <button type="button" onClick={() => go('applications')} data-testid="nudge" className="w-full min-h-[44px] rounded-xl bg-amber-100 text-amber-950 border border-amber-300 text-base font-semibold px-4 text-left hover:bg-amber-200/70 transition-colors">
+          {c.followups_due} follow-up{c.followups_due === 1 ? '' : 's'} due: review now →
+        </button>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-6 items-start">
         <div className="space-y-6 min-w-0">
-          <div className="bg-white rounded-2xl border border-stone-200/90 p-3 shadow-sm space-y-2.5">
-            <div className="flex flex-wrap items-center gap-3">
-              <input type="search" aria-label="Filter today's jobs" placeholder="Filter today's picks by title, company, or skill" value={query} onChange={(e) => setQuery(e.target.value)}
-                className="flex-1 min-w-[200px] min-h-[44px] rounded-xl border border-slate-300 px-3 text-base placeholder:text-slate-500" />
-              {hasFilter && (
-                <button type="button" onClick={() => { setQuery(''); setRoleFilter(''); setModeFilter('ALL'); }} className={btnPlain}>Clear filter</button>
-              )}
+          {(showFilter || hasFilter) && (
+            <div className="bg-white rounded-2xl border border-stone-200/90 p-3 shadow-sm space-y-2.5">
+              <div className="flex flex-wrap items-center gap-3">
+                <input type="search" aria-label="Filter today's jobs" placeholder="Title, company or skill" value={query} onChange={(e) => setQuery(e.target.value)}
+                  className="flex-1 min-w-[200px] min-h-[44px] rounded-xl border border-slate-300 px-3 text-base placeholder:text-slate-500" />
+                {hasFilter && (
+                  <button type="button" onClick={() => { setQuery(''); setRoleFilter(''); setModeFilter('ALL'); }} className={btnPlain}>Clear filter</button>
+                )}
+              </div>
+              <div className="flex flex-wrap gap-3" role="group" aria-label="Workplace filter">
+                {([['ALL', 'All'], ['REMOTE', 'Remote'], ['ONSITE', 'On-site / Hybrid']] as const).map(([k, label]) => (
+                  <button key={k} type="button" aria-pressed={modeFilter === k} onClick={() => setModeFilter(k)}
+                    className={modeFilter === k ? btnChosen : btnPlain}>{label}</button>
+                ))}
+              </div>
             </div>
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Workplace filter">
-              {([['ALL', 'All modes'], ['REMOTE', 'Remote'], ['ONSITE', 'On-site / Hybrid']] as const).map(([k, label]) => (
-                <button key={k} type="button" aria-pressed={modeFilter === k} onClick={() => setModeFilter(k)}
-                  className={modeFilter === k ? btnChosen : btnPlain}>{label}</button>
-              ))}
+          )}
+
+          {nothingToday && (
+            <div className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm space-y-3" data-testid="empty-today">
+              <p className="text-base font-semibold text-slate-900">No new matches today.</p>
+              <p className="text-base text-slate-700">New jobs are looked for every day.{c.applications.total ? ' Your saved jobs and applications are in My applications.' : ''}</p>
+              {everythingElse > 0 && <button type="button" className={btnPlain} onClick={() => go('all')}>See all {everythingElse} jobs found so far</button>}
             </div>
-          </div>
+          )}
 
           {(newOnes.length > 0 || hasFilter) && filteredNew.length > 0 && (
             <Section title="New since your last visit" count={filteredNew.length} testid="section-new">
@@ -145,6 +134,7 @@ export const TodayView: React.FC<{ name?: string; data: TodayData; baseline: num
             </Section>
           )}
 
+          {!nothingToday && <>
           <Section title="Best matches" count={hasFilter ? best.length : c.best} testid="section-best">
             {best.length ? best.map((j) => card(j)) : <p className="text-base text-slate-600">{hasFilter ? 'No Best matches match that filter.' : c.best ? 'All of them are under "New" above.' : 'None today. Look through "Worth a try" below.'}</p>}
             {!hasFilter && c.best > data.best.length && <button type="button" className={btnPlain} onClick={() => go('best')}>Show all {c.best} best matches</button>}
@@ -160,17 +150,32 @@ export const TodayView: React.FC<{ name?: string; data: TodayData; baseline: num
             {(openWorth || hasFilter) && (worth.length ? <div className="space-y-3">{worth.map((j) => card(j))}</div> : <p className="text-base text-slate-600">Nothing else here today.</p>)}
             {(openWorth || hasFilter) && !hasFilter && c.worth_a_try > data.worth_a_try.length && <button type="button" className={btnPlain} onClick={() => go('worth')}>Show all {c.worth_a_try}</button>}
           </section>
+          </>}
 
           <div className="bg-white rounded-2xl border border-stone-200/90 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-slate-700">Want more options? Explore <strong className="text-slate-900">{c.more_good}</strong> good matches or browse the full list.</p>
+            <p className="text-sm text-slate-700">Lower-ranked jobs are kept too, in case one suits you.</p>
             <div className="flex flex-wrap gap-3">
-              <button type="button" onClick={() => go('all')} className={btnPlain} data-testid="show-everything">Show everything else ({c.everything_else ?? c.everything - c.best - c.worth_a_try})</button>
+              <button type="button" onClick={() => go('all')} className={btnPlain} data-testid="show-everything">Show everything else ({everythingElse})</button>
               {c.hidden > 0 && <button type="button" onClick={() => go('hidden')} className={btnPlain}>Hidden jobs ({c.hidden})</button>}
             </div>
           </div>
         </div>
 
         <aside aria-label="Insights and pipeline" className="space-y-4 lg:sticky lg:top-20">
+          <div className="grid grid-cols-2 gap-3">
+            {([
+              ['best', 'Best matches', c.best, 'Strongest fits', 'border-emerald-200 bg-emerald-50/60 hover:bg-emerald-50'],
+              ['worth', 'Worth a try', c.worth_a_try, 'Something to check first', 'border-amber-200 bg-amber-50/50 hover:bg-amber-50'],
+              ['applications', 'My applications', c.applications.total, `${c.applications.saved} saved · ${c.applications.waiting} waiting`, 'border-stone-200 bg-white hover:bg-stone-50'],
+              ['all', 'Everything else', everythingElse, `${c.more_good} of them good matches`, 'border-stone-200 bg-white hover:bg-stone-50'],
+            ] as [ListView, string, number, string, string][]).map(([view, label, n, sub, tone]) => (
+              <button key={view} type="button" onClick={() => go(view)} className={`text-left rounded-2xl border p-3.5 shadow-sm transition-colors ${tone}`}>
+                <p className="text-sm font-semibold text-slate-800">{label}</p>
+                <p className="text-2xl font-bold text-slate-900 mt-1">{n}</p>
+                <p className="text-sm text-slate-700 mt-0.5">{sub}</p>
+              </button>
+            ))}
+          </div>
           <section className="bg-white rounded-2xl border border-stone-200/90 p-4 shadow-sm space-y-3">
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-base font-bold text-slate-900">Application pipeline</h3>
@@ -200,7 +205,7 @@ export const TodayView: React.FC<{ name?: string; data: TodayData; baseline: num
                   return (
                     <button key={family} type="button" onClick={() => setRoleFilter(active ? '' : family)}
                       className={`w-full text-left rounded-xl p-2 min-h-[44px] border transition-colors ${active ? 'border-slate-900 bg-stone-100' : 'border-transparent hover:bg-stone-50'}`}>
-                      <div className="flex justify-between text-sm text-slate-800"><span className="font-medium truncate pr-2">{family}</span><span className="font-semibold shrink-0">{count}</span></div>
+                      <div className="flex justify-between text-sm text-slate-800"><span className="font-medium pr-2">{family}</span><span className="font-semibold shrink-0">{count}</span></div>
                       <div className="h-1.5 rounded-full bg-stone-100 mt-1.5 overflow-hidden"><div className="h-full rounded-full bg-emerald-600" style={{ width: `${pct}%` }} /></div>
                     </button>
                   );
@@ -216,7 +221,7 @@ export const TodayView: React.FC<{ name?: string; data: TodayData; baseline: num
                 {topSkills.map(([skill, count]) => (
                   <button key={skill} type="button" onClick={() => setQuery(query.toLowerCase() === skill.toLowerCase() ? '' : skill)}
                     className={`min-h-[44px] px-3 rounded-xl text-sm border transition-colors ${query.toLowerCase() === skill.toLowerCase() ? 'bg-slate-900 text-white border-slate-900' : 'bg-stone-50 text-slate-800 border-stone-200 hover:bg-stone-100'}`}>
-                    {skill} ({count})
+                    {skillLabel(skill)} ({count})
                   </button>
                 ))}
               </div>
@@ -266,7 +271,7 @@ export const AllView: React.FC<{ candidateId: string; which: string; total: numb
       ...list.filters,
       eligibility: filter === 'INDIA' ? 'ELIGIBLE' : undefined, workplace_type: filter === 'REMOTE' ? 'REMOTE_ANY' : undefined })
       .then((r) => { if (live) { setJobs(r.jobs); setCount(r.total); setLoading(false); if (userChange) setSaid(`${r.total} job${r.total === 1 ? '' : 's'} found.`); } })
-      .catch(() => { if (live) { setError('Could not load the list. Check the connection and try again.'); setLoading(false); setSaid(''); } });
+      .catch(() => { if (live) { setError(loadFailed('the list')); setLoading(false); setSaid(''); } });
     return () => { live = false; };
   }, [candidateId, filter, sort, term, page, refreshKey, which]);   // eslint-disable-line react-hooks/exhaustive-deps
   const pages = Math.max(1, Math.ceil(count / 25));
@@ -291,7 +296,7 @@ export const AllView: React.FC<{ candidateId: string; which: string; total: numb
       {loading && jobs !== null && <p className="text-base text-slate-600" aria-hidden="true">Loading…</p>}
       {/* after a failed load the earlier cards are not shown as the answer */}
       <div aria-busy={loading} data-testid="list-body" className={`space-y-4 ${loading && jobs !== null ? 'opacity-50 pointer-events-none' : ''}`}>
-        {error ? null : jobs === null ? <p className="text-base text-slate-600" aria-hidden="true">Loading…</p> : jobs.length === 0 ? (loading ? null : <p className="text-base text-slate-600">No jobs here.</p>) : jobs.map((j) => <JobCard key={j.id} job={j} {...actions} />)}
+        {error ? null : jobs === null ? <LoadingCards /> : jobs.length === 0 ? (loading ? null : <p className="text-base text-slate-600">No jobs here.</p>) : jobs.map((j) => <JobCard key={j.id} job={j} {...actions} />)}
       </div>
       {pages > 1 && !error && (
         <div className="flex items-center gap-3">
@@ -306,12 +311,13 @@ export const AllView: React.FC<{ candidateId: string; which: string; total: numb
 
 export const HiddenView: React.FC<{ candidateId: string; actions: CardActions; onRestore: (job: Job) => void; refreshKey: number }> = ({ candidateId, actions, onRestore, refreshKey }) => {
   const [jobs, setJobs] = useState<Job[] | null>(null);
-  useEffect(() => { let live = true; fetchHiddenJobs(candidateId).then((j) => { if (live) setJobs(j); }).catch(() => { if (live) setJobs([]); }); return () => { live = false; }; }, [candidateId, refreshKey]);
+  const [error, setError] = useState('');
+  useEffect(() => { let live = true; fetchHiddenJobs(candidateId).then((j) => { if (live) { setJobs(j); setError(''); } }).catch(() => { if (live) setError(loadFailed('the hidden jobs')); }); return () => { live = false; }; }, [candidateId, refreshKey]);
   return (
     <div className="space-y-4">
       <h2 className="text-lg font-bold text-slate-900">Hidden jobs{jobs ? ` (${jobs.length})` : ''}</h2>
       <p className="text-base text-slate-700">Jobs you marked Not for me. Restore one to put it back where it was.</p>
-      {jobs === null ? <p className="text-base text-slate-600">Loading…</p> : jobs.length === 0 ? <p className="text-base text-slate-600">Nothing hidden.</p>
+      {error ? <p role="alert" className="text-base text-rose-800">{error}</p> : jobs === null ? <LoadingCards /> : jobs.length === 0 ? <p className="text-base text-slate-600">Nothing hidden.</p>
         : jobs.map((j) => <JobCard key={j.id} job={j} onOpen={actions.onOpen} onPosting={actions.onPosting} onRestore={onRestore} />)}
     </div>
   );

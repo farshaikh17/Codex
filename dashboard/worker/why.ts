@@ -2,7 +2,7 @@
 //   "Maintenance · on-site Pune · 6 of your skills"
 //   "Implementation · remote · 3 of your skills · location eligibility unconfirmed"
 // Built only from what is stored (title, place, matched skills, status, eligibility); nothing is sent anywhere. Not used for any score.
-import { familyOf, listedOnlyGulf } from './discovery';
+import { familyOf, listedOnlyGulf, gulfPlace, foreignLocation } from './discovery';
 
 const FAMILY_WORDS: Record<string, string> = {
   revops_crm: 'RevOps / CRM', implementation: 'Implementation', automation_ai: 'Automation', technical_delivery: 'Delivery and projects',
@@ -49,8 +49,14 @@ export function whyLine(candidateId: string, r: { title?: string | null; workpla
   last_verified_at?: string | null }, matchedSkills: unknown, threshold: number | null): string {
   const parts: string[] = [];
   const fam = familyOf(candidateId, String(r.title || ''));
-  parts.push(FAMILY_WORDS[fam] || 'A different kind of role from your usual');
-  parts.push(placeWords(r.workplace_type, r.location_restrictions));
+  if (FAMILY_WORDS[fam]) parts.push(FAMILY_WORDS[fam]);
+  else if (['farhan_shaikh', 'sana_ansari'].includes(candidateId)) parts.push('A different kind of role from your usual');   // nobody else has a family list to compare with
+  const place = placeWords(r.workplace_type, r.location_restrictions);
+  parts.push(place);
+  // QA round 2: a job abroad that is not remote means moving, and the page has to say so (Sana relocates; nobody has assumed work papers)
+  const saysPlaceDoubt = r.qualification_status === 'STRETCH_READY' && r.eligibility_status !== 'ELIGIBLE';   // said below already
+  if (candidateId === 'sana_ansari' && !saysPlaceDoubt && !place.startsWith('remote') && (gulfPlace(r.location_restrictions) || foreignLocation(r.location_restrictions)))
+    parts.push('means relocating; check the work permit');
   const n = Array.isArray(matchedSkills) ? matchedSkills.length : 0;
   if (n > 0) parts.push(`${n} of your skills`);
   if (r.qualification_status === 'STRETCH_READY') {

@@ -44,6 +44,26 @@ export function timeWarnings(...reports) {
   return out;
 }
 
+/** Sources known to give nothing without a setting of the owner's: an empty read is expected, not an outage. */
+const OPTIONAL = new Set(['adzuna']);
+/** Pure: warnings for a source that failed or read nothing, and for one employer site inside a source that did (QA round 2: Workday was refused on
+ *  every run for weeks and Tata Power never gave a posting, while every run was green). */
+export function sourceWarnings(...reports) {
+  const out = [];
+  for (const rep of reports) {
+    for (const [name, r] of Object.entries(rep && typeof rep === 'object' ? rep : {})) {
+      if (!r || typeof r !== 'object' || r.skipped || OPTIONAL.has(name)) continue;
+      if (r.error) out.push(`${name} failed (${String(r.error).replace(/[\r\n]+/g, ' ').slice(0, 120)}), read ${num(r.read)}`);
+      else if ('read' in r && num(r.read) === 0 && r.stopped !== 'time cap') out.push(`${name} read nothing`);
+      for (const [site, x] of Object.entries(r.sites && typeof r.sites === 'object' ? r.sites : {})) {
+        if (x?.error) out.push(`${name}, ${site}: failed (${String(x.error).replace(/[\r\n]+/g, ' ').slice(0, 100)})`);
+        else if (num(x?.read) === 0) out.push(`${name}, ${site}: read nothing`);
+      }
+    }
+  }
+  return out;
+}
+
 const read = (dir, f) => { try { return JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch { return null; } };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -56,7 +76,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   for (const r of d.reasons) console.log(`::error title=Daily run health::${r}`);
   const warn = timeWarnings(read(dir, 'more_sources_report.json'), read(dir, 'boards_report.json'));
   for (const w of warn) console.log(`::warning title=Source skipped for time::${w}`);
+  const quiet = sourceWarnings(read(dir, 'more_sources_report.json'), read(dir, 'boards_report.json'));
+  for (const w of quiet) console.log(`::warning title=Source gave nothing::${w}`);
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `healthy=${d.healthy}\nreasons=${d.reasons.join('; ').replace(/[\r\n]/g, ' ')}\n`);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `**Run health:** ${d.healthy ? 'ok' : 'failed - ' + d.reasons.join('; ')}\n`);
   if (process.env.GITHUB_STEP_SUMMARY && warn.length) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `**Sources short of time:** ${warn.join('; ')}\n`);
+  if (process.env.GITHUB_STEP_SUMMARY && quiet.length) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `**Sources that gave nothing:** ${quiet.join('; ')}\n`);
 }

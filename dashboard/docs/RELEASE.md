@@ -39,11 +39,11 @@ only that permission to the token in Cloudflare (My Profile -> API Tokens) and r
    verification from a clean checkout; the Cloudflare account and the D1 database id match `wrangler.toml`; the token can
    read the Worker, its deployments, D1 and Time Travel; `ADMIN_API_KEY` exists on the Worker (name only; a warning, not a
    failure, if absent); and it records the rollback points and the currently live version in the run summary.
-3. **Release.** Same inputs with `mode = release`. Order of work: fingerprint protected records, apply migrations 0008-0027 (each
+3. **Release.** Same inputs with `mode = release`. Order of work: fingerprint protected records, apply migrations 0008-0033 (each
    idempotent and replayed on every release; 0001-0007 are never replayed), optionally rotate the operator key, build and deploy with the
    commit recorded in the Worker, requeue, the owner-approved score correction, cache flush, public smoke test (including anonymous write
-   attempts that must be refused), read-only real-browser check on desktop and 375 px mobile with no credentials (the job seeker's page for
-   both people, the public reads, and that `/app?operator=1` shows only the operator sign-in), fingerprint again and fail if any
+   attempts that must be refused), read-only real-browser check on desktop and 375 px mobile with no credentials (that nobody's page or data
+   opens without a sign-in, and that `/app?operator=1` shows only the operator sign-in), fingerprint again and fail if any
    application, history, override or candidate record changed. With the open tracker on, rows changed by a keyless tracker write tagged in
    `history_client` during the run are allowed and listed (`scripts/protected_compare.mjs`); any other change still fails the run. A
    failure of only that last step means the deploy succeeded: read its changed-rows table before considering a rollback.
@@ -56,9 +56,16 @@ only that permission to the token in Cloudflare (My Profile -> API Tokens) and r
 D1 budget: Workers Free allows 5,000,000 rows read per UTC day. Every smoke pass and browser suite costs reads; the
 read cache makes repeats cheap, but avoid repeated full suites against production on the same day.
 
+## First release with private pages (once)
+
+From this release nobody's page opens without a sign-in ([SECURITY.md](SECURITY.md)). Right after it, open `/app?operator=1`, sign in with the operator
+key, and on **Clients** press **New personal link** for Farhan and for Sana; send each link to that person only. They choose a PIN on first opening.
+Until then their pages show "Open your personal link". Do not set `PUBLIC_PEOPLE` in production.
+
 ## Open tracker, limits and undo
 
-Owner decision of 12 Nov: Farhan and Sana use their tracker without a key. `OPEN_TRACKER = "on"` in `dashboard/wrangler.toml` lets keyless
+**Off since the personal sign-in.** What follows applies only when both `PUBLIC_PEOPLE` and `OPEN_TRACKER` are `"on"` (local tests and rehearsals).
+Owner decision of 12 Nov, replaced in December: Farhan and Sana use their tracker without a key. `OPEN_TRACKER = "on"` in `dashboard/wrangler.toml` lets keyless
 requests save, set a stage, write notes and follow-ups, mark Good match / Not for me, for the two built-in (non-private) people only. Set it to
 `"off"` and release to require the operator key again.
 * **Limits.** At most 60 keyless tracker writes an hour per network (a hash of the address, kept in `auth_failures`); notes and other free text
@@ -67,7 +74,7 @@ requests save, set a stage, write notes and follow-ups, mark Good match / Not fo
 * **Every keyless change is tagged** with a hash of the network it came from, never the address: side table `history_client` (migration
   0022) next to the `qualification_history` / `application_history` row.
 * **Undo** (`undo-changes.yml`, run by hand from the Actions tab): `mode = list` with `since` (UTC) lists the networks that changed something;
-  `mode = preview` with the person, `since` and a network hash shows the reverse statements and changes nothing; `mode = apply` runs them. Each
+  `mode = preview` with the person, `since` and a network hash counts what would be reversed and changes nothing (the statements are not printed: run pages are public); `mode = apply` runs them. Each
   statement restores the job's state before that network's first change in the window, only if nobody changed that job afterwards, and writes
   an `owner-undo` history row. Because the owner runs it on purpose, it may change a row with an application or an override, but never a row the
   network did not change. Code: `dashboard/scripts/undo_since.mjs`.
@@ -142,7 +149,8 @@ Real-browser tests against the real Worker runtime and a local D1 (disposable da
 ```
 npx wrangler d1 migrations apply career-job-engine --local --persist-to .tmp-d1
 node test/seed-sql.mjs > .tmp-seed.sql && npx wrangler d1 execute career-job-engine --local --persist-to .tmp-d1 --file=.tmp-seed.sql
-npx wrangler dev --local --port 8787 --persist-to .tmp-d1 --var ADMIN_API_KEY:any-local-test-value &
+npx wrangler dev --local --port 8787 --persist-to .tmp-d1 --var ADMIN_API_KEY:any-local-test-value --var PUBLIC_PEOPLE:on --var OPEN_TRACKER:on &   # the suites that open Farhan's and Sana's pages
+# `tester`, and the release rehearsal below, run against a second server without the last two variables: everyone private, as in production
 E2E_KEY=any-local-test-value node test/e2e/browser.e2e.mjs desktop      # and: mobile   (visitor, then operator, then limiter)
 E2E_BASE=http://localhost:8787 node test/e2e/production-readonly.e2e.mjs desktop   # rehearsal of the release browser check (no key: the operator screens must be locked)
 E2E_KEY=any-local-test-value E2E_BASE=http://localhost:8787 node test/e2e/production-readonly.e2e.mjs desktop   # the same, plus the operator screens read signed in
@@ -158,7 +166,7 @@ only when given one. Its own suite needs postings with a link:
 npx wrangler d1 execute career-job-engine --local --persist-to .tmp-d1 --command "UPDATE jobs SET source_url = 'https://example.invalid/posting/' || id; DELETE FROM response_cache"
 node test/e2e/seeker.e2e.mjs desktop    # and: mobile  (the journey: Sana, Today, open a posting, "Yes, I applied", her applications, Not for me, Undo, reload)
 ```
-(Other suites: `a11y`, `faults`, `site` use the same seed; `listing` and `clients` need a separate database seeded with `node test/e2e/listing-seed.mjs`.)
+(Other suites: `a11y`, `faults`, `site`, `tester` (a tester's personal link, start to finish) use the same seed; `listing` and `clients` need a separate database seeded with `node test/e2e/listing-seed.mjs`.)
 The `site` suite submits the public application form, which allows only a few submissions a day per network: after several runs on one database it
 answers 429 and the suite times out. Clear it with `--command "DELETE FROM client_requests"` on the disposable database.
 (`E2E_CHROMIUM=/path/to/chrome` selects a browser if Playwright's own is not installed; `.tmp-*` is git-ignored. The first

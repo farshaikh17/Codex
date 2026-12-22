@@ -16,7 +16,7 @@ const ctxOpts = mode === 'mobile' ? { ...devices['Pixel 7'] } : { viewport: { wi
 const browser = await chromium.launch(process.env.E2E_CHROMIUM ? { executablePath: process.env.E2E_CHROMIUM, args: ['--no-sandbox'] } : {});
 const suffix = mode === 'mobile' ? 'm' : 'd';
 const run = suffix + Date.now().toString(36);   // a fresh client per run, so the suite can be repeated on one database
-const NAME = `Priya Analyst ${run}`, ID = `priya_analyst_${run}`;
+const NAME = `Priya Analyst ${run}`; let ID = '';   // the server gives a random id that does not name the person
 
 let pass = 0, fail = 0;
 const check = (name, ok, detail = '') => { if (ok) { pass++; console.log(`PASS  [${mode}] ${name}`); } else { fail++; console.log(`FAIL  [${mode}] ${name} ${detail}`); } };
@@ -54,9 +54,11 @@ await op.fill('input[name="primary_skills"]', 'CRM, Onboarding');
 await op.getByRole('button', { name: 'Create client and screen jobs' }).click();
 await op.waitForSelector('[role="status"]:has-text("Created")', { timeout: 30000 });
 const notice = await op.textContent('[role="status"]:has-text("Created")');
+ID = (notice.match(/\((p_[0-9a-f]{12})\)/) || [])[1] || 'none';
 const ov = await api('/api/dashboard/overview');
 const active = ov.json.active_jobs_count;
-check('C1 the client is created and every active job is screened for it', notice.includes(`(${ID})`) && notice.includes(`screened ${active} active jobs`), notice);
+const added = Number((notice.match(/added (\d+) matching open jobs/) || [])[1]);
+check('C1 the client is created with the open jobs that fit, not every job', notice.includes(`(${ID})`) && added > 0 && added < active, notice);
 const rec = (await api('/api/clients')).json.clients.find((c) => c.id === ID);
 check('C2 private by default, with the keywords given', rec?.visibility === 'private' && rec.search_profile.role_keywords.join() === 'implementation,delivery', JSON.stringify(rec));
 check('C3 nothing was marked READY or STRETCH automatically', rec?.apply_worthy === 0, String(rec?.apply_worthy));

@@ -93,12 +93,15 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const raw = read(opt('--rows'));
   const rows = Array.isArray(raw) ? (Array.isArray(raw[0]?.results) ? raw.flatMap((x) => x.results || []) : raw) : null;
   if (!rows) { console.log('::error title=Shortlist audit::the audit query returned nothing readable'); process.exit(1); }
+  // the run page is public: people are numbered there, never named
+  const people = [...new Set(rows.map((r) => r.candidate_id).filter(Boolean))].sort();
+  const anon = (t) => people.reduce((x, id, i) => x.replaceAll(id, `person ${i + 1}`), String(t));
   const res = audit(rows, { candidates: read(opt('--candidates')) || [], report: read(opt('--report')), relaxed: args.includes('--relaxed') });
   const line = res.ok ? `Shortlist audit: ok (${res.info.rows} automatic rows; ${res.info.decided_marked} since saved, applied or decided by a person${res.info.employer_caps_checked ? '' : '; employer caps not checked: the selector did not run today'})`
     : `Shortlist audit: FAILED - ${res.problems.length} broken hard rule(s)`;
   console.log(line);
-  for (const p of res.problems.slice(0, 30)) console.log(`::error title=Shortlist audit::${p}`);
-  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `**${line}**\n${res.problems.slice(0, 30).map((p) => `- ${p}`).join('\n')}\n`);
+  for (const p of res.problems.slice(0, 30)) console.log(`::error title=Shortlist audit::${anon(p)}`);
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `**${line}**\n${res.problems.slice(0, 30).map((p) => `- ${anon(p)}`).join('\n')}\n`);
   if (opt('--out')) fs.writeFileSync(opt('--out'), JSON.stringify(res, null, 1));
   process.exit(res.ok ? 0 : 1);
 }

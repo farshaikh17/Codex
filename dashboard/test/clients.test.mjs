@@ -26,8 +26,9 @@ function world(extra = {}) {
   run(`INSERT INTO applications(id,candidate_id,job_id,status,notes) VALUES ('a1',?,?,?,?)`, F, 'k1', 'APPLIED', 'PRIVATE-NOTE-c1');
   return { sqlite, d1, run, env: makeEnv(d1, extra) };
 }
-async function req(env, method, path, { body, key = ADMIN_KEY, view } = {}) {
+async function req(env, method, path, { body, key = ADMIN_KEY, view, cookie } = {}) {
   const headers = {};
+  if (cookie) { headers.Cookie = cookie; headers.Origin = 'https://test.invalid'; }
   if (key) headers.Authorization = `Bearer ${key}`;
   if (view) headers['X-View-Token'] = view;
   if (body !== undefined) headers['Content-Type'] = 'application/json';
@@ -36,7 +37,7 @@ async function req(env, method, path, { body, key = ADMIN_KEY, view } = {}) {
   let json = null; try { json = JSON.parse(text); } catch {}
   return { status: res.status, json, text, headers: res.headers };
 }
-const analyst = { full_name: 'Priya Analyst', current_location: 'Pune, India', primary_skills: ['SQL', 'Dashboards'], qualification_threshold: 65,
+const analyst = { id: 'priya_analyst', full_name: 'Priya Analyst', current_location: 'Pune, India', primary_skills: ['SQL', 'Dashboards'], qualification_threshold: 65,
   display_title: 'Data & BI Analyst', summary_line: 'SQL • Dashboards • remote from India',
   search_profile: { role_keywords: ['data analyst', 'bi analyst'], avoid_keywords: ['senior'], location_mode: 'REMOTE_FROM_HOME', home_country: 'India' } };
 const snapBuiltins = (w) => JSON.stringify(['candidate_qualifications', 'candidate_job_scores', 'applications'].map((t) =>
@@ -96,7 +97,7 @@ test('backfill screens exactly the active jobs the client has no row for, with i
 test('a share link opens exactly one client, read-only, uncached, until it is revoked', async () => {
   const w = world({ RESPONSE_CACHE: 'on', GIT_COMMIT: 'test' });
   await req(w.env, 'POST', '/api/clients', { body: analyst });
-  await req(w.env, 'POST', '/api/clients', { body: { ...analyst, full_name: 'Omar Other' } });
+  await req(w.env, 'POST', '/api/clients', { body: { ...analyst, id: 'omar_other', full_name: 'Omar Other' } });
   await req(w.env, 'POST', '/api/clients/priya_analyst/backfill');
   await req(w.env, 'POST', '/api/clients/omar_other/backfill');
   const link = await req(w.env, 'POST', '/api/clients/priya_analyst/share-links', { body: { label: 'for Priya' } });
@@ -160,7 +161,7 @@ test('client input is validated; onboarding needs the operator key', async () =>
   assert.equal((await req(w.env, 'POST', '/api/clients', { body: analyst })).status, 201);
   assert.equal((await req(w.env, 'POST', '/api/clients', { body: analyst })).status, 409);
   // keywords are plain words: regex characters match literally and cannot break or slow the screen
-  const r = await req(w.env, 'POST', '/api/clients', { body: { ...analyst, full_name: 'Regex Person', search_profile: { role_keywords: ['(a+)+$', 'c++'] } } });
+  const r = await req(w.env, 'POST', '/api/clients', { body: { ...analyst, id: 'regex_person', full_name: 'Regex Person', search_profile: { role_keywords: ['(a+)+$', 'c++'] } } });
   assert.equal(r.status, 201);
   assert.equal((await req(w.env, 'POST', '/api/clients/regex_person/backfill')).status, 200);
 });
@@ -222,7 +223,7 @@ test('a client profile shows only what was entered for it, never the built-in ca
 
 test('a private id is indistinguishable from an unknown one: same status and same bytes on every route, also when the budget is used up', async () => {
   const w = world({ RESPONSE_CACHE: 'on', GIT_COMMIT: 'test' });
-  await req(w.env, 'POST', '/api/clients', { body: { ...analyst, full_name: 'Secret Person' } });
+  await req(w.env, 'POST', '/api/clients', { body: { ...analyst, id: 'secret_person', full_name: 'Secret Person' } });
   for (const path of ['/api/jobs?candidate_id=X', '/api/candidates/X/jobs', '/api/export?candidate_id=X', '/api/profile?candidate_id=X', '/api/jobs/k1?candidate_id=X', '/api/analytics?candidate_id=X']) {
     const priv = await req(w.env, 'GET', path.replace('X', 'secret_person'), { key: null });
     const unk = await req(w.env, 'GET', path.replace('X', 'secret_persoX'), { key: null });
@@ -282,7 +283,7 @@ test('analytics average score keeps its scope: every score row of an active job,
 
 test('overview and the client list stay within the 50-queries-per-request limit with many clients', async () => {
   const w = world();
-  for (let i = 0; i < 12; i++) await req(w.env, 'POST', '/api/clients', { body: { ...analyst, full_name: `Client Number ${String.fromCharCode(97 + i)}`, visibility: i % 2 ? 'public' : 'private' } });
+  for (let i = 0; i < 12; i++) await req(w.env, 'POST', '/api/clients', { body: { ...analyst, id: undefined, full_name: `Client Number ${String.fromCharCode(97 + i)}`, visibility: i % 2 ? 'public' : 'private' } });
   const realPrepare = w.d1.prepare.bind(w.d1);
   let n = 0; w.d1.prepare = (sql) => { n++; return realPrepare(sql); };
   const op = await req(w.env, 'GET', '/api/dashboard/overview');
@@ -653,4 +654,78 @@ test('applied and rejected jobs suppress cross-source canonical URL and employer
   const listIds = new Set(list.json.jobs.map((j) => j.id));
   for (const drop of ['b-dup', 'd-dup', 'a-dup']) assert.ok(!listIds.has(drop), `${drop} must be hidden on /api/jobs`);
   assert.ok(listIds.has('s-keep') && listIds.has('o-keep'));
+});
+
+// ---- QA round 2: a private client's own link that can also record (migration 0030) ----
+async function twoClients(extra = {}) {
+  const w = world({ RESPONSE_CACHE: 'on', GIT_COMMIT: 'test', OPEN_TRACKER: 'on', ...extra });
+  for (const [id, full_name] of [['priya_analyst', 'Priya Analyst'], ['omar_other', 'Omar Other']]) await req(w.env, 'POST', '/api/clients', { body: { ...analyst, id, full_name } });
+  for (const id of ['priya_analyst', 'omar_other']) await req(w.env, 'POST', `/api/clients/${id}/backfill`);
+  const track = (await req(w.env, 'POST', '/api/clients/priya_analyst/share-links', { body: { label: 'own', can_track: true } })).json;
+  const read = (await req(w.env, 'POST', '/api/clients/priya_analyst/share-links', { body: { label: 'reader' } })).json;
+  const signed = await req(w.env, 'POST', '/api/session/sign-in', { key: null, cookie: 'x=1', body: { token: track.token, pin: '204816' } });
+  assert.equal(signed.status, 200, signed.text);
+  return { ...w, track: signed.headers.get('set-cookie').split(';')[0], read: read.token, made: track };
+}
+const save = (cid, job = 'k1', more = {}) => ({ candidate_id: cid, job_id: job, status: 'SAVED', ...more });
+
+test('someone signed in with their personal link records its own client\'s actions, with the tracker open or closed, and reads its own notes back', async () => {
+  for (const OPEN_TRACKER of ['on', 'off']) {
+    const w = await twoClients({ OPEN_TRACKER });
+    assert.match(w.made.path, /&mode=track$/);
+    const as = { key: null, cookie: w.track };
+    assert.equal((await req(w.env, 'POST', '/api/applications', { ...as, body: save('priya_analyst', 'k1', { status: 'APPLIED', notes: 'MY-NOTE' }) })).status, 200);
+    const apps = await req(w.env, 'GET', '/api/applications?candidate_id=priya_analyst', as);
+    assert.ok(apps.text.includes('MY-NOTE'), 'their own note comes back');
+    assert.equal((await req(w.env, 'PUT', '/api/applications/k1/follow-up', { ...as, body: { candidate_id: 'priya_analyst', follow_up_at: '2027-01-05' } })).status, 200);
+    assert.equal((await req(w.env, 'GET', '/api/follow-ups?candidate_id=priya_analyst', as)).json.items.length, 1);
+    assert.equal((await req(w.env, 'POST', '/api/jobs/k2/feedback', { ...as, body: { candidate_id: 'priya_analyst', rating: 'DOWN' } })).status, 200);
+    const today = await req(w.env, 'GET', '/api/today?candidate_id=priya_analyst', as);
+    assert.equal(today.json.counts.applications.waiting, 1); assert.equal(today.json.counts.hidden, 1);
+  }
+});
+
+test('someone signed in with their personal link reaches no other person, no override, no audit and no operator route', async () => {
+  const w = await twoClients({ OPEN_TRACKER: 'off' }), as = { key: null, cookie: w.track };
+  const before = snapBuiltins(w), other = () => w.sqlite.prepare("SELECT COUNT(*) n FROM applications WHERE candidate_id = 'omar_other'").get().n;
+  const refused = async (method, path, body) => { const r = await req(w.env, method, path, { ...as, body }); assert.ok([400, 401, 403].includes(r.status), `${method} ${path} -> ${r.status}`); };
+  for (const cid of ['omar_other', F, S]) {
+    await refused('POST', '/api/applications', save(cid));
+    await refused('POST', '/api/applications?candidate_id=priya_analyst', save(cid));   // two people named
+    await refused('POST', '/api/jobs/k1/feedback?candidate_id=priya_analyst', { candidate_id: cid, rating: 'DOWN' });
+    await refused('DELETE', `/api/applications/k1?candidate_id=${cid}`);
+    await refused('GET', `/api/follow-ups?candidate_id=${cid}`);
+  }
+  await refused('POST', '/api/applications', { job_id: 'k1', status: 'SAVED' });   // nobody named
+  await refused('POST', '/api/jobs/k1/qualification-override', { candidate_id: 'priya_analyst', status: 'READY', reason: 'because' });
+  await refused('GET', '/api/jobs/k1/qualification-audit?candidate_id=priya_analyst');
+  await refused('POST', '/api/clients/priya_analyst/share-links', { can_track: true });
+  await refused('PUT', '/api/clients/priya_analyst', { visibility: 'public' });
+  await refused('POST', '/api/apply-queue', { candidate_id: 'priya_analyst', job_id: 'k1' });
+  assert.equal(other(), 0); assert.equal(snapBuiltins(w), before, 'the built-in people are untouched');
+});
+
+test('a read-only link still cannot record and is given no notes; revoking a personal link stops it at once; public people cannot have one', async () => {
+  const w = await twoClients();
+  await req(w.env, 'POST', '/api/applications', { body: save('priya_analyst', 'k1', { notes: 'OPERATOR-NOTE' }) });
+  const r = { key: null, view: w.read };
+  assert.equal((await req(w.env, 'POST', '/api/applications', { ...r, body: save('priya_analyst', 'k2') })).status, 401);
+  const seen = await req(w.env, 'GET', '/api/applications?candidate_id=priya_analyst', r);
+  assert.equal(seen.status, 200); assert.ok(!seen.text.includes('OPERATOR-NOTE'));
+  const links = (await req(w.env, 'GET', '/api/clients/priya_analyst/share-links')).json.share_links;
+  assert.deepEqual(links.map((l) => [l.label, l.can_track]).sort(), [['own', 1], ['reader', 0]]);
+  await req(w.env, 'DELETE', `/api/clients/priya_analyst/share-links/${w.made.link_id}`);
+  assert.equal((await req(w.env, 'POST', '/api/applications', { key: null, cookie: w.track, body: save('priya_analyst', 'k2') })).status, 401);
+  assert.equal((await req(w.env, 'POST', `/api/clients/${F}/share-links`, { body: { can_track: true } })).status, 400);
+  // deleting the client removes the link rows too
+  assert.equal((await req(w.env, 'DELETE', '/api/clients/priya_analyst')).status, 200);
+  assert.equal(w.sqlite.prepare("SELECT (SELECT COUNT(*) FROM client_track_links) + (SELECT COUNT(*) FROM client_view_tokens WHERE candidate_id = 'priya_analyst') n").get().n, 0);
+});
+
+test('an open-page visitor cannot sign the audit trail with someone else\'s name; the operator can', async () => {
+  const w = world({ OPEN_TRACKER: 'on' });
+  const over = (key) => req(w.env, 'POST', '/api/jobs/k1/qualification-override', { key, body: { candidate_id: F, status: 'HOLD', reason: 'not now', reviewer: 'The Owner' } });
+  assert.equal((await over(null)).status, 200);
+  assert.equal((await over(undefined)).status, 200);
+  assert.deepEqual(w.sqlite.prepare('SELECT actor FROM qualification_history ORDER BY id').all().map((r) => r.actor).slice(-2), ['Candidate', 'The Owner']);
 });

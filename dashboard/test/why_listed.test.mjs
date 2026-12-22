@@ -34,3 +34,10 @@ test('Stretch explains eligibility independently of whether the posting names a 
   assert.match(why('Dubai', 'INELIGIBLE'), /Dubai · location eligibility requirements not met$/);
   assert.doesNotMatch(why('Pune', 'ELIGIBLE'), /unconfirmed|not met/);
 });
+
+test('QA round 2: a job abroad that is not remote says it means relocating (Sana); India and remote jobs do not', () => {
+  const why = (location, workplace = 'ONSITE') => whyLine('sana_ansari', { title: 'Maintenance Engineer', workplace_type: workplace, location_restrictions: location, qualification_status: 'READY', eligibility_status: 'ELIGIBLE' }, ['a'], 60);
+  assert.match(why('Dubai, United Arab Emirates'), /on-site Dubai · means relocating; check the work permit · 1 of your skills/);
+  assert.match(why('Hamburg, Germany'), /relocating/);
+  for (const w of [why('Pune, Maharashtra, India'), why('Remote, Germany', 'REMOTE_RESTRICTED'), why('')]) assert.doesNotMatch(w, /relocating/, w);
+});

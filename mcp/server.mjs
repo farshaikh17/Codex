@@ -48,7 +48,7 @@ async function callCloudMcp(method, params = {}, id = 1) {
     body: JSON.stringify({ jsonrpc: '2.0', id, method, params }),
   });
   if (!res.ok) {
-    throw new Error(`Cloud MCP HTTP ${res.status}`);
+    throw new Error(res.status === 401 ? 'Cloud MCP: sign-in needed. Set CJE_OPERATOR_KEY in this server\'s env, or use the hosted connector and sign in with a personal link.' : `Cloud MCP HTTP ${res.status}`);
   }
   const payload = await res.json();
   if (payload.error) {

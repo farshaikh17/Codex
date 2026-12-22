@@ -248,7 +248,7 @@
     "host": "gevernova.wd5.myworkdayjobs.com",
     "tenant": "gevernova",
     "site": "Vernova_ExternalSite",
-    "verified": "2026-10-30 search+detail 200; robots allows /Vernova_ExternalSite/, no rule for /wday/cxs"
+    "verified": "2026-10-30 search+detail 200; robots allows /Vernova_ExternalSite/, no rule for /wday/cxs; since Nov robots refuses the read (checked every run)"
    },
    {
     "id": "hitachi",
@@ -256,7 +256,7 @@
     "host": "hitachi.wd1.myworkdayjobs.com",
     "tenant": "hitachi",
     "site": "hitachi",
-    "verified": "2026-10-30 search 200 (780 India-text hits); robots allows /hitachi/"
+    "verified": "2026-10-30 search 200 (780 India-text hits); robots allows /hitachi/; since Nov robots refuses the read (checked every run)"
    },
    {
     "id": "bakerhughes",
@@ -264,7 +264,7 @@
     "host": "bakerhughes.wd5.myworkdayjobs.com",
     "tenant": "bakerhughes",
     "site": "BakerHughes",
-    "verified": "2026-10-30 search 200; robots allows /BakerHughes/"
+    "verified": "2026-10-30 search 200; robots allows /BakerHughes/; since Nov robots refuses the read (checked every run)"
    },
    {
     "id": "kbr",

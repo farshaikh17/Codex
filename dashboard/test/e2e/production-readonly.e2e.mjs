@@ -26,7 +26,7 @@ await page.route('**/api/**', (route) => {
 });
 const text = async () => (await page.innerText('body')).replace(/\s+/g, ' ');
 const tab = async (n) => { await page.getByRole('button', { name: new RegExp('^' + n, 'i') }).first().click(); await page.waitForTimeout(2000); };
-const api = async (p) => (await fetch(BASE + '/api' + p)).json();
+const api = async (p) => (await fetch(BASE + '/api' + p, { headers: process.env.E2E_KEY ? { Authorization: `Bearer ${process.env.E2E_KEY}` } : {} })).json();
 const modalOpen = async () => (await page.locator('#operator-key-input, #operator-logout-btn').count()) > 0;
 const PRIVATE_TEXT = /RRVUNL|Mianro|Chhabra|1,?20,?000|\bnotice period\b|cash floor/i;          // employers and pay: nowhere in public output
 const PRIVATE_CITY = /\bKota\b|Bengaluru|Hyderabad|Chennai|Pune|Mumbai/i;            // candidate-side only (job postings legitimately name cities)
@@ -35,7 +35,8 @@ const PRIVATE_CITY = /\bKota\b|Bengaluru|Hyderabad|Chennai|Pune|Mumbai/i;       
 // gives 404 and changes nothing) and the tracker's own notes may appear publicly; every other protected route must still refuse with 401.
 const TRACKER = [/^\/api\/jobs\/[^/?]+\/feedback/, /^\/api\/candidates\/[^/]+\/applications$/, /^\/api\/applications(\?|$)/, /^\/api\/applications\/[^/?]+\/follow-up/, /^\/api\/applications\/[^/?]+\/history/, /^\/api\/jobs\/[^/?]+\/qualification-(override|audit)/];
 const isTracker = (p) => TRACKER.some((re) => re.test(p.startsWith('/api') ? p : '/api' + p));
-const OPEN = (await (await fetch(BASE + '/api/version')).json().catch(() => ({}))).open_tracker === true;
+const VERSION = await (await fetch(BASE + '/api/version')).json().catch(() => ({}));
+const OPEN = VERSION.open_tracker === true, PRIVATE = VERSION.private_people === true;
 // Anonymous API: the protected surface refuses, the public surface answers.
 for (const p of ['/applications/x/history?candidate_id=farhan_shaikh', '/jobs/x/qualification-audit?candidate_id=farhan_shaikh', '/automation/runs', '/meta', '/backups']) {
   const r = await fetch(BASE + '/api' + p);
@@ -50,10 +51,10 @@ for (const [m, p, b] of [['POST', '/applications', { candidate_id: 'farhan_shaik
 const leaks = [];
 for (const p of ['/candidates', '/profile?candidate_id=farhan_shaikh', '/profile?candidate_id=sana_ansari', '/applications?candidate_id=farhan_shaikh', '/applications?candidate_id=sana_ansari', '/dashboard/overview', '/jobs?candidate_id=farhan_shaikh&limit=50', '/sources']) {
   const r = await fetch(BASE + '/api' + p); const t = await r.text();
-  if (r.status !== 200) leaks.push(`${p} -> ${r.status}`);
+  if (r.status !== (PRIVATE ? 401 : 200)) leaks.push(`${p} -> ${r.status}`);
   if ((/^\/(candidates|profile|dashboard)/.test(p) && PRIVATE_TEXT.test(t)) || (/^\/(candidates|profile|dashboard)/.test(p) && PRIVATE_CITY.test(t)) || (OPEN ? /"(error_message|cover_letter_path|actor|cash_floor_inr_monthly|pay_line|employment_history|location_preferences)"/ : /"(error_message|rejection_stage|rejection_reason_category|notes|application_notes|rejection_notes|resume_version|cover_letter_path|actor|cash_floor_inr_monthly|pay_line|employment_history|location_preferences)"/).test(t) || (/^\/(candidates|profile|dashboard)/.test(p) && /[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(t))) leaks.push(`${p} private field/value`);
 }
-check('public endpoints answer 200 and expose no private field, employer, pay, city, note or email', leaks.length === 0, leaks.join('; '));
+check(PRIVATE ? 'reads about people are refused without a sign-in' : 'public endpoints answer 200 and expose no private field, employer, pay, city, note or email', leaks.length === 0, leaks.join('; '));
 
 // Browser, no credentials: the operator screens are locked (gap fix, 13 Nov). /app?operator=1 shows only the sign-in prompt, loads no data and
 // sends no key; the release workflow has no operator key, so this is what it checks.
@@ -99,7 +100,7 @@ for (const [btn, cid, label, other] of [['FARHAN', 'farhan_shaikh', overview.far
   let ta = await text();
   for (let i = 0; i < 15 && !/Current inventory for/.test(ta); i++) { await page.waitForTimeout(1000); ta = await text(); }
   check(`${btn}: Analytics is scoped to this candidate`, new RegExp('Current inventory for ' + (cid === 'sana_ansari' ? 'Sana' : 'Farhan')).test(ta) && !(cid === 'sana_ansari' ? /Farhan has/ : /Sana has/).test(ta), (ta.match(/Current inventory for \w+|(Farhan|Sana) has/) || ['summary line not shown'])[0]);
-  await tab('SETTINGS');
+  await tab('Profile');
   const names = await page.locator('input').evaluateAll((els) => els.map((e) => e.value));
   const st = await text();
   check(`${btn}: profile summary names this candidate`, (names.includes(label) || st.includes(label)) && !names.includes(other), names.slice(0, 4).join('|'));
@@ -132,7 +133,15 @@ await page.evaluate(() => sessionStorage.clear());
 } else console.log(`SKIP  [${mode}] operator screens (no E2E_KEY; the release checks that they are locked)`);
 // Plan phase 5: the job seeker's page (the default /app). Read-only here: it loads each person's Today screen, the counts equal /api/today, the first job
 // starts near the top, nothing operator-only is on screen, and no write is attempted (every non-GET is aborted above).
-for (const [slug, cid] of [['farhan', 'farhan_shaikh'], ['sana', 'sana_ansari']]) {
+if (PRIVATE) for (const address of ['/app', '/app#farhan/today', '/app#sana/applications']) {
+  await page.goto('about:blank'); const from = apiLog.length;
+  await page.goto(BASE + address, { waitUntil: 'networkidle' });
+  const t = await text();
+  check(`${address}: without a sign-in only "Open your personal link" shows, and nobody's data is asked for`, /Open your personal link/.test(t) && !/Farhan|Sana/.test(t)
+    && (await page.locator('[data-testid="job-card"]').count()) === 0 && apiLog.slice(from).every((r) => /^\/api\/(session|version)$/.test(r.url)), t.slice(0, 160));
+  check(`${address}: no sideways scrolling`, (await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0);
+}
+for (const [slug, cid] of PRIVATE ? [] : [['farhan', 'farhan_shaikh'], ['sana', 'sana_ansari']]) {
   await page.goto(BASE + '/app#' + slug + '/today', { waitUntil: 'networkidle' });
   // the hash changes in the same page: wait for this person's list, not the previous person's still on screen
   await page.waitForFunction((n) => document.title === n + "'s jobs" && !!document.querySelector('[data-testid="section-best"]') && !/Loading/.test(document.body.innerText), slug === 'sana' ? 'Sana' : 'Farhan', { timeout: 20000 }).catch(() => {});

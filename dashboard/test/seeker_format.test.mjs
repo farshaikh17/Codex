@@ -1,7 +1,7 @@
 // The job seeker's Today status line (QA 3: "Updated HH:MM" without a date made a stale page look fresh).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { updatedText, sourceText, placeText, employerName } from '../frontend/src/seeker/format.ts';
+import { updatedText, sourceText, placeText, employerName, skillLabel } from '../frontend/src/seeker/format.ts';
 
 test('the update time has no date only when it was today in India time', () => {
   const now = new Date('2026-11-16T12:00:00Z');                                   // 17:30 IST, 16 Nov
@@ -44,4 +44,9 @@ test('site QA 21 Nov: hiring-system account names are shown as the employer, dis
   for (const name of ['Siemens Energy', 'WSP', 'Schneider Electric', 'SUSONITY', 'GE Vernova', 'Area D1', 'ib vogt', 'deliveroo', 'adidas', 'storyblok', 'AcmeD2'])
     assert.equal(employerName(name), name, name + ' is kept as stored (lower case on purpose, or a D-digit name not in the list)');
   assert.equal(employerName(null), '');
+});
+
+test('QA round 2: skills read as people write them; a profile\'s own spelling is kept', () => {
+  assert.deepEqual(['salesforce', 'sql', 'scada', 'sap pm', 'iso 50001', 'root cause analysis', 'HubSpot', 'n8n'].map(skillLabel),
+    ['Salesforce', 'SQL', 'SCADA', 'SAP PM', 'ISO 50001', 'Root cause analysis', 'HubSpot', 'n8n']);
 });

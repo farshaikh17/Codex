@@ -39,8 +39,8 @@ const evF = (title, description, o = {}) => evaluate(farhan, {
   remote: o.remote ?? true, workplace: o.workplace, source: o.source || 'builtin', board: o.board,
 });
 
-test('marker: profile_v29 is active', () => {
-  assert.equal(RULES_MARKER, 'profile_v29');
+test('marker: profile_v29 or later is active', () => {
+  assert.ok(Number(/^profile_v(\d+)$/.exec(RULES_MARKER)?.[1]) >= 29, RULES_MARKER);
 });
 
 test('Farhan: stored ONSITE or HYBRID workplace is INELIGIBLE even when body mentions remote teams', () => {

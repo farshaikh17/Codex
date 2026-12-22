@@ -32,7 +32,7 @@ import {
   PaginatedJobsResult
 } from './types';
 
-const API_BASE = '/api';
+export const API_BASE = '/api';
 
 export function getSessionAuthKey(): string | null {
   if (typeof window !== 'undefined' && window.sessionStorage) {
@@ -67,6 +67,7 @@ export const canUseTracker = () => isOperatorAuthenticated() || openTrackerMode;
 let accessKnown = false;
 /** True when the server says the tracker is open; false when it says closed; null when it could not be asked (no connection). */
 export async function loadAccessMode(): Promise<boolean | null> {
+  if (signedInPerson) return true;
   try { const r = await fetch(`${API_BASE}/version`); if (r.ok) { openTrackerMode = (await r.json())?.open_tracker === true; accessKnown = true; } } catch { /* stays closed */ }
   return accessKnown ? openTrackerMode : null;
 }
@@ -78,16 +79,18 @@ const isTrackerWrite = (input: RequestInfo | URL) => {
 
 export const OPERATOR_AUTH_EVENT = 'operator-auth-required';
 
-// ---- Share links (read-only client view) ----------------------------------------------------------------------------
+// ---- Share links (a client's own view) ----------------------------------------------------------------------------
 // A share link looks like https://<site>/#view=<token>&candidate=<id>. The part after '#' never reaches the server or its
 // logs; it is read once, kept for this browser tab only, and removed from the address bar.
+// This is the read-only kind. A personal link (&mode=track) is handled below: it signs its person in with their PIN.
 const VIEW_KEY = 'client_view_token', VIEW_CANDIDATE = 'client_view_candidate';
 export function captureShareLink(): void {
   if (typeof window === 'undefined') return;
   const h = new URLSearchParams(window.location.hash.replace(/^#/, ''));
   const token = h.get('view'), cand = h.get('candidate');
   if (token && /^v1_[0-9a-f]{48}$/.test(token) && cand && /^[a-z][a-z0-9_]{2,39}$/.test(cand)) {
-    try { window.sessionStorage.setItem(VIEW_KEY, token); window.sessionStorage.setItem(VIEW_CANDIDATE, cand); } catch {}
+    if (h.get('mode') === 'track') { openedLink = token; clearShareView(); }
+    else try { window.sessionStorage.setItem(VIEW_KEY, token); window.sessionStorage.setItem(VIEW_CANDIDATE, cand); } catch {}
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
   }
 }
@@ -100,6 +103,39 @@ export function getShareView(): { token: string; candidate: string } | null {
 export function clearShareView(): void {
   try { window.sessionStorage.removeItem(VIEW_KEY); window.sessionStorage.removeItem(VIEW_CANDIDATE); } catch {}
 }
+
+// ---- A person's own sign-in (worker/sessions.ts) ------------------------------------------------------------------------
+// The personal link plus the PIN its person chose gives this browser a session cookie that page scripts cannot read. The link is remembered on the
+// device after a sign-in, so later only the PIN is asked; signing out forgets it.
+const LINK_KEY = 'personal_link';
+let openedLink: string | null = null;      // from the address this page was opened with
+let signedInPerson: string | null = null;
+export const personalLinkOpened = () => openedLink;
+export function personalLink(): string | null { if (openedLink) return openedLink; try { return window.localStorage.getItem(LINK_KEY); } catch { return null; } }
+export function forgetPersonalLink(): void { openedLink = null; try { window.localStorage.removeItem(LINK_KEY); } catch {} }
+async function sessionCall(path: string, method: string, body?: unknown): Promise<any> {
+  let res: Response;
+  try { res = await fetch(`${API_BASE}/session${path}`, { method, headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined }); }
+  catch { throw new WriteError('No connection. Try again.', 0); }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new WriteError(data.error || 'Something went wrong on our side. Try again in a minute.', res.status);
+  return data;
+}
+/** Who is signed in on this device, or null. */
+export async function readSession(): Promise<string | null> { const s = await sessionCall('', 'GET'); signedInPerson = s.signed_in ? s.candidate_id : null; return signedInPerson; }
+/** 'choose' a PIN (first time) or 'enter' it. Throws a WriteError with status 404 when the link no longer works. */
+export async function startSignIn(token: string): Promise<'choose' | 'enter'> { return (await sessionCall('/start', 'POST', { token })).step; }
+export async function signInWithPin(token: string, pin: string): Promise<string | null> {
+  await sessionCall('/sign-in', 'POST', { token, pin });
+  try { window.localStorage.setItem(LINK_KEY, token); } catch {}
+  openedLink = null;
+  return readSession();
+}
+export async function signOutPerson(everywhere: boolean): Promise<void> { await sessionCall(everywhere ? '?everywhere=1' : '', 'DELETE'); signedInPerson = null; forgetPersonalLink(); }
+export interface AccessSummary { apps: { id: string; app: string; created_at: number; seen_at: number }[]; connect: { title: string; how: string }; devices: { device: string; signed_in_at: number; seen_at: number; this_device: boolean }[]; events: { event: string; device: string | null; at: number }[] }
+export const fetchMyAccess = (): Promise<AccessSummary> => sessionCall('/activity', 'GET');
+export const disconnectApp = (id: string): Promise<unknown> => sessionCall(`/apps/${encodeURIComponent(id)}`, 'DELETE');
+export const SESSION_ENDED_EVENT = 'person-session-ended';
 
 // The Worker keeps public answers at the edge for up to 5 minutes (worker/index.ts, edgeKey). A change made here drops them where it was made,
 // but another data centre or Worker instance may still hold the previous answer; so for a little longer than that, this page's own reads ask
@@ -126,17 +162,21 @@ export async function authedFetch(input: RequestInfo | URL, init?: RequestInit):
     headers.set('Authorization', `Bearer ${token}`);
   }
   const view = getShareView();
-  if (view && !token && (method === 'GET' || method === 'HEAD')) headers.set('X-View-Token', view.token);
   const isWrite = method !== 'GET' && method !== 'HEAD';
-  if (isWrite && !token && !headers.has('Authorization') && !(openTrackerMode && isTrackerWrite(input))) {
+  if (view && !signedInPerson && !token && !isWrite) headers.set('X-View-Token', view.token);
+  if (isWrite && !token && !headers.has('Authorization') && !((openTrackerMode || signedInPerson) && isTrackerWrite(input)) && !(signedInPerson && String(input).startsWith(`${API_BASE}/me/`))) {
     if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('operator-auth-required', { detail: { status: 401, write: true, hadKey: false, url: typeof input === 'string' ? input : input.toString() } }));
     throw new Error('Operator sign-in is required to change records.');
   }
 
   if (!isWrite && changedRecently() && !headers.has('Cache-Control')) headers.set('Cache-Control', 'no-cache');
-  const response = await fetch(input, { ...init, headers });
+  const answer = await fetch(input, { ...init, headers });
+  // A refusal is read to the end here: callers often look only at its status, and an unread answer that may not be stored keeps its request open.
+  const response = answer.ok ? answer : new Response(await answer.text().catch(() => ''), { status: answer.status, statusText: answer.statusText, headers: answer.headers });
   if (isWrite && response.ok) noteOwnChange();
 
+  // signed out elsewhere, or the session ran out: the sign-in screen again, not an operator prompt
+  if (response.status === 401 && signedInPerson && !token) { signedInPerson = null; window.dispatchEvent(new Event(SESSION_ENDED_EVENT)); return response; }
   if ((response.status === 401 || response.status === 403) && typeof window !== 'undefined') {
     // write: ask for the unlock window. read: only matters when a stored key was refused (rotated/expired).
     window.dispatchEvent(new CustomEvent('operator-auth-required', { detail: { status: response.status, write: isWrite, hadKey: Boolean(token), url: typeof input === 'string' ? input : input.toString() } }));
@@ -178,6 +218,7 @@ export async function checkStoredOperatorKey(): Promise<'ok' | 'none' | 'rejecte
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ key })
     });
+    await res.text();   // read it to the end: an answer that may not be stored stays open in the browser until then
   } catch { return 'unknown'; }                       // network failure: keep the key, load the public view
   if (res.status === 429) return 'locked';
   if (res.status === 401 || res.status === 403) { clearSessionAuthKey(); verifiedKey = null; return 'rejected'; }
@@ -814,7 +855,7 @@ export type ClientRecord = {
 };
 export type CandidateRef = { id: string; full_name: string; display_title?: string; builtin?: boolean; visibility?: 'public' | 'private' };
 
-async function jsonOrThrow(res: Response, what: string) {
+export async function jsonOrThrow(res: Response, what: string) {
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || data.detail || `${what} failed (${res.status})`);
   return data;
@@ -837,15 +878,22 @@ export async function backfillClient(id: string, cursor: number | null = null): 
   const after = cursor ? `&cursor=${encodeURIComponent(String(cursor))}` : '';
   return jsonOrThrow(await authedFetch(`${API_BASE}/clients/${encodeURIComponent(id)}/backfill?limit=40${after}`, { method: 'POST' }), 'Screening jobs');
 }
-export type ShareLink = { link_id: string; label: string | null; created_at: string; revoked_at: string | null };
+export type ShareLink = { can_track?: number; pin_set?: number; link_id: string; label: string | null; created_at: string; revoked_at: string | null };
 export async function fetchShareLinks(id: string): Promise<ShareLink[]> {
   return (await jsonOrThrow(await authedFetch(`${API_BASE}/clients/${encodeURIComponent(id)}/share-links`), 'Loading share links')).share_links;
 }
-export async function createShareLink(id: string, label: string): Promise<{ token: string; path: string; link_id: string }> {
-  return jsonOrThrow(await authedFetch(`${API_BASE}/clients/${encodeURIComponent(id)}/share-links`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ label }) }), 'Creating the link');
+export async function createShareLink(id: string, label: string, canTrack = false): Promise<{ token: string; path: string; link_id: string }> {
+  return jsonOrThrow(await authedFetch(`${API_BASE}/clients/${encodeURIComponent(id)}/share-links`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ label, can_track: canTrack }) }), 'Creating the link');
 }
 export async function revokeShareLink(id: string, linkId: string): Promise<void> {
   await jsonOrThrow(await authedFetch(`${API_BASE}/clients/${encodeURIComponent(id)}/share-links/${encodeURIComponent(linkId)}`, { method: 'DELETE' }), 'Revoking the link');
+}
+export async function resetPin(id: string, linkId: string): Promise<void> {
+  await jsonOrThrow(await authedFetch(`${API_BASE}/clients/${encodeURIComponent(id)}/share-links/${encodeURIComponent(linkId)}/reset-pin`, { method: 'POST' }), 'Resetting the PIN');
+}
+export async function fetchAccess(id: string): Promise<AccessSummary> { return jsonOrThrow(await authedFetch(`${API_BASE}/clients/${encodeURIComponent(id)}/access`), 'Loading sign-ins'); }
+export async function signOutClient(id: string): Promise<number> {
+  return (await jsonOrThrow(await authedFetch(`${API_BASE}/clients/${encodeURIComponent(id)}/sign-out`, { method: 'POST' }), 'Signing out')).signed_out;
 }
 /** Downloads the CSV through authedFetch, so the operator key or the share link applies to it like to any other read. */
 export async function downloadExport(candidateId: string, qualificationStatus = 'ALL'): Promise<void> {
@@ -948,7 +996,8 @@ export interface TodayData { candidate_id: string; counts: TodayCounts; best: Jo
 export async function fetchToday(candidateId: string): Promise<TodayData> {
   const NO_CONNECTION = 'No connection. Check the internet and try again.';
   const res = await authedFetch(`${API_BASE}/today?candidate_id=${encodeURIComponent(candidateId)}`).catch(() => { throw new Error(NO_CONNECTION); });
-  if (!res.ok) throw new Error('Could not load your jobs. Check the connection and try again.');
+  if ((res.status === 400 || res.status === 401) && getShareView()) throw new Error('This link no longer works. Ask the person who sent it for a new one.');
+  if (!res.ok) throw new Error('Something went wrong on our side, so your jobs did not load. Nothing of yours is lost; try again in a minute.');
   return res.json();
 }
 /** Jobs this person marked Not for me (plan U2), so one can be restored. */
