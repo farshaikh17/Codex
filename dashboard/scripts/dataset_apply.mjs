@@ -176,6 +176,13 @@ if (atsCounts) out.push(`INSERT INTO discovery_state(key, value, updated_at) VAL
 // job-site reports are never re-checked, so they expire after 30 days (unless someone applied or decided)
 const monthAgo = new Date(Date.now() - 30 * 86400000).toISOString();
 out.push(`UPDATE jobs SET is_active = 0, expired_at = ${q(now)} WHERE source_channel = 'JOB_SITES' AND is_active = 1 AND discovered_at < ${q(monthAgo)} ${guarded};`);
+// QA round 2 (Dec): the first import (direct_ats) and the Worker's own feeds had no closer, so about 1,000 postings from October were still open in To
+// review. A feed posting is never re-checked and expires after 30 days, like a job-site report; an employer-board posting expires when nothing has seen
+// it open for 45 days (the Worker's poll and the still-open check both renew last_verified_at).
+out.push(`UPDATE jobs SET is_active = 0, expired_at = ${q(now)} WHERE source_channel = 'PUBLIC_JOB_BOARD' AND is_active = 1 AND discovered_at < ${q(monthAgo)} ${guarded};`);
+const unseenSince = new Date(Date.now() - 45 * 86400000).toISOString();
+out.push(`UPDATE jobs SET is_active = 0, expired_at = ${q(now)} WHERE source_channel IN ('direct_ats', 'PUBLIC_ATS') AND is_active = 1 AND discovered_at < ${q(unseenSince)}
+  AND COALESCE(last_verified_at, discovered_at) < ${q(unseenSince)} ${guarded};`);
 // storage: the text of jobs closed for more than 30 days is dropped (title, company and links stay), unless someone applied or decided
 out.push(`UPDATE jobs SET description = NULL WHERE source_channel IN ('ATS_DATASET', 'JOB_SITES') AND is_active = 0 AND expired_at < ${q(monthAgo)} AND description IS NOT NULL ${guarded};`);
 // Plan B3: a new posting that is a stored active job in another city (same employer, title and text) was not inserted; its city is added to the

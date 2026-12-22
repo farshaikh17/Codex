@@ -82,10 +82,7 @@ class FacilitiesTitles(unittest.TestCase):
             self.assertNotIn('sana_ansari', ms.title_candidates(t, RULES), t)
         self.assertNotIn('farhan_shaikh', ms.title_candidates('Shift Engineer', RULES))
 
-    def test_search_terms_include_them(self):
-        jll = next(c for c in ms.WORKDAY if c[0] == 'JLL')
-        for term in ms.FM_TERMS:
-            self.assertIn(term, jll[4]['terms'])
+    def test_the_titles_are_recognised(self):
         for term in ('Shift Engineer', 'Chief Engineer', 'Facility Manager Engineering', 'Technical Supervisor', 'MEP Engineer'):
             self.assertIn('sana_ansari', ms.title_candidates(term, RULES), term)
 

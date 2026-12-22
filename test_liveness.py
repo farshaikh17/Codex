@@ -7,6 +7,7 @@ import tempfile
 import threading
 import time
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 import urllib.error
 from unittest import mock
@@ -358,6 +359,30 @@ class EmployerRecordReview(unittest.TestCase):
             self.assertEqual((state, f), ('alive', {}))
             state, f = liveness._one('https://job-boards.greenhouse.io/acme/jobs/1', 0, records_until=time.monotonic() + 100)
             self.assertEqual(f.get('location'), 'Remote US')
+
+
+class StaleRotation(unittest.TestCase):
+    def test_every_stale_row_gets_its_turn(self):
+        rows = [{'id': str(i), 'url': 'https://e.com/%d' % i} for i in range(50)]
+        seen = {r['id'] for day in range(100, 105) for r in liveness.rotate(rows, day, 10)}
+        self.assertEqual(len(seen), 50)
+        self.assertEqual(liveness.rotate(rows[:3], 7, 10), rows[:3])
+
+    def test_the_query_reads_stale_undecided_rows_only(self):
+        db = sqlite3.connect(':memory:'); db.row_factory = sqlite3.Row
+        db.executescript("""CREATE TABLE candidates(id, qualification_threshold); CREATE TABLE applications(candidate_id, job_id);
+          CREATE TABLE candidate_job_scores(candidate_id, job_id, overall_score);
+          CREATE TABLE candidate_qualifications(candidate_id, job_id, qualification_status, qualification_reason, manual_override_status);
+          CREATE TABLE jobs(id, is_active, original_posting_url, source_url, source_adapter, discovered_at, last_verified_at);
+          INSERT INTO candidates VALUES('p', 60);""")
+        def add(i, score=80, status='NEEDS_REVIEW', override=None, adapter='lever', found='2026-10-01T00:00:00Z', checked=None, active=1):
+            db.execute('INSERT INTO jobs VALUES(?,?,?,?,?,?,?)', (i, active, 'https://e.com/' + i, None, adapter, found, checked))
+            db.execute('INSERT INTO candidate_job_scores VALUES(?,?,?)', ('p', i, score))
+            db.execute('INSERT INTO candidate_qualifications VALUES(?,?,?,?,?)', ('p', i, status, '', override))
+        add('stale'); add('low', score=50); add('fresh', checked='2026-12-20T00:00:00Z'); add('indeed', adapter='indeed'); add('closed', active=0)
+        add('ready', status='READY'); add('decided', override='READY'); add('applied'); db.execute("INSERT INTO applications VALUES('p', 'applied')")
+        got = liveness.stale_rows(lambda sql: [dict(r) for r in db.execute(sql)], datetime(2026, 12, 21, tzinfo=timezone.utc))
+        self.assertEqual([r['id'] for r in got], ['stale'])
 
 
 if __name__ == '__main__':

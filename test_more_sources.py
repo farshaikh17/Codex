@@ -2,6 +2,7 @@
 import json
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
 from unittest import mock
 
@@ -46,9 +47,8 @@ def fake_http(url, data=None, headers=None, timeout=40):
 
 
 class MoreSources(unittest.TestCase):
-    def test_yokogawa_workday_search_budget_and_overlap(self):
-        entries = [entry for entry in ms.WORKDAY if entry[0] == 'Yokogawa']
-        self.assertEqual(len(entries), 1)
+    def test_workday_search_budget_and_overlap(self):
+        entries = [('Yokogawa', 'yokogawa', 'wd3', 'yokogawa-career-site', {'terms': ['electrical', 'commissioning'], 'pages': 1})]
         path = '/job/India/Commissioning-Engineer_TEST-1'
         rows = [{'title': 'Commissioning Engineer', 'externalPath': path, 'locationsText': 'India'}]
         with mock.patch.object(ms, 'WORKDAY', entries), mock.patch.object(ms, 'http', return_value=json.dumps({'jobPostings': rows * 20}).encode()) as read:
@@ -206,6 +206,36 @@ class MoreSources(unittest.TestCase):
             self.assertTrue(ms.enrich_full_text(row, 'successfactors', {}, [0.0]))
         self.assertEqual(row['location'], 'Kolind ka Bas, India'); self.assertIn('renewable', row['description'].lower())
 
+    def test_rate_limit_waits_as_asked_and_keeps_what_was_read(self):
+        def refused(after=None):
+            return urllib.error.HTTPError('https://jobs.workable.com/x', 429, 'Too Many Requests', {'Retry-After': after} if after else {}, None)
+        self.assertEqual(ms.retry_wait(refused('7')), 7.0)
+        self.assertEqual(ms.retry_wait(refused('9999')), ms.RETRY_AFTER_MAX)
+        self.assertEqual(ms.retry_wait(refused()), 20.0)
+        self.assertEqual(ms.retry_wait(OSError('down')), ms.PAUSE * 5)
+        page = json.dumps({'jobs': [{'id': '1', 'url': 'https://jobs.workable.com/1', 'title': 'Maintenance Engineer', 'company': {'title': 'A'}, 'location': {}}]}).encode()
+        waits, calls = [], []
+        def fake(url, **kw):
+            calls.append(url)
+            if len(calls) == 1:
+                return page
+            raise refused('3')
+        with mock.patch.object(ms, 'http', fake), mock.patch.object(ms.time, 'sleep', waits.append):
+            got = list(ms.workable([(f'term {i}', False) for i in range(20)]))
+        self.assertEqual(len(got), 1, 'the first page is kept, and the source does not fail')
+        self.assertEqual(waits, [3.0] * 3)
+        self.assertEqual(len(calls), 7, 'three terms refused in a row (two tries each) end the reading')
+
+    def test_each_employer_site_is_reported(self):
+        def site(company, host, skip=(), iso=False):
+            if company == 'B':
+                raise OSError('down')
+            yield {'title': 'x'}
+        with mock.patch.object(ms, 'SITES', {}), mock.patch.object(ms, 'SUCCESSFACTORS', [('A', 'a'), ('B', 'b')]), mock.patch.object(ms, 'sf_site', site):
+            self.assertEqual(len(list(ms.successfactors())), 1)
+            self.assertEqual(ms.SITES['successfactors']['A'], {'read': 1})
+            self.assertIn('OSError', ms.SITES['successfactors']['B']['error'])
+
     def test_workday_reads_public_career_sites(self):
         calls = []
         def fake(url, data=None, headers=None, timeout=40):
@@ -222,7 +252,7 @@ class MoreSources(unittest.TestCase):
         self.assertEqual(got[0]['company'], 'KBR'); self.assertEqual(got[0]['location'], 'Saudi Arabia, Rabigh')
         self.assertFalse(got[0]['is_remote']); self.assertTrue(got[1]['is_remote'])
         self.assertEqual(calls[0][1]['searchText'], ms.SF_TERMS[0])
-        self.assertEqual({c[0] for c in ms.WORKDAY}, {'KBR', 'GE Vernova', 'Hitachi', 'Johnson Controls', 'Baker Hughes', 'Shell', 'Unilever', 'Dow', '3M', 'JLL', 'Yokogawa'})
+        self.assertEqual({c[0] for c in ms.WORKDAY}, {'KBR'}, 'QA round 2: tenants whose robots.txt refuses the path are not asked')
 
     def test_smartrecruiters_reads_public_career_pages_not_the_api(self):
         first = (FIX / 'sr_careers_masdar.html').read_bytes()

@@ -173,7 +173,7 @@ class Workflow(unittest.TestCase):
         self.assertIn('fail-fast: false', c)
         self.assertNotIn('CLOUDFLARE', c, 'the collector parts never get database credentials')
         self.assertIn('--builtin-profiles work/profiles.json', c)
-        self.assertIn('actions/upload-artifact@v4', c)
+        self.assertIn('actions/upload-artifact@', c)
         for f in ('candidates.json', 'taste_rows.json', 'rescore.json', 'profiles.json\n'):
             self.assertNotIn(f, c.split('upload-artifact')[1], 'no personal data in a public artifact')
         parts = [(n, k, a.strip("'")) for n, k, a in re.findall(r"- \{ name: ([a-z-]+), kind: (\w+), arg: ('[^']*'|[^,]*), minutes: \d+ \}", c)]

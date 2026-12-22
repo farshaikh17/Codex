@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { decideHealth, timeWarnings } from '../scripts/run_health.mjs';
+import { decideHealth, timeWarnings, sourceWarnings } from '../scripts/run_health.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const GOOD = {
@@ -90,4 +90,11 @@ test('a source skipped or stopped for time is a warning, never a failure (QA 3 F
     ['watch_boards was skipped for time', 'workday was stopped at its time cap (300 s, read 90)', 'remoteok was skipped for time']);
   assert.deepEqual(timeWarnings(null, undefined, { a: { read: 1 } }), []);
   assert.equal(decideHealth({ ...GOOD, sources }).healthy, true);
+});
+
+test('QA round 2: a failed or empty source, and one dead employer site inside a source, are warned about', () => {
+  const w = sourceWarnings({ workday: { error: 'all 12 employer sites failed', read: 0 }, workable_places: { read: 0, kept: 0 }, adzuna: { read: 0 }, eures: { skipped: 'time budget', read: 0 },
+    successfactors: { read: 300, kept: 60, sites: { ReNew: { read: 200 }, 'Tata Power': { read: 0 }, EGA: { read: 0, error: 'HTTPError: 503' } } } }, null);
+  assert.deepEqual(w, ['workday failed (all 12 employer sites failed), read 0', 'workable_places read nothing', 'successfactors, Tata Power: read nothing', 'successfactors, EGA: failed (HTTPError: 503)']);
+  assert.deepEqual(sourceWarnings({ workable: { read: 900, kept: 30 } }), []);
 });

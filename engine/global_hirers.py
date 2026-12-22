@@ -19,7 +19,7 @@ import re
 import sys
 from pathlib import Path
 
-SUFFIX = re.compile(r'(incorporated|inc|llc|ltd|limited|gmbh|corp|corporation|company|co|hq|io|ai|labs|technologies|technology|software|group|pvt|plc|sa|ag|bv)$')
+SUFFIX = re.compile(r'(careersite|careers|incorporated|inc|llc|ltd|limited|gmbh|corp|corporation|company|co|hq|io|ai|labs|technologies|technology|software|group|pvt|plc|sa|ag|bv)$')
 KEEP_REGION = {'worldwide', 'asia-pacific'}
 KEEP_POLICY = {'fully-remote', 'remote-first'}
 

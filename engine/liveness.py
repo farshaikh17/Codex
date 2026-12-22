@@ -22,7 +22,7 @@ import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -68,6 +68,42 @@ def export_rows(read, per_candidate=PER_CANDIDATE):
         first = list(read(export_sql(c['id'], True, per_candidate)))
         rest = list(read(export_sql(c['id'], False, per_candidate - len(first)))) if len(first) < per_candidate else []
         out += [{'id': r['id'], 'url': r['url']} for r in first + rest]
+    return out
+
+
+# QA round 2 (Dec): about 300 of 11,000 open jobs were re-checked a day, always the best ranked, so the rest of To review was never looked at again.
+# After the pool and the usual targets, a different slice of each person's stale rows is checked every day (at or above their threshold, not checked for
+# STALE_DAYS). Job boards that refuse the check are left out; they age out instead.
+ROTATE_PER_CANDIDATE = 120
+STALE_DAYS = 10
+UNCHECKABLE = "('indeed','linkedin','glassdoor','bayt','naukri','google')"
+
+
+def stale_sql(candidate_id, threshold, before):
+    """The person's undecided rows at or above their threshold that were last seen open before `before` (ISO), by job id (a stable order to rotate over)."""
+    cid = q(candidate_id)
+    return f"""{_EXPORT_COLS} FROM candidate_job_scores s CROSS JOIN candidate_qualifications q CROSS JOIN jobs j
+  WHERE s.candidate_id = {cid} AND s.overall_score >= {int(threshold)} AND q.candidate_id = s.candidate_id AND q.job_id = s.job_id AND q.qualification_status = 'NEEDS_REVIEW'
+    AND j.id = s.job_id AND COALESCE(j.last_verified_at, j.discovered_at) < {q(before)} AND COALESCE(j.source_adapter, '') NOT IN {UNCHECKABLE}
+    AND {_EXPORT_OPEN}
+  ORDER BY j.id LIMIT 5000"""
+
+
+def rotate(rows, day, size=ROTATE_PER_CANDIDATE):
+    """Day `day`'s slice of `rows`: consecutive days take consecutive slices and wrap round, so every row gets its turn."""
+    if len(rows) <= size:
+        return list(rows)
+    start = (day * size) % len(rows)
+    return (rows + rows)[start:start + size]
+
+
+def stale_rows(read, now=None):
+    now = now or datetime.now(timezone.utc)
+    before = (now - timedelta(days=STALE_DAYS)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    out = []
+    for c in read('SELECT id, qualification_threshold AS threshold FROM candidates ORDER BY id'):
+        rows = [{'id': r['id'], 'url': r['url']} for r in read(stale_sql(c['id'], c.get('threshold') or 60, before))]
+        out += rotate(rows, now.toordinal())
     return out
 
 
@@ -494,8 +530,13 @@ def main():
             except ValueError:
                 first = []   # an unreadable pool: the usual targets only (the selector does not run without a pool)
         rows = merge_targets(first, export_rows(d1))
+        usual = len(rows)
+        try:
+            rows = merge_targets(rows, stale_rows(d1))   # last, so a slow day drops these first
+        except Exception as e:   # noqa: BLE001 - the shortlist's own check never waits on this extra read
+            print(f'stale rotation skipped ({type(e).__name__})', file=sys.stderr)
         Path(a.export).write_text(json.dumps(rows))
-        print(json.dumps({'targets': len(rows), 'pool_targets': len(first)}))
+        print(json.dumps({'targets': len(rows), 'pool_targets': len(first), 'stale_targets': len(rows) - usual}))
     elif a.check:
         targets = json.loads(Path(a.check).read_text())
         res = check(targets)

@@ -81,7 +81,7 @@ const FARHAN_TARGET_WORDS=/\b(implementation|solutions?|onboarding|integrations?
 // solar, hydro, substation, switchgear, energy manager, operations engineer, transmission and renewables for Sana; jobs QA 8: a manager, engineer or
 // executive of a plant discipline, 'Deputy Manager - Mechanical', 'Sr. Manager (C&I)', 'Instrumentation Executive'). test/discovery.test.mjs checks
 // every search term against these rules.
-export const FARHAN_ROLE=/operations|implementation|integration|automation|business systems|crm|revops|sales ops|marketing ops|systems architect|onboarding|solutions|technical delivery|chief of staff|founder'?s? (?:office|associate)|founding (?:operations|ops|generalist)|gtm engineer|go[- ]to[- ]market engineer|ai (?:ops|operations|workflow|implementation)|(?:technical )?(?:delivery|program|project) manager|professional services|technical account manager|customer engineer|gohighlevel|tech ops/i;
+export const FARHAN_ROLE=/operations|implementation|integration|automation|business systems|crm|revops|sales ops|marketing ops|systems architect|onboarding|solutions|technical delivery|chief of staff|founder'?s? (?:office|associate)|founding (?:operations|ops|generalist)|gtm engineer|go[- ]to[- ]market engineer|ai (?:ops|operations|workflow|implementation)|(?:technical )?(?:delivery|program|project) manager|professional services|technical account manager|customer engineer|go[- ]?high[- ]?level|highlevel|tech ops|gtm systems|revenue systems|workflow (?:engineer|specialist|manager|lead|consultant)|n8n|zapier|make\.com|no[- ]?code|low[- ]?code|deployment strategist|forward[- ]deployed (?:engineer|strategist)|business process (?:analyst|manager|specialist|lead|consultant)/i;
 export const SANA_ROLE=/electrical|power|energy|turbine|boiler|(?:power|energy|turbine|hvdc|wind|solar|grid|substation|generator|boiler|plant)\W+(?:\w+\W+){0,3}field service|field service engineer\W+(?:\w+\W+){0,3}(?:power|energy|turbine|hvdc|wind|solar|grid|substation|generator|boiler|plant)|plant operator|control room|instandhaltung|wartung|kraftwerk|elektro|betriebsingenieur|zuverl.ssigkeit|anlagen|ing.nieur|centrale|onderhoud|elektrotechnisch|energiebesparing|energieeffizienz|reliability|maintenance|plant|commissioning|utilities|asset performance|decarboni[sz]|sustainab|clean ?tech|efficiency|net[- ]zero|emissions|(?:technical|engineering) consult|o ?& ?m\b|operations (?:and|&) maintenance|shift (?:in[- ]?charge|engineer)|rotating (?:equipment|machinery)|static equipment|mechanical (?:engineer|maintenance)|thermal (?:power|plant|station)|\(thermal\)|solar|\bhydro(?:gen|power|electric)?\b|substation|switchgear|energy manager|operations engineer|transmission (?:line|engineer|system|network|project)|renewable|(?:manager|engineer|executive)\W+(?:mechanical|\bc ?& ?i\b|instrumentation)|(?:mechanical|\bc ?& ?i|instrumentation)\W+(?:manager|executive|in[- ]?charge)/i;
 // Jobs QA 8: the plant-discipline branch above ('Deputy Manager - Mechanical', 'Sr. Manager (C&I)') is not hers when the title also says sales, design,
 // procurement or HVAC ('Manager - Instrumentation Sales', 'Engineer - Mechanical (HVAC Design)'). SANA_ROLE stays one plain alternation (the dataset
@@ -435,7 +435,7 @@ export function languageRequired(title: string, description: string): string | n
   if (score(NL_WORDS) > 0.08) return 'Dutch';
   return null;
 }
-const COMPANY_SUFFIX = /(incorporated|inc|llc|ltd|limited|gmbh|corp|corporation|company|co|hq|io|ai|labs|technologies|technology|software|group|pvt|plc|sa|ag|bv)$/;
+const COMPANY_SUFFIX = /(careersite|careers|incorporated|inc|llc|ltd|limited|gmbh|corp|corporation|company|co|hq|io|ai|labs|technologies|technology|software|group|pvt|plc|sa|ag|bv)$/;
 /** Employer name for matching across sources: 'Perion Network Ltd.' and the ATS slug 'perionnetworkltd' both give 'perionnetwork'. */
 export function companyKey(name: string | null | undefined) {
   let k = String(name || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '');
@@ -747,6 +747,7 @@ export function sanaOffField(title:string|null|undefined,description:string|null
  const ti=String(title||'').replace(/_/g,' '),t=`${ti} ${String(description||'')}`;   // 'IN-Specialist 3_ESG _Climate & Energy_Advisory'
  if(SANA_OFF_FIELD_TITLE.test(ti)||(/\banalyst\b/i.test(ti)&&!/reliab|condition monitoring|performance|maintenance|vibration/i.test(ti)))return 'another job family';
  if(SANA_MARINE_LICENCE.test(t))return 'seagoing engineering';
+ const trade=sanaOtherTrade(ti,description);if(trade)return trade;   // QA round 2
  if(distinct(SANA_TELECOM_WORK,t)>=2)return 'telecom network';
  if(!/maintenance|o ?& ?m\b/i.test(ti)&&distinct(SANA_CIVIL_WORK,t)>=3)return 'civil and construction';
  const design=distinct(SANA_DESIGN_WORK,t);
@@ -778,6 +779,41 @@ const SANA_COMMISSION_PLANT=[/\bpower (?:plants?|stations?|generation)\b|\btherm
 // Strong plant evidence (a power plant, refinery, process or utility plant): what must clearly outweigh a strong exclusion in the text.
 const SANA_PLANT_STRONG=[/\bpower (?:plants?|stations?)\b|\bthermal power\b|\bccgt\b|\bcombined cycle\b/i,/\brefiner(?:y|ies)\b/i,/\bpetrochemical\b/i,/\bprocess plants?\b/i,/\bgas (?:plants?|processing)\b|\bLNG\b/i,
  /\bdesalination\b|\bwater treatment plants?\b/i,/\butility plants?\b|\butilities plant\b/i,/\bsolar (?:plants?|farms?|parks?)\b|\bwind farms?\b/i];
+
+// ---- QA round 2 (Dec): another trade behind her or his words ---------------------------------------------------------------------------------
+// A title can match exactly while the text describes another trade: 'Automation Specialist' on PLC and SCADA, 'Technical Operations Lead' on an A320
+// line, 'Maintenance Engineer' fixing Java bugs. Each trade has its own words; it wins when at least two kinds appear and they outnumber the words of
+// the person's own work, so a CRM rollout at a factory or a plant post that mentions AWS once keeps its score.
+const FARHAN_TOOL_WORK=[/\bcrm\b/i,/\bhubspot\b|\bsalesforce\b|\bzoho\b|\bpipedrive\b/i,/\bzapier\b|\bn8n\b|\bmake\.com\b|\bworkato\b/i,/\bgo[- ]?high[- ]?level\b/i,/\brevops\b|\brevenue operations\b/i,/\bmarketing automation\b|\bemail automation\b/i,
+ /\bworkflow automation\b|\bautomat\w+ workflows?\b/i,/\bsaas\b/i,/\bapi integrations?\b|\bwebhooks?\b/i,/\bcustomer onboarding\b|\bonboard(?:ing)? (?:new )?(?:customers|clients)\b/i,/\bno[- ]code\b|\blow[- ]code\b/i];
+const INDUSTRIAL_CONTROLS=[/\bPLCs?\b/,/\bSCADA\b/i,/\bDCS\b/,/\bHMIs?\b/,/\b(?:siemens (?:s7|tia)|tia portal|simatic|allen[- ]bradley|rockwell|control ?logix|wonderware)\b/i,/\b(?:field )?instrumentation\b/i,/\bVFDs?\b|\bservo\b/i,/\bladder logic\b/i,/\bshop ?floor\b|\bmanufacturing execution\b/i];
+const CONSTRUCTION_WORK=[/\bprimavera\b/i,/\bBOQs?\b|\bbills? of quantit/i,/\bRFIs?\b(?!\s*(?:\/|and|&|,)\s*RFPs?)/,/\bMEP\b/,/\bcivil (?:works?|engineering|construction)\b/i,/\bsub-?contractors?\b/i,/\bconstruction (?:site|project|manage|schedule|drawings|works?)/i,/\bsite (?:supervision|execution|engineers?)\b/i];
+const AVIATION_WORK=[/\bA3[1-8]0\b|\bA220\b|\bB7[0-9]7\b|\bboeing 7\d7\b|\bATR ?72\b/i,/\bAMOS\b/,/\bCAMO\b/,/\bairworthiness\b/i,/\baircrafts?\b|\bairframe\b|\bavionics\b/i,/\bB1(?:\.\d)?\s*(?:\/|and|or|,)\s*B2\b/,/\bpart[- ]?(?:145|66|M)\b/i,/\bhangar\b|\baircraft line maintenance\b/i];
+// the first four are billing itself; an EHR or a hospital customer alone is not (health-software onboarding is his work)
+const MEDICAL_BILLING_WORK=[/\brevenue cycle\b/i,/\bmedical (?:billing|coding|claims)\b/i,/\bICD-?10\b|\bCPT codes?\b/i,/\bclaims? (?:denials?|submission|processing|adjudication)\b|\bdenial management\b/i,/\bpayers?\b/i,/\bEHR\b|\bEMR\b|\bEpic\b|\bCerner\b/,/\bhospitals?\b|\bpatient access\b/i];
+const SOFTWARE_SUPPORT_WORK=[/\bkubernetes\b|\bdocker\b/i,/\bAWS\b|\bAzure\b|\bGCP\b|\bgoogle cloud\b/,/\bterraform\b|\bansible\b/i,/\b(?:java|javascript|typescript|python|c#|\.net|spring boot|react)\b/i,/\bmicro-?services\b/i,/\bobservability\b|\bprometheus\b|\bgrafana\b|\bdatadog\b/i,
+ /\bchaos engineering\b|\bSRE\b|\bSLOs?\b/,/\bbug fix(?:es|ing)?\b|\bsource code\b|\blegacy (?:code|application)/i,/\bCI\s?\/\s?CD\b/i,/\b(?:application|production) support\b|\bL[123] support\b|\bsupport tickets?\b|\bticket(?:ing)? (?:support|resolution|queue)\b/i,/\bABAP\b|\bSAP (?:PM|MM|S\/4|ECC) (?:module|consult|configuration|support|tickets?)/i,/\bSQL\b/];
+const MEDICAL_EQUIPMENT_WORK=[/\bMRI\b/,/\bCT (?:scan(?:ner)?s?|and MRI)\b|\bMRI\s*(?:\/|and|&|,)\s*CT\b/i,/\bbio-?medical\b/i,/\bventilators?\b.{0,60}\bpatient|\bpatient monitors?\b/i,/\bmedical (?:equipment|devices?|imaging)\b/i,/\bultrasound\b.{0,40}\b(?:imaging|machines?|systems?)\b|\bx-?ray (?:machines?|equipment)\b/i];
+const SOFTWARE_MAINTENANCE_TITLE=/\b(?:application|software|website|web|database|IT) (?:maintenance|reliability)\b|\bapplication support\b/i;
+const outweighs=(other:RegExp[],own:RegExp[],t:string)=>{const n=distinct(other,t);return n>=2&&n>distinct(own,t);};
+/** Farhan: the industrial, construction, aviation or hospital-billing trade a posting is really about, or null. */
+export function farhanOtherTrade(title:string|null|undefined,description:string|null|undefined):string|null{
+ const t=`${String(title||'')}. ${String(description||'')}`;
+ if(outweighs(INDUSTRIAL_CONTROLS,FARHAN_TOOL_WORK,t))return 'industrial automation (PLC, SCADA)';
+ if(outweighs(CONSTRUCTION_WORK,FARHAN_TOOL_WORK,t))return 'construction project management';
+ if(outweighs(AVIATION_WORK,FARHAN_TOOL_WORK,t))return 'aircraft maintenance';
+ if(distinct(MEDICAL_BILLING_WORK.slice(0,4),t)&&outweighs(MEDICAL_BILLING_WORK,FARHAN_TOOL_WORK,t))return 'hospital billing';
+ return null;
+}
+/** Sana: software, medical-equipment or aircraft maintenance behind a maintenance or reliability title, or null. */
+export function sanaOtherTrade(title:string|null|undefined,description:string|null|undefined):string|null{
+ const ti=String(title||''),t=`${ti}. ${String(description||'')}`;
+ if(SOFTWARE_MAINTENANCE_TITLE.test(ti))return 'software support';
+ if(/\b(?:medical equipment|bio-?medical)\b/i.test(ti)||distinct(MEDICAL_EQUIPMENT_WORK,t)>=2)return 'medical equipment';
+ if(/\baircraft\b/i.test(ti)||distinct(AVIATION_WORK,t)>=2)return 'aircraft maintenance';
+ if(outweighs(SOFTWARE_SUPPORT_WORK,[...SANA_HANDS_ON_WORK,...SANA_COMMISSION_PLANT],t))return 'software support';
+ return null;
+}
 
 /** Jobs QA 8: the commissioning / O&M skills a Sana posting earns (none unless the title is a commissioning or O&M title and the work is plant work). */
 export function sanaCommissioningSkills(title:string|null|undefined,description:string|null|undefined,have:string[]=[]):string[]{
@@ -967,6 +1003,7 @@ export function farhanEngineeringField(title:string|null|undefined,description:s
  if(ERP_ADMIN_YEARS.test(d))return 'finance ERP administration';
  if(farhanCrmDevelopment(title,d))return 'CRM development (CI/CD, custom code)';   // jobs QA 9
  if(farhanFinanceProductImplementation(title,d))return 'finance or ERP product implementation';   // jobs QA 9
+ const trade=farhanOtherTrade(title,d);if(trade)return trade;   // QA round 2
  const qa10=farhanOtherFieldQa10(title,d);if(qa10)return qa10;   // jobs QA 10
  const qa11=farhanOtherFieldQa11(title,d);if(qa11)return qa11;   // jobs QA 11
  const qa12=farhanOtherFieldQa12(title,d);if(qa12)return qa12;   // jobs QA 12

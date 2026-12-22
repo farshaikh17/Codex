@@ -76,7 +76,7 @@ export function keepTwins(rows, now) {
   const keep = (xs, keyOf, cmp = better) => { const best = new Map(); for (const r of xs) { const k = keyOf(r), cur = best.get(k); if (!cur || cmp(r, cur) > 0) best.set(k, r); } return xs.filter((r) => best.get(keyOf(r)) === r); };
   // Jobs QA 7: one posting stored twice under two sources, whose URLs differ only by tracking parameters ('?feedId=null&utm_source=J2WRSS'), and
   // whose employer is written two ways ('ENGIE', 'ENGIE INFORMATION TECHNOLOGIES SA'), is one job: one copy per posting URL first.
-  return keep(dropReposts(keep(keep(rows, urlTwinKey, sameBetter), textTwinKey, sameBetter)), twinKey);
+  return keep(dropSiteCopies(dropReposts(keep(keep(rows, urlTwinKey, sameBetter), textTwinKey, sameBetter)), sameBetter), twinKey);
 }
 /** Jobs QA 11 (Adani 'Lead – Electrical Boiler/Turbine/Generator/Shift Engineer', Korba, req 59535, and 'Lead Electrical Boiler/Turbine/Generator',
  *  'Ottapidaram; Korba', req 61412: the same text): one employer's repost of the same text on the same site, under a new requisition, is one posting
@@ -134,6 +134,30 @@ export function dropReposts(rows) {
     if (group.length < 2) continue;
     const kept = [];
     for (const r of [...group].sort((a, b) => newerPosting(b, a))) if (kept.some((x) => sameRepost(x, r, k))) drop.add(r); else kept.push(r);
+  }
+  return drop.size ? rows.filter((r) => !drop.has(r)) : rows;
+}
+/** QA round 2 (Dec): one posting read from two sites (Adani 'Lead - Inplant FM', 'Singrauli' under 'Adani Career Site' and 'India' under 'Adani'): the
+ *  same employer, the same whole text and one role, where the places share a city or one copy names only the country. The better copy stays
+ *  (the employer's own first). Two real cities stay two jobs. */
+const COUNTRY_ONLY = /^(?:india|in|ind|remote|united arab emirates|uae|saudi arabia|ksa|qatar|oman|kuwait|bahrain)?$/;
+export function sameAcrossSites(a, b) {
+  const ca = cities(a.location), cb = cities(b.location);
+  const vague = (s) => [...s].every((c) => COUNTRY_ONLY.test(c));
+  return (vague(ca) || vague(cb) || [...ca].some((c) => cb.has(c))) && sameRole(a.title, b.title);
+}
+export function dropSiteCopies(rows, better) {
+  const buckets = new Map();
+  for (const r of rows) {
+    const text = twinText(r.description, Infinity), who = twinEmployer(r.company);
+    if (!who || text.length < TEXT_TWIN_MIN || text.split(' ').length < REPOST_MIN_WORDS) continue;
+    const k = `${who}|${text}`; buckets.set(k, [...(buckets.get(k) || []), r]);
+  }
+  const drop = new Set();
+  for (const group of buckets.values()) {
+    if (group.length < 2) continue;
+    const kept = [];
+    for (const r of [...group].sort((a, b) => better(b, a))) if (kept.some((x) => sameAcrossSites(x, r))) drop.add(r); else kept.push(r);
   }
   return drop.size ? rows.filter((r) => !drop.has(r)) : rows;
 }

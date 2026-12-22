@@ -13,6 +13,7 @@ import * as DS_DISCOVERY from '../worker/discovery.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const F = 'farhan_shaikh', S = 'sana_ansari';
+const RECENT = new Date(Date.now() - 10 * 86400000).toISOString().slice(0, 10);   // a fixed date would pass the 45-day limit and be closed
 const SK_F = JSON.stringify(['CRM Configuration', 'Workflow Automation', 'GoHighLevel']);
 const SK_S = JSON.stringify(['Electrical Maintenance', 'Reliability']);
 
@@ -70,9 +71,9 @@ test('new jobs are scored by the screen, written once, shortlisted only by the r
 
 test('an application or a human decision already on a job is never written over', () => {
   const w = world();
-  w.sqlite.exec(`INSERT INTO jobs(id,title,company,source_adapter,is_active,discovered_at) VALUES ('ds:greenhouse:1','Implementation Manager','Acme','greenhouse',1,'2026-11-01')`);
+  w.sqlite.exec(`INSERT INTO jobs(id,title,company,source_adapter,is_active,discovered_at) VALUES ('ds:greenhouse:1','Implementation Manager','Acme','greenhouse',1,'${RECENT}')`);
   w.sqlite.exec(`INSERT INTO applications(id,candidate_id,job_id,status,notes) VALUES ('a1','${F}','ds:greenhouse:1','APPLIED','kept')`);
-  w.sqlite.exec(`INSERT INTO jobs(id,title,company,source_adapter,is_active,discovered_at) VALUES ('ds:greenhouse:2','Maintenance Engineer','Acme','greenhouse',1,'2026-11-01')`);
+  w.sqlite.exec(`INSERT INTO jobs(id,title,company,source_adapter,is_active,discovered_at) VALUES ('ds:greenhouse:2','Maintenance Engineer','Acme','greenhouse',1,'${RECENT}')`);
   w.sqlite.exec(`INSERT INTO candidate_qualifications(candidate_id,job_id,qualification_status,manual_override_status,manual_override_reason) VALUES ('${S}','ds:greenhouse:2','READY','READY','human')`);
   w.sqlite.exec(run(w.dir).sql);
   assert.equal(w.sqlite.prepare(`SELECT COUNT(*) n FROM candidate_qualifications WHERE candidate_id='${F}' AND job_id='ds:greenhouse:1'`).get().n, 0, 'no row next to an application');
@@ -84,7 +85,7 @@ test('an application or a human decision already on a job is never written over'
 test('closures only touch this pipeline’s jobs, and never one with an application or a decision; the new-job cap holds', () => {
   const w = world();
   for (const [id, ch] of [['ds:x:1', 'ATS_DATASET'], ['ds:x:2', 'ATS_DATASET'], ['ds:x:3', 'ATS_DATASET'], ['lever:acme:9', 'PUBLIC_ATS']])
-    w.sqlite.prepare(`INSERT INTO jobs(id,title,company,source_adapter,is_active,discovered_at,source_channel) VALUES (?,?,?,?,1,'2026-11-01',?)`).run(id, 'T', 'C', 'greenhouse', ch);
+    w.sqlite.prepare(`INSERT INTO jobs(id,title,company,source_adapter,is_active,discovered_at,source_channel) VALUES (?,?,?,?,1,'${RECENT}',?)`).run(id, 'T', 'C', 'greenhouse', ch);
   w.sqlite.exec(`INSERT INTO applications(id,candidate_id,job_id,status) VALUES ('a2','${F}','ds:x:2','SAVED')`);
   w.sqlite.exec(`INSERT INTO candidate_qualifications(candidate_id,job_id,qualification_status,manual_override_status) VALUES ('${F}','ds:x:3','HOLD','HOLD')`);
   const m = JSON.parse(fs.readFileSync(path.join(w.dir, 'matches.json'), 'utf8'));
@@ -101,8 +102,8 @@ test('closures only touch this pipeline’s jobs, and never one with an applicat
 test('re-score: only screen-owned rows without skills scoring, never a decided or applied row; tagged so it runs once', () => {
   const w = world();
   w.sqlite.exec(`INSERT INTO jobs(id,title,company,source_adapter,is_active,discovered_at,description,location_restrictions,workplace_type) VALUES
-    ('j1','Implementation Manager','A','lever',1,'2026-11-01','Configure the CRM and automation of workflows.','Remote - India','REMOTE'),
-    ('j2','Implementation Manager','A','lever',1,'2026-11-01','Configure the CRM and automation of workflows.','Remote - India','REMOTE')`);
+    ('j1','Implementation Manager','A','lever',1,'${RECENT}','Configure the CRM and automation of workflows.','Remote - India','REMOTE'),
+    ('j2','Implementation Manager','A','lever',1,'${RECENT}','Configure the CRM and automation of workflows.','Remote - India','REMOTE')`);
   w.sqlite.exec(`INSERT INTO candidate_qualifications(candidate_id,job_id,qualification_status) VALUES ('${F}','j1','NEEDS_REVIEW'),('${F}','j2','READY')`);
   w.sqlite.exec(`INSERT INTO candidate_job_scores(candidate_id,job_id,overall_score,score_breakdown) VALUES ('${F}','j1',50,'{"preliminary":true}'),('${F}','j2',50,'{"preliminary":true}')`);
   fs.writeFileSync(path.join(w.dir, 'rescore.json'), JSON.stringify([
@@ -127,8 +128,13 @@ test('reopen, two-run closures, job-site expiry and storage clean-up; hostile fi
   ins.run('lever:x:1', 'T', 'C', 'lever', 0, '2026-10-01', 'PUBLIC_ATS', '2026-11-05', null);              // not ours: never reopened
   ins.run('js:old:1', 'T', 'C', 'naukri', 1, old, 'JOB_SITES', null, 'board text');                         // job-site, 40 days: expires
   ins.run('js:old:2', 'T', 'C', 'naukri', 1, old, 'JOB_SITES', null, 'board text');                         // same, but applied to: stays
+  // QA round 2: the first import and the Worker's own feeds expire too (feed 30 days, employer board 45 days with no check that saw it open)
+  const older = new Date(Date.now() - 50 * 86400000).toISOString();
+  for (const [id, ch, found] of [['d:old', 'direct_ats', older], ['d:seen', 'direct_ats', older], ['d:40', 'direct_ats', old], ['p:old', 'PUBLIC_ATS', older], ['b:old', 'PUBLIC_JOB_BOARD', old], ['c:old', 'GITHUB_COLLECTOR', older],
+    ['d:applied', 'direct_ats', older]]) ins.run(id, 'T', 'C', 'lever', 1, found, ch, null, 'text');
+  w.sqlite.prepare('UPDATE jobs SET last_verified_at = ? WHERE id = ?').run(new Date(Date.now() - 5 * 86400000).toISOString(), 'd:seen');
   ins.run('ds:gone:1', 'T', 'C', 'greenhouse', 0, '2026-09-01', 'ATS_DATASET', old, 'long-closed text');    // closed 40 days ago: text dropped
-  w.sqlite.exec(`INSERT INTO applications(id,candidate_id,job_id,status) VALUES ('a3','${F}','js:old:2','APPLIED')`);
+  w.sqlite.exec(`INSERT INTO applications(id,candidate_id,job_id,status) VALUES ('a3','${F}','js:old:2','APPLIED'),('a4','${F}','d:applied','APPLIED')`);
   const m = JSON.parse(fs.readFileSync(path.join(w.dir, 'matches.json'), 'utf8'));
   Object.assign(m, { reopen: ['ds:r:1', 'lever:x:1'], missing_mark: ['ds:m:1'], missing_clear: [], ats_counts: { greenhouse: 178125 } });
   m.jobs.push({ id: 'ds:greenhouse:9', url: 'https://boards.example/9', title: "Implementation Manager \u0000 O'Brien\\", company: 'Acme\u0007 Ltd', ats_type: 'greenhouse',
@@ -141,6 +147,8 @@ test('reopen, two-run closures, job-site expiry and storage clean-up; hostile fi
   assert.equal(job('lever:x:1').a, 0, 'only this pipeline’s jobs are reopened');
   assert.equal(job('js:old:1').a, 0); assert.equal(job('js:old:2').a, 1, 'a job someone applied to never expires');
   assert.equal(job('ds:gone:1').d, null);
+  assert.deepEqual(['d:old', 'p:old', 'b:old'].map((x) => job(x).a), [0, 0, 0], 'unseen for the limit: closed');
+  assert.deepEqual(['d:seen', 'd:40', 'c:old', 'd:applied'].map((x) => job(x).a), [1, 1, 1, 1], 'seen open lately, younger, synced by the collector, or applied to: stays');
   assert.equal(w.sqlite.prepare(`SELECT COUNT(*) n FROM discovery_missing WHERE job_id='ds:m:1'`).get().n, 1, 'first miss is recorded, not closed');
   assert.equal(JSON.parse(w.sqlite.prepare(`SELECT value FROM discovery_state WHERE key='ats_counts'`).get().value).greenhouse, 178125);
   const h = job('ds:greenhouse:9');
@@ -167,7 +175,7 @@ test('re-score property: 400 random rows; applied, overridden, non-review and al
   for (let i = 0; i < 400; i++) {
     const cid = i % 2 ? F : S, job = `p${i}`, title = cid === F ? 'Implementation Manager' : 'Maintenance Engineer', loc = pick(['Remote - India', 'Pune, India', 'Remote', 'Houston, TX']);
     const desc = pick(DESC), st = pick(STATUS), ov = rnd() < 0.15 ? pick(['READY', 'INELIGIBLE']) : null, tagged = rnd() < 0.2, app = rnd() < 0.15;
-    insJob.run(job, title, 'Co', 'lever', 1, '2026-11-01', desc, loc, 'REMOTE');
+    insJob.run(job, title, 'Co', 'lever', 1, RECENT, desc, loc, 'REMOTE');
     insQ.run(cid, job, st, ov, 'UNKNOWN', 'orig-reason', 'orig-qual');
     insS.run(cid, job, 50, tagged ? `{"preliminary":true,"${DS_DISCOVERY.RULES_MARKER}":true}` : '{"preliminary":true}');
     if (app) insA.run(`a${i}`, cid, job, 'APPLIED');
@@ -347,7 +355,7 @@ test('low matches leave To review with a mark and come back when the score rises
   fs.writeFileSync(path.join(w.dir, 'matches.json'), JSON.stringify({ jobs: [], closed: [] }));
   const V = `{"preliminary":true,"${DS_DISCOVERY.RULES_MARKER}":true}`;
   const add = (id, score, o = {}) => {
-    db.prepare(`INSERT INTO jobs(id,title,company,source_adapter,source_url,is_active,discovered_at) VALUES (?,?,?,?,?,1,'2026-11-01')`).run(id, 'T ' + id, 'Acme', 'ashby', 'https://jobs.example/' + id);
+    db.prepare(`INSERT INTO jobs(id,title,company,source_adapter,source_url,is_active,discovered_at) VALUES (?,?,?,?,?,1,'${RECENT}')`).run(id, 'T ' + id, 'Acme', 'ashby', 'https://jobs.example/' + id);
     db.prepare(`INSERT INTO candidate_qualifications(candidate_id,job_id,qualification_status,eligibility_status,qualification_reason,manual_override_status) VALUES (?,?,?,?,?,?)`).run(F, id, o.status || 'NEEDS_REVIEW', 'UNKNOWN', o.reason ?? 'Cloud discovery match.', o.override || null);
     db.prepare(`INSERT INTO candidate_job_scores(candidate_id,job_id,overall_score,skill_score,score_breakdown) VALUES (?,?,?,?,?)`).run(F, id, score, 0, o.bd || V);
     if (o.app) db.prepare(`INSERT INTO applications(id,candidate_id,job_id,status) VALUES (?,?,?,'SAVED')`).run('ap' + id, F, id);
@@ -369,7 +377,7 @@ test('re-score covers the automatic shortlist: a shortlisted row gets the new ru
   const w = world();
   const db = w.sqlite;
   const add = (id, status, reason, override = null) => {
-    db.prepare(`INSERT INTO jobs(id,title,company,source_adapter,source_url,is_active,location_restrictions,description,workplace_type,discovered_at) VALUES (?,?,?,?,?,1,'Remote - India','Fully remote role, open to candidates in India. CRM automation.','REMOTE','2026-11-01')`).run(id, 'Senior Manager, Total Rewards Operations', 'GitLab', 'greenhouse', 'https://x.example/' + id);
+    db.prepare(`INSERT INTO jobs(id,title,company,source_adapter,source_url,is_active,location_restrictions,description,workplace_type,discovered_at) VALUES (?,?,?,?,?,1,'Remote - India','Fully remote role, open to candidates in India. CRM automation.','REMOTE','${RECENT}')`).run(id, 'Senior Manager, Total Rewards Operations', 'GitLab', 'greenhouse', 'https://x.example/' + id);
     db.prepare(`INSERT INTO candidate_qualifications(candidate_id,job_id,qualification_status,qualification_reason,manual_override_status,eligibility_status) VALUES (?,?,?,?,?, 'ELIGIBLE')`).run(F, id, status, reason, override);
     db.prepare(`INSERT INTO candidate_job_scores(candidate_id,job_id,overall_score,score_breakdown) VALUES (?,?,70,'{"preliminary":true,"profile_v11":true}')`).run(F, id);
   };
@@ -455,7 +463,7 @@ test('S3: a row held as outside the role family comes back to To review when the
   const OUT = 'Outside candidate target role family; retained for review.';
   const D = 'Preventive maintenance and reliability of rotating equipment at a thermal power plant. Electrical maintenance.';
   const add = (id, title, status, reason, o = {}) => {
-    db.prepare(`INSERT INTO jobs(id,title,company,source_adapter,source_url,is_active,location_restrictions,description,workplace_type,discovered_at) VALUES (?,?,?,?,?,1,'Chennai, India',?,'ONSITE','2026-11-01')`).run(id, title, 'Acme', 'lever', 'https://x.example/' + id, D);
+    db.prepare(`INSERT INTO jobs(id,title,company,source_adapter,source_url,is_active,location_restrictions,description,workplace_type,discovered_at) VALUES (?,?,?,?,?,1,'Chennai, India',?,'ONSITE','${RECENT}')`).run(id, title, 'Acme', 'lever', 'https://x.example/' + id, D);
     db.prepare(`INSERT INTO candidate_qualifications(candidate_id,job_id,qualification_status,qualification_reason,manual_override_status,eligibility_status) VALUES (?,?,?,?,?,?)`).run(S, id, status, reason, o.override || null, o.elig || 'UNKNOWN');
     db.prepare(`INSERT INTO candidate_job_scores(candidate_id,job_id,overall_score,score_breakdown) VALUES (?,?,35,'{"preliminary":true}')`).run(S, id);
     if (o.app) db.prepare(`INSERT INTO applications(id,candidate_id,job_id,status) VALUES (?,?,?,'SAVED')`).run('ap' + id, S, id);
@@ -523,7 +531,7 @@ test('S8: the re-score takes eligibility away where the screen wrote it (ELIGIBL
   const WFH = 'Configure our CRM and build workflow automation. We offer a flexible work from home policy.';
   const add = (id, d, status, reason, o = {}) => {
     const loc = o.loc || 'Bengaluru, India', wt = /remote/i.test(loc) ? 'REMOTE' : 'ONSITE';
-    db.prepare(`INSERT INTO jobs(id,title,company,source_adapter,source_url,is_active,location_restrictions,description,workplace_type,discovered_at,provenance) VALUES (?,?,?,?,?,1,?,?,?,'2026-11-01','LIVE_PUBLIC')`).run(id, 'Implementation Manager', 'Acme', 'lever', 'https://x.example/' + id, loc, d, wt);
+    db.prepare(`INSERT INTO jobs(id,title,company,source_adapter,source_url,is_active,location_restrictions,description,workplace_type,discovered_at,provenance) VALUES (?,?,?,?,?,1,?,?,?,'${RECENT}','LIVE_PUBLIC')`).run(id, 'Implementation Manager', 'Acme', 'lever', 'https://x.example/' + id, loc, d, wt);
     db.prepare(`INSERT INTO candidate_qualifications(candidate_id,job_id,qualification_status,qualification_reason,manual_override_status,eligibility_status,eligibility_reason) VALUES (?,?,?,?,?, 'ELIGIBLE', ?)`).run(F, id, status, reason, o.override || null, o.er || 'Posting explicitly supports fully remote work from India.');
     db.prepare(`INSERT INTO candidate_job_scores(candidate_id,job_id,overall_score,score_breakdown) VALUES (?,?,80,'{"preliminary":true}')`).run(F, id);
     if (o.app) db.prepare(`INSERT INTO applications(id,candidate_id,job_id,status) VALUES (?,?,?,'SAVED')`).run('ap' + id, F, id);
@@ -575,7 +583,7 @@ test('S10: Stretch takes the overflow of Ready-quality rows first, ahead of the 
 test('phase 2 tenth-man fixes: an office-days ineligible row comes back when the rule no longer applies; each automatic tier is trimmed to 25', () => {
   const w = world(); const db = w.sqlite;
   const D = 'Configure our CRM and build workflow automation. Fully remote, open to candidates in India.';
-  db.prepare(`INSERT INTO jobs(id,title,company,source_adapter,source_url,is_active,location_restrictions,description,workplace_type,discovered_at,provenance) VALUES ('o1','Implementation Manager','Acme','lever','https://x.example/o1',1,'Remote - India',?,'REMOTE','2026-11-01','LIVE_PUBLIC')`).run(D);
+  db.prepare(`INSERT INTO jobs(id,title,company,source_adapter,source_url,is_active,location_restrictions,description,workplace_type,discovered_at,provenance) VALUES ('o1','Implementation Manager','Acme','lever','https://x.example/o1',1,'Remote - India',?,'REMOTE','${RECENT}','LIVE_PUBLIC')`).run(D);
   db.prepare(`INSERT INTO candidate_qualifications(candidate_id,job_id,qualification_status,qualification_reason,eligibility_status,eligibility_reason) VALUES (?,?,'INELIGIBLE','Cloud discovery match.','INELIGIBLE','Hybrid or set office days (candidate rule: remote only).')`).run(F, 'o1');
   db.prepare(`INSERT INTO candidate_job_scores(candidate_id,job_id,overall_score,score_breakdown) VALUES (?,?,80,'{"preliminary":true}')`).run(F, 'o1');
   const row = { candidate_id: F, job_id: 'o1', cur_score: 80, title: 'Implementation Manager', company: 'Acme', location: 'Remote - India', description: D, workplace_type: 'REMOTE', score_breakdown: '{"preliminary":true}', provenance: 'LIVE_PUBLIC', source_adapter: 'lever' };
@@ -604,7 +612,7 @@ test('phase 2 tenth-man fixes: an office-days ineligible row comes back when the
 
 test('plan B3: a stored job gets the city of its twin, only while its location is unchanged and nobody applied to it or decided on it', () => {
   const w = world();
-  const ins = (id, loc) => w.sqlite.prepare(`INSERT INTO jobs(id,title,company,source_adapter,is_active,discovered_at,location_restrictions) VALUES (?,?,?,?,1,'2026-11-01',?)`)
+  const ins = (id, loc) => w.sqlite.prepare(`INSERT INTO jobs(id,title,company,source_adapter,is_active,discovered_at,location_restrictions) VALUES (?,?,?,?,1,'${RECENT}',?)`)
     .run(id, 'Maintenance Engineer', 'Acme', 'greenhouse', loc);
   ins('m1', 'Pune, India'); ins('m2', 'Pune, India'); ins('m3', 'Pune, India'); ins('m4', 'Hosur, India');
   w.sqlite.exec(`INSERT INTO applications(id,candidate_id,job_id,status) VALUES ('a2','${S}','m2','APPLIED')`);
@@ -621,7 +629,7 @@ test('plan B3: a stored job gets the city of its twin, only while its location i
 
 test('plan B3 (tenth-man review): two inputs adding cities to one row are combined, and the merged row is re-scored', () => {
   const w = world();
-  w.sqlite.prepare(`INSERT INTO jobs(id,title,company,source_adapter,is_active,discovered_at,location_restrictions) VALUES ('m1','Maintenance Engineer','Acme','greenhouse',1,'2026-11-01','Pune, India')`).run();
+  w.sqlite.prepare(`INSERT INTO jobs(id,title,company,source_adapter,is_active,discovered_at,location_restrictions) VALUES ('m1','Maintenance Engineer','Acme','greenhouse',1,'${RECENT}','Pune, India')`).run();
   w.sqlite.prepare(`INSERT INTO candidate_job_scores(candidate_id,job_id,overall_score,score_breakdown) VALUES (?,?,70,?)`).run(S, 'm1', JSON.stringify({ preliminary: true, [DS_DISCOVERY.RULES_MARKER]: true }));
   const m = JSON.parse(fs.readFileSync(path.join(w.dir, 'matches.json'), 'utf8'));
   m.merge = [{ id: 'm1', old: 'Pune, India', new: 'Pune, India; Chennai, India' }];
