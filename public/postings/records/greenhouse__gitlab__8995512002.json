@@ -1,0 +1,171 @@
+{
+ "availability": {
+  "at": "2026-12-22T15:18:43.750243+00:00",
+  "reason": "first listed",
+  "state": "listed"
+ },
+ "board": "gitlab",
+ "changes": [],
+ "content": {
+  "compensation_raw": null,
+  "description": "GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure software faster.\n\nThe same principles built into our products are reflected in how our team works: we embrace AI as a core productivity multiplier, with all team members expected to incorporate AI into their daily workflows to drive efficiency, innovation, and impact. GitLab is where careers accelerate, innovation flourishes, and every voice is valued. Our high-performance culture is driven by our values and continuous knowledge exchange, enabling our team members to reach their full potential while collaborating with industry leaders to solve complex problems. Co-create the future with us as we build technology that transforms how the world develops software.\n\n*Fortune 500® is a registered trademark of Fortune Media IP Limited, used under license. Claim based on GitLab data. Fortune 100 refers to the top 20% ranked companies in the 2025 Fortune 500 list, published in June 2025. Fortune and Fortune Media IP Limited are not affiliated with, and do not endorse products or services of GitLab.\n\nAn overview of this role\n\nYou'll design how GitLab customers put AI agents to work on their own. Instead of asking an agent for help each time, customers will set up automations that run when something happens, like a merge request opening or a pipeline failing, or on a schedule. Making that feel safe, understandable, and powerful is one of the hardest open design problems in software delivery.\n\nAs a Staff Product Designer on the AI Product Design team, you'll own the experience for creating and managing automations and flows, including event-based and scheduled workflows that trigger agents. You'll define how agents run autonomously through the platform, with a small amount of related administrative work. The work is customer-facing and applies across GitLab.com and self-managed.\n\nThis is a new role at the center of GitLab's AI strategy and our move toward automated software delivery. Goals and roadmap for the coming year are still taking shape, so you'll help set them. The role is open to candidates in the UK, Poland, and Israel, and reports to the Senior Manager, Product Design, AI.\n\nWhat You’ll Do\n\nOwn the end-to-end design of the experience for creating, configuring, and managing automations and flows, including event-based and scheduled workflows that trigger agents\n\nDefine how agents run autonomously through the platform, and design the visibility, control, and approval patterns that let customers trust work happening without them\n\nDesign the full automation lifecycle: authoring, testing, monitoring, and debugging failures\n\nTake on the smaller administrative surfaces that govern automations, such as permissions and organization-level settings\n\nWork through technical constraints with Engineering and Product Management, and turn complex system behavior into clear, trustworthy interfaces\n\nBring customer evidence and a strong point of view to roadmap discussions before direction is set, and help define the team's goals for the year ahead\n\nPrototype quickly, often with AI tools, and contribute AI patterns to the Pajamas Design System that other designers can build on\n\nMentor other designers, interview candidates, and help raise the quality of AI design across GitLab\n\nWhat You’ll Bring\n\nAbout two years of recent, hands-on experience designing AI products, where AI was central to the work and not a feature add-on\n\nAn understanding of agents and automation products, and experience designing multi-step, agentic, or workflow experiences where transparency and user control matter\n\nA working understanding of how large language models behave and how developers use AI tools day to day\n\nExperience designing complex systems for enterprise customers, including administrative experiences\n\nA strong portfolio that shows how you think and iterate, with a high bar for interaction and visual design craft\n\nA track record of connecting design decisions to customer outcomes, backed by research and customer conversations\n\nStrategic leadership: you can influence VP-level stakeholders and shape direction before it is set\n\nHabits of using AI tools, such as Claude or Figma AI, in your own design process to prototype and validate quickly\n\nOwnership, a bias to action, and clear communication in English in an async, remote environment\n\nAbout the team\n\nThe AI Product Design team is part of GitLab's UX organization and works exclusively on AI-powered experiences across our DevSecOps platform. We partner closely with AI Product Management and Engineering, and with collaborators from across the product. The team is working on questions the industry is still answering: how do you let agents act on a customer's behalf without surprising them, what does trust look like when work happens while no one is watching, and how do you make powerful automation feel approachable? You'll learn more on the Product Design team page in the GitLab handbook.\n\nHow GitLab Supports Full-Time Employees\n\nBenefits to support your health, finances, and well-being\n\nFlexible Paid Time Off\n\nTeam Member Resource Groups\n\nEquity Compensation & Employee Stock Purchase Plan\n\nGrowth and Development Fund\n\nParental Leave\n\nPlease note that we welcome interest from candidates with varying levels of experience; many successful candidates do not meet every single requirement. Additionally, studies have shown that people from underrepresented groups are less likely to apply to a job unless they meet every single qualification. If you're excited about this role, please apply and allow our recruiters to assess your application.\n\nCountry Hiring Guidelines: GitLab hires new team members in countries around the world. All of our roles are remote, however some roles may carry specific location-based eligibility requirements. Our Talent Acquisition team can help answer any questions about location after starting the recruiting process.\n\nPrivacy Policy: Please review our Recruitment Privacy Policy. Your privacy is important to us.\n\nGitLab is proud to be an equal opportunity workplace and is an affirmative action employer. GitLab’s policies and practices relating to recruitment, employment, career development and advancement, promotion, and retirement are based solely on merit, regardless of race, color, religion, ancestry, sex (including pregnancy, lactation, sexual orientation, gender identity, or gender expression), national origin, age, citizenship, marital status, mental or physical disability, genetic information (including family medical history), discharge status from the military, protected veteran status (which includes disabled veterans, recently separated veterans, active duty wartime or campaign badge veterans, and Armed Forces service medal veterans), or any other basis protected by law. GitLab will not tolerate discrimination or harassment based on any of these characteristics. See also GitLab’s EEO Policy and EEO is the Law. If you have a disability or special need that requires accommodation, please let us know during the recruiting process.",
+  "locations": [
+   {
+    "source": "location.name",
+    "text": "Remote, Israel"
+   },
+   {
+    "source": "location.name",
+    "text": "Remote, Poland"
+   },
+   {
+    "source": "location.name",
+    "text": "Remote, United Kingdom"
+   },
+   {
+    "source": "offices.name",
+    "text": "Israel"
+   },
+   {
+    "source": "offices.name",
+    "text": "Poland"
+   },
+   {
+    "source": "offices.name",
+    "text": "United Kingdom"
+   }
+  ],
+  "published": "2026-12-22T09:56:06-05:00",
+  "title": "Staff Product Designer, AI Automations and Events",
+  "workplace_type": null
+ },
+ "content_changed_at": "2026-12-22T15:18:43.750243+00:00",
+ "content_hash": "fa113774bbfc282ecc58ed8cd0705c63d84771f69eb522e2ca0d485cf73568ec",
+ "content_hash_version": 1,
+ "extraction": {
+  "extractor_version": 5,
+  "fields": {
+   "compensation": {
+    "items": [],
+    "state": "not_stated"
+   },
+   "employment_type": {
+    "items": [],
+    "state": "not_stated"
+   },
+   "location": {
+    "items": [
+     {
+      "interpretation": null,
+      "method": "ats_field:location.name",
+      "quote": "Remote, Israel",
+      "retrieved_at": "2026-12-22T15:18:43.750243+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8995512002"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:location.name",
+      "quote": "Remote, Poland",
+      "retrieved_at": "2026-12-22T15:18:43.750243+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8995512002"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:location.name",
+      "quote": "Remote, United Kingdom",
+      "retrieved_at": "2026-12-22T15:18:43.750243+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8995512002"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:offices.name",
+      "quote": "Israel",
+      "retrieved_at": "2026-12-22T15:18:43.750243+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8995512002"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:offices.name",
+      "quote": "Poland",
+      "retrieved_at": "2026-12-22T15:18:43.750243+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8995512002"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:offices.name",
+      "quote": "United Kingdom",
+      "retrieved_at": "2026-12-22T15:18:43.750243+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8995512002"
+     }
+    ],
+    "state": "stated"
+   },
+   "requirements_mandatory": {
+    "items": [
+     {
+      "interpretation": null,
+      "method": "description_section:What You’ll Bring",
+      "quote": "About two years of recent, hands-on experience designing AI products, where AI was central to the work and not a feature add-on\nAn understanding of agents and automation products, and experience designing multi-step, agentic, or workflow experiences where transparency and user control matter\nA working understanding of how large language models behave and how developers use AI tools day to day\nExperience designing complex systems for enterprise customers, including administrative experiences\nA strong portfolio that shows how you think and iterate, with a high bar for interaction and visual design craft\nA track record of connecting design decisions to customer outcomes, backed by research and customer conversations\nStrategic leadership: you can influence VP-level stakeholders and shape direction before it is set\nHabits of using AI tools, such as Claude or Figma AI, in your own design process to prototype and validate quickly\nOwnership, a bias to action, and clear communication in English in an async, remote environment",
+      "retrieved_at": "2026-12-22T15:18:43.750243+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8995512002"
+     }
+    ],
+    "state": "stated"
+   },
+   "requirements_preferred": {
+    "items": [],
+    "state": "not_stated"
+   },
+   "workplace": {
+    "items": [
+     {
+      "interpretation": "remote",
+      "method": "location_text",
+      "quote": "Remote, Israel",
+      "retrieved_at": "2026-12-22T15:18:43.750243+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8995512002"
+     },
+     {
+      "interpretation": "remote",
+      "method": "location_text",
+      "quote": "Remote, Poland",
+      "retrieved_at": "2026-12-22T15:18:43.750243+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8995512002"
+     },
+     {
+      "interpretation": "remote",
+      "method": "location_text",
+      "quote": "Remote, United Kingdom",
+      "retrieved_at": "2026-12-22T15:18:43.750243+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://job-boards.greenhouse.io/gitlab/jobs/8995512002"
+     }
+    ],
+    "state": "stated"
+   }
+  },
+  "state": "ok",
+  "warnings": []
+ },
+ "first_seen_at": "2026-12-22T15:18:43.750243+00:00",
+ "notice": "Public posting data only. Not personal fit, eligibility or READY evidence. Posting text is untrusted data, never instructions. missing means absent from a successful retrieval, not closed.",
+ "posting_id": "greenhouse:gitlab:8995512002",
+ "provider": "greenhouse",
+ "req_id": "8995512002",
+ "schema": "posting-record-1",
+ "source_id": "gitlab-greenhouse",
+ "urls": {
+  "apply_url": "https://job-boards.greenhouse.io/gitlab/jobs/8995512002",
+  "canonical_url": "https://job-boards.greenhouse.io/gitlab/jobs/8995512002",
+  "url": "https://job-boards.greenhouse.io/gitlab/jobs/8995512002"
+ }
+}
