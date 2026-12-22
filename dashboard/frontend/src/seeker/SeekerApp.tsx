@@ -9,7 +9,7 @@ import { TodayView, AllView, HiddenView, CardActions } from './Lists';
 import { ApplicationsView } from './ApplicationsView';
 import { JobPanel } from './JobPanel';
 import { useDialogFocus } from './useDialogFocus';
-import { btn, btnPlain, btnPrimary, postingUrl } from './JobCard';
+import { btn, btnPlain, btnPrimary, postingUrl, LoadingCards } from './JobCard';
 
 interface Toast { id: number; message: string; action?: { label: string; run: () => void } }
 const PENDING_KEY = 'seeker:asked-apply';
@@ -347,14 +347,14 @@ export const SeekerApp: React.FC = () => {
   } else if (route.view === 'hidden') {
     body = <HiddenView key={candidateId} candidateId={candidateId!} actions={actions} onRestore={restore} refreshKey={refreshKey} />;
   } else {
-    body = !data ? null
+    body = !data ? <div className="pt-3"><LoadingCards /></div>
       : <TodayView name={NAME[person]} data={data} baseline={baseline.current[person]} lastRunAt={lastRunAt} actions={actions} go={(v) => go({ person, view: v, jobId: null })} />;
   }
 
   return (
     <div className="min-h-screen bg-[#FBF5EA] text-slate-900 text-base overflow-x-hidden">
       {topBar}
-      <main className="max-w-6xl mx-auto px-4 py-6 pb-28">
+      <main className="max-w-6xl mx-auto px-4 pt-3 sm:pt-4 pb-28">
         <h1 className="sr-only">{person ? `${NAME[person]}'s jobs` : 'Jobs'}</h1>
         {ready && access === false && !isTrackerOpen() && person && <p className="mb-3 text-sm text-slate-600">Saving and tracking are switched off on this site just now.</p>}
         {person && route.view === 'today' && (

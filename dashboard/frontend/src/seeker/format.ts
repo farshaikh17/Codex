@@ -102,3 +102,16 @@ export function sourceText(adapter?: string | null, provenance?: string | null, 
   const boards = ['indeed', 'linkedin', 'naukri', 'glassdoor', 'bayt', 'adzuna', 'remoteok', 'weworkremotely', 'himalayas', 'workingnomads', 'hnhiring', 'hnjobs', 'jobicy', 'remotive', 'arbeitnow', 'getro', 'fourdayweek', 'realworkfromanywhere'];
   return boards.includes(String(adapter || '')) ? 'From a job board' : "From the employer's own site";
 }
+
+const SKILL_WORDS: Record<string, string> = {
+  salesforce: 'Salesforce', hubspot: 'HubSpot', zoho: 'Zoho', gohighlevel: 'GoHighLevel', zapier: 'Zapier', 'make.com': 'Make.com', workato: 'Workato', python: 'Python', javascript: 'JavaScript',
+  'rest api': 'REST API', 'api integration': 'API integration', revops: 'RevOps', 'power bi': 'Power BI', tableau: 'Tableau', excel: 'Excel', 'google sheets': 'Google Sheets', jira: 'Jira',
+  confluence: 'Confluence', airtable: 'Airtable', notion: 'Notion', 'six sigma': 'Six Sigma', 'ai automation': 'AI automation', maximo: 'Maximo', autocad: 'AutoCAD', 'p&id': 'P&ID', n8n: 'n8n',
+};
+const SKILL_CAPS = /^(?:sql|crm|etl|sop|llm|rca|fmea|rcm|cmms|sap pm|plc|scada|dcs|hvac|hvdc|iso \d+|osha|nebosh|hse|loto|bess)$/;
+/** A skill as people write it ("sql" -> "SQL", "salesforce" -> "Salesforce", "root cause analysis" -> "Root cause analysis"). Display only. */
+export function skillLabel(skill: string): string {
+  const s = String(skill || '').trim(), k = s.toLowerCase();
+  if (s !== k) return s;   // the profile already has it written properly
+  return SKILL_WORDS[k] || (SKILL_CAPS.test(k) ? k.toUpperCase() : k.charAt(0).toUpperCase() + k.slice(1));
+}

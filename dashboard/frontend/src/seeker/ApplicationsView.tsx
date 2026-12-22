@@ -3,9 +3,9 @@
 import React, { useEffect, useState } from 'react';
 import { Job, ApplicationStatus } from '../types';
 import { fetchApplications, fetchFollowUps, setFollowUp, FollowUp } from '../api';
-import { followUpState } from '../jobHelpers';
+import { followUpState, loadFailed } from '../jobHelpers';
 import { STAGES, stageWord, SAVED_GROUP, WAITING_GROUP, FINISHED_GROUP, placeText, employerName } from './format';
-import { postingUrl, btnPlain, btnPrimary, titleLink } from './JobCard';
+import { postingUrl, btnPlain, btnPrimary, titleLink, LoadingCards } from './JobCard';
 
 interface Props {
   candidateId: string;
@@ -29,7 +29,7 @@ const Item: React.FC<Props & { job: Job; followUp?: FollowUp; onFollowUp: (job: 
   useEffect(() => setShown(a.status), [a.status]);
   useEffect(() => { if (!typed) setNote(a.notes || ''); }, [a.notes]);   // eslint-disable-line react-hooks/exhaustive-deps
   const wait = !!busy[job.id];
-  const url = postingUrl(job);
+  const url = postingUrl(job), employer = employerName(job.company, job.original_posting_url || job.source_url), spoken = employer ? `${job.title} at ${employer}` : job.title;
   const waiting = WAITING_GROUP.includes(a.status);
   const due = followUpState(followUp?.follow_up_at, todayIndia);
   const noteChanged = note !== (a.notes || '');
@@ -46,7 +46,7 @@ const Item: React.FC<Props & { job: Job; followUp?: FollowUp; onFollowUp: (job: 
         {dueAlert && <span className="shrink-0 text-sm font-semibold text-amber-950 bg-amber-100 border border-amber-300 rounded-full px-2.5 py-0.5">{due.label}</span>}
       </div>
       <label className="block text-sm text-slate-700">Where are you with this job?
-        <select aria-label={`Stage for ${job.title}`} value={shown} disabled={wait}
+        <select aria-label={`Stage for ${spoken}`} value={shown} disabled={wait}
           onChange={async (e) => { const v = e.target.value; setShown(v); if (!(await onStage(job, v as ApplicationStatus, undefined, false))) setShown(a.status); }}
           className="mt-1 block w-full min-h-[44px] rounded-xl border border-slate-300 px-3 text-base bg-white">
           {STAGES.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
@@ -55,13 +55,13 @@ const Item: React.FC<Props & { job: Job; followUp?: FollowUp; onFollowUp: (job: 
       </label>
       {waiting && (
         <label className="block text-sm text-slate-700">Follow up on
-          <input type="date" aria-label={`Follow-up date for ${job.title}`} value={followUp?.follow_up_at || ''} onChange={(e) => onFollowUp(job, e.target.value || null)}
+          <input type="date" aria-label={`Follow-up date for ${spoken}`} value={followUp?.follow_up_at || ''} onChange={(e) => onFollowUp(job, e.target.value || null)}
             className="mt-1 block w-full min-h-[44px] rounded-xl border border-slate-300 px-3 text-base" />
           {due.key !== 'none' && <span className={`block mt-1 font-semibold ${due.key === 'overdue' || due.key === 'today' ? 'text-amber-800' : 'text-slate-700'}`}>{due.label}</span>}
         </label>
       )}
       <label className="block text-sm text-slate-700">Your note
-        <textarea aria-label={`Note for ${job.title}`} rows={2} maxLength={2000} value={note} onChange={(e) => { setNote(e.target.value); setTyped(true); }} className="mt-1 block w-full rounded-xl border border-slate-300 p-3 text-base" />
+        <textarea aria-label={`Note for ${spoken}`} rows={2} maxLength={2000} value={note} onChange={(e) => { setNote(e.target.value); setTyped(true); }} className="mt-1 block w-full rounded-xl border border-slate-300 p-3 text-base" />
       </label>
       <div className="flex flex-wrap gap-3">
         {noteChanged && <button type="button" disabled={wait} className={btnPrimary} onClick={async () => { if (await onStage(job, a.status as ApplicationStatus, note, !note.trim() && !!(a.notes || '').trim())) setTyped(false); }}>
@@ -83,7 +83,7 @@ export const ApplicationsView: React.FC<Props> = (props) => {
     let live = true;
     Promise.all([fetchApplications(candidateId), fetchFollowUps(candidateId)])
       .then(([j, f]) => { if (live) { setJobs(j || []); setFollowUps(f); setError(''); } })
-      .catch(() => { if (live) { setJobs([]); setError('Could not load your applications. Check the connection and try again.'); } });
+      .catch(() => { if (live) { setJobs([]); setError(loadFailed('your applications')); } });
     return () => { live = false; };
   }, [candidateId, refreshKey]);
   const onFollowUp = async (job: Job, date: string | null) => {
@@ -142,14 +142,14 @@ export const ApplicationsView: React.FC<Props> = (props) => {
         )}
         {(jobs?.length || 0) > 0 && (
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <input type="search" aria-label="Search your applications" placeholder="Search applications by title, employer, or note" value={query} onChange={(e) => setQuery(e.target.value)}
+            <input type="search" aria-label="Search your applications" placeholder="Search applications" value={query} onChange={(e) => setQuery(e.target.value)}
               className="flex-1 min-w-[200px] min-h-[44px] rounded-xl border border-slate-300 px-3 text-base placeholder:text-slate-500" />
             {q && <button type="button" onClick={() => setQuery('')} className={btnPlain}>Clear</button>}
           </div>
         )}
       </div>
       {error && <p role="alert" className="text-base text-rose-800">{error}</p>}
-      {jobs === null ? <p className="text-base text-slate-600">Loading…</p> : <>
+      {jobs === null ? <><p role="status" className="sr-only">Loading…</p><LoadingCards /></> : <>
         {group('Saved, not applied', SAVED_GROUP, 'group-saved', 'Tap Save on any job to keep it here.')}
         {group('Applied, waiting', WAITING_GROUP, 'group-waiting', 'Nothing yet. After you apply, tap "Yes, I applied" and it shows here.')}
         {group('Finished', FINISHED_GROUP, 'group-finished', 'Nothing finished yet.')}

@@ -948,7 +948,7 @@ export interface TodayData { candidate_id: string; counts: TodayCounts; best: Jo
 export async function fetchToday(candidateId: string): Promise<TodayData> {
   const NO_CONNECTION = 'No connection. Check the internet and try again.';
   const res = await authedFetch(`${API_BASE}/today?candidate_id=${encodeURIComponent(candidateId)}`).catch(() => { throw new Error(NO_CONNECTION); });
-  if (!res.ok) throw new Error('Could not load your jobs. Check the connection and try again.');
+  if (!res.ok) throw new Error('Something went wrong on our side, so your jobs did not load. Nothing of yours is lost; try again in a minute.');
   return res.json();
 }
 /** Jobs this person marked Not for me (plan U2), so one can be restored. */

@@ -68,7 +68,7 @@ const sizes = await page.evaluate(() => {
     const r = el.getBoundingClientRect();
     if (r.width && r.height < 44 && !el.closest('[role=group][aria-label="Whose jobs"]')) tiny.push((el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 30) + ' ' + Math.round(r.height));
   }
-  for (const row of document.querySelectorAll('[data-testid="job-card"] .flex-wrap')) {
+  for (const row of document.querySelectorAll('[data-testid="card-buttons"]')) {
     const bs = [...row.children].map((c) => c.getBoundingClientRect());
     for (let i = 1; i < bs.length; i++) if (Math.abs(bs[i].top - bs[i - 1].top) < 2 && bs[i].left - bs[i - 1].right < 11.5) gaps.push(Math.round(bs[i].left - bs[i - 1].right));
   }

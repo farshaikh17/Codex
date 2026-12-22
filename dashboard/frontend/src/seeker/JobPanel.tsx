@@ -6,7 +6,7 @@ import { Job, ApplicationStatus } from '../types';
 import { fetchJobFeedback } from '../api';
 import { jobPayText, peopleSearchLinks, skillGaps, withoutAutoMark, buildApplicationBrief, buildOutreachNote } from '../jobHelpers';
 import { whyText } from '../components/JobTable';
-import { placeText, foundText, STAGES, indiaWords, sourceText, employerName } from './format';
+import { placeText, foundText, STAGES, indiaWords, sourceText, employerName, skillLabel } from './format';
 import { postingUrl, btn, btnPlain, btnPrimary } from './JobCard';
 
 interface Props {
@@ -98,7 +98,7 @@ export const JobPanel: React.FC<Props> = ({ job, profileSkills, descriptionLoadi
             <div className="mt-4 flex flex-wrap gap-3">
               {url ? <a href={url} target="_blank" rel="noopener noreferrer" onClick={() => onPosting(job)} className={btnPrimary}>Open the posting</a>
                 : <span className={`${btnPlain} text-slate-500`}>No link available</span>}
-              {canApply && <button type="button" disabled={busy} onClick={() => chooseStage('APPLIED')} className={btnPlain}>Mark as applied</button>}
+              {canApply && <button type="button" disabled={busy} onClick={() => chooseStage('APPLIED')} className={btnPlain}>I applied</button>}
               <button type="button" aria-pressed={good} title="Thumbs Up: a good match. Similar jobs move a little higher."
                 onClick={async () => { const next = !good; setGood(next); try { await onGoodMatch(job, next); } catch { setGood(!next); } }}
                 className={good ? `${btn} bg-emerald-50 text-emerald-900 border border-emerald-300` : btnPlain}>Good match{good ? ' ✓' : ''}</button>
@@ -114,15 +114,15 @@ export const JobPanel: React.FC<Props> = ({ job, profileSkills, descriptionLoadi
                 <div className="space-y-1.5">
                   <p className="text-sm font-medium text-emerald-900">On your profile ({gaps.have.length})</p>
                   <div className="flex flex-wrap gap-2">
-                    {gaps.have.map((s) => <span key={s} className="text-sm bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-full px-3 py-0.5">{s}</span>)}
+                    {gaps.have.map((s) => <span key={s} className="text-sm bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-full px-3 py-0.5">{skillLabel(s)}</span>)}
                   </div>
                 </div>
               )}
               {gaps.missing.length > 0 && (
                 <div className="space-y-1.5">
-                  <p className="text-sm font-medium text-amber-950">Not on the profile ({gaps.missing.length} — worth a look if you have them)</p>
+                  <p className="text-sm font-medium text-amber-950">Also asked for, not on your profile ({gaps.missing.length})</p>
                   <div className="flex flex-wrap gap-2">
-                    {gaps.missing.map((s) => <span key={s} className="text-sm bg-amber-50 text-amber-950 border border-amber-200 rounded-full px-3 py-0.5">{s}</span>)}
+                    {gaps.missing.map((s) => <span key={s} className="text-sm bg-amber-50 text-amber-950 border border-amber-200 rounded-full px-3 py-0.5">{skillLabel(s)}</span>)}
                   </div>
                 </div>
               )}

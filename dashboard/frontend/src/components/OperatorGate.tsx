@@ -42,7 +42,7 @@ export const OperatorGate: React.FC<{ children: () => React.ReactNode }> = ({ ch
     <main className="min-h-screen bg-[#FBF5EA] flex items-center justify-center p-4">
       <form onSubmit={submit} aria-label="Operator sign-in" data-testid="operator-gate" className="bg-white rounded-2xl border border-stone-200/90 shadow-sm w-full max-w-sm p-6 space-y-4">
         <h1 className="text-xl font-bold text-slate-900">Operator sign-in</h1>
-        <p className="text-sm text-slate-600">The operator screens need the operator key. Looking for your jobs? <a className="text-slate-900 font-medium underline" href="/app">Open your job list</a>.</p>
+        <p className="text-sm text-slate-600">The operator screens need the operator key. Looking for your jobs? <a className="text-slate-900 font-medium underline inline-flex items-center min-h-[44px]" href="/app">Open your job list</a>.</p>
         {state === 'checking' ? <p className="text-sm text-slate-500" role="status">Checking…</p> : (
           <>
             <label htmlFor="operator-key-input" className="block text-sm font-medium text-slate-800">Operator key</label>

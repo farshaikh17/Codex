@@ -144,3 +144,8 @@ export function buildOutreachNote(job: Pick<Job, 'title'>, company: string, matc
   const where = company ? ` at ${company}` : '';
   return `Hi — I just applied for the ${job.title} role${where}${skills}. Would appreciate a quick look at my profile or connecting if you're hiring for the team!`;
 }
+
+/** What to say when a read failed: only an offline device is told to check its connection. */
+export function loadFailed(what: string, online: boolean = typeof navigator === 'undefined' || navigator.onLine !== false): string {
+  return online ? `Something went wrong on our side, so ${what} did not load. Nothing of yours is lost; try again in a minute.` : `No connection, so ${what} did not load. Check the internet and try again.`;
+}
