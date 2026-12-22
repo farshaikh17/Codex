@@ -186,6 +186,8 @@ textarea.in{min-height:110px;resize:vertical}
 export const SCRIPTS = [
   "if(/[#&]view=v1_/.test(location.hash))location.replace('/app'+location.hash);",
   "document.getElementById('portal').addEventListener('submit',function(e){e.preventDefault();var v=(document.getElementById('link').value||'').trim();var t=/(v1_[0-9a-f]{48})/.exec(v),c=/candidate=([a-z][a-z0-9_]{2,39})/.exec(v);if(!t||!c){document.getElementById('perr').style.display='block';return}location.href='/app#view='+t[1]+'&candidate='+c[1]+(/mode=track/.test(v)?'&mode=track':'')});",
+  // the connect page (oauth.ts): with a link saved on this device only the PIN is asked
+  "var k=null;try{k=localStorage.getItem('personal_link')}catch(e){}if(k&&!document.getElementById('link').value){document.getElementById('link').value=k;var d=document.getElementById('linkbox');d.open=false;d.querySelector('summary').textContent='Using the link saved on this device (change)'}",
 ];
 const NAV: [string, string][] = [['/how-it-works', 'How it works'], ['/pricing', 'Pricing'], ['/faq', 'FAQ'], ['/about', 'About']];
 

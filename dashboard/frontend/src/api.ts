@@ -132,8 +132,9 @@ export async function signInWithPin(token: string, pin: string): Promise<string 
   return readSession();
 }
 export async function signOutPerson(everywhere: boolean): Promise<void> { await sessionCall(everywhere ? '?everywhere=1' : '', 'DELETE'); signedInPerson = null; forgetPersonalLink(); }
-export interface AccessSummary { devices: { device: string; signed_in_at: number; seen_at: number; this_device: boolean }[]; events: { event: string; device: string | null; at: number }[] }
+export interface AccessSummary { apps: { id: string; app: string; created_at: number; seen_at: number }[]; connect: { title: string; how: string }; devices: { device: string; signed_in_at: number; seen_at: number; this_device: boolean }[]; events: { event: string; device: string | null; at: number }[] }
 export const fetchMyAccess = (): Promise<AccessSummary> => sessionCall('/activity', 'GET');
+export const disconnectApp = (id: string): Promise<unknown> => sessionCall(`/apps/${encodeURIComponent(id)}`, 'DELETE');
 export const SESSION_ENDED_EVENT = 'person-session-ended';
 
 // The Worker keeps public answers at the edge for up to 5 minutes (worker/index.ts, edgeKey). A change made here drops them where it was made,

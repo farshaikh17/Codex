@@ -205,7 +205,8 @@ export const ClientsView: React.FC<{ onOpenClient: (id: string) => void; onClien
                 {access[c.id] && (
                   <tr className="bg-slate-50/60" data-testid="client-access"><td colSpan={6} className="px-3 pb-3 text-xs space-y-1">
                     <div className="flex items-center gap-3"><b>{access[c.id].devices.length ? `Signed in on ${access[c.id].devices.length} device${access[c.id].devices.length > 1 ? 's' : ''}` : 'Not signed in anywhere'}</b>
-                      {access[c.id].devices.length > 0 && <button className="text-rose-700 hover:underline" onClick={() => run('out-' + c.id, async () => { await signOutClient(c.id); const a = await fetchAccess(c.id); setAccess((m) => ({ ...m, [c.id]: a })); })}>Sign out everywhere</button>}</div>
+                      {access[c.id].apps.length > 0 && <span>{access[c.id].apps.length} connected app{access[c.id].apps.length > 1 ? 's' : ''}</span>}
+                      {(access[c.id].devices.length > 0 || access[c.id].apps.length > 0) && <button className="text-rose-700 hover:underline" onClick={() => run('out-' + c.id, async () => { await signOutClient(c.id); const a = await fetchAccess(c.id); setAccess((m) => ({ ...m, [c.id]: a })); })}>Sign out everywhere</button>}</div>
                     {access[c.id].events.map((e, i) => <div key={i} className="text-slate-600">{new Date(e.at * 1000).toLocaleString()} · {eventText(e.event)}{e.device ? ` · ${e.device}` : ''}</div>)}
                   </td></tr>
                 )}

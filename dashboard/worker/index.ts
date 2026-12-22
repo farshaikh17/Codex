@@ -14,7 +14,8 @@ import { BUILTIN_IDS, loadRegistry, forgetRegistry, referencedCandidates, viewTo
 import { FIT_VALUES, FIT_SQL, PAY_SQL, SORTS, UNCLASSIFIED, ROLE_FAMILIES, fitOf, parsePay, roleFamilyOf, validRoleFamily, assessmentConflict, listIndiaRemote, type LightRow } from './listing';
 import { handleMcpRequest, listApplyQueue, upsertApplyQueueItem, updateApplyQueueItem } from './mcp';
 
-import { sessionOf, hasSessionCookie, sameSite, startSignIn, signIn, signOut, accessSummary, personExport, logAccess, setCookie, type Answer } from './sessions';
+import { sessionOf, hasSessionCookie, sameSite, startSignIn, signIn, signOut, accessSummary, personExport, logAccess, setCookie, actAs, type Answer, type Session } from './sessions';
+import * as oauth from './oauth';
 
 export interface Env {
   /** 'on': the two built-in people can be read by anyone (local tests and rehearsals). Anything else, or not set: nobody's page opens without a sign-in. */
@@ -132,6 +133,7 @@ function jsonResponse(data: any, status = 200, headers: HeadersInit = {}): Respo
 }
 
 // Routes that carry no candidate data: liveness, build identity and the key check itself.
+const SESSION_APPS = /^\/api\/session\/apps\/[^/]+$/;   // checks the session itself, like the /api/session paths below
 const PUBLIC_API_PATHS = new Set(['/api/health', '/api/version', '/api/auth/verify', '/api/brand',
   '/api/session', '/api/session/start', '/api/session/sign-in', '/api/session/activity', '/api/session/export']);   // the sign-in itself: each handler checks the link, PIN or session
 
@@ -820,7 +822,7 @@ class WorkerRouter {
     // Every /api route except the public ones below requires the operator key (Authorization: Bearer <key>).
     // Fails closed: with no ADMIN_API_KEY configured, protected routes answer 503 instead of serving data.
     const isApi = pathname.startsWith('/api/');
-    if (isApi && !PUBLIC_API_PATHS.has(pathname)) {
+    if (isApi && !PUBLIC_API_PATHS.has(pathname) && !SESSION_APPS.test(pathname)) {
       const keyless = !/^Bearer\s+\S/i.test(request.headers.get('Authorization') || '');
       if (isPublicRead(request.method, pathname) && keyless) {
         accessLevel.set(request, 'public');
@@ -3703,7 +3705,8 @@ router.delete('/api/clients/:id/share-links/:link', async (request, env, params)
   const r = await env.DB.prepare(`UPDATE client_view_tokens SET revoked_at = datetime('now') WHERE candidate_id = ? AND substr(token_hash, 1, 12) = ? AND revoked_at IS NULL`).bind(id, params.link).run();
   if (!r.meta?.changes) return jsonResponse({ error: 'Unknown or already revoked share link.' }, 404, corsHeaders(request, env));
   // the devices signed in with it are out at once (a session also needs its link to be live)
-  await env.DB.batch([env.DB.prepare('DELETE FROM person_sessions WHERE candidate_id = ? AND substr(token_hash, 1, 12) = ?').bind(id, params.link), logAccess(env.DB, id, 'LINK_REVOKED')]);
+  await env.DB.batch([env.DB.prepare('DELETE FROM person_sessions WHERE candidate_id = ? AND substr(token_hash, 1, 12) = ?').bind(id, params.link),
+    env.DB.prepare('DELETE FROM oauth_grants WHERE candidate_id = ? AND substr(token_hash, 1, 12) = ?').bind(id, params.link), logAccess(env.DB, id, 'LINK_REVOKED')]);
   return jsonResponse({ candidate_id: id, link_id: params.link, revoked: true }, 200, corsHeaders(request, env));
 });
 
@@ -3713,7 +3716,8 @@ router.post('/api/clients/:id/share-links/:link/reset-pin', async (request, env,
   if (!id) return badCandidate(request, env, params.id);
   if (!/^[0-9a-f]{12}$/.test(params.link || '')) return jsonResponse({ error: 'Unknown share link.' }, 404, corsHeaders(request, env));
   const [r] = await env.DB.batch([env.DB.prepare('DELETE FROM person_pins WHERE candidate_id = ? AND substr(token_hash, 1, 12) = ?').bind(id, params.link),
-    env.DB.prepare('DELETE FROM person_sessions WHERE candidate_id = ? AND substr(token_hash, 1, 12) = ?').bind(id, params.link)]);
+    env.DB.prepare('DELETE FROM person_sessions WHERE candidate_id = ? AND substr(token_hash, 1, 12) = ?').bind(id, params.link),
+    env.DB.prepare('DELETE FROM oauth_grants WHERE candidate_id = ? AND substr(token_hash, 1, 12) = ?').bind(id, params.link)]);
   if (!r.meta?.changes) return jsonResponse({ error: 'That link has no PIN yet.' }, 404, corsHeaders(request, env));
   await logAccess(env.DB, id, 'PIN_RESET').run();
   return jsonResponse({ candidate_id: id, link_id: params.link, pin_reset: true }, 200, corsHeaders(request, env));
@@ -3726,7 +3730,8 @@ router.get('/api/clients/:id/access', async (request, env, params) => {
 router.post('/api/clients/:id/sign-out', async (request, env, params) => {
   const id = knownCandidate(params.id);
   if (!id) return badCandidate(request, env, params.id);
-  const [r] = await env.DB.batch([env.DB.prepare('DELETE FROM person_sessions WHERE candidate_id = ?').bind(id), logAccess(env.DB, id, 'SIGNED_OUT_BY_OPERATOR')]);
+  const [r] = await env.DB.batch([env.DB.prepare('DELETE FROM person_sessions WHERE candidate_id = ?').bind(id), logAccess(env.DB, id, 'SIGNED_OUT_BY_OPERATOR'),
+    env.DB.prepare('DELETE FROM oauth_grants WHERE candidate_id = ?').bind(id)]);
   return jsonResponse({ candidate_id: id, signed_out: Number(r.meta?.changes || 0) }, 200, corsHeaders(request, env));
 });
 
@@ -3754,6 +3759,14 @@ router.get('/api/session/activity', async (request, env) => {
   const s = await sessionOf(env.DB, request);
   return s ? answer({ status: 200, body: await accessSummary(env.DB, s.candidate_id, s.session_hash) }, request, env) : notSignedIn(request, env);
 });
+router.delete('/api/session/apps/:id', async (request, env, params) => {
+  const no = crossSite(request, env); if (no) return no;
+  const s = await sessionOf(env.DB, request);
+  if (!s) return notSignedIn(request, env);
+  const gone = await env.DB.prepare('DELETE FROM oauth_grants WHERE id = ? AND candidate_id = ? RETURNING app').bind(params.id, s.candidate_id).first<any>();
+  if (gone) await logAccess(env.DB, s.candidate_id, 'APP_DISCONNECTED', gone.app).run();
+  return answer({ status: gone ? 200 : 404, body: gone ? { disconnected: true } : { error: 'That app is not connected any more.' } }, request, env);
+});
 router.get('/api/session/export', async (request, env) => {
   const s = await sessionOf(env.DB, request);
   if (!s) return notSignedIn(request, env);
@@ -3767,7 +3780,7 @@ router.get('/api/session/export', async (request, env) => {
 // candidates cannot be removed. Shared job postings stay; what is removed is every row tied to this client, their application record (name, e-mail, phone)
 // and any cached answers that mention the client.
 const CLIENT_DATA_TABLES = ['candidate_job_scores', 'candidate_qualifications', 'qualification_history', 'application_history', 'application_followups', 'job_feedback', 'applications', 'past_applications',
-  'candidate_strategy', 'apply_queue', 'seeker_snapshot', 'seeker_dirty', 'person_sessions', 'person_pins', 'access_log', 'client_track_links', 'client_view_tokens', 'client_profiles', 'client_requests', 'candidate_profile_configs'] as const;
+  'candidate_strategy', 'apply_queue', 'seeker_snapshot', 'seeker_dirty', 'person_sessions', 'person_pins', 'oauth_grants', 'access_log', 'client_track_links', 'client_view_tokens', 'client_profiles', 'client_requests', 'candidate_profile_configs'] as const;
 router.delete('/api/clients/:id', async (request, env, params) => {
   const id = knownCandidate(params.id);
   if (!id) return badCandidate(request, env, params.id);
@@ -4032,16 +4045,66 @@ export default {
   },
 };
 
+// ---- Claude's connector and its sign-in (worker/mcp.ts, worker/oauth.ts) ----
+async function handleConnector(request: Request, env: Env, url: URL): Promise<Response> {
+  const cors = corsHeaders(request, env) as Record<string, string>, token = oauth.bearer(request);
+  let person: Session | null = null, operator = false;
+  if (request.method !== 'OPTIONS') {
+    if (oauth.isAppToken(token)) {   // never tried as an operator key, so an expired one cannot lock the operator out
+      person = await oauth.personOf(env.DB, token);
+      if (!person) return oauth.askToSignIn(url, cors, true);
+    } else if (token) {
+      const denied = await checkOperatorAuth(request, env);
+      if (denied) return denied.status === 403 ? oauth.askToSignIn(url, cors, true) : denied;
+      operator = true;
+    } else if (!publicPeople(env) && (request.method !== 'GET' || (request.headers.get('Accept') || '').includes('text/event-stream'))) return oauth.askToSignIn(url, cors, false);
+  }
+  const mine = (r: Request) => (person ? actAs(r, person) : r);
+  return handleMcpRequest(request, env, {
+    person: person?.candidate_id ?? null,
+    writeAllowed: () => trackerWriteAllowed(mine(new Request(url.origin + '/mcp')), env),
+    callApi: (subReq) => router.handle(mine(subReq), env),
+    isBuiltinCandidate: (cid) => publicPeople(env) && BUILTIN_IDS.includes(cid) && !PRIVATE_IDS.has(cid),
+    isOperator: async () => operator,
+    openTrackerEnabled: () => openTracker(env),
+    corsHeaders: () => cors,
+  });
+}
+const OAUTH_MAX_BYTES = 8192;
+async function handleOAuth(request: Request, env: Env, url: URL): Promise<Response> {
+  const path = url.pathname, plain = (body: string, status: number) => new Response(body, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
+  if (request.method === 'GET') { const doc = oauth.discovery(url); if (doc) return doc; }
+  if (path === '/oauth/authorize' ? !['GET', 'POST'].includes(request.method) : !['/oauth/register', '/oauth/token', '/oauth/revoke'].includes(path)) return plain('Not found', 404);
+  if (path !== '/oauth/authorize' && request.method !== 'POST') return plain('Use POST', 405);
+  const raw = request.method === 'POST' ? await readCapped(request, OAUTH_MAX_BYTES) : '';
+  if (raw === null) return plain('Too large', 413);
+  if (path === '/oauth/register') return oauth.register(raw);
+  if (path === '/oauth/token') return oauth.tokenEndpoint(env.DB, raw, url.origin);
+  if (path === '/oauth/revoke') return oauth.revokeEndpoint(env.DB, raw);
+  // the page the person sees
+  const s = await site.loadSettings(env.DB);
+  const page = async (body: string, status: number, returnTo = '') => new Response(site.layout(s, { title: `Connect Claude · ${s.brand_name}`, description: '', path, body, origin: url.origin, noindex: true })
+    .replace('</body>', () => `<script>${site.SCRIPTS[2]}</script></body>`), { status, headers: { ...SITE_HEADERS, 'Cache-Control': 'no-store',
+    // a browser applies form-action to the redirect after the form too, so the one return address of this request is allowed
+    'Content-Security-Policy': (await sitePolicy()).replace("form-action 'self'", `form-action 'self'${returnTo ? ' ' + new URL(returnTo).origin : ''}`) } });
+  const problem = (text: string) => page(`<section class="page-h"><div class="wrap"><h1>Cannot connect</h1><p>${site.esc(text)}</p></div></section>`, 400);
+  const form = request.method === 'POST' ? new URLSearchParams(raw) : url.searchParams;
+  if (request.method === 'POST' && request.headers.get('Origin') !== url.origin) return problem('This form must be sent from this page. Start again from Claude.');
+  const read = oauth.readAsk(form, url.origin);
+  if ('problem' in read) return problem(read.problem);
+  const go = (to: string) => new Response(null, { status: 303, headers: { Location: to, 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } });
+  if ('redirect' in read) return go(read.redirect);
+  if (request.method === 'GET') return page(oauth.consentPage(read.ask, url.origin), 200, read.ask.redirect_uri);
+  const done = await oauth.approve(env.DB, request, read.ask, url.origin, form.get('link') || '', form.get('pin') || '');
+  return 'redirect' in done ? go(done.redirect) : page(oauth.consentPage(read.ask, url.origin, done.error), done.status, read.ask.redirect_uri);
+}
+
 async function handleRequest(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const reqUrl = new URL(request.url);
-    if (reqUrl.pathname === '/mcp') {
-      return handleMcpRequest(request, env, {
-        callApi: (subReq) => router.handle(subReq, env),
-        isBuiltinCandidate: (cid) => publicPeople(env) && BUILTIN_IDS.includes(cid) && !PRIVATE_IDS.has(cid),
-        isOperator: async (req) => !(await checkOperatorAuth(req, env)),
-        openTrackerEnabled: () => openTracker(env),
-        corsHeaders: (req) => corsHeaders(req, env),
-      });
+    if (reqUrl.pathname === '/mcp') return handleConnector(request, env, reqUrl);
+    if (reqUrl.pathname.startsWith('/oauth/') || reqUrl.pathname.startsWith('/.well-known/')) {
+      try { return await handleOAuth(request, env, reqUrl); }
+      catch (e: any) { logPrivately('oauth_error', reqUrl.pathname, e?.message || e); return jsonResponse({ error: 'temporarily_unavailable' }, 503, { 'Cache-Control': 'no-store', 'Retry-After': '300' }); }
     }
     if (isBot(request) && reqUrl.pathname !== '/robots.txt') return new Response('Not available', { status: 403, headers: { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' } });
     try {

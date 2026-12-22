@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { fetchMyAccess, signOutPerson, type AccessSummary } from '../api';
+import { disconnectApp, fetchMyAccess, signOutPerson, type AccessSummary } from '../api';
 import { eventText } from './access';
 
 const card = 'bg-white rounded-2xl border border-stone-200/90 p-4 sm:p-6 shadow-sm space-y-3';
@@ -14,10 +14,16 @@ export const PrivacyView: React.FC = () => {
   const load = useCallback(() => { setError(''); fetchMyAccess().then(setData).catch((e) => setError(e.message)); }, []);
   useEffect(load, [load]);
   const out = async (everywhere: boolean) => {
-    if (!window.confirm(everywhere ? 'Sign out on every device? You need your personal link and PIN to sign in again.' : 'Sign out on this device? You need your personal link and PIN to sign in again.')) return;
+    if (!window.confirm(everywhere ? 'Sign out on every device and disconnect every app? You need your personal link and PIN to sign in again.' : 'Sign out on this device? You need your personal link and PIN to sign in again.')) return;
     setBusy(true); setError('');
     try { await signOutPerson(everywhere); window.location.replace('/app'); }
     catch (e: any) { setError(e.message); setBusy(false); }
+  };
+  const drop = async (id: string) => {
+    if (!window.confirm('Disconnect it? It can no longer see your jobs. You can connect it again later.')) return;
+    setBusy(true); setError('');
+    try { await disconnectApp(id); load(); } catch (e: any) { setError(e.message); }
+    setBusy(false);
   };
   return (
     <div className="max-w-2xl mx-auto space-y-4" data-testid="privacy-view">
@@ -38,6 +44,14 @@ export const PrivacyView: React.FC = () => {
           <button type="button" className={plain} disabled={busy} onClick={() => out(true)}>Sign out everywhere</button>
         </div>
       </section>
+      {data && <section className={card} data-testid="connected-apps">
+        <h3 className="text-lg font-bold">{data.connect.title}</h3>
+        {data.apps.length > 0 && <ul className="divide-y divide-stone-200">{data.apps.map((a) => (
+          <li key={a.id} className="py-2 text-base flex flex-wrap items-center justify-between gap-2"><span><b>{a.app}</b><span className="block text-sm text-slate-600">Connected {when(a.created_at)} · last used {when(a.seen_at)}</span></span>
+            <button type="button" className={plain} disabled={busy} aria-label={`Disconnect ${a.app}`} onClick={() => drop(a.id)}>Disconnect</button></li>))}</ul>}
+        <p className="text-base text-slate-700">{data.connect.how}</p>
+        <p className="text-sm font-mono break-all bg-stone-50 border border-stone-200 rounded-xl p-3 select-all">{window.location.origin}/mcp</p>
+      </section>}
       {data && <section className={card}>
         <h3 className="text-lg font-bold">Recent activity</h3>
         <ul className="space-y-1">{data.events.map((e, i) => <li key={i} className="text-base">{eventText(e.event)}<span className="text-sm text-slate-600"> · {when(e.at)}{e.device ? ` · ${e.device}` : ''}</span></li>)}</ul>

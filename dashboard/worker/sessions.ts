@@ -33,7 +33,10 @@ function cookieValue(request: Request): string | null {
   for (const part of (request.headers.get('Cookie') || '').split(';')) { const i = part.indexOf('='); if (i > 0 && part.slice(0, i).trim() === COOKIE) return part.slice(i + 1).trim(); }
   return null;
 }
-export const hasSessionCookie = (request: Request) => cookieValue(request) !== null;
+const acting = new WeakSet<Request>();
+/** A request made inside the Worker for a person whose connected app was already checked (oauth.ts). Nothing from outside can set this. */
+export function actAs(request: Request, person: Session): Request { acting.add(request); seen.set(request, Promise.resolve(person)); return request; }
+export const hasSessionCookie = (request: Request) => acting.has(request) || cookieValue(request) !== null;
 
 /** A change must come from this site's own page. (The browser extension's requests carry the cookie only when the person granted it access to this site.) */
 export function sameSite(request: Request): boolean {
@@ -96,6 +99,16 @@ async function tryPin(db: D1Database, link: { candidate_id: string; token_hash: 
   return locked ? { status: 429, body: { error: 'Too many wrong PINs. Try again in 15 minutes.' } } : { status: 403, body: { error: 'That PIN is not right.' } };
 }
 
+const CONNECT = { title: 'Claude', how: 'You can ask Claude about your own jobs. In Claude, open Settings, then Connectors, add a custom connector with this address, and enter your PIN when it asks.' };
+/** The person a link and PIN belong to, or the refusal. It never sets a first PIN: that happens on the person's own page. */
+export async function checkPin(db: D1Database, request: Request, token: string, pin: string): Promise<{ candidate_id: string; token_hash: string } | Answer> {
+  const link = await personalLink(db, token);
+  if (!link) return DEAD;
+  if (!(await db.prepare('SELECT 1 AS ok FROM person_pins WHERE token_hash = ?').bind(link.token_hash).first())) return { status: 409, body: { error: 'Open your personal link once and choose a PIN first, then come back here.' } };
+  if (!PIN.test(pin)) return { status: 400, body: { error: 'Your PIN is 6 to 12 digits.' } };
+  return (await tryPin(db, link, await pinHash(token, pin), deviceName(request.headers.get('User-Agent')))) || link;
+}
+
 export async function signIn(db: D1Database, request: Request, token: unknown, pin: unknown): Promise<Answer> {
   const link = await personalLink(db, token);
   if (!link) return DEAD;
@@ -125,6 +138,7 @@ export async function signIn(db: D1Database, request: Request, token: unknown, p
 export async function signOut(db: D1Database, s: Session, request: Request, everywhere: boolean): Promise<void> {
   await db.batch([
     everywhere ? db.prepare('DELETE FROM person_sessions WHERE candidate_id = ?').bind(s.candidate_id) : db.prepare('DELETE FROM person_sessions WHERE session_hash = ?').bind(s.session_hash),
+    ...(everywhere ? [db.prepare('DELETE FROM oauth_grants WHERE candidate_id = ?').bind(s.candidate_id)] : []),
     logAccess(db, s.candidate_id, everywhere ? 'SIGNED_OUT_EVERYWHERE' : 'SIGNED_OUT', deviceName(request.headers.get('User-Agent'))),
   ]);
 }
@@ -133,7 +147,9 @@ export async function signOut(db: D1Database, s: Session, request: Request, ever
 export async function accessSummary(db: D1Database, cid: string, current: string | null = null) {
   const { results: devices } = await db.prepare('SELECT session_hash, device, created_at, seen_at FROM person_sessions WHERE candidate_id = ? AND expires_at > ? ORDER BY seen_at DESC').bind(cid, nowS()).all<any>();
   const { results: events } = await db.prepare('SELECT event, device, at FROM access_log WHERE candidate_id = ? ORDER BY at DESC, id DESC LIMIT 20').bind(cid).all<any>();
-  return { devices: (devices || []).map((d: any) => ({ device: d.device, signed_in_at: d.created_at, seen_at: d.seen_at, this_device: d.session_hash === current })), events: events || [] };
+  const { results: apps } = await db.prepare('SELECT id, app, created_at, seen_at FROM oauth_grants WHERE candidate_id = ? AND access_hash IS NOT NULL AND expires_at > ? ORDER BY seen_at DESC').bind(cid, nowS()).all<any>();
+  // The files anyone can download name no assistant (test/bundle-privacy.test.mjs), so a signed-in page gets these words from here.
+  return { apps: apps || [], connect: CONNECT, devices: (devices || []).map((d: any) => ({ device: d.device, signed_in_at: d.created_at, seen_at: d.seen_at, this_device: d.session_hash === current })), events: events || [] };
 }
 
 /** Everything held about one person that they made or that describes them, for "Download my data". */

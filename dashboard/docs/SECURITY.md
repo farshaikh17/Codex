@@ -1,7 +1,8 @@
 # Privacy and sign-in
 
 Everyone's page is private: Farhan's, Sana's and any new person's, by the same rules. Code: `worker/sessions.ts`, the gate in `Router.handle`
-(`worker/index.ts`), migration 0031. Tests: `test/sessions.test.mjs`, `test/e2e/tester.e2e.mjs`.
+(`worker/index.ts`), migration 0031; Claude's sign-in: `worker/oauth.ts`, migration 0032. Tests: `test/sessions.test.mjs`, `test/oauth.test.mjs`,
+`test/e2e/tester.e2e.mjs`.
 
 ## Who can open what
 
@@ -9,6 +10,7 @@ Everyone's page is private: Farhan's, Sana's and any new person's, by the same r
 |---|---|---|
 | Anyone | nothing | The website, `/api/health`, `/api/version`. Every read about a person answers the same 401, whether or not that person exists. |
 | A person | personal link + PIN, then a session cookie | Their own page: read, save, apply, notes, follow-ups, their data as a file. |
+| Claude, for a person | that person's link + PIN on our page (OAuth) | That one person's jobs through `/mcp`: read, change an application's stage and notes, queue a job. No page and no other API. |
 | A guest | a read-only link the operator made | One person's page without notes; no changes. |
 | The operator | the operator key | Everything. |
 
@@ -22,7 +24,11 @@ Everyone's page is private: Farhan's, Sana's and any new person's, by the same r
 4. **Session.** An `HttpOnly`, `Secure`, `SameSite=Strict` cookie; only its hash is stored. Changes must come from the site itself. It ends 30 days after
    the last use, on signing out, on a PIN reset and when the link is revoked.
 5. **In the browser.** A Content-Security-Policy (no foreign scripts), HTTPS only, no framing.
-6. **In the open repository.** New people get random ids (`p_...`); the summary of a daily run
+6. **Claude's connector.** `/mcp` answers 401 without a sign-in. The sign-in code goes only to Claude's own return address or to a program on the
+   person's own computer, works once within 5 minutes and only with its PKCE secret. Access lasts an hour and renews itself; the renewal token changes at
+   every use and an old copy used later ends the connection. Only hashes are stored. It ends 30 days after its last use, from the person's Privacy page,
+   on "sign out everywhere", on a PIN reset and when the link is revoked.
+7. **In the open repository.** New people get random ids (`p_...`); the summary of a daily run
    says "person 1", not who; undo statements are not printed. A workflow started by hand for one person still shows the name that was picked.
 
 ## For the operator (`/app?operator=1`, Clients)
@@ -34,6 +40,7 @@ Everyone's page is private: Farhan's, Sana's and any new person's, by the same r
 
 ## Limits
 
+* What Claude reads for a person goes to that person's Claude account and follows their settings there.
 * The operator can read everything, notes included; the privacy page says so.
 * A device keeps the link after signing in (it asks for the PIN alone next time). On a shared computer, sign out.
 * The Git history of this public repository still holds the early search profiles of the two built-in people.
