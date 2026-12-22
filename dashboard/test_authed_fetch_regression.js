@@ -102,7 +102,8 @@ global.fetch = async (input, init) => {
     status: mockFetchStatus,
     ok: mockFetchStatus >= 200 && mockFetchStatus < 300,
     headers: new MockHeaders({ 'content-type': 'application/json' }),
-    json: async () => ({ status: 'mock-response' })
+    json: async () => ({ status: 'mock-response' }),
+    text: async () => JSON.stringify({ status: 'mock-response' })
   };
 };
 
