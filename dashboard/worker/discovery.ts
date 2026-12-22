@@ -2050,6 +2050,20 @@ export const BACKFILL_SELECT = `SELECT j.rowid AS rid, j.id, j.title, j.location
   FROM jobs j WHERE j.rowid < ? AND j.is_active = 1 AND NOT EXISTS (SELECT 1 FROM candidate_qualifications q WHERE q.candidate_id = ? AND q.job_id = j.id)
    AND NOT EXISTS (SELECT 1 FROM applications a WHERE a.candidate_id = ? AND a.job_id = j.id)
   ORDER BY j.rowid DESC LIMIT ?`;
+/** One job screened for one person: the two inserts (a job with a row or an application is left alone) and the result. r: SCREEN_FIELDS. */
+export const SCREEN_FIELDS = 'j.id, j.title, j.location_restrictions AS location, j.description, j.workplace_type, j.provenance, j.source_adapter';
+export function screeningStatements(db:DB, cand:any, r:any, now:string, from:string) {
+ const out: D1PreparedStatement[] = [], cid = cand.id;
+  const posting: Posting = { id: r.id, title: r.title || '', url: '', location: r.location || '', description: plain(r.description), remote: /^REMOTE/i.test(r.workplace_type || '') };
+  const result = (PROFILE_SCORER || evaluate)(cand, posting);
+  if (r.provenance === 'PUBLIC_FEED_UNVERIFIED') { result.eligibility = 'UNKNOWN'; result.reason = `Reported by a public job board (${r.source_adapter || 'unknown'}); employer availability and eligibility are unverified.`; result.status = result.status === 'HOLD' ? 'HOLD' : 'NEEDS_REVIEW'; result.qualification_reason = 'Cloud discovery match. Public job-board/startup announcement; employer verification, full requirements and compensation review pending.'; }
+  out.push(db.prepare(`INSERT OR IGNORE INTO candidate_qualifications(candidate_id,job_id,qualification_status,strategy_lane,eligibility_status,eligibility_reason,qualification_reason,last_reverified_at)
+   SELECT ?,?,?,?,?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM applications WHERE candidate_id=? AND job_id=?)`).bind(cid, r.id, result.status, result.lane, result.eligibility, result.reason, result.qualification_reason, now, cid, r.id));
+  out.push(db.prepare(`INSERT OR IGNORE INTO candidate_job_scores(candidate_id,job_id,overall_score,skill_score,role_score,strategy_lane,score_breakdown,calculated_at)
+   SELECT ?,?,?,?,?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM applications WHERE candidate_id=? AND job_id=?)`)
+   .bind(cid, r.id, result.score, Math.min(100, result.skills.length * 20), result.lane === 'STRONGEST_FIT' ? 70 : 0, result.lane, JSON.stringify({ rule_version: RULE_VERSION, preliminary: true, ranking_v2: true, assessed_from: from, matched_skills: result.skills, missing_skills: [], note: 'Conservative discovery screen; full qualification review pending.' }), now, cid, r.id));
+ return { statements: out, result };
+}
 export async function backfillClient(db:DB, candidateId:string, limit=BACKFILL_MAX, now=iso(), cursor:number|null=null) {
  const cand = await db.prepare('SELECT c.*, p.search_profile, pc.config AS profile_config FROM candidates c LEFT JOIN client_profiles p ON p.candidate_id = c.id LEFT JOIN candidate_profile_configs pc ON pc.candidate_id = c.id WHERE c.id = ?').bind(candidateId).first<any>();
  if (!cand) return { inserted: 0, more: false, by_status: {} as Record<string, number>, next_cursor: null as number | null };
@@ -2059,15 +2073,9 @@ export async function backfillClient(db:DB, candidateId:string, limit=BACKFILL_M
  const rows = (results || []).slice(0, n);
  const statements: D1PreparedStatement[] = []; const byStatus: Record<string, number> = {};
  for (const r of rows) {
-  const posting: Posting = { id: r.id, title: r.title || '', url: '', location: r.location || '', description: plain(r.description), remote: /^REMOTE/i.test(r.workplace_type || '') };
-  const result = (PROFILE_SCORER || evaluate)(cand, posting);
-  if (r.provenance === 'PUBLIC_FEED_UNVERIFIED') { result.eligibility = 'UNKNOWN'; result.reason = `Reported by a public job board (${r.source_adapter || 'unknown'}); employer availability and eligibility are unverified.`; result.status = result.status === 'HOLD' ? 'HOLD' : 'NEEDS_REVIEW'; result.qualification_reason = 'Cloud discovery match. Public job-board/startup announcement; employer verification, full requirements and compensation review pending.'; }
-  byStatus[result.status] = (byStatus[result.status] || 0) + 1;
-  statements.push(db.prepare(`INSERT OR IGNORE INTO candidate_qualifications(candidate_id,job_id,qualification_status,strategy_lane,eligibility_status,eligibility_reason,qualification_reason,last_reverified_at)
-   SELECT ?,?,?,?,?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM applications WHERE candidate_id=? AND job_id=?)`).bind(candidateId, r.id, result.status, result.lane, result.eligibility, result.reason, result.qualification_reason, now, candidateId, r.id));
-  statements.push(db.prepare(`INSERT OR IGNORE INTO candidate_job_scores(candidate_id,job_id,overall_score,skill_score,role_score,strategy_lane,score_breakdown,calculated_at)
-   SELECT ?,?,?,?,?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM applications WHERE candidate_id=? AND job_id=?)`)
-   .bind(candidateId, r.id, result.score, Math.min(100, result.skills.length * 20), result.lane === 'STRONGEST_FIT' ? 70 : 0, result.lane, JSON.stringify({ rule_version: RULE_VERSION, preliminary: true, ranking_v2: true, assessed_from: 'client_backfill', matched_skills: result.skills, missing_skills: [], note: 'Conservative discovery screen; full qualification review pending.' }), now, candidateId, r.id));
+  const made = screeningStatements(db, cand, r, now, 'client_backfill');
+  byStatus[made.result.status] = (byStatus[made.result.status] || 0) + 1;
+  statements.push(...made.statements);
  }
  const done = statements.length ? await db.batch(statements) : [];
  // counted from what was actually written (every second statement is a qualification insert)

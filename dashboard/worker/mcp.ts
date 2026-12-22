@@ -4,6 +4,8 @@
  * and browser auto-fill queueing at /mcp while delegating data & auth to the core router.
  */
 
+import { DRAFT_KINDS } from './workspace';
+
 export interface McpBridge {
   callApi: (request: Request) => Promise<Response>;
   /** set when a person's connected app asks (oauth.ts): everything is about them, and only them */
@@ -212,11 +214,24 @@ export const MCP_TOOLS = [
   },
 ];
 
+// Only for a person's own connected app: their CV, answers and drafts are never read with the operator key.
+const PERSON_TOOLS = [
+  { name: 'get_my_profile', description: "The person's own profile: what they are looking for, their CV text and their usual answers. Read it before writing anything for them, and use only facts found here.",
+    inputSchema: { type: 'object', properties: {}, required: [] } },
+  { name: 'get_application_drafts', description: 'The drafts saved on one job: cover note, CV changes, answers, message, interview preparation.',
+    inputSchema: { type: 'object', properties: { job_id: { type: 'string' } }, required: ['job_id'] } },
+  { name: 'save_application_draft', description: 'Save one draft on a job, for the person to check, copy and send themselves. Replaces the draft of that kind. Nothing is sent to the employer. Never include a fact that is not in their profile.',
+    inputSchema: { type: 'object', properties: { job_id: { type: 'string' }, kind: { type: 'string', enum: Object.keys(DRAFT_KINDS) }, body: { type: 'string', description: 'Plain text, up to 12,000 characters.' } }, required: ['job_id', 'kind', 'body'] } },
+  { name: 'get_my_progress', description: 'How the job search is going: weekly goal, applications per week, replies, interviews, and applications with no news for a while.',
+    inputSchema: { type: 'object', properties: {}, required: [] } },
+];
+const PERSON_NAMES = new Set(PERSON_TOOLS.map((t) => t.name));
+
 const PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
-const WRITES = new Set(['update_application_status', 'queue_job_for_autofill']);
+const WRITES = new Set(['update_application_status', 'queue_job_for_autofill', 'save_application_draft']);
 /** The tools as this caller sees them: which ones only read, and for a person's own app no question about whose data. */
 function toolsFor(bridge: McpBridge) {
-  return MCP_TOOLS.map((t: any) => {
+  return [...MCP_TOOLS, ...(bridge.person ? PERSON_TOOLS : [])].map((t: any) => {
     const annotations = { readOnlyHint: !WRITES.has(t.name), destructiveHint: false, openWorldHint: false };
     if (!bridge.person) return { ...t, annotations };
     const { candidate_id: _own, ...properties } = t.inputSchema.properties;
@@ -428,13 +443,26 @@ async function executeMcpTool(
 ) {
   const url = new URL(request.url);
   const candidateId = String(args?.candidate_id || bridge.person || '').trim();
-  const isWrite = name === 'update_application_status' || name === 'queue_job_for_autofill';
+  const isWrite = WRITES.has(name);
 
   if (!(await canAccessCandidate(request, candidateId, bridge, isWrite))) {
     return textToolResult({ error: `Unauthorized or unknown candidate_id: ${candidateId || '(missing)'}` }, true);
   }
 
   if (name === 'queue_job_for_autofill' && bridge.writeAllowed && !(await bridge.writeAllowed())) return textToolResult({ error: 'Too many changes in the last hour. Please wait a while and try again.' }, true);
+
+  if (PERSON_NAMES.has(name)) {
+    if (!bridge.person) return textToolResult({ error: 'This works only when the person connects their own app.' }, true);
+    const ask = (path: string, init?: RequestInit) => callJsonApi(bridge, url, request, `/api/me/${path}`, init), jobId = encodeURIComponent(String(args.job_id || ''));
+    if (name === 'get_my_profile') {
+      const [search, kit] = await Promise.all([ask('search'), ask('kit')]), k = kit.data || {};
+      return textToolResult({ looking_for: search.data?.choices, cv_text: k.cv_text || null, answers: k.answers, ...(k.cv_text ? {} : { note: 'No CV text yet. The person adds it on the My profile page of the site.' }) }, !search.ok || !kit.ok);
+    }
+    const res = name === 'get_my_progress' ? await ask('progress') : name === 'get_application_drafts' ? await ask(`drafts?job_id=${jobId}`)
+      : await ask('drafts', { method: 'PUT', body: JSON.stringify({ job_id: String(args.job_id || ''), kind: args.kind, body: args.body }) });
+    const { assistant: _a, steps: _s, ...data } = res.data || {};
+    return textToolResult(data, !res.ok);
+  }
 
   switch (name) {
     case 'get_today_shortlist': {

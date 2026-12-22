@@ -63,13 +63,14 @@ test('Claude finds the sign-in from a 401 and the discovery documents', async ()
 test('a connected person reaches everything of their own and nothing of anyone else', async () => {
   const w = await world(), { access_token: t } = await connect(w, S);
   const tools = (await rpc(w.env, t, 'tools/list')).json.result.tools;
-  assert.equal(tools.length, 9); assert.ok(tools.every((x) => !x.inputSchema.properties.candidate_id && !x.inputSchema.required.includes('candidate_id')));
+  assert.equal(tools.length, 13); assert.ok(tools.every((x) => !x.inputSchema.properties.candidate_id && !x.inputSchema.required.includes('candidate_id')));
   assert.ok(!JSON.stringify(tools).includes(F));
-  const args = { job_id: 'j1', status: 'APPLIED' };
+  const args = { job_id: 'j1', status: 'APPLIED', kind: 'cover_note', body: 'Hello' };
   for (const { name } of tools) {
     const mine = await tool(w.env, t, name, name === 'list_applications' || name === 'get_apply_queue' ? {} : args); assert.ok(!mine.bad, `${name}: ${mine.text}`); assert.ok(!mine.text.includes('NOTE-' + F));
     const other = await tool(w.env, t, name, { ...args, candidate_id: F }); assert.ok(other.bad && /Unauthorized/.test(other.text), name);
   }
+  assert.deepEqual({ ...w.sqlite.prepare('SELECT candidate_id, body, written_by FROM job_drafts').get() }, { candidate_id: S, body: 'Hello', written_by: 'assistant' });
   assert.match((await tool(w.env, t, 'list_applications')).text, new RegExp('NOTE-' + S));
   const list = JSON.parse((await tool(w.env, t, 'search_jobs', { exclude_applied: false })).text).jobs[0];
   assert.equal(list.title, 'Ops Lead'); assert.match(list.url, /lever/); assert.ok(!('description' in list) && !Object.values(list).includes(null), 'a list is short enough for a chat');

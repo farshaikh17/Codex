@@ -72,7 +72,7 @@ export function consentPage(a: Ask, origin: string, error = ''): string {
 <section class="sec" style="padding-top:26px"><div class="wrap">
 <form class="f" id="connect" method="post" action="/oauth/authorize" style="max-width:620px">${hidden}
 ${error ? `<div class="err" role="alert">${esc(error)}</div>` : ''}${hosted ? '' : '<div class="err" role="note">Continue only if you just started this yourself, for example from Claude Code on this computer.</div>'}
-<p><b>It can:</b> read your matches, applications and notes, change an application's stage and notes, and queue a job for the browser extension.</p>
+<p><b>It can:</b> read your matches, applications and notes, your CV and usual answers, change an application's stage and notes, save drafts on a job, and queue a job for the browser extension.</p>
 <p><b>It cannot:</b> see anyone else, see your PIN, or apply to a job by itself. You can disconnect it at any time on your Privacy page.</p>
 <details id="linkbox" open style="margin-bottom:16px"><summary>Your personal link</summary><label class="l" for="link">Paste the whole link you were sent</label><input class="in" id="link" name="link" autocomplete="off"></details>
 <label class="l" for="pin">Your PIN</label><input class="in" id="pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" required>

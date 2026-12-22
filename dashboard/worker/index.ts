@@ -14,8 +14,9 @@ import { BUILTIN_IDS, loadRegistry, forgetRegistry, referencedCandidates, viewTo
 import { FIT_VALUES, FIT_SQL, PAY_SQL, SORTS, UNCLASSIFIED, ROLE_FAMILIES, fitOf, parsePay, roleFamilyOf, validRoleFamily, assessmentConflict, listIndiaRemote, type LightRow } from './listing';
 import { handleMcpRequest, listApplyQueue, upsertApplyQueueItem, updateApplyQueueItem } from './mcp';
 
-import { sessionOf, hasSessionCookie, sameSite, startSignIn, signIn, signOut, accessSummary, personExport, logAccess, setCookie, actAs, type Answer, type Session } from './sessions';
+import { sessionOf, hasSessionCookie, sameSite, startSignIn, signIn, signOut, accessSummary, personExport, logAccess, setCookie, actAs, isActing, type Answer, type Session } from './sessions';
 import * as oauth from './oauth';
+import * as space from './workspace';
 
 export interface Env {
   /** 'on': the two built-in people can be read by anyone (local tests and rehearsals). Anything else, or not set: nobody's page opens without a sign-in. */
@@ -133,7 +134,7 @@ function jsonResponse(data: any, status = 200, headers: HeadersInit = {}): Respo
 }
 
 // Routes that carry no candidate data: liveness, build identity and the key check itself.
-const SESSION_APPS = /^\/api\/session\/apps\/[^/]+$/;   // checks the session itself, like the /api/session paths below
+const SESSION_APPS = /^\/api\/(?:session\/apps|me)\/[^/]+$/;   // checks the session itself, like the /api/session paths below
 const PUBLIC_API_PATHS = new Set(['/api/health', '/api/version', '/api/auth/verify', '/api/brand',
   '/api/session', '/api/session/start', '/api/session/sign-in', '/api/session/activity', '/api/session/export']);   // the sign-in itself: each handler checks the link, PIN or session
 
@@ -878,7 +879,7 @@ class WorkerRouter {
         const keyInfo = readRoute && env.RESPONSE_CACHE !== 'off' && (own || !viewerOf.has(request)) && !hiddenFrom.has(request) ? responseCacheKey(cacheLevel, url, `${CACHE_SCHEMA}:${env.GIT_COMMIT || 'nocommit'}`) : null;
         const cacheKey = keyInfo?.key ?? null;
         // The applications inbox, site settings and past applications feed no cached dashboard answer, so changing them keeps the public cache.
-        const operatorChange = level === 'operator' && request.method !== 'GET' && !/^\/api\/(client-requests|site-settings|past-applications)(\/|$)/.test(pathname);
+        const operatorChange = level === 'operator' && request.method !== 'GET' && !/^\/api\/(client-requests|site-settings|past-applications|feedback)(\/|$)/.test(pathname);
         let meter: { db: D1Database; rows: () => number } | null = null;
         let lookup: CacheLookup | null = null;
         const now = Math.floor(Date.now() / 1000);
@@ -3738,7 +3739,7 @@ router.post('/api/clients/:id/sign-out', async (request, env, params) => {
 // ---- A person's own sign-in (worker/sessions.ts) ----
 const answer = (a: Answer, request: Request, env: Env) => jsonResponse(a.body, a.status, { ...corsHeaders(request, env), 'Cache-Control': 'no-store', ...(a.cookie ? { 'Set-Cookie': a.cookie } : {}) });
 const notSignedIn = (request: Request, env: Env) => answer({ status: 401, body: { error: 'Sign in with your personal link.', sign_in: true }, ...(hasSessionCookie(request) ? { cookie: setCookie('', 0) } : {}) }, request, env);
-const crossSite = (request: Request, env: Env) => sameSite(request) ? null : answer({ status: 403, body: { error: 'This request must come from the site itself.' } }, request, env);
+const crossSite = (request: Request, env: Env) => sameSite(request) || isActing(request) ? null : answer({ status: 403, body: { error: 'This request must come from the site itself.' } }, request, env);
 router.get('/api/session', async (request, env) => {
   const s = await sessionOf(env.DB, request);
   return answer({ status: 200, body: s ? { signed_in: true, candidate_id: s.candidate_id } : { signed_in: false } }, request, env);
@@ -3776,11 +3777,43 @@ router.get('/api/session/export', async (request, env) => {
     'Content-Disposition': `attachment; filename="my-job-data-${new Date().toISOString().slice(0, 10)}.json"` } });
 });
 
+// ---- A signed-in person's own workspace (worker/workspace.ts): always about the person of the sign-in, whatever the request says ----
+type Mine = (cid: string, request: Request, env: Env, url: URL) => Promise<Answer>;
+const mine = (work: Mine, write = false) => async (request: Request, env: Env, _p: any, url: URL) => {
+  if (write) { const no = crossSite(request, env); if (no) return no; }
+  const s = await sessionOf(env.DB, request);
+  if (!s) return notSignedIn(request, env);
+  if (write && !(await trackerWriteAllowed(request, env))) return answer({ status: 429, body: { error: 'Too many changes in the last hour. Please wait a while and try again.' } }, request, env);
+  return answer(await work(s.candidate_id, request, env, url), request, env);
+};
+const got = (body: any): Answer => ({ status: 200, body });
+const screenCursor = (url: URL) => { const c = url.searchParams.get('cursor'); return c && /^\d{1,15}$/.test(c) ? Number(c) : null; };
+/** The stored list and the cached answers of one person are dropped after their matches changed. */
+const matchesChanged = async (env: Env, cid: string) => { await seekerTouched(env.DB, cid, null); await invalidateCandidateCache(env, cid); };
+router.get('/api/me/search', mine(async (cid, _r, env) => got(await space.readSearch(env.DB, cid))));
+router.put('/api/me/search', mine(async (cid, r, env) => { const a = await space.saveSearch(env.DB, cid, await readJson(r), true); if (a.body.changed) await matchesChanged(env, cid); return a; }, true));
+router.post('/api/me/screen', mine(async (cid, _r, env, url) => { const a = await space.screenNext(env.DB, cid, screenCursor(url)); if (a.status === 200) await matchesChanged(env, cid); return a; }, true));
+router.get('/api/me/kit', mine(async (cid, _r, env) => got({ ...(await space.readKit(env.DB, cid)), questions: space.STANDARD_QUESTIONS })));
+router.put('/api/me/kit', mine(async (cid, r, env) => space.saveKit(env.DB, cid, await readJson(r)), true));
+router.get('/api/me/drafts', mine(async (cid, _r, env, url) => got({ ...(await space.readDrafts(env.DB, cid, url.searchParams.get('job_id') || '')), assistant: space.assistantWords })));
+router.put('/api/me/drafts', mine(async (cid, r, env) => space.saveDraft(env.DB, cid, await readJson(r), isActing(r) ? 'assistant' : 'person'), true));
+router.get('/api/me/progress', mine(async (cid, _r, env) => got({ ...(await space.readProgress(env.DB, cid, realApp('a'))), steps: await space.readSteps(env.DB, cid) })));
+router.post('/api/me/feedback', mine(async (cid, r, env) => space.saveFeedback(env.DB, cid, await readJson(r)), true));
+// the operator's side
+router.get('/api/feedback', async (request, env) => jsonResponse({ feedback: await space.listFeedback(env.DB) }, 200, corsHeaders(request, env)));
+router.put('/api/feedback/:id', async (request, env, params) => {
+  const r = await env.DB.prepare('UPDATE person_feedback SET done_at = ? WHERE id = ?').bind((await readJson(request))?.done ? Math.floor(Date.now() / 1000) : null, params.id).run();
+  return jsonResponse(r.meta?.changes ? { saved: true } : { error: 'Unknown message.' }, r.meta?.changes ? 200 : 404, corsHeaders(request, env));
+});
+router.get('/api/clients/:id/search', async (request, env, params) => { const id = knownCandidate(params.id); return id ? jsonResponse(await space.readSearch(env.DB, id), 200, corsHeaders(request, env)) : badCandidate(request, env, params.id); });
+router.put('/api/clients/:id/search', async (request, env, params) => { const id = knownCandidate(params.id); return id ? answer(await space.saveSearch(env.DB, id, await readJson(request), false), request, env) : badCandidate(request, env, params.id); });
+router.post('/api/clients/:id/screen', async (request, env, params, url) => { const id = knownCandidate(params.id); return id ? answer(await space.screenNext(env.DB, id, screenCursor(url)), request, env) : badCandidate(request, env, params.id); });
+
 // Removes a client and everything held about them, in one atomic batch (the privacy notice promises deletion on request). Operator only. The two built-in
 // candidates cannot be removed. Shared job postings stay; what is removed is every row tied to this client, their application record (name, e-mail, phone)
 // and any cached answers that mention the client.
 const CLIENT_DATA_TABLES = ['candidate_job_scores', 'candidate_qualifications', 'qualification_history', 'application_history', 'application_followups', 'job_feedback', 'applications', 'past_applications',
-  'candidate_strategy', 'apply_queue', 'seeker_snapshot', 'seeker_dirty', 'person_sessions', 'person_pins', 'oauth_grants', 'access_log', 'client_track_links', 'client_view_tokens', 'client_profiles', 'client_requests', 'candidate_profile_configs'] as const;
+  'candidate_strategy', 'apply_queue', 'seeker_snapshot', 'seeker_dirty', 'person_sessions', 'person_pins', 'person_search', 'person_kit', 'job_drafts', 'person_feedback', 'oauth_grants', 'access_log', 'client_track_links', 'client_view_tokens', 'client_profiles', 'client_requests', 'candidate_profile_configs'] as const;
 router.delete('/api/clients/:id', async (request, env, params) => {
   const id = knownCandidate(params.id);
   if (!id) return badCandidate(request, env, params.id);

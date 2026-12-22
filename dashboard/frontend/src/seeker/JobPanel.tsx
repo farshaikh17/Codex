@@ -7,10 +7,12 @@ import { fetchJobFeedback } from '../api';
 import { jobPayText, peopleSearchLinks, skillGaps, withoutAutoMark, buildApplicationBrief, buildOutreachNote } from '../jobHelpers';
 import { whyText } from '../components/JobTable';
 import { placeText, foundText, STAGES, indiaWords, sourceText, employerName, skillLabel } from './format';
+import { DraftsPanel } from './DraftsPanel';
 import { postingUrl, btn, btnPlain, btnPrimary } from './JobCard';
 
 interface Props {
   job: Job;
+  mine?: boolean;   // a signed-in person on their own page: their drafts are shown
   profileSkills?: string[];
   descriptionLoading?: boolean;
   onClose: () => void;
@@ -33,7 +35,7 @@ const levelText = (job: Job) => {
 
 // Tenth-man review: the stage saves the moment it is chosen (as in My applications; choosing "I applied" and closing used to save nothing),
 // an unsaved job says "Not saved yet", and a note being typed is never replaced by a reload.
-export const JobPanel: React.FC<Props> = ({ job, profileSkills, descriptionLoading = false, onClose, onPosting, onHide, onGoodMatch, onStage, busy = false }) => {
+export const JobPanel: React.FC<Props> = ({ job, mine = false, profileSkills, descriptionLoading = false, onClose, onPosting, onHide, onGoodMatch, onStage, busy = false }) => {
   const ref = useDialogFocus<HTMLDivElement>(onClose);   // Tab / Shift+Tab stay inside; Escape closes
   const [good, setGood] = useState(false);
   const saved = (job.application?.status as ApplicationStatus) || '';
@@ -131,15 +133,15 @@ export const JobPanel: React.FC<Props> = ({ job, profileSkills, descriptionLoadi
 
           <section data-testid="application-prep" className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm space-y-3" aria-label="Application prep">
             <h3 className="text-base font-bold text-slate-900">Prepare your application</h3>
-            <p className="text-sm text-slate-700">Copy tailored talking points or a short outreach message before you apply — nothing is sent automatically.</p>
-            <div className="flex flex-wrap gap-3">
+            <p className="text-sm text-slate-700">{mine ? 'Write, save and copy what this job needs. Nothing is sent from here.' : 'Copy tailored talking points or a short outreach message before you apply — nothing is sent automatically.'}</p>
+            {mine ? <DraftsPanel job={job} company={companyName} have={matchedList} missing={gaps.missing} /> : <div className="flex flex-wrap gap-3">
               <button type="button" onClick={() => copyText('brief', buildApplicationBrief(job, companyName, matchedList, gaps.missing))} className={btnPlain}>
                 {copied === 'brief' ? 'Talking points copied ✓' : 'Copy talking points'}
               </button>
               <button type="button" onClick={() => copyText('outreach', buildOutreachNote(job, companyName, matchedList))} className={btnPlain}>
                 {copied === 'outreach' ? 'Outreach note copied ✓' : 'Copy outreach note'}
               </button>
-            </div>
+            </div>}
           </section>
 
           <section className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm space-y-3" aria-label="Your progress on this job">

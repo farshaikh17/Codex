@@ -36,6 +36,7 @@ function cookieValue(request: Request): string | null {
 const acting = new WeakSet<Request>();
 /** A request made inside the Worker for a person whose connected app was already checked (oauth.ts). Nothing from outside can set this. */
 export function actAs(request: Request, person: Session): Request { acting.add(request); seen.set(request, Promise.resolve(person)); return request; }
+export const isActing = (request: Request) => acting.has(request);
 export const hasSessionCookie = (request: Request) => acting.has(request) || cookieValue(request) !== null;
 
 /** A change must come from this site's own page. (The browser extension's requests carry the cookie only when the person granted it access to this site.) */
@@ -99,7 +100,7 @@ async function tryPin(db: D1Database, link: { candidate_id: string; token_hash: 
   return locked ? { status: 429, body: { error: 'Too many wrong PINs. Try again in 15 minutes.' } } : { status: 403, body: { error: 'That PIN is not right.' } };
 }
 
-const CONNECT = { title: 'Claude', how: 'You can ask Claude about your own jobs. In Claude, open Settings, then Connectors, add a custom connector with this address, and enter your PIN when it asks.' };
+const CONNECT = { title: 'Claude', how: 'You can ask Claude about your own jobs, and have it write drafts from your CV. In Claude, open Settings, then Connectors, add a custom connector with this address, and enter your PIN when it asks.' };
 /** The person a link and PIN belong to, or the refusal. It never sets a first PIN: that happens on the person's own page. */
 export async function checkPin(db: D1Database, request: Request, token: string, pin: string): Promise<{ candidate_id: string; token_hash: string } | Answer> {
   const link = await personalLink(db, token);
@@ -165,6 +166,10 @@ export async function personExport(db: D1Database, cid: string) {
     marks: await all(`SELECT x.*, ${job} FROM job_feedback x WHERE x.candidate_id = ?`),
     past_applications: await all('SELECT company, role, outcome, decided_on, created_at FROM past_applications WHERE candidate_id = ?'),
     website_application: await all('SELECT full_name, email, phone, current_location, target_roles, work_preference, years_experience, linkedin_url, message, created_at FROM client_requests WHERE candidate_id = ?'),
+    looking_for: (await all('SELECT choices, updated_at FROM person_search WHERE candidate_id = ?'))[0] || null,
+    cv_and_answers: (await all('SELECT cv_text, answers, weekly_goal, updated_at FROM person_kit WHERE candidate_id = ?'))[0] || null,
+    drafts: await all(`SELECT x.job_id, ${job}, x.kind, x.body, x.written_by, x.updated_at FROM job_drafts x WHERE x.candidate_id = ?`),
+    messages_to_us: await all('SELECT page, message, created_at FROM person_feedback WHERE candidate_id = ?'),
     sign_ins: await all('SELECT event, device, at FROM access_log WHERE candidate_id = ? ORDER BY at DESC'),
   };
 }

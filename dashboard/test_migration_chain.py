@@ -35,6 +35,7 @@ migrations = [
     '0030_tracking_links.sql',
     '0031_person_access.sql',
     '0032_connected_apps.sql',
+    '0033_person_workspace.sql',
 ]
 base = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'migrations')
 for m in migrations:

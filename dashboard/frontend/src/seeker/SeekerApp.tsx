@@ -4,6 +4,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Job, ApplicationStatus } from '../types';
 import { loadAccessMode, isTrackerOpen, fetchToday, TodayData, fetchJobDetail, fetchProfile, fetchDiscoveryDaily, saveApplication, markJob, unsaveJob, WriteError } from '../api';
 import { PrivacyView } from './PrivacyView';
+import { ProfileView } from './ProfileView';
+import { ProgressCard, FirstSteps, TellUs, useProgress } from './Progress';
 import { PEOPLE, CANDIDATE, NAME, whose, employerName } from './format';
 import { Route, View, parseRoute, routeHash, rememberedPerson, rememberPerson, lastVisitBaseline } from './route';
 import { TodayView, AllView, HiddenView, CardActions } from './Lists';
@@ -55,6 +57,7 @@ export const SeekerApp: React.FC = () => {
   const [loadError, setLoadError] = useState('');
   const [refreshKey, setRefreshKey] = useState(0);
   const [lastRunAt, setLastRunAt] = useState<string | null | undefined>(undefined);
+  const progress = useProgress(ready && person === 'me' && ['today', 'applications'].includes(route.view), refreshKey);
   const baseline = useRef<Record<string, number>>({});
   if (person && baseline.current[person] == null) baseline.current[person] = lastVisitBaseline(person);
   useEffect(() => { if (!ready) return; fetchDiscoveryDaily().then((d) => setLastRunAt(d.last_run_at ?? null)).catch(() => {}); }, [ready]);
@@ -340,18 +343,20 @@ export const SeekerApp: React.FC = () => {
     );
   } else if (route.view === 'privacy') {
     body = <PrivacyView />;
+  } else if (route.view === 'profile' && person === 'me') {
+    body = <ProfileView toast={say} onSearchChanged={() => { setSkills({}); reload(); }} onList={() => go({ person, view: 'all', jobId: null })} />;
   } else if (loadError && !data) {
     body = <div role="alert" className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-base space-y-3"><p>{loadError}</p><button type="button" className={btnPlain} onClick={reload}>Try again</button></div>;
   } else if (route.view === 'applications') {
-    body = <ApplicationsView candidateId={candidateId!} name={whose(person)} refreshKey={refreshKey} todayIndia={counts?.today_india || new Date().toISOString().slice(0, 10)}
-      onOpen={openJob} onPosting={onPosting} onStage={setStage} onRemove={remove} toast={say} busy={busy} />;
+    body = <>{person === 'me' && progress && <div className="mb-6"><ProgressCard p={progress} onOpen={(id) => openJob({ id } as Job)} /></div>}<ApplicationsView candidateId={candidateId!} name={whose(person)} refreshKey={refreshKey} todayIndia={counts?.today_india || new Date().toISOString().slice(0, 10)}
+      onOpen={openJob} onPosting={onPosting} onStage={setStage} onRemove={remove} toast={say} busy={busy} /></>;
   } else if (['all', 'best', 'worth', 'good'].includes(route.view)) {
     body = <AllView key={`${candidateId}:${route.view}`} candidateId={candidateId!} which={route.view} total={0} actions={actions} refreshKey={refreshKey} />;
   } else if (route.view === 'hidden') {
     body = <HiddenView key={candidateId} candidateId={candidateId!} actions={actions} onRestore={restore} refreshKey={refreshKey} />;
   } else {
     body = !data ? <div className="pt-3"><LoadingCards /></div>
-      : <TodayView name={whose(person)} data={data} baseline={baseline.current[person]} lastRunAt={lastRunAt} actions={actions} go={(v) => go({ person, view: v, jobId: null })} />;
+      : <>{person === 'me' && progress && <FirstSteps p={progress} go={(view) => go({ person, view, jobId: null })} />}<TodayView name={whose(person)} data={data} baseline={baseline.current[person]} lastRunAt={lastRunAt} actions={actions} go={(v) => go({ person, view: v, jobId: null })} /></>;
   }
 
   return (
@@ -366,10 +371,14 @@ export const SeekerApp: React.FC = () => {
           </p>
         )}
         {body}
-        {person === 'me' && route.view !== 'privacy' && <p className="mt-8"><button type="button" className={btnPlain} onClick={() => go({ person, view: 'privacy', jobId: null })}>Privacy and sign out</button></p>}
+        {person === 'me' && <div className="mt-8 flex flex-wrap gap-3">
+          {route.view !== 'profile' && <button type="button" className={btnPlain} onClick={() => go({ person, view: 'profile', jobId: null })}>My profile</button>}
+          {route.view !== 'privacy' && <button type="button" className={btnPlain} onClick={() => go({ person, view: 'privacy', jobId: null })}>Privacy and sign out</button>}
+          <TellUs page={route.view} toast={say} />
+        </div>}
       </main>
       {panelJob && person && (
-        <JobPanel job={panelJob} profileSkills={skills[candidateId!]} descriptionLoading={panelLoading} onClose={closeJob} onPosting={onPosting} onHide={hide} onGoodMatch={goodMatch}
+        <JobPanel job={panelJob} mine={person === 'me'} profileSkills={skills[candidateId!]} descriptionLoading={panelLoading} onClose={closeJob} onPosting={onPosting} onHide={hide} onGoodMatch={goodMatch}
           onStage={(job, status, notes, clear) => setStage(job, status, notes, clear)} busy={!!busy[panelJob.id]} />
       )}
       {asking && <AskDialog title={asking.title} company={employerName(asking.company, asking.original_posting_url || asking.source_url)} onClose={() => setAsking(null)} onAnswer={answer} />}

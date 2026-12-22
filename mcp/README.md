@@ -20,6 +20,10 @@ Career Job Engine exposes **both** a hosted **Cloud MCP** endpoint on Cloudflare
   - `get_pipeline_summary` — Stage totals, due follow-ups, and apply-queue counts
   - `queue_job_for_autofill` — Queue a job + drafted custom answers for the Chrome extension
   - `get_apply_queue` — Check status of queued browser applications
+- **Only when a person connects with their own sign-in:**
+  - `get_my_profile` — What they look for, their CV text and usual answers
+  - `get_application_drafts` / `save_application_draft` — Drafts kept on a job (cover note, CV changes, answers, message, interview). Nothing is sent
+  - `get_my_progress` — Weekly goal, replies, interviews, and applications with no news
 
 ## 2. Antigravity / Claude Desktop (`mcp_config.json`)
 

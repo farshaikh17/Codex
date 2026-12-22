@@ -51,7 +51,16 @@ The Worker serves a public website at the root of the domain, in the same visual
   - **Private (default).** Only the operator, and anyone holding a share link for this client, can see it.
   - **Public.** Listed for every visitor, like the original two.
 
-The two original candidates (Farhan, Sana) keep their built-in rules and stay public. Their visibility and rules cannot be changed from the Clients page.
+The two original candidates (Farhan, Sana) keep their built-in rules. Everyone is private; see [SECURITY.md](SECURITY.md).
+
+## The short way: the person sets it up
+
+1. **Add a client** with a name and one role keyword, then **New personal link**, and send it to that person only.
+2. They choose a PIN and follow **First steps** on their page. In **My profile** they choose the kinds of work, titles, skills, level, country and where they
+   want to work. The open jobs are screened at once, and the daily discovery searches for them from its next run (`worker/profiles/choices.ts` turns the
+   choices into a profile config, see [MULTI_CANDIDATE.md](MULTI_CANDIDATE.md)). A person can change this three times a day.
+3. You can fill in or correct the same form for them: **What they look for** in the client list.
+4. What they report with **Something wrong? Tell us** is under **Messages**.
 
 ## Adding a client
 

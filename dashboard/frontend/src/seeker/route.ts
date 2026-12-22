@@ -8,9 +8,9 @@
 //   /app                       the remembered person's Today, or the two names on a first visit
 import { Person, PEOPLE } from './format';
 
-export type View = 'home' | 'today' | 'applications' | 'all' | 'hidden' | 'best' | 'worth' | 'good' | 'privacy';
+export type View = 'home' | 'today' | 'applications' | 'all' | 'hidden' | 'best' | 'worth' | 'good' | 'privacy' | 'profile';
 export interface Route { person: Person | null; view: View; jobId: string | null }
-const VIEWS: View[] = ['today', 'applications', 'all', 'hidden', 'best', 'worth', 'good', 'privacy'];
+const VIEWS: View[] = ['today', 'applications', 'all', 'hidden', 'best', 'worth', 'good', 'privacy', 'profile'];
 
 export function parseRoute(hash: string, underneath: View = 'today'): Route {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);

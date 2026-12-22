@@ -31,7 +31,7 @@ export const PrivacyView: React.FC = () => {
       {error && <div role="alert" className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-base space-y-2"><p>{error}</p><button type="button" className={plain} onClick={load}>Try again</button></div>}
       <section className={card}>
         <h3 className="text-lg font-bold">Who can see this page</h3>
-        <p className="text-base text-slate-700">You, with your link and PIN, and the person who runs this service. They can see your jobs, applications and notes, but not your PIN. They can also make a view-only link for someone you agree on; it never shows your notes. Employers see nothing from here.</p>
+        <p className="text-base text-slate-700">You, with your link and PIN, and the person who runs this service. They can see your jobs, applications and notes, but not your PIN. Your CV, answers and drafts are not shown on their pages, but they are stored in the database they manage. They can also make a view-only link for someone you agree on; it never shows your notes. Employers see nothing from here.</p>
       </section>
       <section className={card}>
         <h3 className="text-lg font-bold">Signed-in devices</h3>
@@ -59,7 +59,7 @@ export const PrivacyView: React.FC = () => {
       </section>}
       <section className={card}>
         <h3 className="text-lg font-bold">Your data</h3>
-        <p className="text-base text-slate-700">Your profile, applications, notes and sign-ins in one file. To have everything deleted, ask the person who runs this service.</p>
+        <p className="text-base text-slate-700">Your profile, CV, drafts, applications, notes and sign-ins in one file. To have everything deleted, ask the person who runs this service.</p>
         <a className={plain} href="/api/session/export" download>Download my data</a>
       </section>
     </div>

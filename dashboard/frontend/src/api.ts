@@ -32,7 +32,7 @@ import {
   PaginatedJobsResult
 } from './types';
 
-const API_BASE = '/api';
+export const API_BASE = '/api';
 
 export function getSessionAuthKey(): string | null {
   if (typeof window !== 'undefined' && window.sessionStorage) {
@@ -164,7 +164,7 @@ export async function authedFetch(input: RequestInfo | URL, init?: RequestInit):
   const view = getShareView();
   const isWrite = method !== 'GET' && method !== 'HEAD';
   if (view && !signedInPerson && !token && !isWrite) headers.set('X-View-Token', view.token);
-  if (isWrite && !token && !headers.has('Authorization') && !((openTrackerMode || signedInPerson) && isTrackerWrite(input))) {
+  if (isWrite && !token && !headers.has('Authorization') && !((openTrackerMode || signedInPerson) && isTrackerWrite(input)) && !(signedInPerson && String(input).startsWith(`${API_BASE}/me/`))) {
     if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('operator-auth-required', { detail: { status: 401, write: true, hadKey: false, url: typeof input === 'string' ? input : input.toString() } }));
     throw new Error('Operator sign-in is required to change records.');
   }
@@ -855,7 +855,7 @@ export type ClientRecord = {
 };
 export type CandidateRef = { id: string; full_name: string; display_title?: string; builtin?: boolean; visibility?: 'public' | 'private' };
 
-async function jsonOrThrow(res: Response, what: string) {
+export async function jsonOrThrow(res: Response, what: string) {
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || data.detail || `${what} failed (${res.status})`);
   return data;
