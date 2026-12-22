@@ -654,3 +654,75 @@ test('applied and rejected jobs suppress cross-source canonical URL and employer
   for (const drop of ['b-dup', 'd-dup', 'a-dup']) assert.ok(!listIds.has(drop), `${drop} must be hidden on /api/jobs`);
   assert.ok(listIds.has('s-keep') && listIds.has('o-keep'));
 });
+
+// ---- QA round 2: a private client's own link that can also record (migration 0030) ----
+async function twoClients(extra = {}) {
+  const w = world({ RESPONSE_CACHE: 'on', GIT_COMMIT: 'test', OPEN_TRACKER: 'on', ...extra });
+  for (const full_name of ['Priya Analyst', 'Omar Other']) await req(w.env, 'POST', '/api/clients', { body: { ...analyst, full_name } });
+  for (const id of ['priya_analyst', 'omar_other']) await req(w.env, 'POST', `/api/clients/${id}/backfill`);
+  const track = (await req(w.env, 'POST', '/api/clients/priya_analyst/share-links', { body: { label: 'own', can_track: true } })).json;
+  const read = (await req(w.env, 'POST', '/api/clients/priya_analyst/share-links', { body: { label: 'reader' } })).json;
+  return { ...w, track: track.token, read: read.token, made: track };
+}
+const save = (cid, job = 'k1', more = {}) => ({ candidate_id: cid, job_id: job, status: 'SAVED', ...more });
+
+test('a personal link records its own client\'s actions, with the tracker open or closed, and reads its own notes back', async () => {
+  for (const OPEN_TRACKER of ['on', 'off']) {
+    const w = await twoClients({ OPEN_TRACKER });
+    assert.match(w.made.path, /&mode=track$/);
+    const as = { key: null, view: w.track };
+    assert.equal((await req(w.env, 'POST', '/api/applications', { ...as, body: save('priya_analyst', 'k1', { status: 'APPLIED', notes: 'MY-NOTE' }) })).status, 200);
+    const apps = await req(w.env, 'GET', '/api/applications?candidate_id=priya_analyst', as);
+    assert.ok(apps.text.includes('MY-NOTE'), 'their own note comes back');
+    assert.equal((await req(w.env, 'PUT', '/api/applications/k1/follow-up', { ...as, body: { candidate_id: 'priya_analyst', follow_up_at: '2027-01-05' } })).status, 200);
+    assert.equal((await req(w.env, 'GET', '/api/follow-ups?candidate_id=priya_analyst', as)).json.items.length, 1);
+    assert.equal((await req(w.env, 'POST', '/api/jobs/k2/feedback', { ...as, body: { candidate_id: 'priya_analyst', rating: 'DOWN' } })).status, 200);
+    const today = await req(w.env, 'GET', '/api/today?candidate_id=priya_analyst', as);
+    assert.equal(today.json.counts.applications.waiting, 1); assert.equal(today.json.counts.hidden, 1);
+  }
+});
+
+test('a personal link reaches no other person, no override, no audit and no operator route', async () => {
+  const w = await twoClients({ OPEN_TRACKER: 'off' }), as = { key: null, view: w.track };
+  const before = snapBuiltins(w), other = () => w.sqlite.prepare("SELECT COUNT(*) n FROM applications WHERE candidate_id = 'omar_other'").get().n;
+  const refused = async (method, path, body) => { const r = await req(w.env, method, path, { ...as, body }); assert.ok([400, 401, 403].includes(r.status), `${method} ${path} -> ${r.status}`); };
+  for (const cid of ['omar_other', F, S]) {
+    await refused('POST', '/api/applications', save(cid));
+    await refused('POST', '/api/applications?candidate_id=priya_analyst', save(cid));   // two people named
+    await refused('POST', '/api/jobs/k1/feedback?candidate_id=priya_analyst', { candidate_id: cid, rating: 'DOWN' });
+    await refused('DELETE', `/api/applications/k1?candidate_id=${cid}`);
+    await refused('GET', `/api/follow-ups?candidate_id=${cid}`);
+  }
+  await refused('POST', '/api/applications', { job_id: 'k1', status: 'SAVED' });   // nobody named
+  await refused('POST', '/api/jobs/k1/qualification-override', { candidate_id: 'priya_analyst', status: 'READY', reason: 'because' });
+  await refused('GET', '/api/jobs/k1/qualification-audit?candidate_id=priya_analyst');
+  await refused('POST', '/api/clients/priya_analyst/share-links', { can_track: true });
+  await refused('PUT', '/api/clients/priya_analyst', { visibility: 'public' });
+  await refused('POST', '/api/apply-queue', { candidate_id: 'priya_analyst', job_id: 'k1' });
+  assert.equal(other(), 0); assert.equal(snapBuiltins(w), before, 'the built-in people are untouched');
+});
+
+test('a read-only link still cannot record and is given no notes; revoking a personal link stops it at once; public people cannot have one', async () => {
+  const w = await twoClients();
+  await req(w.env, 'POST', '/api/applications', { body: save('priya_analyst', 'k1', { notes: 'OPERATOR-NOTE' }) });
+  const r = { key: null, view: w.read };
+  assert.equal((await req(w.env, 'POST', '/api/applications', { ...r, body: save('priya_analyst', 'k2') })).status, 401);
+  const seen = await req(w.env, 'GET', '/api/applications?candidate_id=priya_analyst', r);
+  assert.equal(seen.status, 200); assert.ok(!seen.text.includes('OPERATOR-NOTE'));
+  const links = (await req(w.env, 'GET', '/api/clients/priya_analyst/share-links')).json.share_links;
+  assert.deepEqual(links.map((l) => [l.label, l.can_track]).sort(), [['own', 1], ['reader', 0]]);
+  await req(w.env, 'DELETE', `/api/clients/priya_analyst/share-links/${w.made.link_id}`);
+  assert.equal((await req(w.env, 'POST', '/api/applications', { key: null, view: w.track, body: save('priya_analyst', 'k2') })).status, 401);
+  assert.equal((await req(w.env, 'POST', `/api/clients/${F}/share-links`, { body: { can_track: true } })).status, 400);
+  // deleting the client removes the link rows too
+  assert.equal((await req(w.env, 'DELETE', '/api/clients/priya_analyst')).status, 200);
+  assert.equal(w.sqlite.prepare("SELECT (SELECT COUNT(*) FROM client_track_links) + (SELECT COUNT(*) FROM client_view_tokens WHERE candidate_id = 'priya_analyst') n").get().n, 0);
+});
+
+test('an open-page visitor cannot sign the audit trail with someone else\'s name; the operator can', async () => {
+  const w = world({ OPEN_TRACKER: 'on' });
+  const over = (key) => req(w.env, 'POST', '/api/jobs/k1/qualification-override', { key, body: { candidate_id: F, status: 'HOLD', reason: 'not now', reviewer: 'The Owner' } });
+  assert.equal((await over(null)).status, 200);
+  assert.equal((await over(undefined)).status, 200);
+  assert.deepEqual(w.sqlite.prepare('SELECT actor FROM qualification_history ORDER BY id').all().map((r) => r.actor).slice(-2), ['Candidate', 'The Owner']);
+});

@@ -117,8 +117,8 @@ export const ApplicationsView: React.FC<Props> = (props) => {
   return (
     <div className="space-y-6">
       <div className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm space-y-3">
-        <h2 className="text-2xl font-bold text-slate-900 tracking-tight">{name}'s applications</h2>
-        <p className="text-sm text-slate-600">This is your own record; the employer isn't told.</p>
+        <h2 className="text-2xl font-bold text-slate-900 tracking-tight">{name} applications</h2>
+        <p className="text-sm text-slate-600">This is your own record; the employer isn't told. Anyone who can open this page can read your notes.</p>
         {dueCount > 0 && (
           <p className="text-sm font-semibold text-amber-950 bg-amber-100 border border-amber-300 rounded-xl px-3.5 py-2">
             {dueCount} follow-up{dueCount === 1 ? '' : 's'} due today — check your Waiting list below.

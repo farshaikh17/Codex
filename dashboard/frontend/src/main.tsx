@@ -4,6 +4,7 @@ import { SeekerApp } from './seeker/SeekerApp';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { OperatorGate } from './components/OperatorGate';
 import { captureShareLink, getShareView } from './api';
+import { openForLinkPerson } from './seeker/format';
 import './index.css';
 
 const App = React.lazy(() => import('./App').then((m) => ({ default: m.App })));
@@ -18,7 +19,9 @@ const LazyApp: React.FC = () => (
 // share link (#view=...) keeps the dashboard it was made for, without a key.
 captureShareLink();
 const operator = new URLSearchParams(window.location.search).get('operator') === '1';
-const Root: React.FC = getShareView() ? LazyApp : operator ? () => <OperatorGate>{() => <LazyApp />}</OperatorGate> : SeekerApp;
+const shared = getShareView();
+if (shared?.track) openForLinkPerson(shared.candidate);   // the person's own link: the same page as everyone's, showing only them
+const Root: React.FC = shared?.track ? SeekerApp : shared ? LazyApp : operator ? () => <OperatorGate>{() => <LazyApp />}</OperatorGate> : SeekerApp;
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
   <React.StrictMode>

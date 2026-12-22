@@ -80,7 +80,7 @@ export const TodayView: React.FC<{ name?: string; data: TodayData; baseline: num
       {/* QA round 2: jobs first. One compact line, then the first job; the numbers sit beside the list (below it on a phone). */}
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="hidden sm:block text-xl font-bold text-slate-900 tracking-tight">{name ? `${name}'s jobs today` : "Today's jobs"}</h2>
+          <h2 className="hidden sm:block text-xl font-bold text-slate-900 tracking-tight">{name ? `${name} jobs today` : "Today's jobs"}</h2>
           <p className="text-sm text-slate-700" data-testid="status-line">
             <span>{todayLabel()}</span>
             <span> · {newOnes.length} new since your last visit</span>
@@ -123,6 +123,7 @@ export const TodayView: React.FC<{ name?: string; data: TodayData; baseline: num
             <div className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm space-y-3" data-testid="empty-today">
               <p className="text-base font-semibold text-slate-900">No new matches today.</p>
               <p className="text-base text-slate-700">New jobs are looked for every day.{c.applications.total ? ' Your saved jobs and applications are in My applications.' : ''}</p>
+              {everythingElse > 0 && <button type="button" className={btnPlain} onClick={() => go('all')}>See all {everythingElse} jobs found so far</button>}
             </div>
           )}
 

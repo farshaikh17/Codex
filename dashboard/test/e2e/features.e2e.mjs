@@ -66,8 +66,8 @@ check('F6 every link opens in a new tab without giving the page access', links.e
 check('F7 the links name the employer, not a candidate detail', links.every((l) => /Company(%20|\+)/.test(l.href) && !/Test(%20|\+)Farhan/i.test(l.href)), JSON.stringify(links));
 const gaps = page.locator('[data-testid="skill-gaps"]');
 const gapText = (await gaps.count()) ? await gaps.innerText() : '';
-check('F8 the skill list shows what the profile already has', /salesforce/i.test(gapText.split('Also asked for')[0]) && /python/i.test(gapText.split('Also asked for')[0]), gapText);
-check('F9 the skill list shows what is not on the profile', /Also asked for/.test(gapText) && /sql/i.test(gapText.split('Also asked for')[1] || '') && /zapier/i.test(gapText.split('Also asked for')[1] || ''), gapText);
+check('F8 the skill list shows what the profile already has', /salesforce/i.test(gapText.split('Not on the profile')[0]) && /python/i.test(gapText.split('Not on the profile')[0]), gapText);
+check('F9 the skill list shows what is not on the profile', /Not on the profile/.test(gapText) && /sql/i.test(gapText.split('Not on the profile')[1] || '') && /zapier/i.test(gapText.split('Not on the profile')[1] || ''), gapText);
 check('F10 the wording is a note, not a verdict', /worth a look/i.test(gapText) && !/reject|disqualif|not qualified/i.test(gapText), gapText);
 await page.keyboard.press('Escape'); await page.waitForTimeout(500);
 await page.evaluate(() => document.querySelector('[aria-label="Close"]')?.click());

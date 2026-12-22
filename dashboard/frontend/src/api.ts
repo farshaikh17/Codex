@@ -67,6 +67,7 @@ export const canUseTracker = () => isOperatorAuthenticated() || openTrackerMode;
 let accessKnown = false;
 /** True when the server says the tracker is open; false when it says closed; null when it could not be asked (no connection). */
 export async function loadAccessMode(): Promise<boolean | null> {
+  if (getShareView()?.track) return true;
   try { const r = await fetch(`${API_BASE}/version`); if (r.ok) { openTrackerMode = (await r.json())?.open_tracker === true; accessKnown = true; } } catch { /* stays closed */ }
   return accessKnown ? openTrackerMode : null;
 }
@@ -78,27 +79,29 @@ const isTrackerWrite = (input: RequestInfo | URL) => {
 
 export const OPERATOR_AUTH_EVENT = 'operator-auth-required';
 
-// ---- Share links (read-only client view) ----------------------------------------------------------------------------
+// ---- Share links (a client's own view) ----------------------------------------------------------------------------
 // A share link looks like https://<site>/#view=<token>&candidate=<id>. The part after '#' never reaches the server or its
 // logs; it is read once, kept for this browser tab only, and removed from the address bar.
-const VIEW_KEY = 'client_view_token', VIEW_CANDIDATE = 'client_view_candidate';
+// A link made for the person to use (&mode=track) opens the job seeker's page and may record that person's own actions; the server decides that from
+// the token, so changing the address adds nothing. Any other link is read-only.
+const VIEW_KEY = 'client_view_token', VIEW_CANDIDATE = 'client_view_candidate', VIEW_TRACK = 'client_view_track';
 export function captureShareLink(): void {
   if (typeof window === 'undefined') return;
   const h = new URLSearchParams(window.location.hash.replace(/^#/, ''));
   const token = h.get('view'), cand = h.get('candidate');
   if (token && /^v1_[0-9a-f]{48}$/.test(token) && cand && /^[a-z][a-z0-9_]{2,39}$/.test(cand)) {
-    try { window.sessionStorage.setItem(VIEW_KEY, token); window.sessionStorage.setItem(VIEW_CANDIDATE, cand); } catch {}
+    try { window.sessionStorage.setItem(VIEW_KEY, token); window.sessionStorage.setItem(VIEW_CANDIDATE, cand); window.sessionStorage.setItem(VIEW_TRACK, h.get('mode') === 'track' ? '1' : ''); } catch {}
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
   }
 }
-export function getShareView(): { token: string; candidate: string } | null {
+export function getShareView(): { token: string; candidate: string; track: boolean } | null {
   try {
     const token = window.sessionStorage.getItem(VIEW_KEY), candidate = window.sessionStorage.getItem(VIEW_CANDIDATE);
-    return token && candidate ? { token, candidate } : null;
+    return token && candidate ? { token, candidate, track: window.sessionStorage.getItem(VIEW_TRACK) === '1' } : null;
   } catch { return null; }
 }
 export function clearShareView(): void {
-  try { window.sessionStorage.removeItem(VIEW_KEY); window.sessionStorage.removeItem(VIEW_CANDIDATE); } catch {}
+  try { window.sessionStorage.removeItem(VIEW_KEY); window.sessionStorage.removeItem(VIEW_CANDIDATE); window.sessionStorage.removeItem(VIEW_TRACK); } catch {}
 }
 
 // The Worker keeps public answers at the edge for up to 5 minutes (worker/index.ts, edgeKey). A change made here drops them where it was made,
@@ -126,9 +129,9 @@ export async function authedFetch(input: RequestInfo | URL, init?: RequestInit):
     headers.set('Authorization', `Bearer ${token}`);
   }
   const view = getShareView();
-  if (view && !token && (method === 'GET' || method === 'HEAD')) headers.set('X-View-Token', view.token);
   const isWrite = method !== 'GET' && method !== 'HEAD';
-  if (isWrite && !token && !headers.has('Authorization') && !(openTrackerMode && isTrackerWrite(input))) {
+  if (view && !token && (!isWrite || (view.track && isTrackerWrite(input)))) headers.set('X-View-Token', view.token);
+  if (isWrite && !token && !headers.has('Authorization') && !((openTrackerMode || view?.track) && isTrackerWrite(input))) {
     if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('operator-auth-required', { detail: { status: 401, write: true, hadKey: false, url: typeof input === 'string' ? input : input.toString() } }));
     throw new Error('Operator sign-in is required to change records.');
   }
@@ -837,12 +840,12 @@ export async function backfillClient(id: string, cursor: number | null = null): 
   const after = cursor ? `&cursor=${encodeURIComponent(String(cursor))}` : '';
   return jsonOrThrow(await authedFetch(`${API_BASE}/clients/${encodeURIComponent(id)}/backfill?limit=40${after}`, { method: 'POST' }), 'Screening jobs');
 }
-export type ShareLink = { link_id: string; label: string | null; created_at: string; revoked_at: string | null };
+export type ShareLink = { can_track?: number; link_id: string; label: string | null; created_at: string; revoked_at: string | null };
 export async function fetchShareLinks(id: string): Promise<ShareLink[]> {
   return (await jsonOrThrow(await authedFetch(`${API_BASE}/clients/${encodeURIComponent(id)}/share-links`), 'Loading share links')).share_links;
 }
-export async function createShareLink(id: string, label: string): Promise<{ token: string; path: string; link_id: string }> {
-  return jsonOrThrow(await authedFetch(`${API_BASE}/clients/${encodeURIComponent(id)}/share-links`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ label }) }), 'Creating the link');
+export async function createShareLink(id: string, label: string, canTrack = false): Promise<{ token: string; path: string; link_id: string }> {
+  return jsonOrThrow(await authedFetch(`${API_BASE}/clients/${encodeURIComponent(id)}/share-links`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ label, can_track: canTrack }) }), 'Creating the link');
 }
 export async function revokeShareLink(id: string, linkId: string): Promise<void> {
   await jsonOrThrow(await authedFetch(`${API_BASE}/clients/${encodeURIComponent(id)}/share-links/${encodeURIComponent(linkId)}`, { method: 'DELETE' }), 'Revoking the link');
@@ -948,6 +951,7 @@ export interface TodayData { candidate_id: string; counts: TodayCounts; best: Jo
 export async function fetchToday(candidateId: string): Promise<TodayData> {
   const NO_CONNECTION = 'No connection. Check the internet and try again.';
   const res = await authedFetch(`${API_BASE}/today?candidate_id=${encodeURIComponent(candidateId)}`).catch(() => { throw new Error(NO_CONNECTION); });
+  if (res.status === 400 && getShareView()) throw new Error('This link no longer works. Ask the person who sent it for a new one.');
   if (!res.ok) throw new Error('Something went wrong on our side, so your jobs did not load. Nothing of yours is lost; try again in a minute.');
   return res.json();
 }

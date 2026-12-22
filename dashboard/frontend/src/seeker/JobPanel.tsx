@@ -162,7 +162,7 @@ export const JobPanel: React.FC<Props> = ({ job, profileSkills, descriptionLoadi
               {hadNote && <button type="button" disabled={busy} className={btnPlain}
                 onClick={async () => { if (await onStage(job, (saved || 'SAVED') as ApplicationStatus, '', true)) { setNotes(''); setTyped(false); } }}>Clear note</button>}
             </div>
-            <p className="text-sm text-slate-600">This is your own record; the employer isn't told.</p>
+            <p className="text-sm text-slate-600">This is your own record; the employer isn't told. Anyone who can open this page can read your note, so leave out private details.</p>
           </section>
 
           <details className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm group" data-testid="how-scored">

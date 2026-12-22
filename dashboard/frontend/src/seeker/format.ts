@@ -2,10 +2,14 @@
 import type { Job, ApplicationStatus } from '../types';
 import { isReposterName } from '../../../shared/reposters';
 
-export type Person = 'farhan' | 'sana';
+export type Person = 'farhan' | 'sana' | 'me';   // 'me': the one person a private link was made for
 export const PEOPLE: Person[] = ['farhan', 'sana'];
-export const CANDIDATE: Record<Person, string> = { farhan: 'farhan_shaikh', sana: 'sana_ansari' };
-export const NAME: Record<Person, string> = { farhan: 'Farhan', sana: 'Sana' };
+export const CANDIDATE: Record<Person, string> = { farhan: 'farhan_shaikh', sana: 'sana_ansari', me: '' };
+export const NAME: Record<Person, string> = { farhan: 'Farhan', sana: 'Sana', me: 'You' };
+/** "Sana's", or "Your" on a private link. */
+export const whose = (p: Person): string => (p === 'me' ? 'Your' : `${NAME[p]}'s`);
+/** Called once, before the first render, for a private link: the page then knows that one person only. */
+export function openForLinkPerson(candidateId: string): void { PEOPLE.splice(0, PEOPLE.length, 'me'); CANDIDATE.me = candidateId; }
 
 const IST = 'Asia/Kolkata';
 const dayKey = (d: Date) => d.toLocaleDateString('en-CA', { timeZone: IST });   // YYYY-MM-DD in India time

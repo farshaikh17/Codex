@@ -19,7 +19,7 @@ export const ClientsView: React.FC<{ onOpenClient: (id: string) => void; onClien
   const [form, setForm] = useState({ ...EMPTY });
   const [busy, setBusy] = useState<string | null>(null);
   const [links, setLinks] = useState<Record<string, ShareLink[]>>({});
-  const [newLink, setNewLink] = useState<{ id: string; url: string } | null>(null);
+  const [newLink, setNewLink] = useState<{ id: string; url: string; track: boolean } | null>(null);
   const [requests, setRequests] = useState<ClientRequest[] | null>(null);
   const [requestCounts, setRequestCounts] = useState<Record<string, number>>({});
   const [fromRequest, setFromRequest] = useState<ClientRequest | null>(null);
@@ -158,13 +158,13 @@ export const ClientsView: React.FC<{ onOpenClient: (id: string) => void; onClien
       {error && <div role="alert" className="p-3 rounded-lg border border-rose-300 bg-rose-50 text-rose-900 text-sm">{error}</div>}
       {newLink && (
         <div className="p-4 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 text-sm" data-testid="new-share-link">
-          <div className="font-semibold">Share link for {newLink.id} — shown once</div>
+          <div className="font-semibold">{newLink.track ? 'Personal link' : 'Share link'} for {newLink.id} — shown once</div>
           <div className="mt-2 flex gap-2 items-center">
             <input readOnly value={newLink.url} className="flex-1 font-mono text-xs border border-amber-300 rounded px-2 py-1 bg-white" onFocus={(e) => e.currentTarget.select()} />
             <button className="px-2 py-1 rounded bg-amber-600 text-white text-xs" onClick={() => navigator.clipboard?.writeText(newLink.url)}>Copy</button>
             <button className="px-2 py-1 rounded border border-amber-400 text-xs" onClick={() => setNewLink(null)}>Done</button>
           </div>
-          <div className="text-xs mt-1">Anyone with this link can read this client's dashboard (read-only) until you revoke it.</div>
+          <div className="text-xs mt-1">{newLink.track ? "Send this to the client only. Whoever has it can read their jobs and notes, and save, apply and add notes for them, until you revoke it." : "Anyone with this link can read this client's dashboard (read-only) until you revoke it."}</div>
         </div>
       )}
 
@@ -191,7 +191,9 @@ export const ClientsView: React.FC<{ onOpenClient: (id: string) => void; onClien
                         className="px-2 py-1 rounded border border-slate-300 hover:bg-slate-50">{c.visibility === 'private' ? 'Make public' : 'Make private'}</button>}
                       <button disabled={!!busy} onClick={() => run('fill-' + c.id, async () => { const n = await screenAll(c.id); setNotice(`Screened ${n} more active jobs for ${c.full_name}.`); await load(); })}
                         className="px-2 py-1 rounded border border-slate-300 hover:bg-slate-50 inline-flex items-center gap-1"><RefreshCw className="w-3 h-3" /> Screen new jobs</button>
-                      <button disabled={!!busy} onClick={() => run('link-' + c.id, async () => { const l = await createShareLink(c.id, 'shared ' + new Date().toISOString().slice(0, 10)); setNewLink({ id: c.id, url: window.location.origin + l.path }); await load(); await showLinks(c.id); })}
+                      {c.visibility === 'private' && <button disabled={!!busy} onClick={() => run('track-' + c.id, async () => { const l = await createShareLink(c.id, 'personal ' + new Date().toISOString().slice(0, 10), true); setNewLink({ id: c.id, url: window.location.origin + l.path, track: true }); await load(); await showLinks(c.id); })}
+                        className="px-2 py-1 rounded border border-slate-300 hover:bg-slate-50 inline-flex items-center gap-1"><Link2 className="w-3 h-3" /> New personal link</button>}
+                      <button disabled={!!busy} onClick={() => run('link-' + c.id, async () => { const l = await createShareLink(c.id, 'shared ' + new Date().toISOString().slice(0, 10)); setNewLink({ id: c.id, url: window.location.origin + l.path, track: false }); await load(); await showLinks(c.id); })}
                         className="px-2 py-1 rounded border border-slate-300 hover:bg-slate-50 inline-flex items-center gap-1"><Link2 className="w-3 h-3" /> New share link</button>
                       <button disabled={!!busy} onClick={() => showLinks(c.id)} className="px-2 py-1 rounded border border-slate-300 hover:bg-slate-50">Links</button>
                       <button disabled={!!busy} onClick={() => run('csv-' + c.id, () => downloadExport(c.id))} className="px-2 py-1 rounded border border-slate-300 hover:bg-slate-50 inline-flex items-center gap-1"><Download className="w-3 h-3" /> CSV</button>
@@ -202,7 +204,7 @@ export const ClientsView: React.FC<{ onOpenClient: (id: string) => void; onClien
                   <tr className="bg-slate-50/60"><td colSpan={6} className="px-3 pb-3 text-xs">
                     {links[c.id].length === 0 ? <span className="text-slate-500">No share links.</span> : links[c.id].map((l) => (
                       <div key={l.link_id} className="flex items-center gap-3 py-0.5" data-link-id={l.link_id}>
-                        <span className="font-mono">{l.link_id}</span><span>{l.label || ''}</span><span className="text-slate-500">created {l.created_at}</span>
+                        <span className="font-mono">{l.link_id}</span><span>{l.label || ''}</span><span>{l.can_track ? 'personal (can save)' : 'read-only'}</span><span className="text-slate-500">created {l.created_at}</span>
                         {l.revoked_at ? <span className="text-rose-600">revoked {l.revoked_at}</span> :
                           <button className="text-rose-700 inline-flex items-center gap-1 hover:underline" onClick={() => run('rev-' + l.link_id, async () => { await revokeShareLink(c.id, l.link_id); await showLinks(c.id); await load(); })}><Trash2 className="w-3 h-3" /> Revoke</button>}
                       </div>))}

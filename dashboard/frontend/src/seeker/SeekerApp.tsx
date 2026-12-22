@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Job, ApplicationStatus } from '../types';
 import { loadAccessMode, isTrackerOpen, fetchToday, TodayData, fetchJobDetail, fetchProfile, fetchDiscoveryDaily, saveApplication, markJob, unsaveJob, WriteError } from '../api';
-import { PEOPLE, CANDIDATE, NAME, employerName } from './format';
+import { PEOPLE, CANDIDATE, NAME, whose, employerName } from './format';
 import { Route, View, parseRoute, routeHash, rememberedPerson, rememberPerson, lastVisitBaseline } from './route';
 import { TodayView, AllView, HiddenView, CardActions } from './Lists';
 import { ApplicationsView } from './ApplicationsView';
@@ -65,7 +65,7 @@ export const SeekerApp: React.FC = () => {
     return () => { live = false; };
   }, [ready, candidateId, refreshKey]);
   const reload = useCallback(() => setRefreshKey((k) => k + 1), []);
-  useEffect(() => { document.title = person ? `${NAME[person]}'s jobs` : 'Whose jobs? · Career Job Engine'; }, [person]);   // site QA 21 Nov: the first visit too
+  useEffect(() => { document.title = person ? `${whose(person)} jobs` : 'Whose jobs? · Career Job Engine'; }, [person]);   // site QA 21 Nov: the first visit too
 
   // Plan U4: every action says what happened, at the bottom of the screen.
   const [toast, setToast] = useState<Toast | null>(null);
@@ -293,12 +293,12 @@ export const SeekerApp: React.FC = () => {
   const topBar = (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200">
       <div className="max-w-6xl mx-auto px-3 sm:px-4 h-16 flex items-center gap-1.5 sm:gap-3 max-[359px]:h-auto max-[359px]:min-h-14 max-[359px]:flex-wrap max-[359px]:gap-1 max-[359px]:px-2">
-        <div role="group" aria-label="Whose jobs" className="flex rounded-xl border border-stone-300 bg-stone-50 p-0.5 shrink-0">
+        {person === 'me' ? <span className="text-sm font-semibold px-1 shrink-0">Your jobs</span> : <div role="group" aria-label="Whose jobs" className="flex rounded-xl border border-stone-300 bg-stone-50 p-0.5 shrink-0">
           {PEOPLE.map((p) => (
             <button key={p} type="button" aria-pressed={person === p} onClick={() => go({ person: p, view: person && route.view !== 'home' ? route.view : 'today', jobId: null })}
               className={`min-h-[44px] px-2.5 sm:px-3 rounded-lg text-sm font-semibold transition-colors ${person === p ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-700 hover:text-slate-900'}`}>{NAME[p]}</button>
           ))}
-        </div>
+        </div>}
         {person && <>
         <nav aria-label="Views" className="flex items-center gap-1 sm:gap-2">
           <button type="button" onClick={() => go({ person, view: 'today', jobId: null })} aria-current={route.view === 'today' ? 'page' : undefined}
@@ -340,7 +340,7 @@ export const SeekerApp: React.FC = () => {
   } else if (loadError && !data) {
     body = <div role="alert" className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-base space-y-3"><p>{loadError}</p><button type="button" className={btnPlain} onClick={reload}>Try again</button></div>;
   } else if (route.view === 'applications') {
-    body = <ApplicationsView candidateId={candidateId!} name={NAME[person]} refreshKey={refreshKey} todayIndia={counts?.today_india || new Date().toISOString().slice(0, 10)}
+    body = <ApplicationsView candidateId={candidateId!} name={whose(person)} refreshKey={refreshKey} todayIndia={counts?.today_india || new Date().toISOString().slice(0, 10)}
       onOpen={openJob} onPosting={onPosting} onStage={setStage} onRemove={remove} toast={say} busy={busy} />;
   } else if (['all', 'best', 'worth', 'good'].includes(route.view)) {
     body = <AllView key={`${candidateId}:${route.view}`} candidateId={candidateId!} which={route.view} total={0} actions={actions} refreshKey={refreshKey} />;
@@ -348,21 +348,22 @@ export const SeekerApp: React.FC = () => {
     body = <HiddenView key={candidateId} candidateId={candidateId!} actions={actions} onRestore={restore} refreshKey={refreshKey} />;
   } else {
     body = !data ? <div className="pt-3"><LoadingCards /></div>
-      : <TodayView name={NAME[person]} data={data} baseline={baseline.current[person]} lastRunAt={lastRunAt} actions={actions} go={(v) => go({ person, view: v, jobId: null })} />;
+      : <TodayView name={whose(person)} data={data} baseline={baseline.current[person]} lastRunAt={lastRunAt} actions={actions} go={(v) => go({ person, view: v, jobId: null })} />;
   }
 
   return (
     <div className="min-h-screen bg-[#FBF5EA] text-slate-900 text-base overflow-x-hidden">
       {topBar}
       <main className="max-w-6xl mx-auto px-4 pt-3 sm:pt-4 pb-28">
-        <h1 className="sr-only">{person ? `${NAME[person]}'s jobs` : 'Jobs'}</h1>
+        <h1 className="sr-only">{person ? `${whose(person)} jobs` : 'Jobs'}</h1>
         {ready && access === false && !isTrackerOpen() && person && <p className="mb-3 text-sm text-slate-600">Saving and tracking are switched off on this site just now.</p>}
         {person && route.view === 'today' && (
           <p role="status" aria-atomic="true" className={data || loadError ? 'sr-only' : 'text-base text-slate-600 pt-4'}>
-            {data ? `${NAME[person]}'s jobs loaded. Best matches: ${data.counts.best}.` : !loadError && `Loading ${NAME[person]}'s jobs…`}
+            {data ? `${whose(person)} jobs loaded. Best matches: ${data.counts.best}.` : !loadError && `Loading ${whose(person)} jobs…`}
           </p>
         )}
         {body}
+        {person === 'me' && <p className="mt-8 text-sm text-slate-600">Keep the link you were sent: it is how you open this page again. Anyone who has it can see and change what is here.</p>}
       </main>
       {panelJob && person && (
         <JobPanel job={panelJob} profileSkills={skills[candidateId!]} descriptionLoading={panelLoading} onClose={closeJob} onPosting={onPosting} onHide={hide} onGoodMatch={goodMatch}
