@@ -158,8 +158,13 @@ test('a new person gets an id that does not name them, and deleting them removes
 
 test('the AI connector (MCP) needs the operator key for private people', async () => {
   const w = world();
-  const ask = (key) => req(w.env, 'POST', '/api/mcp', { key, origin: null, body: { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'list_apply_queue', arguments: { candidate_id: S } } } });
-  const no = await ask(); assert.ok(no.status >= 400 || no.json.error || no.json.result?.isError, no.text); assert.ok(!/SANA-NOTE|Ops Lead/.test(no.text));
+  const ask = (name, args, key) => req(w.env, 'POST', '/mcp', { key, origin: null, body: { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } } });
+  assert.ok((await ask('list_applications', { candidate_id: S }, ADMIN_KEY)).text.includes('Ops Lead'), 'with the key it answers');
+  for (const id of [S, F]) for (const [name, more] of [['list_applications', {}], ['get_today_shortlist', {}], ['search_jobs', {}], ['get_job_details', { job_id: 'j1' }], ['get_pipeline_summary', {}], ['get_apply_queue', {}],
+    ['update_application_status', { job_id: 'j1', status: 'APPLIED' }], ['queue_job_for_autofill', { job_id: 'j1' }]]) {
+    const no = await ask(name, { candidate_id: id, ...more }); assert.ok(no.json?.error || no.json?.result?.isError, `${name}: ${no.text.slice(0, 200)}`); assert.ok(!/SANA-NOTE|Ops Lead/.test(no.text), name);
+  }
+  assert.equal(w.sqlite.prepare('SELECT status FROM applications').get().status, 'SAVED');
 });
 
 test('PIN rules, device names, and the page headers', () => {
