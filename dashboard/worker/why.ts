@@ -49,7 +49,8 @@ export function whyLine(candidateId: string, r: { title?: string | null; workpla
   last_verified_at?: string | null }, matchedSkills: unknown, threshold: number | null): string {
   const parts: string[] = [];
   const fam = familyOf(candidateId, String(r.title || ''));
-  parts.push(FAMILY_WORDS[fam] || 'A different kind of role from your usual');
+  if (FAMILY_WORDS[fam]) parts.push(FAMILY_WORDS[fam]);
+  else if (['farhan_shaikh', 'sana_ansari'].includes(candidateId)) parts.push('A different kind of role from your usual');   // nobody else has a family list to compare with
   const place = placeWords(r.workplace_type, r.location_restrictions);
   parts.push(place);
   // QA round 2: a job abroad that is not remote means moving, and the page has to say so (Sana relocates; nobody has assumed work papers)

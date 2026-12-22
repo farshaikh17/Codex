@@ -7,9 +7,10 @@ import { runDiscovery, automationStatus, sourceURL, assessBacklog, ASSESS_EVERY_
 import * as site from './site';
 import { whyLine } from './why';
 import { postingUrl } from './posting_url';
+import './profiles/dispatch';   // registers the profile scorer with discovery.ts (dashboard/docs/MULTI_CANDIDATE.md)
 import { collapseTwins, sectionsWithoutTwins, employerTwinKey, onsiteCity, urlHashKey, type Twins, type TwinRow } from './twins';
 import { seekerSnapshot, seekerTouched, SNAPSHOT_VERSION, byScore, byDate, byScoreId, cmpBin, twinRows, type Snapshot } from './snapshot';
-import { BUILTIN_IDS, loadRegistry, forgetRegistry, referencedCandidates, viewTokenCandidate, newViewToken, sha256Hex, parseClient, slugId, CLIENT_ID, csvRow } from './clients';
+import { BUILTIN_IDS, loadRegistry, forgetRegistry, referencedCandidates, viewTokenCandidate, trackTokenCandidate, newViewToken, sha256Hex, parseClient, slugId, CLIENT_ID, csvRow } from './clients';
 import { FIT_VALUES, FIT_SQL, PAY_SQL, SORTS, UNCLASSIFIED, ROLE_FAMILIES, fitOf, parsePay, roleFamilyOf, validRoleFamily, assessmentConflict, listIndiaRemote, type LightRow } from './listing';
 import { handleMcpRequest, listApplyQueue, upsertApplyQueueItem, updateApplyQueueItem } from './mcp';
 
@@ -181,10 +182,23 @@ async function trackerWriteAllowed(request: Request, env: Env): Promise<boolean>
     return !row || row.failures <= TRACKER_WRITES_PER_HOUR;
   } catch { return true; }
 }
+// What a private client's own tracking link may do, for that client only: the job seeker page's actions. Never an override, the audit trail or the queue.
+const LINK_ROUTES: [string, RegExp][] = [
+  ['POST', /^\/api\/jobs\/[^/]+\/feedback$/], ['GET', /^\/api\/jobs\/[^/]+\/feedback$/], ['POST', /^\/api\/applications$/],
+  ['PUT', /^\/api\/applications\/[^/]+\/follow-up$/], ['GET', /^\/api\/follow-ups$/], ['DELETE', /^\/api\/applications\/[^/]+$/],
+];
+const isLinkRoute = (method: string, pathname: string) => LINK_ROUTES.some(([m, re]) => m === method && re.test(pathname));
+// The person's own words, kept in the answers their tracking link reads (never the operator's override reasons or documents).
+const LINK_KEYS = new Set(['notes', 'application_notes', 'app_notes', 'feedback']);
 const openTracker = (env: Env) => String(env.OPEN_TRACKER || '').toLowerCase() === 'on';
 const isTrackerRoute = (method: string, pathname: string) => TRACKER_ROUTES.some(([m, re]) => m === method && re.test(pathname));
 /** The candidate an open-tracker request acts for: every id it names (query, path, JSON body) must be one known, non-private candidate. */
 async function openTrackerCandidate(request: Request, url: URL): Promise<string | null> {
+  const id = await namedCandidate(request, url);
+  return id && !PRIVATE_IDS.has(id) ? id : null;
+}
+/** The one known candidate a request names in its query, path and JSON body; null when it names none, two, or an unknown one. */
+async function namedCandidate(request: Request, url: URL): Promise<string | null> {
   const ids = new Set(referencedCandidates(url));
   if (request.method !== 'GET' && request.method !== 'DELETE') {
     const body = await request.clone().json<any>().catch(() => null);
@@ -192,7 +206,13 @@ async function openTrackerCandidate(request: Request, url: URL): Promise<string 
   }
   if (ids.size !== 1) return null;
   const [id] = [...ids];
-  return CANDIDATE_IDS.has(id) && !PRIVATE_IDS.has(id) ? id : null;
+  return CANDIDATE_IDS.has(id) ? id : null;
+}
+
+/** The private client a tracking-link request acts for: the link's own client, and only when the request names that client alone. */
+async function linkCandidate(request: Request, url: URL, env: Env): Promise<string | null> {
+  const own = await trackTokenCandidate(env.DB, request.headers.get('X-View-Token'));
+  return own && PRIVATE_IDS.has(own) && (await namedCandidate(request, url)) === own ? own : null;
 }
 
 /** Marks a tracker action's job in that person's stored list copy (worker/snapshot.ts). Retried once; if the mark still cannot be written, the
@@ -698,6 +718,8 @@ const decidedUnder = new WeakMap<Request, number | null>();
 const hiddenFrom = new WeakMap<Request, string>();
 // The client a request's share link (X-View-Token) grants read access to. Set by the router; read-only, public field shape.
 const viewerOf = new WeakMap<Request, string>();
+// A viewer whose link may also record actions (migration 0030): their own notes stay in what they read. A read-only link gets no notes at all.
+const trackingViewer = new WeakSet<Request>();
 /** Whether this request may see a candidate at all: operators see every client, others the public ones and their own share link's. */
 const visibleTo = (request: Request, id: string) => isOperatorRequest(request) || !PRIVATE_IDS.has(id) || viewerOf.get(request) === id;
 function knownCandidate(value: unknown): string | null {
@@ -762,7 +784,7 @@ class WorkerRouter {
       return new Response(JSON.stringify({ error: 'Internal error. The request was not completed.' }), { status: 500, headers });
     }
     const data = await res.json<any>();
-    const keep = trackerAnswer ? (res.status >= 400 ? TRACKER_ERROR_KEYS : TRACKER_KEYS) : env && openTracker(env) ? TRACKER_KEYS : undefined;
+    const keep = trackerAnswer ? (res.status >= 400 ? TRACKER_ERROR_KEYS : TRACKER_KEYS) : viewerOf.has(request) ? (trackingViewer.has(request) ? LINK_KEYS : undefined) : env && openTracker(env) ? TRACKER_KEYS : undefined;
     return new Response(JSON.stringify(stripPrivate(data, keep)), { status: res.status, headers });
   }
 
@@ -793,7 +815,8 @@ class WorkerRouter {
       const keyless = !/^Bearer\s+\S/i.test(request.headers.get('Authorization') || '');
       if (isPublicRead(request.method, pathname) && keyless) {
         accessLevel.set(request, 'public');
-      } else if (keyless && openTracker(env) && isTrackerRoute(request.method, pathname) && (await syncRegistry(env), await openTrackerCandidate(request, url))) {
+      } else if (keyless && ((openTracker(env) && isTrackerRoute(request.method, pathname) && (await syncRegistry(env), await openTrackerCandidate(request, url)))
+        || (request.headers.has('X-View-Token') && isLinkRoute(request.method, pathname) && (await syncRegistry(env), await linkCandidate(request, url, env))))) {
         if (request.method !== 'GET' && !(await trackerWriteAllowed(request, env)))
           return jsonResponse({ error: 'Too many changes from this network in the last hour. Please wait a while and try again.' }, 429, { ...corsHeaders(request, env), 'Retry-After': '900' });
         if (request.method !== 'GET') writerOf.set(request, await clientKey(request));
@@ -812,7 +835,7 @@ class WorkerRouter {
       decidedUnder.set(request, reg.generation);
       if (accessLevel.get(request) === 'public') {
         const viewer = await viewTokenCandidate(env.DB, request.headers.get('X-View-Token'));
-        if (viewer) viewerOf.set(request, viewer);
+        if (viewer) { viewerOf.set(request, viewer); if (await trackTokenCandidate(env.DB, request.headers.get('X-View-Token'))) trackingViewer.add(request); }
         for (const cid of referencedCandidates(url)) {
           if (CANDIDATE_IDS.has(cid) && !visibleTo(request, cid)) { hiddenFrom.set(request, cid); break; }
         }
@@ -857,7 +880,7 @@ class WorkerRouter {
           meter = meteredDb(env.DB);
         }
         // A tracker action for one known person clears only that person's answers (see invalidateCandidateCache).
-        const trackerFor = operatorChange && isTrackerRoute(request.method, pathname) ? await openTrackerCandidate(request, url) : null;
+        const trackerFor = operatorChange && isTrackerRoute(request.method, pathname) ? (keylessTracker.has(request) ? await namedCandidate(request, url) : await openTrackerCandidate(request, url)) : null;
         // ... and marks the job it changes in that person's stored list copy (worker/snapshot.ts), before the cached answers go, so the next read
         // re-reads that job; if the mark cannot be written, every answer and copy is dropped instead (the generation bump).
         const trackerJob = trackerFor ? await trackerJobOf(request, pathname) : null;
@@ -3101,7 +3124,8 @@ router.post('/api/jobs/:id/qualification-override', async (request, env, params)
     const body = await request.json<any>();
     const newStatus = body?.status;
     const reason = typeof body?.reason === 'string' ? body.reason.trim() : '';
-    const reviewer = typeof body?.reviewer === 'string' && body.reviewer.trim() ? body.reviewer.trim() : 'Candidate';
+    // a request without the operator key cannot sign the audit trail as someone else
+    const reviewer = !keylessTracker.has(request) && typeof body?.reviewer === 'string' && body.reviewer.trim() ? body.reviewer.trim() : 'Candidate';
     const candidateId = body?.candidate_id;
     if (!knownCandidate(candidateId) || !['READY','STRETCH_READY','NEEDS_REVIEW','INELIGIBLE','HOLD','CLOSED'].includes(newStatus) || reason.length < 3) {
       return jsonResponse({error:'Choose a valid candidate, qualification status and reason. Application status must be changed in the tracker.'},400,corsHeaders(request,env));
@@ -3632,7 +3656,7 @@ router.post('/api/clients/:id/backfill', async (request, env, params, url) => {
 router.get('/api/clients/:id/share-links', async (request, env, params) => {
   const id = knownCandidate(params.id);
   if (!id) return badCandidate(request, env, params.id);
-  const { results } = await env.DB.prepare(`SELECT substr(token_hash, 1, 12) AS link_id, label, created_at, revoked_at FROM client_view_tokens WHERE candidate_id = ? ORDER BY created_at DESC`).bind(id).all<any>();
+  const { results } = await env.DB.prepare(`SELECT substr(token_hash, 1, 12) AS link_id, label, created_at, revoked_at, EXISTS(SELECT 1 FROM client_track_links t WHERE t.token_hash = client_view_tokens.token_hash) AS can_track FROM client_view_tokens WHERE candidate_id = ? ORDER BY created_at DESC`).bind(id).all<any>();
   return jsonResponse({ candidate_id: id, share_links: results || [] }, 200, corsHeaders(request, env));
 });
 
@@ -3641,11 +3665,15 @@ router.post('/api/clients/:id/share-links', async (request, env, params) => {
   if (!id) return badCandidate(request, env, params.id);
   const body = await readJson(request);
   const label = typeof body?.label === 'string' ? body.label.trim().slice(0, 60) : '';
+  // {"can_track": true}: the person may also record their own actions. Private clients only: a public profile must not take writes from a link.
+  const track = body?.can_track === true;
+  if (track && !PRIVATE_IDS.has(id)) return jsonResponse({ error: 'A tracking link needs a private client.' }, 400, corsHeaders(request, env));
   const token = newViewToken(), hash = await sha256Hex(token);
-  await env.DB.prepare('INSERT INTO client_view_tokens(token_hash, candidate_id, label) VALUES (?, ?, ?)').bind(hash, id, label || null).run();
+  await env.DB.batch([env.DB.prepare('INSERT INTO client_view_tokens(token_hash, candidate_id, label) VALUES (?, ?, ?)').bind(hash, id, label || null),
+    ...(track ? [env.DB.prepare('INSERT INTO client_track_links(token_hash, candidate_id) VALUES (?, ?)').bind(hash, id)] : [])]);
   // The token is returned once and never stored in plain form. The link carries it after '#', so it is not sent in requests or logged.
-  return jsonResponse({ candidate_id: id, link_id: hash.slice(0, 12), label: label || null, token, path: `/app#view=${token}&candidate=${id}`,
-    note: 'Shown once. Anyone with this link can read this client’s dashboard (read-only) until it is revoked.' }, 201, corsHeaders(request, env));
+  return jsonResponse({ candidate_id: id, link_id: hash.slice(0, 12), label: label || null, token, can_track: track, path: `/app#view=${token}&candidate=${id}${track ? '&mode=track' : ''}`,
+    note: track ? 'Shown once. Anyone with this link can read this client’s jobs and notes and record actions for them until it is revoked.' : 'Shown once. Anyone with this link can read this client’s dashboard (read-only) until it is revoked.' }, 201, corsHeaders(request, env));
 });
 
 router.delete('/api/clients/:id/share-links/:link', async (request, env, params) => {
@@ -3661,7 +3689,7 @@ router.delete('/api/clients/:id/share-links/:link', async (request, env, params)
 // candidates cannot be removed. Shared job postings stay; what is removed is every row tied to this client, their application record (name, e-mail, phone)
 // and any cached answers that mention the client.
 const CLIENT_DATA_TABLES = ['candidate_job_scores', 'candidate_qualifications', 'qualification_history', 'application_history', 'application_followups', 'job_feedback', 'applications', 'past_applications',
-  'candidate_strategy', 'client_view_tokens', 'client_profiles', 'client_requests'] as const;
+  'candidate_strategy', 'client_track_links', 'client_view_tokens', 'client_profiles', 'client_requests', 'candidate_profile_configs'] as const;
 router.delete('/api/clients/:id', async (request, env, params) => {
   const id = knownCandidate(params.id);
   if (!id) return badCandidate(request, env, params.id);

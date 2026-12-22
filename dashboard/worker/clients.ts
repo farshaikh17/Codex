@@ -67,6 +67,16 @@ export async function viewTokenCandidate(db: D1Database, token: string | null): 
   } catch { return null; }
 }
 
+/** The client a TRACKING link lets its holder record actions for (migration 0030), or null: any other link is read-only. */
+export async function trackTokenCandidate(db: D1Database, token: string | null): Promise<string | null> {
+  if (!token || !TOKEN_SHAPE.test(token)) return null;
+  try {
+    const row = await db.prepare(`SELECT v.candidate_id FROM client_view_tokens v JOIN client_track_links t ON t.token_hash = v.token_hash AND t.candidate_id = v.candidate_id
+      WHERE v.token_hash = ? AND v.revoked_at IS NULL`).bind(await sha256Hex(token)).first<any>();
+    return row?.candidate_id ?? null;
+  } catch { return null; }   // table not there yet: read-only
+}
+
 // ---- Client input validation -----------------------------------------------------------------------------------------------
 export const CLIENT_ID = /^[a-z][a-z0-9_]{2,39}$/;
 export function slugId(name: string): string {

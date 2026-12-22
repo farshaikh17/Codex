@@ -39,7 +39,7 @@ only that permission to the token in Cloudflare (My Profile -> API Tokens) and r
    verification from a clean checkout; the Cloudflare account and the D1 database id match `wrangler.toml`; the token can
    read the Worker, its deployments, D1 and Time Travel; `ADMIN_API_KEY` exists on the Worker (name only; a warning, not a
    failure, if absent); and it records the rollback points and the currently live version in the run summary.
-3. **Release.** Same inputs with `mode = release`. Order of work: fingerprint protected records, apply migrations 0008-0027 (each
+3. **Release.** Same inputs with `mode = release`. Order of work: fingerprint protected records, apply migrations 0008-0030 (each
    idempotent and replayed on every release; 0001-0007 are never replayed), optionally rotate the operator key, build and deploy with the
    commit recorded in the Worker, requeue, the owner-approved score correction, cache flush, public smoke test (including anonymous write
    attempts that must be refused), read-only real-browser check on desktop and 375 px mobile with no credentials (the job seeker's page for
@@ -158,7 +158,7 @@ only when given one. Its own suite needs postings with a link:
 npx wrangler d1 execute career-job-engine --local --persist-to .tmp-d1 --command "UPDATE jobs SET source_url = 'https://example.invalid/posting/' || id; DELETE FROM response_cache"
 node test/e2e/seeker.e2e.mjs desktop    # and: mobile  (the journey: Sana, Today, open a posting, "Yes, I applied", her applications, Not for me, Undo, reload)
 ```
-(Other suites: `a11y`, `faults`, `site` use the same seed; `listing` and `clients` need a separate database seeded with `node test/e2e/listing-seed.mjs`.)
+(Other suites: `a11y`, `faults`, `site`, `tester` (a tester's personal link, start to finish) use the same seed; `listing` and `clients` need a separate database seeded with `node test/e2e/listing-seed.mjs`.)
 The `site` suite submits the public application form, which allows only a few submissions a day per network: after several runs on one database it
 answers 429 and the suite times out. Clear it with `--command "DELETE FROM client_requests"` on the disposable database.
 (`E2E_CHROMIUM=/path/to/chrome` selects a browser if Playwright's own is not installed; `.tmp-*` is git-ignored. The first
