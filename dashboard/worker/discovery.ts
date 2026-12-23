@@ -189,7 +189,7 @@ export function placeBand(candidateId:string,location:string|null|undefined,work
 // Jobs QA 13 Nov: an IT "Technical Consultant" (Java, Databricks, SFMC...) is not her field; the title must also name her kind of plant or work.
 const SANA_CONSULT=/\b(?:technical|engineering) consult/i, SANA_CONSULT_FIELD=/\b(?:power|energy|plant|utilit\w*|water|electrical|maintenance|reliability|o ?& ?m|boiler|turbine|thermal|grid|substation|decarboni[sz]\w*)\b/i;
 // Farhan's focus (22-23 Dec 2026): a quota-carrying sales or cold-calling role is capped at the avoid cap; an AI automation title gets FARHAN_AI_BONUS.
-export const FARHAN_QUOTA_COLD=/\b(?:sales quota|quota[- ](?:carrying|attainment|driven|based|targets?)|carry (?:a|your own) quota|meet(?:ing)? (?:your |their |the )?(?:sales |monthly |annual )?quota|cold[- ](?:calling|calls?|outreach|outbound)|commission[- ]only)\b/i;
+export const FARHAN_QUOTA_COLD=/\b(?:quota[- ]carrying|carry(?:ing)? (?:a|an|your own|your|individual|personal) (?:sales )?quota|(?:you|your)\b[^.]{0,30}\b(?:sales |monthly |annual |personal |individual )?quota|(?:meet|hit|exceed|achieve|reach)(?:ing)? (?:your|the|a|an) (?:monthly |annual |sales )?quota|commission[- ]only|cold[- ](?:calling|calls?|outreach|outbound))\b/i;
 export const FARHAN_AI_AUTOMATION=/\bai\b[^.]{0,30}\bautomation|\bautomation\b[^.]{0,30}\bai\b|\bai[- ]native\b|\bai agents?\b|\bai[- ]powered (?:workflows?|automations?)\b/i;
 export const FARHAN_AI_BONUS=5;
 // Farhan's off-lane work (22-23 Dec 2026): the type of work, not a company. Supply chain, learning operations, security or identity work, and senior
