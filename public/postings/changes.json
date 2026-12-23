@@ -1,6 +1,6 @@
 {
  "cursor_from": null,
- "cursor_to": "pc1|2026-10-31T00:48:39.757986+00:00|greenhouse:avathon:4747499005",
+ "cursor_to": "pc1|2026-10-31T00:48:39.757986+00:00|greenhouse:energyhub:8615593002",
  "entries": [
   {
    "availability": "listed",
@@ -521,14 +521,6 @@
    "posting_id": "lever:voltus:e21ff1bb-7465-4a9a-b906-42eccf16a52a",
    "record": "records/lever__voltus__e21ff1bb-7465-4a9a-b906-42eccf16a52a.json",
    "record_sha256": "50b4dacf42baa3c9d90ab13c4674b3bb859c959d9fcd7a681853d9d9bd01b9a1"
-  },
-  {
-   "availability": "listed",
-   "content_hash": "1def6d8980730d898aa79ae1ec225c9c68912b6d319d896c54cc632302d6a8cc",
-   "last_change": "2026-10-27T20:34:22.271289+00:00",
-   "posting_id": "lever:voltus:e6e12da1-116e-4fa9-bb36-a6d224aaee4f",
-   "record": "records/lever__voltus__e6e12da1-116e-4fa9-bb36-a6d224aaee4f.json",
-   "record_sha256": "f93ffb2a64a6f0e27b85a0744aa6d9e3fdc092ad21a2e777f7bd7cab4560e1c3"
   },
   {
    "availability": "listed",
@@ -1601,6 +1593,14 @@
    "posting_id": "greenhouse:avathon:4747499005",
    "record": "records/greenhouse__avathon__4747499005.json",
    "record_sha256": "1a6586e58db613bb023655b8057a135c61455ce0ef2f351cbe7aa5ca7d873ed5"
+  },
+  {
+   "availability": "missing",
+   "content_hash": "e376dfd8152223e89182798567d01ebc14108988d072fa85ec51973fd6b525f9",
+   "last_change": "2026-10-31T00:48:39.757986+00:00",
+   "posting_id": "greenhouse:energyhub:8615593002",
+   "record": "records/greenhouse__energyhub__8615593002.json",
+   "record_sha256": "1805203f3beb93f64d3676dfb8a3b52e85eab6af7463ed2e9b8cf204bafdaad4"
   }
  ],
  "has_more": true,
