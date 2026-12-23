@@ -6,7 +6,7 @@
 // The export query: SELECT s.job_id, s.overall_score, s.score_breakdown, jb.title, jb.description FROM candidate_job_scores s
 //   JOIN jobs jb ON jb.id = s.job_id WHERE s.candidate_id = 'farhan_shaikh'
 import fs from 'node:fs';
-import { farhanFocusAdjust, FARHAN_ROLE } from '../worker/discovery.ts';
+import { farhanFocusAdjust, farhanFocusLift, FARHAN_ROLE } from '../worker/discovery.ts';
 
 const q = (v) => "'" + String(v).replace(/'/g, "''") + "'";
 export const TAG = 'farhan_focus_v1';
@@ -20,7 +20,7 @@ export function planFocus(rows) {
     if (bd && bd[TAG]) { counts.already_tagged++; continue; }
     const stored = Number(r.overall_score);
     // Only role-matched rows get the lift, as in evaluate() (farhanBuiltIn); the cap applies to any row.
-    const next = farhanFocusAdjust(r.title, r.description, stored, FARHAN_ROLE.test(r.title || ''));
+    const next = farhanFocusLift(r.title, r.description, farhanFocusAdjust(r.title, r.description, stored), FARHAN_ROLE.test(r.title || ''));
     if (next === stored) { counts.unchanged++; continue; }
     if (next < stored) counts.capped_quota++; else counts.lifted_ai++;
     statements.push(`UPDATE candidate_job_scores SET overall_score = ${next}, score_breakdown = CASE WHEN json_valid(score_breakdown) THEN json_set(score_breakdown, '$.${TAG}', 'applied') ELSE score_breakdown END WHERE candidate_id = 'farhan_shaikh' AND job_id = ${q(r.job_id)};`);

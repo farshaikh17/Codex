@@ -189,14 +189,25 @@ export function placeBand(candidateId:string,location:string|null|undefined,work
 // Jobs QA 13 Nov: an IT "Technical Consultant" (Java, Databricks, SFMC...) is not her field; the title must also name her kind of plant or work.
 const SANA_CONSULT=/\b(?:technical|engineering) consult/i, SANA_CONSULT_FIELD=/\b(?:power|energy|plant|utilit\w*|water|electrical|maintenance|reliability|o ?& ?m|boiler|turbine|thermal|grid|substation|decarboni[sz]\w*)\b/i;
 // Farhan's focus (22-23 Dec 2026): a quota-carrying sales or cold-calling role is capped at the avoid cap; an AI automation title gets FARHAN_AI_BONUS.
-export const FARHAN_QUOTA_COLD=/\b(?:sales quota|quota[- ](?:carrying|attainment|driven|based|targets?)|carry (?:a|your own) quota|meet(?:ing)? (?:your |their |the )?(?:sales |monthly |annual )?quota|cold[- ](?:calling|calls?|outreach|outbound|emailing)|cold[- ]email|commission[- ]only)\b/i;
+export const FARHAN_QUOTA_COLD=/\b(?:sales quota|quota[- ](?:carrying|attainment|driven|based|targets?)|carry (?:a|your own) quota|meet(?:ing)? (?:your |their |the )?(?:sales |monthly |annual )?quota|cold[- ](?:calling|calls?|outreach|outbound)|commission[- ]only)\b/i;
 export const FARHAN_AI_AUTOMATION=/\bai\b[^.]{0,30}\bautomation|\bautomation\b[^.]{0,30}\bai\b|\bai[- ]native\b|\bai agents?\b|\bai[- ]powered (?:workflows?|automations?)\b/i;
 export const FARHAN_AI_BONUS=5;
-export function farhanFocusAdjust(title:string|null|undefined,description:string|null|undefined,score:number,roleMatched=true):number{
+// Farhan's off-lane work (22-23 Dec 2026): the type of work, not a company. Supply chain, learning operations, security or identity work, and senior
+// engineering. A title that also names his lane (AI, CRM, implementation, onboarding, founding or revenue operations) is not off-lane.
+export const FARHAN_OFF_LANE=/supply chain|(?:learning|l&d|training)(?: and| &)? operations|learning (?:and|&) development|\bcyber\w*|threat|n?siem\b|\bsoc\b|\biam\b|\bidentity\b|\bsecurity (?:engineer|consult\w*|analyst|architect|operations)|\b(?:senior|principal|staff) engineer\b/i;
+export const FARHAN_ON_LANE=/\bai\b|\bcrm\b|implementation|onboarding|founding|founder|revops|revenue operations|customer success|technical operations/i;
+/** Farhan's caps (22-23 Dec 2026): quota or cold-calling wording, and off-lane work by type. Applied where the caps are applied. */
+export function farhanFocusAdjust(title:string|null|undefined,description:string|null|undefined,score:number):number{
  let s=score;
  if(FARHAN_QUOTA_COLD.test(`${title||''} ${description||''}`))s=Math.min(s,AVOID_TITLE_CAP);
- if(roleMatched&&FARHAN_AI_AUTOMATION.test(title||''))s=Math.min(SCORE_CEILING,s+FARHAN_AI_BONUS);
+ if(FARHAN_OFF_LANE.test(title||'')&&!FARHAN_ON_LANE.test(title||''))s=Math.min(s,AVOID_TITLE_CAP);
  return s;
+}
+/** Farhan's lift (AI automation title), applied last, so no earlier cap is undone; a capped row is never lifted. */
+export function farhanFocusLift(title:string|null|undefined,description:string|null|undefined,score:number,roleMatched:boolean):number{
+ if(!roleMatched||!FARHAN_AI_AUTOMATION.test(title||''))return score;
+ if(farhanFocusAdjust(title,description,score)<score||farhanFocusAdjust(title,description,100)<100)return score;
+ return Math.min(SCORE_CEILING,score+FARHAN_AI_BONUS);
 }
 export function avoidedTitle(candidateId:string,title:string){
  if(candidateId==='sana_ansari'){const t=title||'';return SANA_AVOID.test(t)||(SANA_CONSULT.test(t)&&!SANA_CONSULT_FIELD.test(t));}
@@ -1859,7 +1870,7 @@ export function evaluate(candidate:any,p:Posting,ctx:EvalContext={}) {
  const farhanBuiltIn=candidate.id==='farhan_shaikh'&&!prof&&role, sanaBuiltIn=candidate.id==='sana_ansari'&&!prof&&role;
  // Farhan's focus (owner, 22-23 Dec 2026): sales-quota and cold-calling roles are capped like avoided titles; an AI automation title gets a small lift.
  // Built-in Farhan rows only (not a profile config), so Sana's scores and the other engine are unchanged.
- if(farhanBuiltIn)score=farhanFocusAdjust(p.title,p.description,score,true);
+ if(candidate.id==='farhan_shaikh'&&!prof)score=farhanFocusAdjust(p.title,p.description,score,role);
  const engField=farhanBuiltIn?farhanEngineeringField(p.title,p.description):null;
  if(engField)score=Math.min(score,AVOID_TITLE_CAP);
  const farhanJunior=farhanBuiltIn?farhanBelowLevel(p.title,p.description,need):null;
@@ -1907,6 +1918,7 @@ export function evaluate(candidate:any,p:Posting,ctx:EvalContext={}) {
  if(designOnly)score=Math.min(score,threshold+DESIGN_ONLY_HEADROOM);
  if(foreignOnly)score=Math.max(0,score-FOREIGN_LOCATION_PENALTY);
  // The screen itself never returns READY. The daily run's shortlist step (scripts/dataset_apply.mjs) promotes the best screened rows by one stated rule.
+ if(candidate.id==='farhan_shaikh'&&!prof)score=farhanFocusLift(p.title,p.description,score,role);
  return {status:eligibility==='INELIGIBLE'?'INELIGIBLE':role?'NEEDS_REVIEW':'HOLD',lane:role?'STRONGEST_FIT':'UNASSIGNED',eligibility,reason,score,skills,target_fit:fit,target_exact:fit==='exact'&&exactWithQualifier(p.title||'',candidate.target_roles),qualification_reason:(role?'Cloud discovery match. Full requirements, pay and experience require review before READY.':'Outside candidate target role family; retained for review.')+(fit==='exact'?' Title is one of the candidate\'s target roles.':fit==='word'?' Title is close to one of the candidate\'s target roles.':'')+(atLevel?' Pitched at the candidate\'s level.':'')+(avoided?' Title is on the candidate\'s avoid list (score capped).':'')+(tooJunior?' Pitched well below the candidate\'s experience (score capped).':'')+(platform?` Built around ${platform}, which the profile does not list (score capped).`:'')+(foreignOnly?' Only stated location is outside India (score reduced).':'')+(visaUnlikely?' On-site abroad with no visa route from India stated (score capped).':'')+(nationalsPreferred?' Gives preference to the country\'s nationals (score capped).':'')+(overReach?` Asks for ${need}+ years (score reduced).`:meets?` Meets the stated ${need}+ years.`:'')
   +(tooSenior?' Pitched above the candidate\'s level (score capped below the shortlist).':'')
   +(farAbove?' Principal, director, VP or head-of title, far above the candidate\'s level (kept off the shortlist).':'')

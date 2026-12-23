@@ -7,6 +7,7 @@ import {
   PAY_BELOW_FLOOR_PENALTY, PAY_PREFERRED_BONUS, GLOBAL_HIRER_BONUS, YC_BONUS, TIMEZONE_PENALTY, AGENCY_PENALTY, LANGUAGE_PENALTY, MIXED_TITLE_PENALTY,
   VISA_UNLIKELY_CAP, NATIONALS_PREFERENCE_CAP, ELECTRICAL_ONLY_PENALTY, DESIGN_ONLY_PENALTY, DESIGN_ONLY_HEADROOM, AVOID_TITLE_CAP, PLATFORM_GAP_CAP,
   sanaElectricalMaintenance, yearsFarAbove, genericSkillsOnly, UNDER_LEVEL_CAP, FAR_ABOVE_GAP, LANGUAGE_HARD_GAP, INDIA_UNCONFIRMED_PENALTY, FOREIGN_LOCATION_PENALTY, monthlyInr,
+  farhanFocusAdjust, farhanFocusLift, FARHAN_ROLE,
 } from '../discovery.ts';
 import { postingSignals, type Signals } from './signals.ts';
 import { FIELD_PACKS } from './field_packs.ts';
@@ -88,6 +89,8 @@ export function evaluateWithProfile(prof: Profile, p: Posting, ctx: EvalContext 
   const designOnly = plant && RULE_PARTS.DESIGN_TITLE.test(p.title || '') && !RULE_PARTS.HANDS_ON_TITLE.test(p.title || '');
   if (designOnly) score = Math.max(0, score - DESIGN_ONLY_PENALTY);
   if (avoided) score = Math.min(score, AVOID_TITLE_CAP);
+  // Farhan's focus (22-23 Dec 2026): the same rule as evaluate() in discovery.ts, for his own profile only.
+  if (candidate.id === 'farhan_shaikh') score = farhanFocusAdjust(p.title, p.description, score, FARHAN_ROLE.test(p.title || ''));
   if (platform) score = Math.min(score, PLATFORM_GAP_CAP);
   if (tooJunior) score = Math.min(score, UNDER_LEVEL_CAP);
   const threshold = prof.threshold;
@@ -143,6 +146,8 @@ export function evaluateWithProfile(prof: Profile, p: Posting, ctx: EvalContext 
   const inFloor = (inrMonth: number) => `${Math.round((inrMonth / floor) * fl!.amount).toLocaleString('en-GB')} ${fl!.currency} a ${fl!.period}`;
   const floorText = fl ? `${fl.amount.toLocaleString('en-GB')} ${fl.currency} a ${fl.period}` : lakhMonth(floor);
   const payText = (inrMonth: number) => (fl ? inFloor(inrMonth) : lakhMonth(inrMonth));
+  // Farhan's lift (AI automation title), last, as in evaluate() in discovery.ts.
+  if (candidate.id === 'farhan_shaikh') score = farhanFocusLift(p.title, p.description, score, FARHAN_ROLE.test(p.title || ''));
   return {
     status: eligibility === 'INELIGIBLE' ? 'INELIGIBLE' : role ? 'NEEDS_REVIEW' : 'HOLD', lane: role ? 'STRONGEST_FIT' : 'UNASSIGNED', eligibility, reason, score, skills, target_fit: fit,
     target_exact: fit === 'exact' && exactWithQualifier(p.title || '', prof.targets),
