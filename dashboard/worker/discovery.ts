@@ -188,6 +188,16 @@ export function placeBand(candidateId:string,location:string|null|undefined,work
 }
 // Jobs QA 13 Nov: an IT "Technical Consultant" (Java, Databricks, SFMC...) is not her field; the title must also name her kind of plant or work.
 const SANA_CONSULT=/\b(?:technical|engineering) consult/i, SANA_CONSULT_FIELD=/\b(?:power|energy|plant|utilit\w*|water|electrical|maintenance|reliability|o ?& ?m|boiler|turbine|thermal|grid|substation|decarboni[sz]\w*)\b/i;
+// Farhan's focus (22-23 Dec 2026): a quota-carrying sales or cold-calling role is capped at the avoid cap; an AI automation title gets FARHAN_AI_BONUS.
+export const FARHAN_QUOTA_COLD=/\b(?:sales quota|quota[- ](?:carrying|attainment|driven|based|targets?)|carry (?:a|your own) quota|meet(?:ing)? (?:your |their |the )?(?:sales |monthly |annual )?quota|cold[- ](?:calling|calls?|outreach|outbound|emailing)|cold[- ]email|commission[- ]only)\b/i;
+export const FARHAN_AI_AUTOMATION=/\bai\b[^.]{0,30}\bautomation|\bautomation\b[^.]{0,30}\bai\b|\bai[- ]native\b|\bai agents?\b|\bai[- ]powered (?:workflows?|automations?)\b/i;
+export const FARHAN_AI_BONUS=5;
+export function farhanFocusAdjust(title:string|null|undefined,description:string|null|undefined,score:number,roleMatched=true):number{
+ let s=score;
+ if(FARHAN_QUOTA_COLD.test(`${title||''} ${description||''}`))s=Math.min(s,AVOID_TITLE_CAP);
+ if(roleMatched&&FARHAN_AI_AUTOMATION.test(title||''))s=Math.min(SCORE_CEILING,s+FARHAN_AI_BONUS);
+ return s;
+}
 export function avoidedTitle(candidateId:string,title:string){
  if(candidateId==='sana_ansari'){const t=title||'';return SANA_AVOID.test(t)||(SANA_CONSULT.test(t)&&!SANA_CONSULT_FIELD.test(t));}
  if(candidateId!=='farhan_shaikh')return false;const t=title||'';
@@ -1847,6 +1857,9 @@ export function evaluate(candidate:any,p:Posting,ctx:EvalContext={}) {
  // graduate post or a 2-year outreach post is below his level; an SQL/BI analyst, Salesforce developer, certified-iPaaS or coding pre-sales seat
  // stays a stretch (below his threshold, so Worth a try at most).
  const farhanBuiltIn=candidate.id==='farhan_shaikh'&&!prof&&role, sanaBuiltIn=candidate.id==='sana_ansari'&&!prof&&role;
+ // Farhan's focus (owner, 22-23 Dec 2026): sales-quota and cold-calling roles are capped like avoided titles; an AI automation title gets a small lift.
+ // Built-in Farhan rows only (not a profile config), so Sana's scores and the other engine are unchanged.
+ if(farhanBuiltIn)score=farhanFocusAdjust(p.title,p.description,score,true);
  const engField=farhanBuiltIn?farhanEngineeringField(p.title,p.description):null;
  if(engField)score=Math.min(score,AVOID_TITLE_CAP);
  const farhanJunior=farhanBuiltIn?farhanBelowLevel(p.title,p.description,need):null;
