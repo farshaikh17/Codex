@@ -205,8 +205,8 @@ export function farhanFocusAdjust(title:string|null|undefined,description:string
 }
 /** Farhan's lift (AI automation title), applied last, so no earlier cap is undone; a capped row is never lifted. */
 export function farhanFocusLift(title:string|null|undefined,description:string|null|undefined,score:number,roleMatched:boolean):number{
- if(!roleMatched||!FARHAN_AI_AUTOMATION.test(title||''))return score;
- if(farhanFocusAdjust(title,description,score)<score||farhanFocusAdjust(title,description,100)<100)return score;
+ if(!roleMatched||!FARHAN_AI_AUTOMATION.test(title||'')||avoidedTitle('farhan_shaikh',title||''))return score;
+ if(FARHAN_QUOTA_COLD.test(`${title||''} ${description||''}`)||(FARHAN_OFF_LANE.test(title||'')&&!FARHAN_ON_LANE.test(title||'')))return score;
  return Math.min(SCORE_CEILING,score+FARHAN_AI_BONUS);
 }
 export function avoidedTitle(candidateId:string,title:string){
@@ -1776,6 +1776,8 @@ export function evaluate(candidate:any,p:Posting,ctx:EvalContext={}) {
  // Jobs QA 8: a power-equipment field service engineer (whose title alone did not pass the role test) has that field work as one skill.
  if(candidate.id==='sana_ansari'&&!prof&&role&&!sanaRoleTitle(p.title)&&sanaPowerFieldService(p.title,p.company,p.description))skills.push('Power Equipment Field Service');
  let score=role?Math.min(90,40+skills.length*8+(eligibility==='ELIGIBLE'?10:0)):Math.min(35,skills.length*5);
+ // Farhan's AI-automation lift comes straight after the base score, so every later cap (avoid, off-lane, quota, gig, level) still wins over it.
+ if(candidate.id==='farhan_shaikh'&&!prof)score=farhanFocusLift(p.title,p.description,score,role);
  // Fit to experience (owner goal 2026-11-07: put first the roles where the candidate is an easy yes). A posting asking for more than
  // two years beyond the candidate's own experience loses points; one whose stated requirement the candidate meets gains a little.
  const have=Number(candidate.total_years_experience)||0, need=yearsRequired(p.description||'');
@@ -1918,7 +1920,6 @@ export function evaluate(candidate:any,p:Posting,ctx:EvalContext={}) {
  if(designOnly)score=Math.min(score,threshold+DESIGN_ONLY_HEADROOM);
  if(foreignOnly)score=Math.max(0,score-FOREIGN_LOCATION_PENALTY);
  // The screen itself never returns READY. The daily run's shortlist step (scripts/dataset_apply.mjs) promotes the best screened rows by one stated rule.
- if(candidate.id==='farhan_shaikh'&&!prof)score=farhanFocusLift(p.title,p.description,score,role);
  return {status:eligibility==='INELIGIBLE'?'INELIGIBLE':role?'NEEDS_REVIEW':'HOLD',lane:role?'STRONGEST_FIT':'UNASSIGNED',eligibility,reason,score,skills,target_fit:fit,target_exact:fit==='exact'&&exactWithQualifier(p.title||'',candidate.target_roles),qualification_reason:(role?'Cloud discovery match. Full requirements, pay and experience require review before READY.':'Outside candidate target role family; retained for review.')+(fit==='exact'?' Title is one of the candidate\'s target roles.':fit==='word'?' Title is close to one of the candidate\'s target roles.':'')+(atLevel?' Pitched at the candidate\'s level.':'')+(avoided?' Title is on the candidate\'s avoid list (score capped).':'')+(tooJunior?' Pitched well below the candidate\'s experience (score capped).':'')+(platform?` Built around ${platform}, which the profile does not list (score capped).`:'')+(foreignOnly?' Only stated location is outside India (score reduced).':'')+(visaUnlikely?' On-site abroad with no visa route from India stated (score capped).':'')+(nationalsPreferred?' Gives preference to the country\'s nationals (score capped).':'')+(overReach?` Asks for ${need}+ years (score reduced).`:meets?` Meets the stated ${need}+ years.`:'')
   +(tooSenior?' Pitched above the candidate\'s level (score capped below the shortlist).':'')
   +(farAbove?' Principal, director, VP or head-of title, far above the candidate\'s level (kept off the shortlist).':'')

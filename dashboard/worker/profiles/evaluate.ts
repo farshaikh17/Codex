@@ -41,6 +41,8 @@ export function evaluateWithProfile(prof: Profile, p: Posting, ctx: EvalContext 
   const skills = prof.skills.filter((x) => skillFound(x, lower) || !!RULE_PARTS.SKILL_ALIAS[String(x).toLowerCase()]?.test(lower));
   skills.push(...pack.extraSkills(s, prof, skills, role));
   let score = role ? Math.min(90, 40 + skills.length * 8 + (eligibility === 'ELIGIBLE' ? 10 : 0)) : Math.min(35, skills.length * 5);
+  // Farhan's AI-automation lift, straight after the base score, as in evaluate() in discovery.ts: later caps still win.
+  if (candidate.id === 'farhan_shaikh') score = farhanFocusLift(p.title, p.description, score, FARHAN_ROLE.test(p.title || ''));
   const have = prof.years, need = yearsRequired(p.description || '');
   const minR = levelRank(prof.levelMin), maxR = levelRank(prof.levelMax);
   const juniorByBand = minR >= levelRank('mid') ? (RULE_PARTS.JUNIOR_TITLE.test(p.title || '') || (() => { const top = yearsCeiling(p.description || ''); return have > 0 && top > 0 && top <= have / 2; })())
@@ -146,8 +148,6 @@ export function evaluateWithProfile(prof: Profile, p: Posting, ctx: EvalContext 
   const inFloor = (inrMonth: number) => `${Math.round((inrMonth / floor) * fl!.amount).toLocaleString('en-GB')} ${fl!.currency} a ${fl!.period}`;
   const floorText = fl ? `${fl.amount.toLocaleString('en-GB')} ${fl.currency} a ${fl.period}` : lakhMonth(floor);
   const payText = (inrMonth: number) => (fl ? inFloor(inrMonth) : lakhMonth(inrMonth));
-  // Farhan's lift (AI automation title), last, as in evaluate() in discovery.ts.
-  if (candidate.id === 'farhan_shaikh') score = farhanFocusLift(p.title, p.description, score, FARHAN_ROLE.test(p.title || ''));
   return {
     status: eligibility === 'INELIGIBLE' ? 'INELIGIBLE' : role ? 'NEEDS_REVIEW' : 'HOLD', lane: role ? 'STRONGEST_FIT' : 'UNASSIGNED', eligibility, reason, score, skills, target_fit: fit,
     target_exact: fit === 'exact' && exactWithQualifier(p.title || '', prof.targets),
