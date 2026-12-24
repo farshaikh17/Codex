@@ -188,6 +188,27 @@ export function placeBand(candidateId:string,location:string|null|undefined,work
 }
 // Jobs QA 13 Nov: an IT "Technical Consultant" (Java, Databricks, SFMC...) is not her field; the title must also name her kind of plant or work.
 const SANA_CONSULT=/\b(?:technical|engineering) consult/i, SANA_CONSULT_FIELD=/\b(?:power|energy|plant|utilit\w*|water|electrical|maintenance|reliability|o ?& ?m|boiler|turbine|thermal|grid|substation|decarboni[sz]\w*)\b/i;
+// Farhan's focus (22-23 Dec 2026): a quota-carrying sales or cold-calling role is capped at the avoid cap; an AI automation title gets FARHAN_AI_BONUS.
+export const FARHAN_QUOTA_COLD=/\b(?:quota[- ]carrying|carry(?:ing)? (?:a|an|your own|your|individual|personal) (?:sales )?quota|(?:you|your)\b[^.]{0,30}\b(?:sales |monthly |annual |personal |individual )?quota|(?:meet|hit|exceed|achieve|reach)(?:ing)? (?:your|the|a|an) (?:monthly |annual |sales )?quota|commission[- ]only|cold[- ](?:calling|calls?|outreach|outbound))\b/i;
+export const FARHAN_AI_AUTOMATION=/\bai\b[^.]{0,30}\bautomation|\bautomation\b[^.]{0,30}\bai\b|\bai[- ]native\b|\bai agents?\b|\bai[- ]powered (?:workflows?|automations?)\b/i;
+export const FARHAN_AI_BONUS=5;
+// Farhan's off-lane work (22-23 Dec 2026): the type of work, not a company. Supply chain, learning operations, security or identity work, and senior
+// engineering. A title that also names his lane (AI, CRM, implementation, onboarding, founding or revenue operations) is not off-lane.
+export const FARHAN_OFF_LANE=/supply chain|(?:learning|l&d|training)(?: and| &)? operations|learning (?:and|&) development|\bcyber\w*|threat|n?siem\b|\bsoc\b|\biam\b|\bidentity\b|\bsecurity (?:engineer|consult\w*|analyst|architect|operations)|\b(?:senior|principal|staff) engineer\b/i;
+export const FARHAN_ON_LANE=/\bai\b|\bcrm\b|implementation|onboarding|founding|founder|revops|revenue operations|customer success|technical operations/i;
+/** Farhan's caps (22-23 Dec 2026): quota or cold-calling wording, and off-lane work by type. Applied where the caps are applied. */
+export function farhanFocusAdjust(title:string|null|undefined,description:string|null|undefined,score:number):number{
+ let s=score;
+ if(FARHAN_QUOTA_COLD.test(`${title||''} ${description||''}`))s=Math.min(s,AVOID_TITLE_CAP);
+ if(FARHAN_OFF_LANE.test(title||'')&&!FARHAN_ON_LANE.test(title||''))s=Math.min(s,AVOID_TITLE_CAP);
+ return s;
+}
+/** Farhan's lift (AI automation title), applied last, so no earlier cap is undone; a capped row is never lifted. */
+export function farhanFocusLift(title:string|null|undefined,description:string|null|undefined,score:number,roleMatched:boolean):number{
+ if(!roleMatched||!FARHAN_AI_AUTOMATION.test(title||'')||avoidedTitle('farhan_shaikh',title||''))return score;
+ if(FARHAN_QUOTA_COLD.test(`${title||''} ${description||''}`)||(FARHAN_OFF_LANE.test(title||'')&&!FARHAN_ON_LANE.test(title||'')))return score;
+ return Math.min(SCORE_CEILING,score+FARHAN_AI_BONUS);
+}
 export function avoidedTitle(candidateId:string,title:string){
  if(candidateId==='sana_ansari'){const t=title||'';return SANA_AVOID.test(t)||(SANA_CONSULT.test(t)&&!SANA_CONSULT_FIELD.test(t));}
  if(candidateId!=='farhan_shaikh')return false;const t=title||'';
@@ -1755,6 +1776,8 @@ export function evaluate(candidate:any,p:Posting,ctx:EvalContext={}) {
  // Jobs QA 8: a power-equipment field service engineer (whose title alone did not pass the role test) has that field work as one skill.
  if(candidate.id==='sana_ansari'&&!prof&&role&&!sanaRoleTitle(p.title)&&sanaPowerFieldService(p.title,p.company,p.description))skills.push('Power Equipment Field Service');
  let score=role?Math.min(90,40+skills.length*8+(eligibility==='ELIGIBLE'?10:0)):Math.min(35,skills.length*5);
+ // Farhan's AI-automation lift comes straight after the base score, so every later cap (avoid, off-lane, quota, gig, level) still wins over it.
+ if(candidate.id==='farhan_shaikh'&&!prof)score=farhanFocusLift(p.title,p.description,score,role);
  // Fit to experience (owner goal 2026-11-07: put first the roles where the candidate is an easy yes). A posting asking for more than
  // two years beyond the candidate's own experience loses points; one whose stated requirement the candidate meets gains a little.
  const have=Number(candidate.total_years_experience)||0, need=yearsRequired(p.description||'');
@@ -1847,6 +1870,9 @@ export function evaluate(candidate:any,p:Posting,ctx:EvalContext={}) {
  // graduate post or a 2-year outreach post is below his level; an SQL/BI analyst, Salesforce developer, certified-iPaaS or coding pre-sales seat
  // stays a stretch (below his threshold, so Worth a try at most).
  const farhanBuiltIn=candidate.id==='farhan_shaikh'&&!prof&&role, sanaBuiltIn=candidate.id==='sana_ansari'&&!prof&&role;
+ // Farhan's focus (owner, 22-23 Dec 2026): sales-quota and cold-calling roles are capped like avoided titles; an AI automation title gets a small lift.
+ // Built-in Farhan rows only (not a profile config), so Sana's scores and the other engine are unchanged.
+ if(candidate.id==='farhan_shaikh'&&!prof)score=farhanFocusAdjust(p.title,p.description,score,role);
  const engField=farhanBuiltIn?farhanEngineeringField(p.title,p.description):null;
  if(engField)score=Math.min(score,AVOID_TITLE_CAP);
  const farhanJunior=farhanBuiltIn?farhanBelowLevel(p.title,p.description,need):null;

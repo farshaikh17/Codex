@@ -7,6 +7,7 @@ import {
   PAY_BELOW_FLOOR_PENALTY, PAY_PREFERRED_BONUS, GLOBAL_HIRER_BONUS, YC_BONUS, TIMEZONE_PENALTY, AGENCY_PENALTY, LANGUAGE_PENALTY, MIXED_TITLE_PENALTY,
   VISA_UNLIKELY_CAP, NATIONALS_PREFERENCE_CAP, ELECTRICAL_ONLY_PENALTY, DESIGN_ONLY_PENALTY, DESIGN_ONLY_HEADROOM, AVOID_TITLE_CAP, PLATFORM_GAP_CAP,
   sanaElectricalMaintenance, yearsFarAbove, genericSkillsOnly, UNDER_LEVEL_CAP, FAR_ABOVE_GAP, LANGUAGE_HARD_GAP, INDIA_UNCONFIRMED_PENALTY, FOREIGN_LOCATION_PENALTY, monthlyInr,
+  farhanFocusAdjust, farhanFocusLift, FARHAN_ROLE,
 } from '../discovery.ts';
 import { postingSignals, type Signals } from './signals.ts';
 import { FIELD_PACKS } from './field_packs.ts';
@@ -40,6 +41,8 @@ export function evaluateWithProfile(prof: Profile, p: Posting, ctx: EvalContext 
   const skills = prof.skills.filter((x) => skillFound(x, lower) || !!RULE_PARTS.SKILL_ALIAS[String(x).toLowerCase()]?.test(lower));
   skills.push(...pack.extraSkills(s, prof, skills, role));
   let score = role ? Math.min(90, 40 + skills.length * 8 + (eligibility === 'ELIGIBLE' ? 10 : 0)) : Math.min(35, skills.length * 5);
+  // Farhan's AI-automation lift, straight after the base score, as in evaluate() in discovery.ts: later caps still win.
+  if (candidate.id === 'farhan_shaikh') score = farhanFocusLift(p.title, p.description, score, FARHAN_ROLE.test(p.title || ''));
   const have = prof.years, need = yearsRequired(p.description || '');
   const minR = levelRank(prof.levelMin), maxR = levelRank(prof.levelMax);
   const juniorByBand = minR >= levelRank('mid') ? (RULE_PARTS.JUNIOR_TITLE.test(p.title || '') || (() => { const top = yearsCeiling(p.description || ''); return have > 0 && top > 0 && top <= have / 2; })())
@@ -88,6 +91,8 @@ export function evaluateWithProfile(prof: Profile, p: Posting, ctx: EvalContext 
   const designOnly = plant && RULE_PARTS.DESIGN_TITLE.test(p.title || '') && !RULE_PARTS.HANDS_ON_TITLE.test(p.title || '');
   if (designOnly) score = Math.max(0, score - DESIGN_ONLY_PENALTY);
   if (avoided) score = Math.min(score, AVOID_TITLE_CAP);
+  // Farhan's focus (22-23 Dec 2026): the same rule as evaluate() in discovery.ts, for his own profile only.
+  if (candidate.id === 'farhan_shaikh') score = farhanFocusAdjust(p.title, p.description, score, FARHAN_ROLE.test(p.title || ''));
   if (platform) score = Math.min(score, PLATFORM_GAP_CAP);
   if (tooJunior) score = Math.min(score, UNDER_LEVEL_CAP);
   const threshold = prof.threshold;
