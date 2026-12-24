@@ -14,6 +14,15 @@
    "from_hash": "d6c4d85837fd0c2d7e800798d6f41a9276122f610a5d6191a8c43f6c7175447a",
    "kind": "content_changed",
    "to_hash": "9383aa31230f86cb084e32247f6cf4d42f71db55bf6a8bedec126ee5bc02516f"
+  },
+  {
+   "changed_at": "2026-12-24T21:27:19.300049+00:00",
+   "fields": [
+    "locations"
+   ],
+   "from_hash": "9383aa31230f86cb084e32247f6cf4d42f71db55bf6a8bedec126ee5bc02516f",
+   "kind": "content_changed",
+   "to_hash": "7604790d688863c23625838c19dd4fe70a492dded76a8fd1e8cc6e82d330e1a4"
   }
  ],
  "content": {
@@ -25,6 +34,10 @@
     "text": "Remote (Philippines)"
    },
    {
+    "source": "secondaryLocations",
+    "text": "Remote (APAC)"
+   },
+   {
     "source": "address.addressCountry",
     "text": "Philippines"
    }
@@ -33,8 +46,8 @@
   "title": "Client Support Specialist (Workplaces - B2B)",
   "workplace_type": "Remote"
  },
- "content_changed_at": "2026-10-26T23:58:52.793071+00:00",
- "content_hash": "9383aa31230f86cb084e32247f6cf4d42f71db55bf6a8bedec126ee5bc02516f",
+ "content_changed_at": "2026-12-24T21:27:19.300049+00:00",
+ "content_hash": "7604790d688863c23625838c19dd4fe70a492dded76a8fd1e8cc6e82d330e1a4",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -65,7 +78,7 @@
       },
       "method": "ats_field:compensationTiers",
       "quote": "{\"compensationType\":\"Salary\",\"currencyCode\":\"USD\",\"interval\":\"1 YEAR\",\"minValue\":12000,\"maxValue\":18000,\"summary\":\"Annual Compensation $12K – $18K\"}",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-24T21:27:19.300049+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/clipboard/8ddd86d1-04e3-4ec1-8e8a-adf614119e43"
      }
@@ -82,7 +95,15 @@
       "interpretation": null,
       "method": "ats_field:location",
       "quote": "Remote (Philippines)",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-24T21:27:19.300049+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://jobs.ashbyhq.com/clipboard/8ddd86d1-04e3-4ec1-8e8a-adf614119e43"
+     },
+     {
+      "interpretation": null,
+      "method": "ats_field:secondaryLocations",
+      "quote": "Remote (APAC)",
+      "retrieved_at": "2026-12-24T21:27:19.300049+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/clipboard/8ddd86d1-04e3-4ec1-8e8a-adf614119e43"
      },
@@ -90,7 +111,7 @@
       "interpretation": null,
       "method": "ats_field:address.addressCountry",
       "quote": "Philippines",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-24T21:27:19.300049+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/clipboard/8ddd86d1-04e3-4ec1-8e8a-adf614119e43"
      }
@@ -111,7 +132,15 @@
       "interpretation": "remote",
       "method": "location_text",
       "quote": "Remote (Philippines)",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-24T21:27:19.300049+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://jobs.ashbyhq.com/clipboard/8ddd86d1-04e3-4ec1-8e8a-adf614119e43"
+     },
+     {
+      "interpretation": "remote",
+      "method": "location_text",
+      "quote": "Remote (APAC)",
+      "retrieved_at": "2026-12-24T21:27:19.300049+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/clipboard/8ddd86d1-04e3-4ec1-8e8a-adf614119e43"
      },
@@ -119,7 +148,7 @@
       "interpretation": "remote",
       "method": "ats_field:workplace_type",
       "quote": "Remote",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-24T21:27:19.300049+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/clipboard/8ddd86d1-04e3-4ec1-8e8a-adf614119e43"
      },
@@ -127,7 +156,7 @@
       "interpretation": "remote",
       "method": "description_text",
       "quote": "- 100% Remote – Always. Work from anywhere in the world.",
-      "retrieved_at": "2026-10-26T23:58:52.793071+00:00",
+      "retrieved_at": "2026-12-24T21:27:19.300049+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.ashbyhq.com/clipboard/8ddd86d1-04e3-4ec1-8e8a-adf614119e43"
      }

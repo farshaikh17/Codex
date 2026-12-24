@@ -32,6 +32,15 @@
    "from_hash": "a26b40a3717180ce79240552501ba00c6eeff442dd55e6f91ecbd2976b7d0517",
    "kind": "content_changed",
    "to_hash": "b0bcb48b3b53dd7fdb851fe156d9d601d7c47e028600c4c4ca8a5eeb0d3ef66f"
+  },
+  {
+   "changed_at": "2026-12-24T21:27:19.300049+00:00",
+   "fields": [
+    "title"
+   ],
+   "from_hash": "b0bcb48b3b53dd7fdb851fe156d9d601d7c47e028600c4c4ca8a5eeb0d3ef66f",
+   "kind": "content_changed",
+   "to_hash": "d51e985dbf746d6b43070775a6fe192c8bfd4bbf39756611c856fe189791c43b"
   }
  ],
  "content": {
@@ -48,11 +57,11 @@
    }
   ],
   "published": "2026-11-11T13:37:07.599000+00:00",
-  "title": "Manager, Community Programs (Chapter Events)",
+  "title": "Manager, Community Programs",
   "workplace_type": "hybrid"
  },
- "content_changed_at": "2026-12-15T12:58:56.179810+00:00",
- "content_hash": "b0bcb48b3b53dd7fdb851fe156d9d601d7c47e028600c4c4ca8a5eeb0d3ef66f",
+ "content_changed_at": "2026-12-24T21:27:19.300049+00:00",
+ "content_hash": "d51e985dbf746d6b43070775a6fe192c8bfd4bbf39756611c856fe189791c43b",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -71,7 +80,7 @@
       "interpretation": null,
       "method": "ats_field:categories.location",
       "quote": "Dallas",
-      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
+      "retrieved_at": "2026-12-24T21:27:19.300049+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/1dbbcbd9-3089-4e80-8551-c6a459ae3f94"
      }
@@ -84,7 +93,7 @@
       "interpretation": null,
       "method": "description_section:Who You Are:",
       "quote": "We are actively expanding HighLevel Local Chapters around the world, creating a decentralized global network of in-person, user-led communities designed to educate, connect, and empower our ecosystem locally. Each chapter serves as a monthly hub where agency owners, certified administrators, and platform power users gather for peer learning, practical workshops, and relationship building.\nWe are seeking a high-energy, operationally disciplined, and people-first leader to take our chapter network from its initial foundation to 100+ active, sustainable markets globally in 2027.\nThis is not a traditional behind-the-desk administrator role. You will lead and mentor a team of regional Chapter Coordinators, build the decentralized systems that empower volunteer leaders to thrive, and serve as an inspiring ambassador on stage. You are someone who embraces HighLevel’s \"skateboard\" philosophy by launching lean, functional processes, gathering immediate feedback, and iterating rapidly without over-engineering.\nHigh-Impact, High-Visibility Role: The Chapter Program is directly championed by our executive leadership and co-founders as a vital pillar of customer advocacy and global growth.\nAutonomous, Fast-Moving Culture: Work in an environment that cuts red tape, values practical results over bureaucracy, and empowers you to build.\nDeeply Passionate Ecosystem: Connect with an extraordinarily engaged global customer base of entrepreneurs and agency owners who love the platform.\nHybrid / Flexible Environment: Dallas-based hybrid role collaborating directly with leadership while maintaining schedule flexibility.",
-      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
+      "retrieved_at": "2026-12-24T21:27:19.300049+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/1dbbcbd9-3089-4e80-8551-c6a459ae3f94"
      },
@@ -92,7 +101,7 @@
       "interpretation": null,
       "method": "description_section:What You’ll Bring:",
       "quote": "Bias for Action & the \"Skateboard\" Mindset: You believe in shipping minimum viable solutions (MVPs) and refining them on the go. You resist over-engineering, operate comfortably with ambiguity, and navigate rapid pivots with composure.\nRelentless Operational Discipline: Highly organized with exceptional project management habits. You view CRM/EMS data accuracy, calendar maintenance, and advance lead-time adherence as non-negotiable fundamentals.\nDynamic Public Speaking & Communication Skills: High stage presence and charisma. You are as comfortable leading a workshop of 20 power users as you are presenting from the main stage in front of hundreds.\nCustomer-First Community Empathy: You understand that grassroots community leaders are volunteers giving their personal time. You know how to listen to feedback, respect user advocacy, and make community members feel heard, valued, and unblocked.\nCross-Functional Diplomacy: Proactive and transparent in collaborating with internal stakeholders like Marketing, Legal, and Event Operations to solve bottlenecks collaboratively.\nWillingness to Travel: Excited to travel periodically, both domestic and international, to attend critical chapter launches, coach coordinators on-site, and engage directly with local communities.\nExperience/Education/Certifications Required:\n8+ Years in Community, Field Marketing, or Event Leadership: Proven track record launching and scaling structured, multi-city community programs or field marketing initiatives, preferably within SaaS, tech, or creator ecosystems.\n3+ Years of People Management Experience: Demonstrated ability to manage, develop, and coach direct reports. You delegate with clarity, champion your team's career development, and avoid micromanagement or isolated silos.",
-      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
+      "retrieved_at": "2026-12-24T21:27:19.300049+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/1dbbcbd9-3089-4e80-8551-c6a459ae3f94"
      }
@@ -109,7 +118,7 @@
       "interpretation": "hybrid",
       "method": "ats_field:workplace_type",
       "quote": "hybrid",
-      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
+      "retrieved_at": "2026-12-24T21:27:19.300049+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/1dbbcbd9-3089-4e80-8551-c6a459ae3f94"
      },
@@ -117,7 +126,7 @@
       "interpretation": "hybrid",
       "method": "description_text",
       "quote": "Hybrid / Flexible Environment: Dallas-based hybrid role collaborating directly with leadership while maintaining schedule flexibility.",
-      "retrieved_at": "2026-12-15T12:58:56.179810+00:00",
+      "retrieved_at": "2026-12-24T21:27:19.300049+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://jobs.lever.co/gohighlevel/1dbbcbd9-3089-4e80-8551-c6a459ae3f94"
      }
