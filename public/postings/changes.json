@@ -1,6 +1,6 @@
 {
  "cursor_from": null,
- "cursor_to": "pc1|2026-10-31T00:48:39.757986+00:00|greenhouse:gitlab:8660935002",
+ "cursor_to": "pc1|2026-10-31T00:48:39.757986+00:00|greenhouse:gitlab:8920912002",
  "entries": [
   {
    "availability": "listed",
@@ -1020,14 +1020,6 @@
   },
   {
    "availability": "listed",
-   "content_hash": "d7a961ca50a1740d2defe0daa3993c5419cd6ad5e4f5284de4882eb4775c61b4",
-   "last_change": "2026-10-30T07:41:51.441512+00:00",
-   "posting_id": "lever:drivetrain:5ebd7e09-3f2b-4c53-a0be-0649bdd84842",
-   "record": "records/lever__drivetrain__5ebd7e09-3f2b-4c53-a0be-0649bdd84842.json",
-   "record_sha256": "bc18030e54647e23ead43262e8ce51bcf11af370392437249a1da24862026017"
-  },
-  {
-   "availability": "listed",
    "content_hash": "77b48018208c66c8abe656821baac46b5caaa685a673c02a08f67843ee267734",
    "last_change": "2026-10-30T07:41:51.441512+00:00",
    "posting_id": "lever:drivetrain:66195a65-cbef-4f2e-b893-1bb58c001d23",
@@ -1092,27 +1084,11 @@
   },
   {
    "availability": "listed",
-   "content_hash": "2d9a0510861cfc32d128574161e9d64313a65c8f3f5ddd89d36eb65cea241714",
-   "last_change": "2026-10-30T07:41:51.441512+00:00",
-   "posting_id": "lever:drivetrain:9cfa56f1-a42b-41c6-b48a-03ee46f6b1ca",
-   "record": "records/lever__drivetrain__9cfa56f1-a42b-41c6-b48a-03ee46f6b1ca.json",
-   "record_sha256": "35e5cc6549dd73a37c5f01424f5f7791563c846675ab91600682670a2eeba6ce"
-  },
-  {
-   "availability": "listed",
    "content_hash": "2e4ab51521cc901493ddef00968f3a31b7650a17febca61b0f37ab4295710fdb",
    "last_change": "2026-10-30T07:41:51.441512+00:00",
    "posting_id": "lever:drivetrain:ad7869b5-1d27-4ed6-87c3-5b540bd57214",
    "record": "records/lever__drivetrain__ad7869b5-1d27-4ed6-87c3-5b540bd57214.json",
    "record_sha256": "94e5d19cfdb70abe998e0bd168133eee4ea5c00b92ad84bc2746fd7302bf64a0"
-  },
-  {
-   "availability": "listed",
-   "content_hash": "57f448bbe27f1071db93e67ac63abc21806b6e974f773daefd9b0cf0f0a3027b",
-   "last_change": "2026-10-30T07:41:51.441512+00:00",
-   "posting_id": "lever:drivetrain:b69d76ee-730d-4ffe-8d6a-6a8ef587c6ad",
-   "record": "records/lever__drivetrain__b69d76ee-730d-4ffe-8d6a-6a8ef587c6ad.json",
-   "record_sha256": "f7d36299e6556b80e70c7cf60e8141bd51a6aeafbf05b8d9715792633d2b7ac1"
   },
   {
    "availability": "listed",
@@ -1164,14 +1140,6 @@
   },
   {
    "availability": "listed",
-   "content_hash": "0d0952382228fbd30d0651784e1fbf44ffe2e841276a29f67327a34d75742ec0",
-   "last_change": "2026-10-30T07:41:51.441512+00:00",
-   "posting_id": "lever:drivetrain:d7808cbe-0c2f-47f0-9261-f10f6cfea9aa",
-   "record": "records/lever__drivetrain__d7808cbe-0c2f-47f0-9261-f10f6cfea9aa.json",
-   "record_sha256": "c5958219f9ceb4c1eca3ed286b8f3f90a4a19df1cf8d3b06d8dd498e4ee4a5cf"
-  },
-  {
-   "availability": "listed",
    "content_hash": "21e17287576a6e1cd322f5a4bc7b82f927260f27b950a3e9bfce7667be504964",
    "last_change": "2026-10-30T07:41:51.441512+00:00",
    "posting_id": "lever:drivetrain:e1d2e2b2-d9a5-40f6-b3c7-fbc75a715608",
@@ -1185,14 +1153,6 @@
    "posting_id": "lever:drivetrain:e2aafad8-a785-4515-9e3f-2b4981b727b8",
    "record": "records/lever__drivetrain__e2aafad8-a785-4515-9e3f-2b4981b727b8.json",
    "record_sha256": "3efe0756150f550f33196d59a4db067e02411b15d51e67f2219c2a28d5a7414f"
-  },
-  {
-   "availability": "listed",
-   "content_hash": "ebc8b4b57555da9f495f7eeeb19d4ef36fd5b8792e3f689b36dac6000f0212b7",
-   "last_change": "2026-10-30T07:41:51.441512+00:00",
-   "posting_id": "lever:drivetrain:edb8a8f7-16ac-4177-bf2e-99c36ab47d5f",
-   "record": "records/lever__drivetrain__edb8a8f7-16ac-4177-bf2e-99c36ab47d5f.json",
-   "record_sha256": "f2a847a80ce04690ddd3d84923f8c8e5b898cb33adb0bdd70267ae94f12771c3"
   },
   {
    "availability": "listed",
@@ -1601,6 +1561,46 @@
    "posting_id": "greenhouse:gitlab:8660935002",
    "record": "records/greenhouse__gitlab__8660935002.json",
    "record_sha256": "04d60e0eb20cc3398fe55456e1a084ec56e629864fcb4059674fe23988c8fd4e"
+  },
+  {
+   "availability": "missing",
+   "content_hash": "f8cf653b425ee0a9945679b6cfd520606446d71b774aadc1aa5b4d0ee9005283",
+   "last_change": "2026-10-31T00:48:39.757986+00:00",
+   "posting_id": "greenhouse:gitlab:8821526002",
+   "record": "records/greenhouse__gitlab__8821526002.json",
+   "record_sha256": "cdf159f5eeed3ca7a6516c9187dda887483d5c69d1100e7b81862ffb4f4af76b"
+  },
+  {
+   "availability": "missing",
+   "content_hash": "8fb5ecc1a6ae0ece4fb9efe333b8f791a455ab924f2350c558732aaa472f7b5c",
+   "last_change": "2026-10-31T00:48:39.757986+00:00",
+   "posting_id": "greenhouse:gitlab:8871274002",
+   "record": "records/greenhouse__gitlab__8871274002.json",
+   "record_sha256": "9af2558b60f364c6f3a92da1f4b871caedf74b44b07495b0841ebd18a70c703b"
+  },
+  {
+   "availability": "listed",
+   "content_hash": "58e04a4758020faf57f080d3a3967f37a81cede95fe9e9f1cc9491224b53a191",
+   "last_change": "2026-10-31T00:48:39.757986+00:00",
+   "posting_id": "greenhouse:gitlab:8891673002",
+   "record": "records/greenhouse__gitlab__8891673002.json",
+   "record_sha256": "22f99ce0b390b78dfe3ac26c2ce44ce6579e6042a11bb17a9eb7176af816ac26"
+  },
+  {
+   "availability": "listed",
+   "content_hash": "2b7f02f1b7cc43b081cc788022ca3451033d3bf3652b0cfd73c26077700b66e1",
+   "last_change": "2026-10-31T00:48:39.757986+00:00",
+   "posting_id": "greenhouse:gitlab:8906915002",
+   "record": "records/greenhouse__gitlab__8906915002.json",
+   "record_sha256": "083fe4f80a758898eb29b426943c7d2f556ea3a0fe3633654e6d67512e87eb3b"
+  },
+  {
+   "availability": "listed",
+   "content_hash": "fb3a521a2680242f39e086a4910f83287b81640ce984a0e558e496c36244a9e7",
+   "last_change": "2026-10-31T00:48:39.757986+00:00",
+   "posting_id": "greenhouse:gitlab:8920912002",
+   "record": "records/greenhouse__gitlab__8920912002.json",
+   "record_sha256": "07f498fc80d6d54790798f27de0b6426769cabb96b4585e789c8ab2221a13bfe"
   }
  ],
  "has_more": true,
