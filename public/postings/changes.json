@@ -1,6 +1,6 @@
 {
  "cursor_from": null,
- "cursor_to": "pc1|2026-10-31T00:48:39.757986+00:00|greenhouse:gitlab:8920912002",
+ "cursor_to": "pc1|2026-10-31T00:48:39.757986+00:00|lever:cagents:22660953-0730-449d-bf58-f6e8c0f7e326",
  "entries": [
   {
    "availability": "listed",
@@ -65,14 +65,6 @@
    "posting_id": "ashby:weave:9374e622-3faf-4b0b-b053-4dff26effef3",
    "record": "records/ashby__weave__9374e622-3faf-4b0b-b053-4dff26effef3.json",
    "record_sha256": "de2bbf0f26cb23aedcce122bf96ce1228c882f5367b63d2085734bc70270f0dd"
-  },
-  {
-   "availability": "listed",
-   "content_hash": "3433663f63b308c0397b180380a9cf98350810d6d4728be0faacbec5a18311e0",
-   "last_change": "2026-10-25T21:53:38.150524+00:00",
-   "posting_id": "ashby:weave:95a1b763-d4b6-4af2-acdb-192a35c8c16a",
-   "record": "records/ashby__weave__95a1b763-d4b6-4af2-acdb-192a35c8c16a.json",
-   "record_sha256": "90f7333d9e39760f1ca6b2eaa7375552a807dae3cb7d2c81a89c0c3e577bce33"
   },
   {
    "availability": "listed",
@@ -177,14 +169,6 @@
    "posting_id": "greenhouse:gitlab:8860271002",
    "record": "records/greenhouse__gitlab__8860271002.json",
    "record_sha256": "230e20719a273ddb2e8a0b548f485c41dc455df9eed9655fe6a118753e34fcc8"
-  },
-  {
-   "availability": "listed",
-   "content_hash": "c9d4ff8b7bafccf9a594123c43808c099298df834f3e9f06c585f1591b120da5",
-   "last_change": "2026-10-25T21:53:38.150524+00:00",
-   "posting_id": "greenhouse:gitlab:8877428002",
-   "record": "records/greenhouse__gitlab__8877428002.json",
-   "record_sha256": "009c658031022f580f6ce3dbd8e7f28f985ae8c68b609049938cb5687b5eb3a6"
   },
   {
    "availability": "listed",
@@ -1601,6 +1585,22 @@
    "posting_id": "greenhouse:gitlab:8920912002",
    "record": "records/greenhouse__gitlab__8920912002.json",
    "record_sha256": "07f498fc80d6d54790798f27de0b6426769cabb96b4585e789c8ab2221a13bfe"
+  },
+  {
+   "availability": "missing",
+   "content_hash": "bb6b48c5d732ae9cfeadbd5b73ed12d0e1375f4fe60c7cc762bb27d5be468eb4",
+   "last_change": "2026-10-31T00:48:39.757986+00:00",
+   "posting_id": "greenhouse:twilio:7481689",
+   "record": "records/greenhouse__twilio__7481689.json",
+   "record_sha256": "cd9dec79abf959785c03d13282870bd69ab37c56f7dca1283a2e68078e5f8be7"
+  },
+  {
+   "availability": "missing",
+   "content_hash": "43123045071086802176f6c1f3d2ebcd896366726957e195120d5584e47ead0c",
+   "last_change": "2026-10-31T00:48:39.757986+00:00",
+   "posting_id": "lever:cagents:22660953-0730-449d-bf58-f6e8c0f7e326",
+   "record": "records/lever__cagents__22660953-0730-449d-bf58-f6e8c0f7e326.json",
+   "record_sha256": "c5e70c451e69a57b2a8b859df7485f41f8015d06071f21c52658db2f83d12d4a"
   }
  ],
  "has_more": true,
