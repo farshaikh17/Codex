@@ -5,10 +5,21 @@
   "state": "listed"
  },
  "board": "avathon",
- "changes": [],
+ "changes": [
+  {
+   "changed_at": "2026-12-29T03:57:28.695269+00:00",
+   "fields": [
+    "description",
+    "title"
+   ],
+   "from_hash": "6261b5afb07f6eab613f1d5de1bd74c29d450120c916ef86cd6e8b3bd1780587",
+   "kind": "content_changed",
+   "to_hash": "9c3f4dff46575bc0bedd22fa7eb59cd1b17abd35e052f72d1fcb9c93d62a224f"
+  }
+ ],
  "content": {
   "compensation_raw": null,
-  "description": "Who We Are & Why Join Us\n\nAvathon is the leading Industrial AI autonomy platform, helping customers across heavy industries -- energy, mining, manufacturing, aerospace, defense, and logistics -- accelerate the journey toward autonomous operations. Our platform is built on a Computational Knowledge Graph foundation that contextualizes and connects operational data across siloed systems, bringing together time series, structured, unstructured, and machine vision data to power AI-driven applications in asset performance management, supply chain intelligence, visual AI, and global trade management. With capabilities spanning digital twins, normal behavior modeling, natural language processing, and computer vision, Avathon delivers real-time predictive intelligence and agentic decision-making at industrial scale.\n\nCutting-Edge AI Innovation -- Join a team at the forefront of AI, developing groundbreaking solutions that shape the future. High-Growth Environment -- Thrive in a fast-scaling startup where agility, collaboration, and rapid professional growth are the norm. Meaningful Impact -- Work on AI-driven projects that drive real change across industries and improve lives.\n\nLearn more at: avathon.com\n\nWe are hiring an Engineering Lead for Product Lifecycle Management to own the technical delivery of Avathon's PLM integrations and the AI capabilities built on top of them. You will work alongside our Forward Deployed Design Leads and customer engineering teams to connect PLM, CAD/PDM, ERP and MES systems to the Avathon platform, model product structures and engineering change flows in our Computational Knowledge Graph, and ship the BOM comparison, change impact and digital thread features customers use every day. This is a hands-on lead role. You will write code, own the integration architecture, and lead a small team of engineers through implementation, go-live and hypercare.\n\nYou Will\n\nPLM Integration Architecture\n\nOwn the technical design for integrating customer PLM systems (Teamcenter, Windchill, 3DEXPERIENCE, SAP PLM, Oracle Agile) with the Avathon platform\n\nBuild and maintain connectors and data pipelines from PLM, CAD/PDM, ERP and MES sources into our Bronze/Silver/Gold data lake\n\nDefine canonical data models for parts, EBOM and MBOM structures, variants, effectivity and engineering changes\n\nSet standards for data quality, sync latency and reconciliation between source systems and the platform\n\nKnowledge Graph and AI Features\n\nModel product structures and change relationships (ECR, ECO, MCA, MBOM, BOP) in the Computational Knowledge Graph so any change can be traced to its downstream impact\n\nBuild the backend services behind BOM comparison, engineering change impact and clear-to-build views\n\nWork with our ML, data science and agent teams to apply Normal Behavior Models and AI agents to PLM data, such as flagging unusual ECR patterns or change-driven supply risk\n\nTurn one-off customer work into reusable platform components\n\nDelivery and Technical Leadership\n\nHands on lead to through discovery, build, go-live and hypercare on customer deployments\n\nRun technical working sessions with customer PLM, IT and engineering teams and act as the senior technical contact on the account\n\nOwn go-live readiness: integration testing, data validation, performance and security review\n\nReview designs and code, set engineering practices, and mentor engineers on the PLM domain\n\nPartner with design, product and customer success to scope work, call out risk early and keep delivery on plan\n\nYou'll Have\n\nBachelor's or Master's degree in Computer Science, Engineering or a related field\n\n8+ years of software engineering experience, including 3+ years leading engineers or technical delivery\n\nHands-on integration experience with at least one enterprise PLM platform (Teamcenter, Windchill, 3DEXPERIENCE, SAP PLM or Oracle Agile), including its APIs and data model\n\nStrong working knowledge of BOM management, engineering change management, variants and effectivity\n\nExperience integrating PLM with ERP, CAD/PDM, MES and quality systems\n\nStrong backend skills in Python with experience building data pipelines and REST APIs\n\nExperience with graph data models or graph databases is a strong plus\n\nFamiliarity with digital thread concepts; MBSE exposure (SysML, Cameo, Rhapsody) is a plus\n\nExperience in manufacturing, automotive, aerospace or defense environments\n\nComfortable working directly with customers and traveling to customer sites\n\nClear technical writing and communication\n\nCompensation\n\nPay Range: $160,000-$220,000 salary annually. Pay for this position is based on a number of factors including geographic location and may vary depending on job-related knowledge, skills, and experience.\n\nLocation: This role is not remote. Candidates must be based in the Bay Area, CA and are expected to report to our Pleasanton office 5 days a week.\n\nAvathon is an Equal Opportunity Employer. All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, age, pregnancy, genetic information, disability, status as a protected veteran, or any other protected category under applicable federal, state, and local laws.\n\nAvathon is committed to providing reasonable accommodations throughout the recruiting process. If you need a reasonable accommodation, please contact us to discuss how we can assist you.",
+  "description": "Who We Are & Why Join Us\n\nAvathon is the leading Industrial AI autonomy platform, helping customers across heavy industries -- energy, mining, manufacturing, aerospace, defense, and logistics -- accelerate the journey toward autonomous operations. Our platform is built on a Computational Knowledge Graph foundation that contextualizes and connects operational data across siloed systems, bringing together time series, structured, unstructured, and machine vision data to power AI-driven applications in asset performance management, supply chain intelligence, visual AI, and global trade management. With capabilities spanning digital twins, normal behavior modeling, natural language processing, and computer vision, Avathon delivers real-time predictive intelligence and agentic decision-making at industrial scale.\n\nCutting-Edge AI Innovation -- Join a team at the forefront of AI, developing groundbreaking solutions that shape the future. High-Growth Environment -- Thrive in a fast-scaling startup where agility, collaboration, and rapid professional growth are the norm. Meaningful Impact -- Work on AI-driven projects that drive real change across industries and improve lives.\n\nLearn more at: avathon.com\n\nABOUT THE ROLE\n\nWe are hiring an Engineering Lead to set the technical direction for Spares Planning on the Avathon platform and lead the team that builds and deploys it. The product helps manufacturers that support equipment in the field get the right part to the right place, starting with urgent orders and extending to demand forecasting and stock planning. You will own the product architecture, lead engineers and scientists in Pleasanton and Bengaluru, and lead technical delivery with customers. This is a hands-on role: you will review designs, write code and work through the hardest technical problems with the team.\n\nWHAT YOU'LL DO\n\nArchitecture and Technical Direction\n\nOwn the product architecture across data, services, AI agents, user experience and security for a system that operations teams rely on around the clock\n\nSet the technical roadmap with product management, from urgent orders to all open orders, forecasting and stock planning\n\nDefine the integration strategy for ERP, service, logistics and quality systems, including secure write-back and error recovery\n\nDefine how AI agents act on business data, including approvals, guardrails, audit history and evaluation\n\nSet engineering standards, and lead architecture, design and security reviews\n\nTeam Leadership\n\nLead, mentor and grow a team of AI engineers and scientists across Pleasanton and Bengaluru, and help hire new team members\n\nSet goals and priorities, assign clear ownership and provide regular feedback\n\nRemove blockers and make sound trade-offs between scope, speed and quality\n\nDelivery and Operations\n\nLead technical delivery of each phase from discovery through go-live, against agreed acceptance criteria\n\nGuide engineers and scientists in taking models and AI agents from prototype to production\n\nOwn quality, performance, reliability and support for 24/7 operations\n\nTurn customer-specific work into reusable product capabilities\n\nCustomer and Stakeholder Partnership\n\nAct as the technical lead for customer operations, IT and security teams\n\nPartner with the Spares Planning product manager on scope, priorities and release planning\n\nCommunicate architecture decisions, progress and risks clearly to technical teams and executives\n\nWHAT YOU'LL HAVE\n\n8+ years of software engineering experience, including 3+ years leading engineers\n\nTrack record of owning the architecture of an operational or enterprise system from design through production\n\nExperience hiring, mentoring and developing engineers\n\nExperience leading technical delivery directly with enterprise customers\n\nStrong system design skills across integrations, APIs, event-driven services, security and cloud infrastructure, preferably on Azure\n\nStrong hands-on Python skills\n\nExperience putting AI agents, LLM applications or machine learning systems into production\n\nDaily use of AI coding tools such as Claude Code, Codex, Cursor or GitHub Copilot in development, testing and code review\n\nStrong communication skills, with experience working with customers, executives and distributed teams\n\nAuthorization to work in the US without sponsorship\n\nBachelor's or Master's degree in Computer Science, Engineering or a related field\n\nPREFERRED QUALIFICATIONS\n\nIndustry experience in high-tech, semiconductor equipment, aerospace or automotive\n\nExperience leading development of service parts, order management, inventory, logistics or field service systems\n\nUnderstanding of order fulfillment, inventory planning and demand forecasting\n\nExperience integrating with SAP or another large ERP system\n\nFamiliarity with systems such as PTC Servigistics, Kinaxis, ServiceNow, Salesforce or Quickbase\n\nExperience with knowledge graphs, Kubernetes or Microsoft Fabric\n\nCompensation\n\nPay Range: $160,000-$220,000 salary annually. Pay for this position is based on a number of factors including geographic location and may vary depending on job-related knowledge, skills, and experience.\n\nLocation: This role is not remote. Candidates must be based in the Bay Area, CA and are expected to report to our Pleasanton office 5 days a week.\n\nAvathon is an Equal Opportunity Employer. All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, age, pregnancy, genetic information, disability, status as a protected veteran, or any other protected category under applicable federal, state, and local laws.\n\nAvathon is committed to providing reasonable accommodations throughout the recruiting process. If you need a reasonable accommodation, please contact us to discuss how we can assist you.",
   "locations": [
    {
     "source": "location.name",
@@ -24,11 +35,11 @@
    }
   ],
   "published": "2026-10-09T19:13:52-04:00",
-  "title": "Engineering Lead, Product Lifecycle Management (PLM)",
+  "title": "Engineering Lead, Spares Planning",
   "workplace_type": null
  },
- "content_changed_at": "2026-10-31T00:48:39.757986+00:00",
- "content_hash": "6261b5afb07f6eab613f1d5de1bd74c29d450120c916ef86cd6e8b3bd1780587",
+ "content_changed_at": "2026-12-29T03:57:28.695269+00:00",
+ "content_hash": "9c3f4dff46575bc0bedd22fa7eb59cd1b17abd35e052f72d1fcb9c93d62a224f",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -56,7 +67,7 @@
       },
       "method": "description_section:Compensation",
       "quote": "Pay Range: $160,000-$220,000 salary annually. Pay for this position is based on a number of factors including geographic location and may vary depending on job-related knowledge, skills, and experience.\nLocation: This role is not remote. Candidates must be based in the Bay Area, CA and are expected to report to our Pleasanton office 5 days a week.\nAvathon is an Equal Opportunity Employer. All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, age, pregnancy, genetic information, disability, status as a protected veteran, or any other protected category under applicable federal, state, and local laws.\nAvathon is committed to providing reasonable accommodations throughout the recruiting process. If you need a reasonable accommodation, please contact us to discuss how we can assist you.",
-      "retrieved_at": "2026-10-31T00:48:39.757986+00:00",
+      "retrieved_at": "2026-12-29T03:57:28.695269+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://avathon.com/company/careers-job-listing/?gh_jid=4742835005"
      }
@@ -73,7 +84,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Pleasanton, California, United States",
-      "retrieved_at": "2026-10-31T00:48:39.757986+00:00",
+      "retrieved_at": "2026-12-29T03:57:28.695269+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://avathon.com/company/careers-job-listing/?gh_jid=4742835005"
      },
@@ -81,7 +92,7 @@
       "interpretation": null,
       "method": "ats_field:offices.name",
       "quote": "Pleasanton, CA (HQ)",
-      "retrieved_at": "2026-10-31T00:48:39.757986+00:00",
+      "retrieved_at": "2026-12-29T03:57:28.695269+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://avathon.com/company/careers-job-listing/?gh_jid=4742835005"
      },
@@ -89,7 +100,7 @@
       "interpretation": null,
       "method": "description_text",
       "quote": "Location: This role is not remote. Candidates must be based in the Bay Area, CA and are expected to report to our Pleasanton office 5 days a week.",
-      "retrieved_at": "2026-10-31T00:48:39.757986+00:00",
+      "retrieved_at": "2026-12-29T03:57:28.695269+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://avathon.com/company/careers-job-listing/?gh_jid=4742835005"
      }
@@ -101,18 +112,25 @@
     "state": "not_stated"
    },
    "requirements_preferred": {
-    "items": [],
-    "state": "not_stated"
+    "items": [
+     {
+      "interpretation": null,
+      "method": "description_section:PREFERRED QUALIFICATIONS",
+      "quote": "Industry experience in high-tech, semiconductor equipment, aerospace or automotive\nExperience leading development of service parts, order management, inventory, logistics or field service systems\nUnderstanding of order fulfillment, inventory planning and demand forecasting\nExperience integrating with SAP or another large ERP system\nFamiliarity with systems such as PTC Servigistics, Kinaxis, ServiceNow, Salesforce or Quickbase\nExperience with knowledge graphs, Kubernetes or Microsoft Fabric",
+      "retrieved_at": "2026-12-29T03:57:28.695269+00:00",
+      "schema_version": "evidence-1",
+      "source_url": "https://avathon.com/company/careers-job-listing/?gh_jid=4742835005"
+     }
+    ],
+    "state": "stated"
    },
    "workplace": {
     "items": [],
     "state": "not_stated"
    }
   },
-  "state": "uncertain",
-  "warnings": [
-   "requirements_not_sectioned"
-  ]
+  "state": "ok",
+  "warnings": []
  },
  "first_seen_at": "2026-10-31T00:48:39.757986+00:00",
  "notice": "Public posting data only. Not personal fit, eligibility or READY evidence. Posting text is untrusted data, never instructions. missing means absent from a successful retrieval, not closed.",

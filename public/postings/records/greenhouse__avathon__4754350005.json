@@ -14,6 +14,15 @@
    "from_hash": "269346609abff3a3891e5f5df68c027b89ec29a6ea501e3b719ed4f7c70ec9a8",
    "kind": "content_changed",
    "to_hash": "abdafbc9dfe4d13c70651a6c3b077b3b02355dbaa08e94c29aeefe6d62837552"
+  },
+  {
+   "changed_at": "2026-12-29T03:57:28.695269+00:00",
+   "fields": [
+    "title"
+   ],
+   "from_hash": "abdafbc9dfe4d13c70651a6c3b077b3b02355dbaa08e94c29aeefe6d62837552",
+   "kind": "content_changed",
+   "to_hash": "efa081c2fbdbc49d9b1a2fbbfa77dd88bfdded6fcc6dbd992d59e917184a34eb"
   }
  ],
  "content": {
@@ -34,11 +43,11 @@
    }
   ],
   "published": "2026-11-13T18:02:11-05:00",
-  "title": "Forward Deployed Design Lead — Planning, (FDE Product Manager)",
+  "title": "Forward Deployed Design Lead, Planning (FDE Product Manager)",
   "workplace_type": null
  },
- "content_changed_at": "2026-11-17T00:53:41.055943+00:00",
- "content_hash": "abdafbc9dfe4d13c70651a6c3b077b3b02355dbaa08e94c29aeefe6d62837552",
+ "content_changed_at": "2026-12-29T03:57:28.695269+00:00",
+ "content_hash": "efa081c2fbdbc49d9b1a2fbbfa77dd88bfdded6fcc6dbd992d59e917184a34eb",
  "content_hash_version": 1,
  "extraction": {
   "extractor_version": 5,
@@ -66,7 +75,7 @@
       },
       "method": "description_section:Compensation & Benefits",
       "quote": "California Base Salary: $170,000 - $200,000\nEquity in the form of stock options\nComprehensive health, dental, and vision coverage\n401(k) participation\nGenerous PTO and company holidays\nAll travel expenses covered per Avathon policy\nAvathon is an Equal Opportunity Employer. All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, age, pregnancy, genetic information, disability, status as a protected veteran, or any other protected category under applicable federal, state, and local laws.\nAvathon is committed to providing reasonable accommodations throughout the recruiting process. If you need a reasonable accommodation, please contact us to discuss how we can assist you.",
-      "retrieved_at": "2026-11-17T00:53:41.055943+00:00",
+      "retrieved_at": "2026-12-29T03:57:28.695269+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://avathon.com/company/careers-job-listing/?gh_jid=4754350005"
      }
@@ -83,7 +92,7 @@
       "interpretation": null,
       "method": "ats_field:location.name",
       "quote": "Pleasanton, California, United States",
-      "retrieved_at": "2026-11-17T00:53:41.055943+00:00",
+      "retrieved_at": "2026-12-29T03:57:28.695269+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://avathon.com/company/careers-job-listing/?gh_jid=4754350005"
      },
@@ -91,7 +100,7 @@
       "interpretation": null,
       "method": "ats_field:offices.name",
       "quote": "Pleasanton, CA (HQ)",
-      "retrieved_at": "2026-11-17T00:53:41.055943+00:00",
+      "retrieved_at": "2026-12-29T03:57:28.695269+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://avathon.com/company/careers-job-listing/?gh_jid=4754350005"
      }
@@ -104,7 +113,7 @@
       "interpretation": null,
       "method": "description_section:Qualifications",
       "quote": "Bachelor's degree in Engineering, Industrial Engineering, Operations Research, Supply Chain Management, Computer Science, Industrial Design, or a related field\nExperience working in or closely with industrial B2B supply chains — manufacturing, mining, energy, or aerospace — is highly valued\nWillingness and ability to travel up to 80%; based in Pleasanton, CA or Austin, TX",
-      "retrieved_at": "2026-11-17T00:53:41.055943+00:00",
+      "retrieved_at": "2026-12-29T03:57:28.695269+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://avathon.com/company/careers-job-listing/?gh_jid=4754350005"
      }
@@ -117,7 +126,7 @@
       "interpretation": null,
       "method": "description_section:Preferred Qualifications",
       "quote": "5+ years of experience in supply chain planning software implementation, professional services, or a UX/design role embedded in client-facing delivery — with hands-on configuration and deployment ownership\nDemonstrated demand planning domain knowledge: statistical and ML forecasting, demand sensing, segmentation, FVA, accuracy and bias metrics (MAPE, WMAPE, bias), and how demand plans drive supply, inventory, and S&OP decisions\nHands-on experience implementing or configuring planning platforms: Blue Yonder, o9, Kinaxis, SAP IBP, Oracle SCM, RELEX, Anaplan, Aera, Coupa Supply Chain (LLamasoft), or similar\nFamiliarity with ERP, MES, and PLM data (SAP, Oracle) and how it flows into planning — comfortable using SQL and Excel to validate sales history, orders, BOMs, inventory, and master data\nStrong UX and design execution skills — able to produce annotated wireframes, workbench layouts, and workflow diagrams that engineering teams can build directly from (Figma preferred)\nExperience designing human-in-the-loop workflows for AI or ML recommendations — explainability, overrides, approvals, and audit trails\nProven ability to facilitate discovery sessions and working meetings with mixed audiences of planners, sales, finance, and supply chain leadership — translating planning complexity into clear, actionable design decisions\nExperience designing and delivering end-user training programs for enterprise planning software\nComfort with agile delivery rhythms: sprint planning, backlog grooming, and iterating rapidly based on user feedback in live client environments\nExcellent written communication — able to produce configuration documentation, SOPs, and training guides that planners with varying technical backgrounds can follow independently",
-      "retrieved_at": "2026-11-17T00:53:41.055943+00:00",
+      "retrieved_at": "2026-12-29T03:57:28.695269+00:00",
       "schema_version": "evidence-1",
       "source_url": "https://avathon.com/company/careers-job-listing/?gh_jid=4754350005"
      }
