@@ -1,6 +1,6 @@
 {
  "cursor_from": null,
- "cursor_to": "pc1|2026-11-02T20:52:23.764848+00:00|greenhouse:twilio:8261708",
+ "cursor_to": "pc1|2026-11-03T03:02:26.222993+00:00|ashby:clipboard:cb3aeae0-b16a-4cc3-9e6c-d206df7261dc",
  "entries": [
   {
    "availability": "listed",
@@ -169,14 +169,6 @@
    "posting_id": "greenhouse:gitlab:8860271002",
    "record": "records/greenhouse__gitlab__8860271002.json",
    "record_sha256": "230e20719a273ddb2e8a0b548f485c41dc455df9eed9655fe6a118753e34fcc8"
-  },
-  {
-   "availability": "listed",
-   "content_hash": "236cc5fd3de44f7a11ae21b4f803d7b344ef9d84a472e32125c4b9e297d1b323",
-   "last_change": "2026-10-25T21:53:38.150524+00:00",
-   "posting_id": "greenhouse:gitlab:8877434002",
-   "record": "records/greenhouse__gitlab__8877434002.json",
-   "record_sha256": "8f24d390622cb9c2aaf6c74426e83da09b95c2f1aadb53ebd5bd573e1b3e57b7"
   },
   {
    "availability": "listed",
@@ -1601,6 +1593,14 @@
    "posting_id": "greenhouse:twilio:8261708",
    "record": "records/greenhouse__twilio__8261708.json",
    "record_sha256": "fdf88ada9fb374e2595ecdc902a51e1d99d0e150d0d6a2087d92e44d84be663b"
+  },
+  {
+   "availability": "missing",
+   "content_hash": "a5f9200339e24575a3abad1a9cd438296585672653538ca1c65aaf68a1c69589",
+   "last_change": "2026-11-03T03:02:26.222993+00:00",
+   "posting_id": "ashby:clipboard:cb3aeae0-b16a-4cc3-9e6c-d206df7261dc",
+   "record": "records/ashby__clipboard__cb3aeae0-b16a-4cc3-9e6c-d206df7261dc.json",
+   "record_sha256": "9da95457defd6237640e58a7dafc7445f9fe578331c59fb7dcbeac9980fd8993"
   }
  ],
  "has_more": true,

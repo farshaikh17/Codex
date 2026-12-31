@@ -1,8 +1,8 @@
 {
   "schema": "public-job-index-1",
-  "run_id": "gh-52815360692-1",
+  "run_id": "gh-52882108048-1",
   "trigger": "schedule",
-  "attempted_at": "2026-12-30T18:41:00.262380+00:00",
+  "attempted_at": "2026-12-31T01:54:07.643606+00:00",
   "status": "ok",
   "outcome": "All 10 attempted sources succeeded.",
   "successful_sources": 10,
@@ -16,17 +16,19 @@
     {
       "source": "gitlab-greenhouse",
       "endpoint": "https://boards-api.greenhouse.io/v1/boards/gitlab/jobs?content=true&pay_transparency=true",
-      "checked_at": "2026-12-30T18:41:00.262380+00:00",
+      "checked_at": "2026-12-31T01:54:07.643606+00:00",
       "attempted_this_run": true,
       "endpoint_changed": false,
       "normalization_changed": false,
       "status": "ok",
-      "jobs": 244,
+      "jobs": 243,
       "skipped": 0,
       "new": 0,
       "changed": 0,
-      "no_longer_listed": [],
-      "last_success_at": "2026-12-30T18:41:00.262380+00:00",
+      "no_longer_listed": [
+        "greenhouse:gitlab:8877434002"
+      ],
+      "last_success_at": "2026-12-31T01:54:07.643606+00:00",
       "consecutive_failures": 0,
       "poll_interval_hours": null,
       "next_due_at": null
@@ -34,7 +36,7 @@
     {
       "source": "remote-greenhouse",
       "endpoint": "https://boards-api.greenhouse.io/v1/boards/remote/jobs?content=true&pay_transparency=true",
-      "checked_at": "2026-12-30T18:41:00.262380+00:00",
+      "checked_at": "2026-12-31T01:54:07.643606+00:00",
       "attempted_this_run": true,
       "endpoint_changed": false,
       "normalization_changed": false,
@@ -44,7 +46,7 @@
       "new": 0,
       "changed": 0,
       "no_longer_listed": [],
-      "last_success_at": "2026-12-30T18:41:00.262380+00:00",
+      "last_success_at": "2026-12-31T01:54:07.643606+00:00",
       "consecutive_failures": 0,
       "poll_interval_hours": null,
       "next_due_at": null
@@ -52,7 +54,7 @@
     {
       "source": "clipboard-ashby",
       "endpoint": "https://api.ashbyhq.com/posting-api/job-board/clipboard?includeCompensation=true",
-      "checked_at": "2026-12-30T18:41:00.262380+00:00",
+      "checked_at": "2026-12-31T01:54:07.643606+00:00",
       "attempted_this_run": true,
       "endpoint_changed": false,
       "normalization_changed": false,
@@ -60,12 +62,9 @@
       "jobs": 30,
       "skipped": 0,
       "new": 0,
-      "changed": 0,
-      "no_longer_listed": [
-        "ashby:clipboard:207a6c4e-bb1f-4271-b601-4f318eb2e5ce",
-        "ashby:clipboard:ed1c171f-8327-40c8-8612-f3a4c4547ab1"
-      ],
-      "last_success_at": "2026-12-30T18:41:00.262380+00:00",
+      "changed": 1,
+      "no_longer_listed": [],
+      "last_success_at": "2026-12-31T01:54:07.643606+00:00",
       "consecutive_failures": 0,
       "poll_interval_hours": null,
       "next_due_at": null
@@ -73,7 +72,7 @@
     {
       "source": "oyster-ashby",
       "endpoint": "https://api.ashbyhq.com/posting-api/job-board/oyster?includeCompensation=true",
-      "checked_at": "2026-12-30T18:41:00.262380+00:00",
+      "checked_at": "2026-12-31T01:54:07.643606+00:00",
       "attempted_this_run": true,
       "endpoint_changed": false,
       "normalization_changed": false,
@@ -82,10 +81,8 @@
       "skipped": 0,
       "new": 0,
       "changed": 0,
-      "no_longer_listed": [
-        "ashby:oyster:34e9f726-4461-4ef7-9724-a0aba8c72a76"
-      ],
-      "last_success_at": "2026-12-30T18:41:00.262380+00:00",
+      "no_longer_listed": [],
+      "last_success_at": "2026-12-31T01:54:07.643606+00:00",
       "consecutive_failures": 0,
       "poll_interval_hours": null,
       "next_due_at": null
@@ -93,7 +90,7 @@
     {
       "source": "zapier-ashby",
       "endpoint": "https://api.ashbyhq.com/posting-api/job-board/zapier?includeCompensation=true",
-      "checked_at": "2026-12-30T18:41:00.262380+00:00",
+      "checked_at": "2026-12-31T01:54:07.643606+00:00",
       "attempted_this_run": true,
       "endpoint_changed": false,
       "normalization_changed": false,
@@ -103,7 +100,7 @@
       "new": 0,
       "changed": 0,
       "no_longer_listed": [],
-      "last_success_at": "2026-12-30T18:41:00.262380+00:00",
+      "last_success_at": "2026-12-31T01:54:07.643606+00:00",
       "consecutive_failures": 0,
       "poll_interval_hours": null,
       "next_due_at": null
@@ -111,17 +108,17 @@
     {
       "source": "posthog-ashby",
       "endpoint": "https://api.ashbyhq.com/posting-api/job-board/posthog?includeCompensation=true",
-      "checked_at": "2026-12-30T18:41:00.262380+00:00",
+      "checked_at": "2026-12-31T01:54:07.643606+00:00",
       "attempted_this_run": true,
       "endpoint_changed": false,
       "normalization_changed": false,
       "status": "ok",
-      "jobs": 6,
+      "jobs": 7,
       "skipped": 0,
-      "new": 0,
+      "new": 1,
       "changed": 0,
       "no_longer_listed": [],
-      "last_success_at": "2026-12-30T18:41:00.262380+00:00",
+      "last_success_at": "2026-12-31T01:54:07.643606+00:00",
       "consecutive_failures": 0,
       "poll_interval_hours": null,
       "next_due_at": null
@@ -129,7 +126,7 @@
     {
       "source": "drivetrain-lever",
       "endpoint": "https://api.lever.co/v0/postings/drivetrain?mode=json",
-      "checked_at": "2026-12-30T18:41:00.262380+00:00",
+      "checked_at": "2026-12-31T01:54:07.643606+00:00",
       "attempted_this_run": true,
       "endpoint_changed": false,
       "normalization_changed": false,
@@ -139,7 +136,7 @@
       "new": 0,
       "changed": 0,
       "no_longer_listed": [],
-      "last_success_at": "2026-12-30T18:41:00.262380+00:00",
+      "last_success_at": "2026-12-31T01:54:07.643606+00:00",
       "consecutive_failures": 0,
       "poll_interval_hours": null,
       "next_due_at": null
@@ -147,7 +144,7 @@
     {
       "source": "resilinc-lever",
       "endpoint": "https://api.lever.co/v0/postings/resilinc?mode=json",
-      "checked_at": "2026-12-30T18:41:00.262380+00:00",
+      "checked_at": "2026-12-31T01:54:07.643606+00:00",
       "attempted_this_run": true,
       "endpoint_changed": false,
       "normalization_changed": false,
@@ -157,7 +154,7 @@
       "new": 0,
       "changed": 0,
       "no_longer_listed": [],
-      "last_success_at": "2026-12-30T18:41:00.262380+00:00",
+      "last_success_at": "2026-12-31T01:54:07.643606+00:00",
       "consecutive_failures": 0,
       "poll_interval_hours": null,
       "next_due_at": null
@@ -165,7 +162,7 @@
     {
       "source": "weave-ashby",
       "endpoint": "https://api.ashbyhq.com/posting-api/job-board/weave?includeCompensation=true",
-      "checked_at": "2026-12-30T18:41:00.262380+00:00",
+      "checked_at": "2026-12-31T01:54:07.643606+00:00",
       "attempted_this_run": true,
       "endpoint_changed": false,
       "normalization_changed": false,
@@ -175,7 +172,7 @@
       "new": 0,
       "changed": 0,
       "no_longer_listed": [],
-      "last_success_at": "2026-12-30T18:41:00.262380+00:00",
+      "last_success_at": "2026-12-31T01:54:07.643606+00:00",
       "consecutive_failures": 0,
       "poll_interval_hours": null,
       "next_due_at": null
@@ -183,7 +180,7 @@
     {
       "source": "twilio-greenhouse",
       "endpoint": "https://boards-api.greenhouse.io/v1/boards/twilio/jobs?content=true&pay_transparency=true",
-      "checked_at": "2026-12-30T18:41:00.262380+00:00",
+      "checked_at": "2026-12-31T01:54:07.643606+00:00",
       "attempted_this_run": true,
       "endpoint_changed": false,
       "normalization_changed": false,
@@ -193,7 +190,7 @@
       "new": 0,
       "changed": 0,
       "no_longer_listed": [],
-      "last_success_at": "2026-12-30T18:41:00.262380+00:00",
+      "last_success_at": "2026-12-31T01:54:07.643606+00:00",
       "consecutive_failures": 0,
       "poll_interval_hours": null,
       "next_due_at": null
@@ -332,20 +329,20 @@
     "boards/avathon-greenhouse.json": "700bdc09f7511cef2dfa95cef49eedcd7dd57064d005d9d9be942b69e88d2a12",
     "boards/cai-lever.json": "b12bca1d2529a811514c471e83b3500e012fe12910d85a03be1de801e2ce1a95",
     "boards/celigo-greenhouse.json": "36b44840dffdc840ace9317bfe6e005ea2835a10ea22d11fccb38b7956987621",
-    "boards/clipboard-ashby.json": "b71898ec7a7a642518dd1e72d7547b74e16ea3f397e126e31e04df620d7b0037",
+    "boards/clipboard-ashby.json": "0f013894da1b74cd5ac44f37b69377166ab2c842c0564d202979e6594194cb0b",
     "boards/cognite-greenhouse.json": "1bdaa278bf09969c1c2311b1a4b9c595ed732b4b7308be2e8aba3f780cbf0104",
-    "boards/drivetrain-lever.json": "2df9406c3bc3105504c2105705e436222dfb9518bf5590bc69de087e9e8989f2",
+    "boards/drivetrain-lever.json": "882c60409ca88a5c2b537d6db07a310cd416a45e88ae7f22cb3542073bd23863",
     "boards/energyhub-greenhouse.json": "8785c841e5bdf964d4f9a0229b38184aad0e7bedcc482c4b0e1a5c7ebd7877f6",
-    "boards/gitlab-greenhouse.json": "84510438933863e20679a63b07239b6305d56a1734e1a56be8947065760ba96b",
+    "boards/gitlab-greenhouse.json": "e7219bb02918335a293f689ee6e8104f2d192a533c8c1d0854f20915ed13914b",
     "boards/highlevel-lever.json": "ecefdf4a2704c3c5f328859f6762645873852e98846af663e462f4f952525271",
-    "boards/oyster-ashby.json": "a7b4a185e5d43789bd6d1cefcae9ee774ec2c8676d3cfbea60d45142bae1bd6b",
-    "boards/posthog-ashby.json": "a27236a3f5624fb8a2efaaad2d12c960ad312c57cd453d5397a29a24091111de",
-    "boards/remote-greenhouse.json": "3ffb9aa0d6f8eee3cb931f3480273efd7d42871d2cdbb2b9a18a7ac24182d914",
-    "boards/resilinc-lever.json": "874fe1f007d448fc38845ab7774556e47bf39757d7e97185d37360e2baba27fa",
-    "boards/twilio-greenhouse.json": "53b620d0f7f53a53ff81b5276c161b60899bee30ec470e79413643cd0f1c50c8",
+    "boards/oyster-ashby.json": "fe0aa21a1cd0877cc5d5f674efcff99e1d030ac1b898708d32cf795f9c81ec86",
+    "boards/posthog-ashby.json": "fec222c92685bbe4017a5c2748b9c5543f48a87116871dacd08ea6cff0406797",
+    "boards/remote-greenhouse.json": "aa6c1714c104c2ae08c5965efe9117cacd1d865906fe8c40c14acca5de9c3bb9",
+    "boards/resilinc-lever.json": "bf76ecc65ffbcdfce96bfd7b165726843d6ad2bfa846c07a74a162d42911a6d4",
+    "boards/twilio-greenhouse.json": "d4baac300536efe2eb26633a6ba6d9fa7eae4ac94b54a9152a3526d7b0fd7b57",
     "boards/voltus-lever.json": "77eed5f5e803bcd614890d57721cf04b917a22d91f67fb2d586b18fd7d43188a",
-    "boards/weave-ashby.json": "89f9f3975ed4131aa276bb0358cbbd13ab1c02b05737e9f7bace542dff2ddb20",
-    "boards/zapier-ashby.json": "87ecbaa0481b3f46749ea1ee1dd01a487045813d3ff4bd1c3c3ed881e2facd5c",
-    "index.json": "abbd560f078820ee83493d988ef0d8baf0567fbb2f7542e1f7681786d2b96c51"
+    "boards/weave-ashby.json": "b3d1bf9d12ac23fd8ec6783de1c962546b8dbe1fe88777ab9c066546523d5805",
+    "boards/zapier-ashby.json": "2e32e8d26a520c5defe6fd854925bd38e95c185b7a83e96ff8c9575963341d4b",
+    "index.json": "96af852c62d41d9d50592a97dee69c32c506be77ffb165bf350c453fba3ee169"
   }
 }
