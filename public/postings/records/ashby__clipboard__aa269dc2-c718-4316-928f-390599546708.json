@@ -1,8 +1,8 @@
 {
  "availability": {
-  "at": "2026-11-11T23:48:12.961686+00:00",
-  "reason": "listed again after missing",
-  "state": "listed"
+  "at": "2026-12-31T22:07:58.558174+00:00",
+  "reason": "absent from successful retrieval",
+  "state": "missing"
  },
  "board": "clipboard",
  "changes": [
