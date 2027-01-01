@@ -1,8 +1,8 @@
 {
  "availability": {
-  "at": "2026-12-08T07:16:17.408245+00:00",
-  "reason": "first listed",
-  "state": "listed"
+  "at": "2027-01-01T18:59:30.194715+00:00",
+  "reason": "absent from successful retrieval",
+  "state": "missing"
  },
  "board": "celigo",
  "changes": [],

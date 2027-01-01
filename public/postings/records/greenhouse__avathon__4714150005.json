@@ -1,8 +1,8 @@
 {
  "availability": {
-  "at": "2026-12-31T14:51:29.035516+00:00",
-  "reason": "absent from successful retrieval",
-  "state": "missing"
+  "at": "2027-01-01T18:59:30.194715+00:00",
+  "reason": "listed again after missing",
+  "state": "listed"
  },
  "board": "avathon",
  "changes": [],
